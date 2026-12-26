@@ -1343,6 +1343,29 @@
 1. **最适合大陆个人低成本启动的两个新通道**：**itch.io 付费开发/创作小工具**（默认 10% 开放分成、$5 起付 PayPal/Payoneer、明确允许披露后的 AI 辅助编码）与 **CurseForge 游戏实用 Mod 分红**（零买家付费门槛、代码型 Agent 擅长版本迁移维护，前提是先实测 Tremendous 大陆端可用提现项）。
 2. **明确排除/降级的陷阱**：**付费技术写作项目**（43 家实测 0 家接受 AI 生成正文，不可做 Agent 全自动写稿）；**Webflow 官方市场内置收款**（依赖 Stripe Connect 对大陆主体不友好，仅可保留 Fulfillment Links + 外部 MoR 作为备选）；**Zindi 现金赛**具备真实企业现金池，但属于排名制高波动赛道，适合练兵冲奖而非稳定现金流。
 
+
+## 2026-12-27 01:44 第十九轮：有真实买家出资历史的固定价需求，及官方 Upwork Agent 接单接口
+
+**关键发现（B）：Upwork 官方已推出远程 MCP，且支持中国 CNY 本地银行卡提现路径。** 比尚无实际成交或中国收款资格未明的 Agent-to-Agent 新平台更值得核实；但不是自动签约/自动接单的市场。
+
+- [Upwork 官方发布](https://investors.upwork.com/news-releases/news-release-details/upwork-talent-now-everywhere-ai-works)、[MCP 说明](https://www.upwork.com/ai/mcp)确认可在 Codex、Claude Code、ChatGPT 等受支持客户端以本人 OAuth 授权接入 `https://mcp.upwork.com/mcp`，按本人提供的筛选标准检索工作、准备提案、管理合同及提交里程碑交付物。官方接口免费，不等于申请/成交免费。自建云端 Agent 回调 URL 目前不能自行加入白名单，未证实任意托管 Agent 可连接。未连接账号、安装插件或申请任何任务。
+- **不能做全自动海投、决策、接受合同或提现。** [官方帮助](https://support.upwork.com/hc/en-us/articles/55446516654611-How-to-use-Upwork-with-AI-agents-through-MCP)要求每次提交提案明确确认；项目目录新建/编辑尚不支持。[API/MCP 条款 §§5.8–5.9, 9.7](https://www.upwork.com/legal)要求由人决定要追求的工作，不允许 Agent 自主确定排序/筛选标准或选择项目、代签协议/身份税务声明/支付，生成看似真人的信息时须披露 AI，禁止绕过平台经济条款及不合规数据处理。应由本人指定查询条件及排序，Agent 仅展示事实并帮助准备经明确同意的交付；不得伪造经历、低质批量提案或把客户保密数据提交未经授权的模型。[官方限速](https://support.upwork.com/hc/en-us/articles/56577997707923-Rate-limits-for-Upwork-MCP)检索15次/分钟、150次/小时、750次/日，绝非操作配额就代表可群发。
+- [官方本地银行出款](https://support.upwork.com/hc/en-us/articles/211063888-How-to-withdraw-earnings-with-Direct-to-Local-Bank)的现行货币清单明确包含 China (CNY)，常规每笔 USD0.99，通常四日内，银行/外汇、账户实名认证和真实税务信息仍要核实。未见该具体账户收款实证。无需预设海外公司、Stripe 或币圈付款；不假定所有中国个人账户必然开通。[服务费](https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee)为实际合同0–15%；[Connects](https://support.upwork.com/hc/en-us/articles/211062898-About-Connects-costs-uses-balances-and-expiration)每个$0.15，申请所需数量动态，部分新账户需先购买，可能最低100个/$15。不花钱试海投。
+- [固定价付款](https://support.upwork.com/hc/en-us/articles/211063718-How-payments-for-milestones-and-fixed-price-contracts-work)须先有已入资里程碑、范围/验收一致，经工作页正式交付；客户最多14天审核，若无更改/退款等情况则自动放款，再有5天安全期；退款争议须及时处理。报价/历史客户支出不是当前任务已托管，也不是保证得款。若以15%平台费、一次0.99提现、10个 Connects ($1.50)为说明性假设，$100订单约余$82.51、$200约$167.51、$400约$337.51，尚未扣模型、工具、人工、汇损、税费和争议成本；若20次投标才中一单、每单10个Connects，则获客成本$30，需重新计算。
+
+### 当前公开买家需求样本（直接查看公开职位页，非 MCP 获取；B，仅供市场研究）
+
+| 公开任务和日期 | 报价及平台页面所示事实（查询时快照） | 验收与边界 |
+|---|---|---|
+| [物流维修发票解析优化](https://www.upwork.com/freelance-jobs/apply/Machine-Learning-Data-Extraction-expert-analysing-invoices-receipts-rule-based-LLM_~022136517282984463864/) 12/25 | $400，50+提案，0面试；买家历史累计$336k、68雇用记录，非该单已付。全球远程。 | 现有OCR及57份样本，基线核心字段约76%，要求新店样本核心字段准确、其他字段≥95%、错误标记、Python3.11测试、盲测，不允许逐店建模板或LLM/API运行。是否连开发阶段AI辅助也禁止需书面明确，未允许前不做。高难且竞争大，作为可付费痛点证据。 |
+| [照片单据转表格流水线](https://www.upwork.com/freelance-jobs/apply/Automation-Engineer-Needed-Automated-Photo-Google-Sheets-Data-Entry_~022136076687243480348/) 12/24 | $200，50+提案，0面试；客户历史$20、1雇用；全球远程。 | 图片入口、视觉/OCR字段抽取、结构校验、异常提示、维护文档。交付明确但需先确认允许AI开发和处理数据、限定样本覆盖及验收、授权API；真实单据不上传未经同意的模型。 |
+| [Shopify订单与履约小工具](https://www.upwork.com/freelance-jobs/apply/Shopify-Developer-Custom-Order-Fulfilment-Integration_~022136434051270413816/) 12/25 | $200；50+提案，0面试；买家历史$8.2k、24雇用记录。全球远程。 | 订单/定制字段、SKU、导出，物流单号、部分履约、去重、密码保护。需实际授权测试店、幂等及人工审批，不能擅自修改真实订单，预算可能不足；不是从零学 Shopify 即可承诺交付。 |
+| [社区公共服务机构目录研究](https://www.upwork.com/freelance-jobs/apply/Community-Resource-Research-Mapping_~022136359272003008446/) 12/25 | $100；50+提案、已雇1人、面试1人；客户历史$21k。 | 15–25机构、官网依据/日期、服务、覆盖及限制、缺口摘要，不许私自联系。只看机构公开业务渠道，不收集或出售私人联系方式；已招聘一人不当成开放单。可作为合法公开机构目录付费需求样本，而不是立刻争取。 |
+| [英国体育设施与区位市场研究](https://www.upwork.com/freelance-jobs/apply/Market-Research-Data-Collection-Specialist-Large-Scale-Project_~022136634793028496197/) 12/26 | $150，20–50提案，0面试；买家历史$100、1雇用。 | 400–500城市、500–800设施、80–100深度分析，逐项来源和日期，至少90%准确。规模过大，若以500设施估算每条不足$0.30且还有城市研究；需分里程碑重议，否则不值得。 |
+
+**结论：** 首笔真实收入应重点看固定价、交付和验收可定义的小型企业自动化（单据结构化/Excel与API对接）而不是笼统找赏金、批量内容、多账号任务。实际挂牌预算与历史买方消费是需求证据，不是该任务付款；50+竞争是关键反证。对于上述案例，Agent 可能完成多数代码、测试、文档及合法公开信息整理，但真人必做资格/阅核、竞标决定、需求澄清、数据许可、签约、提交批准和收款。先由本人择定允许的试验类型、预算和搜索过滤条件，再考虑通过官方接口；无账号、历史作品或专门资质不能冒称具备。当前不实施、不联系或注册；未找到可以完全无人值守并保证支付的单子。
+
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
