@@ -960,6 +960,146 @@
 2. **中潜备选与实操注意点**：**Bubble 插件市场**拥有稀缺的官方托管按月循环订阅模型，且官方为 Stripe 受限地区保留了 PayPal 替代通道，但 25% 抽成偏高且需首单后人工申请绑定 PayPal；**Epic Fab 代码插件** 88% 分成极高且支持 W-8BEN 10% 税率与 Hyperwallet，但受限于 UE C++ 多版本编译维护与 $100 起付门槛。
 3. **本轮重要排雷**：**Microsoft Marketplace（Excel/Office 插件）** 虽仅抽 3% 且支持中国区企业付款，但强制要求企业/组织伙伴（Organization）主体验证，不适合自然人低成本试水；同时 **Framer 50% 模板拉新分佣**因走 Dub + Stripe 通道对大陆个人受阻，切入 Framer 生态应锁定「付费插件外部 MoR 直收」而非「模板拉新」。
 
+
+## 2026-12-26 22:10（北京时间）第 14 轮（WorkBuddy）：AI 图库与模型社区变现（Adobe Stock、Magnific/Freepik、Civitai Tipalti 提现源码核查）与图库拒 AI/威客停运/问卷防 Agent 排雷
+
+本轮切入前 13 轮未覆盖的三条新线：① 官方明确接受生成式 AI 的图库/模型社区授权分成（Adobe Stock、Magnific Contributor、Civitai Creator Program）及各自的真实结算、税务与大陆收款卡点；② 国内传统外包撮合平台生死核查（码市、开源众包停运交叉验证，同名新站 `codmn.com` 主体与资金托管风险）与猪八戒现行官方费率；③ 图库巨头 AI 拒投红线（Shutterstock / Getty iStock / Alamy）与海外问卷平台对 Agent 的制度性封堵（Prolific）。只做公开核查，未注册、未提交身份证、未上传素材、未投标或付费。
+
+### 14-1 Adobe Stock：官方支持生成式 AI 投稿的图库版税（大陆个人可入，W-8BEN 协定税率 10%，PayPal/Payoneer/Skrill 出款） `待评估`
+- **状态**：`待评估`（本轮新发现；官方付费单价表、AI 标注规则、W-8BEN 税率与提现门槛全部核到官方中文一手文档。难点不在工具，而在审核通过率、海量同类供给下的曝光，以及首次请款须首销满 45 天。）
+- **什么项目**：企业、设计师和营销团队向 Adobe Stock 付费订阅或购买点数下载图片、矢量、插画和视频；Adobe 按买家套餐类型向投稿人支付版税（非独占许可，同一素材可投别家，只要别家也允许 AI）。付钱方是素材商用买家，买的是可商用授权与省去寻找/拍摄时间。
+- **怎么做**：AI Agent 可执行大部分生产环节：分析 Adobe Stock 热门搜索与竞争缺口选题、批量撰写符合规范的英文提示词（提示词内也严禁出现艺术家名/真人/虚构角色/品牌 IP）、调用有商业图库投稿授权的生成工具出图或生成视频、脚本自动筛分辨率与文件规格（如照片像素/格式要求）、用感知哈希或嵌入向量去重剔除相似变体、生成英文标题与关键词。必须真人负责：Adobe ID 实名注册投稿人账户、终审每张图的解剖结构/手部/文字乱码与肖像权风险并上传模型授权（Model Release）或勾选虚构声明、勾选 `Created using generative AI tools` 等复选框并点提交、用英文电子填写并签署 W-8BEN、绑定 PayPal/Payoneer/Skrill 并手动点击 Payout（满足门槛后）、承担版权索赔与税务申报责任。
+- **地址**：
+  - 投稿人门户 https://contributor.stock.adobe.com/ （curl 200）与官方中文版税表 https://contributor.stock.adobe.com/cn/royalties （curl 200）
+  - 官方中文生成式 AI 提交指南 https://helpx.adobe.com/cn/stock/contributor/submit-your-content/submit-generative-ai-content/submit-generative-ai-content.html 与生成式 AI 内容准则 https://helpx.adobe.com/cn/stock/contributor/submit-your-content/submit-generative-ai-content/generative-ai-content-guidelines.html
+  - 官方中文付款要求 https://learn.adobe.com/cn/stock/contributor/payments-earnings/payment-taxes/payment-requirements.html 与请求付款流程 https://learn.adobe.com/cn/stock/contributor/payments-earnings/payment-taxes/request-payment-content.html
+  - 官方不同国家预扣税率表（2026-09-02 更新） https://helpx.adobe.com/cn/stock/contributor/help/withholding-rates-country.html 与非美公民税务 FAQ https://helpx.adobe.com/cn/stock/contributor/payments-earnings/payment-taxes/tax-faq-non-us-citizens.html
+  - 可达性说明：`helpx.adobe.com` 与 `learn.adobe.com` 对命令行 curl 统一返回 403（Akamai 反爬拦截，非页面不存在），上述页面正文均已通过官方域全文检索逐字核对，浏览器可正常打开。
+- **有没有成功案例**：**B（官方按次版税单价表、分成比例与出款规则明确，Adobe Stock 官方自报素材库规模 9 亿+、面向全球 Creative Cloud 付费订阅买家分发，付费需求机制清晰；本轮未找到经支付渠道独立核验的“AI 素材投稿人净到账”单笔凭证，网传个人晒单若引用只能算 C 级自报）**。
+  - **官方版税单价（`contributor.stock.adobe.com/cn/royalties` 原文，按美国买家套餐示例，是单笔版税收入不是 GMV）**：图片 **33%** 版税——3 积分/月订阅者每次下载投稿人得 **$3.30**；10 积分/月档 $1.65（月）/$0.99（年）；25 积分档 $0.92/$0.66；40 积分档 $0.82/$0.66；350+ 积分档最低保证 **$0.33–$0.40**；扩展许可（Extended license）按需每次 **$26.40**（订阅 $21.12）。视频 **35%** 版税——10 积分档 $8.40，25/40 积分档 $7.84/$5.60 或 $5.25/$4.20，常见区间 $3.50–$8.40，HD 按需 $22.40–$28.00、4K 按需 $56.00–$70.00。即普通订阅下载单次常见毛版税落在 **$0.33–$3.30**。
+  - **税务与出款参数（官方付款要求与税务 FAQ）**：① 首次请款须同时满足**版税余额 ≥ $25**、**自首次售出以来已过 45 天**、绑定有效 PayPal / Payoneer / Skrill、邮箱和电话已验证；之后每次满 $25 可再请款。② 提交请款后资金通常在 **7–10 个工作日**进入对应支付服务商账户。③ 未存档有效税务表格时最高预扣 **30%**；外国个人投稿人填 **W-8BEN**（公司填 W-8BEN-E），官方税率表中**中国（China）电影/电视与图像和其他内容的协定预扣率均为 10%**（条款 12(2)）。④ Adobe 官方 FAQ 明确：因 Adobe 与 IRS 的特殊协议，**提交 W-8 表格享受协定税率无需提供美国或外国纳税人识别号（TIN）**；表格须用英文填写，签署后**第 3 个日历年最后一天到期**（如 2026 年签，2028-12-31 到期，不更新则恢复最高预扣率）。⑤ Adobe 不会逐人发 1042-S（需邮件 `adobetax@adobe.com` 索取签名收入/预扣证明）。10% 美国预扣不等于中国大陆个税已完税，境内个人所得税仍需依法申报。
+- **参与要求 / 门槛**：
+  - 地区与收款：官方有简体/繁体中文投稿人文档，PayPal 标注“全球可用”（日本需 Premium 账户）、Payoneer“适用于美国以外的投稿人”、Skrill“适用于大多数国家”。大陆个人可走 PayPal 或 Payoneer 收款（再到本人银行卡结汇，PayPal 结汇单证约束见本文件 11-1 节；Payoneer 出款规则与年费门槛见 11-1 节），中国大陆/香港/澳门个人主体均未在 Adobe 投稿人规则中被单独排除。无粉丝门槛、免费上架。
+  - 生成工具商用授权门槛：提交前必须确认所用生成工具的条款允许**商业图库投稿和广泛商业使用**（Adobe Stock 投稿人协议定义）。不能拿仅允许个人非商用的模型/免费档默认条款出图去投；例如 Midjourney 需付费订阅且遵守其收入规模条款（年营收超门槛公司须 Pro/Mega 档），开源模型也要逐一看许可证是否禁商用或禁模型生成物商用。
+  - AI 内容与防刷红线（违者官方明示可删除内容或终止账户）：① **所有**全部或部分由生成式 AI 创建的内容（含 AI 新增主体、AI 换主要主体颜色、对人物主体重大调整）必须勾选“使用生成式 AI 工具创建”（Created using generative AI tools）；仅扩背景、移除干扰物、背景改色等传统/小修不必标。② 虚构人物或财产必须勾选“人物和财产均为虚构”；若描绘/基于可识别真实人物或真实财产，必须上传签署的肖像权/财产授权书。③ **提示词、标题、关键词三处全部禁止**：艺术家姓名、真实人物名、虚构角色名、仍受版权保护的作品引用、政府机构名、第三方 IP 引用、暗示描绘真实新闻事件的描述；**标题里不要写“generative AI”字样或提示词技术参数**（用复选框标记，不靠标题标签）。④ **严禁上传同一提示词或近似迭代的多个相似版本**（spam policy），Agent 批量生成后必须做视觉/语义去重。⑤ 生成式 AI 内容**不能作为 Illustrative Editorial（插图类编辑内容）提交**，只能走商业类授权。
+
+### 14-2 Magnific Contributor（原 Freepik Contributor）：接受任意工具 AI 素材，首批 150–200 份硬审核 + 订阅净收入 50% 池加权分成 `待评估`
+- **状态**：`待评估`（本轮新发现；Freepik 供稿业务已更名为 Magnific Contributor，旧规则文章若不提 150–200 首批门槛和 `_ai_generated` 标签已过时。单次 PPD 极低，属于“以量换分池”路线，无固定单次单价保底。）
+- **什么项目**：订阅用户付费订阅 Magnific（原 Freepik）后下载平台标记为 Premium 的素材（官方 FAQ 明确投稿素材全部标为 Premium，只有订阅用户能下载）；平台从每个订阅用户的净收入中取 **50%** 汇入当月分成池，按全部素材的加权下载份额分给投稿人（PPD 模式）。非独占许可。
+- **怎么做**：Agent 可执行：规划细分买家用途主题包（商业插画、背景纹理、产品 mockup 底图等，避开节日过季与低俗题材）、调用可商用生成工具批量产出素材、自动转成官方要求的文件组合（照片 JPG；矢量 JPG 预览 + 同名可编辑 EPS；PSD 为 JPG 预览 + 同名可编辑 PSD）、用 pHash/CLIP 相似度去重（避免换色/翻转/微尺寸被判近似重复）、生成英文标题和关键词并在 CSV `Keywords` 字段统一写入 `_ai_generated` 标签。必须真人负责：注册并接受供稿合同（affidavit）、首次凑齐并提交 150–200 份单一格式素材供人工审核、人工抽检图片美学与细节缺陷、Tax Center 身份与税务居民证明填报及 PayPal/Payoneer 账户绑定、**每月 4–9 日在后台手动点击验证发票（validate invoice）**（错过窗口滚到下月）、通过支付商提现结汇。
+- **地址**：
+  - 官方更名与旧协议/收款延续说明 https://www.magnific.com/ai/contributors/freepik-contributor-is-now-magnific-contributor
+  - 官方中文贡献者 FAQ https://www.magnific.com/zh/ai/docs/faqs-for-contributors
+  - 官方付款方式说明 https://support.freepik.com/s/article/Payment-methods-accepted-by-Freepik （现跳转 Magnific 供稿帮助）与官方发票周期说明 https://support.freepik.com/s/article/Invoice-period
+  - 官方最低发票门槛与 L2/L3 上传规则博客（curl 200） https://contributor.freepik.com/blog/new-invoice-minimum/
+  - 第三方对官方 PPD 权重与改名迁移的整理（注明非官方单价来源） https://rastock.ai/blog/is-freepik-worth-it （curl 200）及 AI 标签实操 https://www.liezhe.com/freepik-tougao-zhuanqian/ （curl 200）
+  - 可达性说明：`magnific.com` 与 `support.freepik.com` 对 curl 返回 403（反爬拦截），页面正文已通过官方域全文检索核实；`contributor.freepik.com/blog/new-invoice-minimum/` 实测 curl 200。
+- **有没有成功案例**：**C（官方 PPD 分配机制与付款周期明确，但官方不公布固定单次下载单价；单次收益数字来自第三方/社区自报均值，尚无经支付渠道独立核验的大陆个人净到账凭证）**。
+  - **官方确认的分配与结算规则（非固定单价）**：每次下载收益按 PPD 模型计算，基于订阅用户净收入（第三方引官方分成页为净收入 50% 池按加权下载分配；权重官方说明为图标计 1、照片/矢量/PSD 计 3、视频计 12，单个投稿人收益 ∝ 其被下载素材的加权点数 ÷ 全平台总加权下载点数）。投稿人后台显示的是**税前收入**，最终实收扣税务与支付机构提现费。官方迁移 FAQ 确认：Freepik Contributor 更名 Magnific Contributor 后**原协议、affidavit、肖像授权、税务居民证明、Payoneer 绑定全部继续有效，无需重签或重传**，公开作者页为 `https://www.magnific.com/author/<用户名>`。
+  - **第三方自报/整理的单价参考（非官方承诺）**：社区与第三方整理普遍报告单次 Premium 下载约 **$0.04–$0.07**（均值约 **$0.05**，随月度订阅净收入与权重浮动），属税前毛版税估算。按 $0.05 粗算，**攒够 $25 美元发票门槛约需 500 次有效下载**（若按 EUR 结算则门槛是 €50）。**本轮未找到官方公布的真实单人月收入或中位数**，亦无 A 级支付验证收入案例。
+- **参与要求 / 门槛**：
+  - **首次审核硬门槛（最易卡死新人的地方）**：官方中文 FAQ 原文：新投稿人必须上传 **150 至 200 个素材**才能提交审核——149 个按钮禁用，201 个及以上（哪怕 250 个只勾 200 个）同样禁用；首批须**只选一种资源格式**，并专注同一强项主题，但**近似重复（换色/翻转/微调）会被按重复文件拒审**。首次申请失败不能原样重发旧文件（被拒文件请勿再发送），需准备全新批次，FAQ 指引可一个月后再申请；通过后等级提升才放宽日常送审量（官方博客：Level 2/3 最少 1 份文件即可送审，低等级单次上传量另受限）。
+  - 付款方式、门槛与周期（官方 FAQ 与付款说明）：非 SEPA 地区**只支持 PayPal 和 Payoneer**（SEPA 国家才另有银行转账），最低发票门槛 **25 USD 或 50 EUR**；可在 Tax Center 选择 USD 或 EUR 结算（每年一次，欧盟/欧洲经济区及冰岛等指定欧洲国家居民不可选 USD）。**延后 2 个月支付**：每月 4 日生成发票、4–9 日验证发票、10–15 日打款（例 3 月付 1 月底前的已达标收益）。大陆个人需先解决 PayPal 或 Payoneer 账户收款与结汇（见 11-1 节）；供稿本身面向全球创作者，需年满 18 岁、签供稿协议并提供税务身份资料（税务居民证明 TRC 等按 Tax Center 要求，个人一般非强制先交营业执照，但具体以 Tax Center 提示为准）。
+  - AI 政策红线：官方接受**任何生成工具**产出的 AI 图片、矢量与 PSD（无工具白黑名单），但**必须显式标注**：在上传界面勾选 AI 按钮，或在批量上传 CSV 的 `Keywords` 字段写 **`_ai_generated`**；只在标题里写“AI generated”**不能替代**复选框或标签。漏标会被视为严重违规，可导致账号处罚或全部内容停用。同时要求文件 100% 原创且由本人创作，不得把他人设计作为主要内容或次要元素（可致取消账户），并须保证所用生成器许可允许商用投稿。
+
+### 14-3 Civitai Creator Program（发布 LoRA/Checkpoint 模型赚 Buzz 分池）：有官方历史分池报告，但 11 月起生成补贴不可提现，且官方源码显示提现仅开 ACH/PayPal/Check `待评估`
+- **状态**：`待评估`（本轮新发现。平台本身完全围绕 AI 模型，Agent 承担模型生产天然契合；但现金提现的门槛（4 万 Creator Score + 持续付费会员 + 50 美元起提 + Tipalti KYC）和支付渠道限制对大陆个人很重。）
+- **什么项目**：AI 绘画/视频创作者训练并发布 LoRA、Checkpoint 等模型，Civitai 用户用这些模型在线生成图片或付费获取模型访问/下载权，创作者获得 Buzz（站内积分）。加入 Creator Program 后，创作者把“可 Bank（可存池提现）”的 Buzz 按月存入，按占当月全站总 Bank Buzz 的比例瓜分 Civitai 用 Buzz 销售收入拨出的月度美元奖池（Compensation Pool）。付钱来源本质是其他用户在平台购买 Buzz 的消费，创作者分的是平台分润池而非固定保底稿费。
+- **怎么做**：Agent 可执行：分析站内热门模型标签、风格与低供给细分方向、收集整理可商用训练图集与打标 caption、配置并运行 LoRA 训练（本地 GPU 或 Civitai 站内训练器，消耗算力/Buzz）、批量生成展示样图、撰写英文模型卡与触发词说明、通过 Creator Studio 批量设置和修改 licensing fee（按次授权费，官方建议起点基础模型约 1 Buzz/图、LoRA 约 1 Buzz/10 图）或付费访问价。必须真人负责：账号注册与会员订阅扣款（绑定信用卡/PayPal）、年满 18 岁身份确认、训练数据与底模许可证合规终审（不侵名人肖像/版权角色、底模 EULA 允许衍生商用）、监控 Banking / Extraction 月度时间窗并操作存入/提取、完成 Tipalti 支付伙伴开户与 W-8BEN 税务问卷、提现资金入境申报。严禁多号互刷打赏或协调集中 Bank 操纵分池。
+- **地址**：
+  - 官方 Creator Program 主页与 FAQ https://civitai.com/creator-program （curl 200）
+  - 官方 2026 Creator Program 完整规则公告（2026-07-31 生效，含 2026-10-13 更新） https://civitai.com/articles/33294/the-2026-creator-program-the-full-picture （curl 200）
+  - 官方首周期（2025 年 3 月）分池结算报告 https://civitai.com/articles/13199/civitai-creator-program-update-a-successful-first-cycle （curl 200）
+  - 官方会员档位说明指南 https://education.civitai.com/civitais-guide-to-membership-tiers/ （curl 200）
+  - 官方开源代码（GitHub 一手仓库）：提现服务与 Tipalti 调用 `src/server/services/creator-program.service.ts` https://github.com/civitai/civitai/blob/main/src/server/services/creator-program.service.ts 、提现费率与最低门槛常量 `src/shared/constants/creator-program.constants.ts` https://github.com/civitai/civitai/blob/main/src/shared/constants/creator-program.constants.ts 、Creator Score 与 $50 提现常量定义 `packages/civitai-buzz/src/creator-program.ts` https://github.com/civitai/civitai/blob/main/packages/civitai-buzz/src/creator-program.ts （本轮已通过 GitHub API 读取源码原文核实，直连网页偶发 429 为 GitHub 限流）
+  - 社区对 2026-06 池数据与规则争议的整理帖（注意：非官方公告） https://civitai.com/articles/33267/crucial-changes-needed-for-the-2026-creator-program （curl 200）
+- **有没有成功案例**：**B（官方公布的周期分池发放汇总报告，含总金额、人数、中位数与单价，属平台官方报告而非独立第三方支付审计凭证）**。
+  - **官方首周期报告（2025 年 3 月，`articles/13199` 原文）**：月度补偿池总额 **$43,387.51 USD**；**254 位创作者**共 Bank **58,303,374 Buzz**（其中 62 人在提取期提取共 530 万 Buzz）；分池结果创作者每 **1,000 Banked Buzz 得 $0.81**；官方披露**平均 payout $226、中位数 $81.00、最高单人 $8,505.72**（对应约 10.5M Banked Buzz）。这些数字是税前分池收入（非 GMV，未扣会员费、训练成本与提现手续费），官方未公开个人支付流水。官方博客另文（2024–2025 过渡说明）提早期池示例“池 $35,000、某创作者占 2% 即得 $700”，属官方示意算例，不当成交案例。
+  - **单位 Buzz 价值走弱与 2026-11 重大变更**：① 社区帖 `articles/33267`（社区作者整理，非官方公告口径）引 2026 年 6 月数据：池 **$26,903**、总 Bank **38,991,211 Buzz**，折合每 1,000 Buzz 约 **$0.689**（较首周期 $0.81 低约 15%），其算例 `1,000 / 38,991,211 × 26,903 ≈ $0.689`。② 本轮（2026-12-26）检索与抓取 `/creator-program` 公开页面时，`December 2026` 的 `Compensation Pool` 字段显示 `$0`、Current Banked Buzz 为空（未登录态页面占位/未回填数据，**不能据此断言 12 月实际奖池为零**，须以登录后月度结算单为准）。③ **2026-11-01 新规（官方公告 10-13 更新）**：此后新赚的 **generation compensation（生成基础补贴）不再计入可 Bank 额度**，只能留在站内消费；只有 11-01 前存量 Buzz，以及之后新赚的 **licensing fees（自定按次授权费）**、付费/抢先访问（paid/early access）、用户主动打赏/捐赠、Creator Shop 商店销售、bounties、App 作者费、贴纸/remix/推广费可 Bank。FAQ 同时明确**自购的 Buzz 与会员每月赠送的 Buzz 不可 Bank**（防刷池套利）。想靠生成收益提现，官方明确指引是**给模型设 licensing fee**。
+- **参与要求 / 门槛**：
+  - **加入与提现双重硬门槛**：① 官方主页写明加入 Creator Program 需 **Creator Score ≥ 40,000**（由作品被使用、反应、关注等综合计算，每日更新，无公开线性公式，新号冷启动非常难）且**必须是有效付费会员**（会员档位 Bronze $10/月、Silver $25/月、Gold $50/月；官方会员指南特别写明：**用 Buzz 购买的 perks-only 会员不含 Creator Program**，必须付费订阅）。② 官网 FAQ：每月首次给模型版本设 licensing fee 或永久付费访问价的免费/各档额度为 **Free 3 / Bronze 10 / Silver 25 / Gold 不限**（改已有价格不占新额度），官方正文称免费用户可定价 3 个，但官方公告评论区有创作者反映实操设 licensing fee 时遇到“需要 active Creator Program membership”提示，免费账号实际能否开授权费以 Creator Studio 界面为准。③ 现金提现须 **Ready to Withdraw 余额 ≥ $50**（源码常量 5000 美分）才会收到 Payment Partner 开户邀请，资金可在账户内累积不必按月提。
+  - **源码级核实的提现渠道（本轮最有价值的硬核查）**：官网 FAQ 只写“Payment Partner”，但官方 GitHub 源码 `creator-program.service.ts` 明确 `import { payToTipaltiAccount }`、读取 `tipaltiAccountStatus` 与 `tipaltiWithdrawalMethod` 并调用 Tipalti 生成付款批次——**支付伙伴即 Tipalti**。且源码 `WITHDRAWAL_FEES` 表（旁边留有官方开发者 TODO 注释 `Revise withdrawal fees here`）当前**只启用了三种方式**：`ACH` 固定手续费 **$2.00**、`PayPal` 手续费 **5%**（`type: 'percent', amount: 0.05`）、`Check` 固定 **$4.00**；而 **`Payoneer: undefined`、`WireTransfer: undefined`**（其余 Card/Custom/Intercash 等也全是 `undefined`），代码逻辑对费率为 undefined 的方式直接报错拒绝提现。**对大陆个人的含义**：ACH 需美国本土银行账户、纸质支票在大陆难清收，Payoneer 和电汇又未启用，现实路径只剩 **Tipalti 打 PayPal（先扣 5% 手续费，Tipalti 与 PayPal 自身跨境费用另算）**，再经 PayPal 中国结汇到本人银行卡（11-1 节单证约束）。另外 Tipalti 要求收款方 KYC 与税务表（W-8BEN 等），官方公开页只写“Reside within a supported country”与年满 18 岁，**未公布完整支持国家列表，中国大陆身份能否在 Tipalti 顺利开通并收美元 PayPal 款尚未获官方明文确认**（中国香港亦需单独实测确认）。
+  - **月度 Bank 上限与时间窗（官方主页与公告一致）**：Bronze 每月上限 **100,000 Buzz**；Silver 为过去 12 个已完成月份中最佳授权收入月的 **125%**（上下限 10 万–100 万）；Gold 为 **150%**（最低 10 万，官方页面标无上限）；从 2026-11-01 起 Peak Earning Month 也只算 licensing fees 与他人花在你作品上的授权/访问 Buzz，不算 generation compensation 与 tips。Banking 阶段在每月 UTC 结束前 3 天截止；Extraction（提取）窗口为结束前 3 天至结束前 1 小时（未提取的可选保留存池或取回），Bank 进去并选择领取分池的 Buzz 会被消耗。服务条款禁止相互协调、Buzz 归集或协同提取操纵分池（违者扣 Buzz、清零收益或移出计划）。
+  - **成本与合规风险**：每月至少 **$10** 会员费（若需 Silver/Gold 解锁更多定价位与 Bank 上限则 $25/$50）+ LoRA 训练算力/Buzz 成本 + 模型 API/本地显卡成本 + 5% PayPal 提现费；模型热度衰减会同时压低授权收入与下月 Bank Cap。内容分站注意：官方会员指南说明无限制内容创作已迁往 **`civitai.red`（Yellow Buzz）**，主站 `civitai.com` 为 PG/PG-13 内容（Green Buzz），但 Creator Program 接受 Yellow 与 Green Buzz 合入同一池（Blue 日常奖励 Buzz 不可 Bank，源码也直接拒绝 Blue）。不建议碰名人/版权角色 LoRA（肖像与版权诉讼风险，且社区指出许多底模 EULA 禁商用），NSFW 擦边内容也有支付伙伴风控与跨境合规风险。买家付款侧官方曾公告接入 Paddle（支持卡、PayPal、支付宝等），但**买家能付支付宝绝不能推出创作者能在大陆收款提现**。
+
+### 14-4 国内软件外包平台生死核查：码市 2024 年已停运、开源众包已事实停运；同名 `codmn.com` 未披露运营公司主体且收手持身份证 `待评估`
+- **状态**：`待评估`（本条为渠道排雷与防误导核查，纠正大量“2026 程序员接单平台清单”仍推荐码市、开源众包的过时或错误信息；同时核查了蹭“CodeMart/码市”名字的新站 `codmn.com`。）
+- **什么项目**：核查两个老牌国内技术众包平台——CODING 旗下“码市”（`codemart.com` / `codemart.net`）和开源中国旗下“开源众包”（`zb.oschina.net`）——今天是否还能注册、投标与收款；以及新出现自称 CodeMart 的 `codmn.com` 是否可作为替代接单/卖源码渠道。
+- **怎么做**：码市和开源众包**没有任何可执行的接单步骤**（新用户进不去、没有新托管单）。对 Agent 而言，唯一有价值的工作是在接单选平台前自动做“三查”：① 域名当前是否可访问；② 是否有最近 7 天带时间戳的新发布需求；③ 网页存档/官方公告是否存在停运通知。必须真人：不凭第三方清单盲目上传身份证或交钱，对任何声称“平台托管”的小站核实签约公司全称、ICP 备案与支付分账资质。
+- **地址**：
+  - 码市 Internet Archive 存档核查报告（2026-12-08 核查四份历史快照，curl 200） https://waibaobikeng.com/posts/codemart-jiedan-haishi
+  - 2026 年平台现状交叉报道（掘金，curl 200） https://juejin.cn/post/7698661490890571812 及另一篇掘金 2026 盘点 https://juejin.cn/post/7716429497762922505
+  - CODING 主体 DevOps 退市官方公告（区分 DevOps 与码市外包平台，勿混淆） https://coding.net/help/docs/admin/pay/price-adjustment.html （curl 200）
+  - 本机网络实测记录（2026-12-26）：`https://zb.oschina.net/`、`http://zb.oschina.net/`、`https://www.codemart.net/`、`http://www.codemart.net/`、`https://codemart.net/` 均连接失败（curl http_code `000`）；同一网络下 `https://www.oschina.net/` 与 `https://www.zbj.com/` 均返回 200，排除本机整体断网。
+  - 同名存疑新站：`https://codmn.com/` （curl 200）、费率页 https://codmn.com/legal/fees （curl 200）、卖家协议 https://codmn.com/legal/seller-agreement （curl 200）。
+- **有没有成功案例**：**B（平台停运事实有多源证据链交叉支持；无有效的新接单赚钱案例）**。
+  - **码市真实停运时间线是 2024 年，不是网传的 2026 年 10 月“刚刚关停”**：存档报告显示，`codemart.com` 在 **2024-03-24** 首页还无停运公告；**2024-04-13** 首页弹窗写明“由于我公司调整运营策略，决定停止码市平台运营，现已关闭用户注册、发布项目、升级会员功能”；**2024-06-16** 弹窗仍在；**2024-07-14** 整站已换成“很抱歉，该网站已停止运营”一句话停运页。2026-10 中下旬网上突然出现一批标题雷同、称“近日码市正式关停”的稿件，把 2024 年已下线的事包装成 2026 新事件，属内容农场互抄失真。另有历史存档价格仅作背景（当年非会员抽 10% 服务费），对现在无参考价值。
+  - **开源众包（`zb.oschina.net`）**：CSDN 开发者公开动态在 **2025-04-03** 已发布“开源中国旗下开源众包下线了”；2026 年两篇独立核查文章均称其 **2025 年停止新开发者入驻、只维护存量项目**，属于事实性停运；本轮实测其独立子域名直接连接失败，而 `www.oschina.net` 主站正常运营。部分 CSDN 问答页（如 `ask.csdn.net` 某回答）还在写“码市日均 300+ 需求、抽 15%–25%”“开源众包抽 8%–12%”，与停运事实严重矛盾，属旧资料拼凑或 AI 生成幻觉（D），不能采信。
+  - **`codmn.com`（自称 CodeMart 源码/模板商城）核查——C/D 级，无成交证据且有明显风控红旗**：该站自称 2026-05-01 起运营，宣传“MVP 阶段平台 0% 抽成（截止 2026-12-31 或 GMV 累计 ¥1,000,000 以先到者为准），卖家 100% 到账，支付宝/微信托管，7 天可退，源码标价 ¥9.9–¥4999”。本轮直接读取其页面源码与协议发现：① **首页 HTML 内演示订单/市场链接写死为 `codemart.com/marketplace` 和 `codemart.com/orders/xxxxx`**，而它自身域名却是 `codmn.com`（蹭已停运码市品牌“CodeMart”的痕迹明显）；② **首页与页脚均无 ICP 备案号、无公司全称、无办公地址**；③ `/legal/seller-agreement` 全文签约方只写“**CodeMart 平台运营方（以下简称‘平台’或‘我们’）**”，**通篇不披露运营法人公司名称**（仅约定争议去“平台运营主体所在地法院”起诉，连起诉谁都不知道）；④ 个人卖家入驻却被要求提交**身份证正反面照片 + 手持身份证照片**给这个未披露法人主体的运营方（协议自称“仅作核验，不长期保存”）；⑤ 宣称“买家付款由平台暂管，确认无误才结算给卖家”，但未披露任何持牌支付机构/银行分账产品或托管协议编号，只笼统列举支付宝/微信渠道费率（0.38%–2.4%）——个人收款或平台自建资金池存在“二清”合规与跑路风险；⑥ 页面展示的卖家收益图和订单（如“卖家@张开发 · 个人”）是首页演示插画式文案，不是公开成交记录，未查到任何外部核验订单。结论：**明确排除，不向其上传身份证/手持证件、不预存任何资金、不把原创代码授权上架**。
+- **参与要求 / 门槛**：码市、开源众包对新人已关闭（无门槛可谈）。若未来在其他文章看到“码市/开源众包 2026 最新接单攻略”，直接跳过。国内仍运营的技术外包渠道应转向有真实可验证运营主体的平台（程序员客栈见第三轮核查，猪八戒官方现行规则见 14-5）。
+
+### 14-5 猪八戒网：官方现行协议费率、7 天自动验收、保证金与开票/工商登记门槛核实（大陆个人可接，但绝非零成本无人值守） `待评估`
+- **状态**：`待评估`（本轮新发现；以前文件只收录了程序员客栈，未单独核过猪八戒官方协议。国内雇主需求真实存在且托管验收机制成熟，但比稿抽成高达 20% 起，且接单沟通、开票和售后必须真人。）
+- **什么项目**：国内企业/个体雇主在猪八戒发布软件开发、小程序、AI 工具/脚本、设计、营销、财税等外包需求，预付资金托管给平台；服务商（个人或企业）通过投标比稿、雇佣购买服务或招标交付，雇主确认验收后平台把赏金打给服务商并抽技术服务费。雇主付钱买短缺的开发与执行人力；适合 Agent 切入的是边界窄、交付物可自动验证的小脚本/数据整理/小型 Web 工具单，而非大型整包定制。
+- **怎么做**：Agent 可承担：筛选公开需求大厅中预算明确、验收可量化的技术小单、按雇主原始需求生成**针对性**技术方案与工作量拆分（严禁直接套同一模板海投）、编写与测试交付代码/脚本、自动整理交付文档和运行录屏初稿。必须真人负责：本人实名认证（身份证/人脸/芝麻信用授权）、与雇主投标报价及售前需求澄清（只能用平台 IM/官方工具沟通，脱离官方沟通引导线下交易属违规）、判断需求是否触碰平台违禁清单、确认里程碑与合同边界、正式上传交付并点击发起验收、出现争议时人工举证仲裁、按雇主要求开具发票（个人需去电子税务局或税务大厅申请代开）与个税申报。
+- **地址**：
+  - 平台入口 https://www.zbj.com/ （curl 200）与官方规则中心 https://rule.zbj.com/
+  - 《猪八戒平台服务商入驻协议》ZBJ-XY-20250627 官方 HTML https://rule.zbj.com/ruleshow-0?pid=273 （curl 200）
+  - 《猪八戒平台诚信保证金规则》（2026-05-11 修订，2026-05-18 生效） https://rule.zbj.com/mobile/ruleshow-0?pid=148 （curl 200）
+  - 《猪八戒平台交易规则》官方 PDF https://rms.zbj.com/v2/resource/redirect?key=202409030002/2025/01/02/747a72d5d7cf4b93a1bc1e4e17c7e524.pdf （curl 200）与《猪八戒网服务规则》PDF（含比稿“模板稿件”定义，curl 200；旧版个别费率条款已被 2025 版入驻协议替代，费率以 2025 版协议为准） https://rms.zbj.com/v2/resource/redirect?key=202409030002/2024/11/21/7eaf69a084e14a02bd4469ed413e079f.pdf
+  - 官方入驻协议 PDF 原件（含年 10 万元市场主体登记条款，curl 200 跳转官方 CDN `res-l.zbjimg.com`） https://rms.zbj.com/v2/resource/redirect?key=202409030002/2025/06/30/47d739a6216b48daafbbfe0bf230ce8e.pdf
+  - 联盟门店入驻合作协议（2026-02-06 版，用于区分企业门店与个人店铺门槛） https://rule.zbj.com/ruleshow-0?categoryId=289&pid=1772 （curl 200）
+- **有没有成功案例**：**B（官方付费、资金托管与 7 天自动验收放款机制明确，平台公开存在带预算的真实雇主需求；未找到经核验的“AI Agent 独立交付已到账”具体订单，个体自报接单收入只能算 C）**。
+  - **技术服务费率（官方 2025-06-27 版入驻协议第 5 条与交易规则原文）**：① 雇佣&购买服务和招标模式按订单成交金额收 **0.6%–20%**（各类目具体费率与会员等级挂钩，普通免费会员常见落在高档位，须看签约页类目费率表）；② **比稿 & 计件模式统一按成交金额的 20% 收技术服务费**；③ 后续发生交易纠纷或协商退款时，**平台无过错的技术服务费不予退还**；④ 订单从托管到验收超过 1 年仍未完结，平台可直接扣取该笔技术服务费（若后续雇主退款再按比例退服务费）。
+  - **额外叠加扣费（交易规则第六、七条）**：除技术服务费外，服务商收到雇主打款时还要按平台标准承担**交易服务费（支付渠道费用）**，部分类目另按雇主支付金额实时划扣 **0.6% 基础软件服务费**（订单确认验收后划扣，**若之后退款，这 0.6% 基础软件服务费不退**；划扣失败平台可对店铺监管甚至清退）。因此一笔 1000 元比稿/计件订单，名义 20% 技术服务费之外还可能叠加渠道支付费和 0.6% 基础软件费，实际到手会低于 800 元再扣税费。
+  - **对 Agent 有利的验收时限（官方交易规则第四条、第八条）**：所有模式下，服务商发起验收申请起 **7 天内雇主未有任何操作，到期系统自动验收通过**（比稿模式下雇主未主动验收，服务商发起提醒后系统同样 **7 天后自动验收通过并支付赏金**；计件模式由雇主选合格稿件即验收）；比稿投标期结束后雇主须在 **7 天内选标**。这比靠私下催款稳定得多——但只针对**资金已托管进平台**的订单，没走平台托管的单不受此保护。
+- **参与要求 / 门槛**：
+  - 地区、实名与主体类型：主要面向中国大陆市场，年满 18 周岁自然人可个人实名认证开平台店铺（联盟门店模式则强制企业营业执照、仅限 1 店，还须开通企业微信专业版工作手机与缴纳加盟费/服务费，个人试水不用考虑门店模式）。香港/澳门个人身份能否完成平台个人实名与银行卡结算未在公开协议中单列，默认按大陆居民身份证+本人银行卡/支付宝体系评估。
+  - **诚信保证金与延迟放款（2026-05-18 版规则）**：保证金 = 基础金额 + 因退款率/纠纷率/违规产生的上浮金额（退款率/纠纷率达 30%–50% 可上浮 50%–100%，更高档上浮 100%–150%），按一级类目和个人/企业类型取定，多类目就高，新入驻 180 天内按最低档；**未入驻一级类目的基础金额统一固定为 5000 元**。个人认证服务商支持**芝麻信用免缴**（须芝麻信用授权人与店铺实名主体同一人，最长有效 360 天，到期自动解除需重评；期间若发生处罚扣款，平台直接从授权的支付宝扣除，上限不超授信额度）。**关键坑**：规则定义写明“未缴纳或未足额缴纳的服务商的订单（计件模式订单除外）将采取交易保护措施，订单款项将冻结/延迟后才可以到服务商账户”——不交保证金不只不能开店，还会直接卡住回款速度。退保证金须同时满足：无处理中举报纠纷、无未还平台垫款、无未结束交易、**最后一笔交易完结已超 90 个自然日**、无未完结工场会员费。
+  - **工商登记与开票硬义务（官方入驻协议第三、六条）**：协议明文引用《电子商务法》《网络交易监督管理办法》：**个人经营主体的服务商在平台一家或多家店铺年成交总额累计达到 10 万元的，必须办理市场主体登记**（即办个体工商户或公司营业执照）；雇主可以要求服务商开具与确认支付赏金同等金额的**发票**，平台店铺模式由服务商向雇主开票（个人只能申请税务机关代开发票并承担相应税费，平台只就它抽走的技术服务费给服务商开票）。自行终止经营店铺还须提前 30 天在店铺首页显著公示。
+  - **AI/自动化与交付红线（官方交易规则与服务规则）**：① 投标信息必须真实，**不得伪造经历和稿件案例**；② 平台明确把“在同一或不同比稿需求中提交的大量相似稿件”定义为**模板稿件，视为无效稿件**——所以“Agent 写一个通用 Demo 海投上百个比稿任务”既无效又败坏评分；雇主描述里“高大上”等模糊词不构成无效稿件标准，也不能成为雇主随意拒付的理由，接单前应把交付规格写进需求确认；③ 平台禁接需求清单明确包括：**代写论文/毕业设计等学术代做、刷单刷粉刷评价删帖数据造假、比特币等虚拟币相关、软件/程序破解、游戏外挂、盗取账号、监听或窃取隐私软件、翻墙软件、个人信息交易**——Agent 自动筛需求时必须硬编码过滤这些关键词，违规接单会被罚没保证金或清退。雇主中标付款后稿件知识产权归雇主，注意别交付自己无权授权的第三方代码或开源冲突代码。
+  - **综合评估**：适合“真人运营店铺 + 人工谈需求与开票 + Agent 编写标准化小脚本/交付物”的半自动路线，不属于纯无人 Agent 变现。若测试，优先做**资金已托管、单价 300–3000 元、验收标准客观（如处理指定 CSV 输出校验报告、写特定格式转换脚本）**的小单，先用芝麻信用免缴保证金降低启动资金占用，不购买高价推广会员。
+
+### 14-6 图库投稿 AI 政策对照排雷：Shutterstock、Getty Images / iStock、Alamy 均明确不收投稿人的 AI 生成图（Shutterstock 连“疑似 AI”也拒） `待评估`
+- **状态**：`待评估`（本条为平台准入红线与避坑核查，直接对照 14-1 Adobe Stock 和 14-2 Magnific：图库行业对第三方 AI 投稿的政策分裂严重，绝不能拿“一键分发全网图库”的通用脚本无差别铺货。）
+- **什么项目**：传统大型图库向企业/媒体/广告公司出售图片授权并向投稿摄影师付版税。误区在于：**Shutterstock 和 Getty 自己都在向客户卖 AI 生成器/AI 图**，但这部分收入来自平台自有授权数据集或合作模型，普通投稿人**不能上传自己用 Midjourney/SD/Flux 生成的图去分版税**。
+- **怎么做**：对纯 AI 生成图片路线，这三家平台**没有可执行的投稿步骤**（投稿即拒，部分构成违约）。Agent 在多平台分发时唯一能做的正确动作是按平台打标签隔离素材库：只把勾选 AI 来源追踪的合规素材投进 Adobe Stock / Magnific，遇到目标域名为 `shutterstock.com`、`gettyimages.com` / `istockphoto.com`、`alamy.com` 时硬编码跳过。必须真人：建立素材来源台账（记录每张图是相机实拍、传统软件绘制还是哪个生成器生成），不把 AI 图混入实拍作品集，处理授权合同纠纷。
+- **地址**（官方一手政策页）：
+  - Shutterstock 官方中文内容政策更新《Shutterstock 不接受我们投稿者的 AI 生成内容》 https://submit.shutterstock.com/help/zh-CN/articles/10594622-%E5%86%85%E5%AE%B9%E6%94%BF%E7%AD%96%E6%9B%B4%E6%96%B0-ai-%E7%94%9F%E6%88%90%E5%86%85%E5%AE%B9 （curl 200）与官方投稿者 FAQ https://submit.shutterstock.com/help/zh-CN/articles/10594676-shutterstock-%E4%B8%8A%E7%9A%84-ai-%E7%94%9F%E6%88%90%E5%86%85%E5%AE%B9-%E6%8A%95%E7%A8%BF%E8%80%85%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98 及官方拒稿原因说明 https://submit.shutterstock.com/help/zh-CN/articles/10594633-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%88%91%E7%9A%84%E5%86%85%E5%AE%B9%E4%BD%9C%E4%B8%BA%E4%B8%8D%E8%83%BD%E8%AE%B8%E5%8F%AF%E7%9A%84%E5%86%85%E5%AE%B9%E8%80%8C%E8%A2%AB%E6%8B%92%E7%BB%9D
+  - Getty Images / iStock 官方投稿人指南 `Preparing Your Content` https://contributors.gettyimages.com/article/9146 （curl 200）与官方《Retouching and Modification》规则 PDF https://contributors.gettyimages.com/img/articles/downloads/e169f0c5-28a8-49f9-95f5-8e95196d9a4f.pdf （curl 200）
+  - Alamy 官方投稿人入口页（明示拒收 AI） https://www.alamy.com/contributor/ （curl 200）
+- **有没有成功案例**：**B（官方内容禁令与商业授权机制明确；正因为禁止 AI 投稿，对“AI Agent 生成图投稿”这一模式不存在成功案例，记 D 级不可行路线）**。
+  - **Shutterstock**：官方原文“**不，尽管我们开发了一种生成图片的 AI 工具，但 Shutterstock 不允许投稿者为在我们的平台上进行许可而提交 AI 生成内容**”，依据投稿者服务条款第 **13d 和 13f 条**（投稿者必须证明所有提交内容的 IP 所有权且训练艺术家获适当补偿）。平台出售的 AI 内容由自家工具生成；向既有摄影师付钱的“投稿者基金（Contributor Fund）”只补偿作品被用于训练自家模型的既有真人投稿人，不是给 AI 图作者开的门。更严格的执行细节：官方拒稿说明把“**疑似用 AI 生成技术\*创建的内容**”直接列为“不能许可的内容”拒稿类别——连实拍后重度 AI 生成式修改或画风触发误判都可能被拒。
+  - **Getty Images / iStock**：官方投稿指南原文 `Getty Images does not accept submissions created using AI generative models (e.g., Stable Diffusion, Dall-E 2, MidJourney, etc.).` 官方《Retouching and Modification》PDF 把规则进一步量化：① **Retouching（局部修饰）**：仅限去路人、去背景杂物、去 logo、局部发丝等，**无论是用传统工具还是生成式 AI，改动像素不得超过整张图的 10%**；② **Modification（结构修改）**：扩图（outpainting，PDF 明确举例扩图不接受）、换天空（用非本人天空图）、改变模特身材/脸型等**禁止使用生成式 AI 工具**，只能使用传统非生成式工具处理；③ 完全由生成式 AI 创建的整图不接收；3D 渲染与传统 Photoshop/Illustrator 非生成式编辑不在禁令内。靠 Agent 自动估算“改动是否低于 10% 像素”既难自证又极易踩雷。
+  - **Alamy**：官方投稿人页直接写 `We don't accept any AI-generated images on our platform` 与 `Please note we do not accept AI-generated images on Alamy.`（其宣传的“最高 50% 佣金、学生 100%”只针对合规实拍/传统作品，第三方目录常把 50% 佣金与接受 AI 混写在一起误导读者）。2026-09 行业合规简报（https://airightsbrief.com/daily-digest/2026-09-06 ）引述 Alamy 现行投稿人合同进一步指出，提交 AI 生成图像被直接定为**重大违约（material breach）**，新闻纪实类还禁止改变事实含义的 AI 辅助处理。纯 AI 生成路线在这三家没有任何套利空间。
+- **参与要求 / 门槛**：AI 生成图路线硬排除。若做“相机实拍 + 轻度 AI 去杂物投稿 Getty/Shutterstock/Alamy”，成本重心在真人实拍硬件与现场授权书（肖像权/物权），Getty 的 10% 像素修改上限和 Shutterstock 的“疑似 AI”拒稿率让 AI 自动化收益极低，不建议作为本项目方向。
+
+### 14-7 Prolific 等在线问卷/真人研究平台：“用 Agent 自动答题赚美元”被官方制度性封堵，且中国大陆不在常规支持国名单 `待评估`
+- **状态**：`待评估`（本条为专项排雷，针对网络流传的“部署 AI Agent 挂机刷海外问卷/AI 训练数据众包，时薪 $8 起”项目。Prolific 的商业模式本身就是卖“100% 真人数据”，与 Agent 代做根本对立。）
+- **什么项目**：高校研究者与企业（包括 AI 实验室）向 Prolific 付费招募符合人口学条件的真人填问卷、做行为实验、评估 AI 回答好坏；Prolific 向参与者支付真钱（美元/英镑），经 PayPal 结算。客户付钱买的就是**不可由 AI 伪造的人类偏好与注意力**，因此平台对 AI 代答的容忍度为零。
+- **怎么做**：**没有合规的 Agent 独立执行步骤**。任何“Agent 读题调 LLM 写答案 + 浏览器自动化脚本模拟鼠标键盘”的流程都属于平台明文违规与检测目标。真人若只是本人按平台规则做兼职（不属于本项目“AI 独立干核心工作”范畴）：本人居住在支持国家、本人通过证件+活体视频认证、每题亲自阅读并亲自作答（除非该研究说明明确让你使用指定 AI 工具）、本人绑同地区 PayPal 提现。Agent 最多只能提醒“有新研究上线”或做个人时间管理，绝不能代读代答代点。
+- **地址**：
+  - 官方参与者帮助《Can I use AI assistance tools in my submission?》 https://participant-help.prolific.com/en/articles/445029-can-i-use-ai-assistance-tools-in-my-submission （curl 200）
+  - 官方参与者国家与年龄要求 https://participant-help.prolific.com/en/articles/445007-who-can-participate-in-studies-on-prolific （curl 200）
+  - 官方防 Bot 与 AI 检测机制详解 https://www.prolific.com/resources/how-prolific-detects-bots-and-ai-in-online-research （curl 200；`prolific.co` 旧域也会跳到这里）与官方数据质量白皮书 https://researcher-help.prolific.com/en/articles/621821-methodological-justification-pack-how-prolific-protects-data-quality （curl 200）
+  - 官方参与者介绍页（含最低时薪与 PayPal 提现说明） https://www.prolific.com/participants （curl 200）
+  - 官方真实性检查研究者可配置项说明 https://researcher-help.prolific.com/en/articles/445144-what-are-authenticity-checks （curl 200）
+- **有没有成功案例**：**B（平台向真人支付现金的官方机制与最低时薪规则明确、真实运营十余年；但对“AI Agent 代答”模式无任何合法成功案例，此类玩法应直接排除）**。
+  - **官方真人报酬规则（注明：这是给真人做题者的税前报酬，不是 Agent 项目收入）**：官方参与者页写明最低报酬底线 **£6 或 $8/小时**（官方建议研究者付 £9/$12 以上），研究者审核通过或 **22 天未审核自动批准**后计入可提现余额，满 **£6/$6** 可提现，**只通过 PayPal 付款**（官方承诺 24 小时内到 PayPal；新改 PayPal 或前几次提现有等待期，标准每 24 小时最多提现一次）。官方帮助文档明确提示 Prolific 适合偶尔赚外快，**不保证任务量**（新手池内存在点开显示有空位但名额已满的现象，见公开参与者反馈）。
+  - **官方披露的防 Agent / 防 AI 代答数据（均为平台官方口径）**：
+    - **规则与赔付承诺**：官方帮助中心明文 `AI tools like ChatGPT aren't allowed in your submissions, unless a researcher specifically asks you to use one`，点名 ChatGPT、Gemini、Copilot、Claude 等均禁（用于答题本身）；只有研究者明确在研究说明/知情同意里写明允许用某个工具时才可按规定使用。平台向研究者提供 **100% Human Guarantee**（若 AI agent 绕过检测并在研究中被确认，Prolific 向研究者**双倍赔付**被检出参与者的费用），意味着平台有商业责任把钱花在抓 Agent 上。
+    - **准入与活体身份核验**：官方披露候补名单只有约 **13%** 会被邀请进入验证，受邀者中只有 **55%** 通过 onboarding（约 50–110 项检查）。通过合作方 Entrust（原 Onfido）做**政府签发证件 + 实时活体视频自拍比对**（官方自报欺诈率 0.1%、误接受率 0.01%，专门识别 deepfake 与篡改证件），并检测 VPN（检测到 VPN 的账户不予批准）。入池后不定期发起**突击身份重验，要求 1 小时内完成新的活体视频自拍**，未通过立即暂停账户（missed deadline 须重做完整 onboarding），官方原话直言“**纯 AI agent 没有物理人脸，当前不可能在没有真人参与的情况下创建 Prolific 账户**”。高活跃用户还会被周期性行为监控，异常高频刷新页面、快速抢题点击会被临时限制做题权限。
+    - **LLM 与 Bot 内容/行为检测**：官方白皮书给出 Authenticity Checks 测试指标——检测自由文本是否用 LLM 的模型**精确率 98.7%、假阳性率 0.6%、召回率 78.9%、整体准确率 88.4%**；官方明确这类检测**分析的是答题行为信号**（例如直接从别处粘贴答案、作答时切出标签页等）而不只是文字像不像 AI。Bot/Agent authenticity checks 则分析跨全部题型的非人类/脚本化交互轨迹（鼠标移动、打字节奏、自动化环境特征），在研究者勾选启用时可拒付 flagged 提交（AI Task Builder 研究默认开启 LLM 和 bot 检查），异常过快提交会被自动标记甚至自动拒付。累计拒绝率过高会被移出参与者池，确认欺诈（如假证件）可单次直接永久封禁。
+- **参与要求 / 门槛**：
+  - **地区与收款硬限制**：官方支持国家列表以 OECD 国家为主，列表里有 **中国香港（HONG KONG）** 和中国台湾，**没有中国大陆（Mainland China），也没有中国澳门（Macao）**。判定标准是**当前居住国**而非国籍：居住在中国大陆者即使持外籍护照也不能直接按常规流程入池，只能加 waitlist 且不保证开放；非支持国即便被官方个别特邀，也要求有效护照（部分其他证件第三方验证商不收）。年龄须 **18 岁以上**；收款**仅限本人 PayPal 账户**（须与居住国/出生国等规则匹配），拿到美元后仍要承担 PayPal 跨境结汇成本（见 11-1 节）。
+  - 成本与结论：注册本身不收钱，但接入需要本人真实身份与反复活体配合；用 Agent 代答的预期结果是**拒绝付款（rejection 直接扣掉该单报酬）→ 余额清零/账户暂停 → 1 小时活体复核无法通过 → 申诉失败永久封号**。不仅赚不到钱，还白白搭进模型 API 费和账号身份，**明确列入排除清单**（同理也不建议去试 Toloka、MTurk、Prolific 式“AI 刷问卷”变体，未逐一另核条款者按同类风控风险处理）。
+
+**下一轮方向建议（供后续轮次参考，不修改文末原列表）**
+1. **图库/音频视频素材线收口**：Adobe Stock（14-1）与 Magnific（14-2）已确认接受合规标注的 AI 素材，下一轮可核查 Pond5、Dreamstime、Depositphotos 的现行 AI 政策与版税，以及 Wirestock 这类“AI 生成元数据 + 代分发到多图库”中介的分成、大陆收款（Payoneer/PayPal）与其对 Shutterstock 等禁 AI 平台的素材过滤机制是否可靠。
+2. **Civitai 大陆收款卡点最小验证**：14-3 已从源码证实仅开 ACH/PayPal（5%）/Check；下一轮只需查 Tipalti 官方公开文档或社区实测中“中国大陆个人 Payee 选择 PayPal 打款”是否被 Tipalti 支持（注意 Tipalti 对 PayPal 收款国家的限制清单），不必先花钱开会员。
+3. **避开纯比稿、找按验收保底国内新池**：码市/开源众包停运、猪八戒比稿抽 20%+（14-4/14-5），下一轮可核查猿急送、实现网、电鸭社区等当前是否仍对个人开放实名接单及其官方服务费/保证金页面原文，以及国内云厂商（阿里云/腾讯云/火山引擎）面向个人开发者的 AI 应用模板/解决方案上架分成政策。
+
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
