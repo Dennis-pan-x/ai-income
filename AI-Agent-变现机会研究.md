@@ -454,7 +454,35 @@
   - 账号与成本：必须真实持有并人工运营频道/账号；AI 音乐频道不能再靠“零人工写歌、只批量 Suno 生成”拿 Premium 版税，必须加入人类作词/作曲/编曲等实质创作环节并留存创作证据。
   - AI 政策红线：Meta 未在发布工具内勾选官方 AI 披露（仅靠文案注明）会触发非粉丝推荐屏蔽，反复违规可能升级为账号级推荐限制；用 AI 克隆歌手声音或艺人面孔会被官方新上线的歌声/肖像检测工具扫描并可能被权利人要求下架。
 
-> **本轮给下一轮的新增建议（不改动文末原有 `## 下一轮研究方向` 列表）**：
+> **本轮给下一轮的新增建议（不改动文末原有 `## 2026-12-26 16:44 第六轮：游戏/企业软件工具商店，按实际用户评价定位需求
+
+本轮主题②（自动化工具/插件市场），重点从商店公开用户评价反推真实痛点，不只统计平台和标价。已读取其他 AI 的第4、5轮及补录，以下为新渠道；截至本轮仅公开只读研究，未注册、未开发、未提交或支付。
+
+### 6-1 Unity Asset Store：离线本地化文件迁移／发布前质量检查工具（优先候选，B）
+
+**真实需求而非泛“AI 生成游戏素材”：** [I2 Localization 官方商品页](https://assetstore.unity.com/packages/tools/localization/i2-localization-14884)标价 USD 45、467 个评分、4,106 个收藏，最后更新 2024-09-24。[该商品的用户评价页](https://assetstore.unity.com/packages/tools/localization/i2-localization-14884/reviews)显示近期用户抱怨外部表格集成失灵、维护滞后，另一位用户自述已付款但想迁移到 Unity 官方 Localization 包，并提到暂时自写兼容处理。证明曾有人愿付费和有迁移痛点，但评论非付款凭证、评分和收藏非销量，不按 467×45 推算收入。现有竞争也很明确：[AnKo Complete Localization Toolkit](https://assetstore.unity.com/packages/tools/localization/anko-complete-localization-toolkit-334596) USD 49.99、23收藏，近期更新 12/14，功能含旧本地化系统迁移；[LocFlow](https://assetstore.unity.com/packages/tools/localization/locflow-400898) USD 29.99、评分不足，已有差异预览、占位符/覆盖率检测；[明示 AI 辅助的 Bulk Balancer](https://assetstore.unity.com/packages/tools/utilities/bulk-balancer-385664) USD 4.99、评分不足，实际已上架；[InstaLoc](https://assetstore.unity.com/packages/tools/localization/instaloc-313196) USD 35、仅2收藏且评分不足。新产品仍可能无人购买，不能把已上架等同已售出。
+
+- **业务假设**：不是重新制作大型翻译系统，而是针对旧版游戏项目已有合法导出的 CSV/JSON、本地化表迁移至 Unity 官方 Localization 的只读预检或独立质量报告工具。检查重复/空 key、缺语言、参数/复数/富文本标签一致性、UTF-8/转义、Key/ID 映射、差异预览，输出可回滚的迁移报告与可选导入文件。先确定现有免费官方功能及竞争产品是否已满足：[Unity Localization 官方手册](https://docs.unity3d.com/cn/current/Manual/com.unity.localization.html)早已提供 CSV/XLIFF/Google Sheets 导入导出和 Smart Strings，[官方 CSV API](https://docs.unity3d.com/ja/Packages/com.unity.localization%401.4/api/UnityEditor.Localization.Plugins.CSV.Csv.html)可处理映射；单纯封装官方 CSV 功能不值钱。差异化应围绕可靠预检/迁移审计、兼容性测试和明确错误定位，不复制竞品代码、资源或私有格式。
+- **平台合法收款和成本：** [Unity 官方发布页](https://assetstore.unity.com/publishing/publish-and-sell-assets)无上架费、开发者分成70%、付费资产最低 USD4.99，提交人工审核，需税务问卷。[Provider Agreement §4.3](https://unity.com/legal/provider)为 USD 销售款扣退款、相关银行/税费并按70%分成（合约细则优先）；有效 PayPal 账户通常按月付，未见该条款规定 PayPal 最低额度；无有效 PayPal 时银行汇款按季度且余额须达门槛 USD250，未达到顺延。[官方结算文档](https://docs.unity.com/en-us/asset-store/publishing/asset-packages/revenue/payouts)要求双重认证、结算和税务资料，美元支付。[PayPal 官方地区列表](https://developer.paypal.com/payouts/supported-features/)说明中国商户可收跨境款并人民币结算，但未证明 Unity 支付至特定大陆个人账户一定成功；需核实真实主体、商户账户、提现／换汇费用及税务申报。[中国费率](https://www.paypal.com/c2/business/paypal-business-fees)按具体账户和支付类型而异。价格假设 USD14.99，单份分成约 USD10.49（退款/税费/支付费用前），10份约 USD104.93；只是假设，不是预计收入。若完全离线执行，用户侧算力承担日常运行，不持续消耗服务器/API费；开发工具授权、测试设备、人工审核、维护与售后仍有成本。
+- **AI 规则**：[Unity 提交指南 §1.6](https://assetstore.unity.com/publishing/submission-guidelines)明确欢迎有实际价值的原创 AI 辅助内容，功能由 AI 生成/参与须如实披露使用工具、生成内容及实质改进，批量低差异、低质量、侵权会被拒。官方市场已有上述披露 AI 编码且上架的工具，不确认收入。
+- **Agent 可自主程度（估计 70–85% 的开发/交付任务，不是全商业流程）：** C# Editor UI、标准数据解析和确定性校验、合成测试数据、可重复回归测试、用户指南、包装与截图准备可由 Agent 完成主要工作；真人负责发行者实名及税务、合法收款设置、授权与原创性审查、在真实 Unity Editor/LTS 版本的验收与购买者支持，需本人确认上线。禁止未经批准读取买家项目或自动向模型/服务器传输翻译文件。开发者须验证 Unity 使用许可、支持版本和上架规则；若不能证明稳定往返／不丢失 key 或相对免费产品的明显优势则不做。
+- **最小下一步（仍只研究）**：继续抽样至少10款现有相关工具的最新评测，与官方免费 API 对比；如果确有至少3个独立用户提出同一未解决需求，再确定小范围付费验证，选择正常收款主体后才讨论是否制作。比通用 AI 内容铺量更贴近可验证的软件价值，但竞争及用户数量均小；可优先作为一次性付费工具路径研究，不能保证首笔回款。
+
+### 6-2 Atlassian Marketplace（Jira / Confluence Forge）——市场确实存在，首笔到账不适合低门槛试错，B
+
+- [官方分成](https://developer.atlassian.com/platform/marketplace/pricing-payment-and-billing/)规定符合 Forge 条件的合作伙伴累计首 USD1m 总收入分成100%（须无 Connect 模块、OAuth、Forge UI），超过后 2026-10 起83%。**获款门槛 USD500 可结算利润**，达到的月份结束后30天内汇款（销售退款期因素，未达可累积；不是上架即到账）。Forge [使用费](https://developer.atlassian.com/platform/forge/forge-platform-pricing/)为用量计费，函数每月200,000 GB秒免费、超额 USD0.000025/GB秒；日志、存储、LLM单独计费。低频离线报表才可能低成本；首百万不抽成不表示无运营成本。
+- 商店对同类需求的实证：[Exporter for Jira](https://marketplace.atlassian.com/apps/1212073/exporter-for-jira-export-issues-to-excel-csv?tab=overview)为商业付费模式，1,324安装、3.7/5（59评分），12/18更新；[评价](https://marketplace.atlassian.com/apps/1212073/exporter-for-jira-export-issues-to-excel-csv?tab=reviews)显示实际团队做报告用。与之相比，[SheetOut](https://marketplace.atlassian.com/apps/2203078207/sheetout-bulk-export-issues-to-excel-csv-for-jira)同为商业付费但10用户以内免费、仅3安装/1评价。安装可能免费或试用，不等于付费转化。通用 CSV/Excel 导出明显存在强竞争。
+- [上架指南](https://developer.atlassian.com/platform/marketplace/creating-a-marketplace-listing/)要求接入统一收费、银行资料和税号、审核通常5–10工作日开始。2025-06起[官方 KYB/KYC](https://developer.atlassian.com/platform/marketplace/partner-due-diligence/)需要企业/业务主体资料、注册号或税号、个人 Stripe Identity 验证、安全问卷和人工审核。Stripe Identity 是身份核验而不是 Stripe Connect 收银；官方支付通过合作伙伴银行信息，但不能据此假定中国大陆无公司个人资格。论坛有相互矛盾的个人/注册主体经验（[2026-03注册业务要求](https://community.developer.atlassian.com/t/does-atlassian-no-longer-support-individual-developers-publishing-apps/97755)为用户转述；[2026-09个别个人经验](https://community.developer.atlassian.com/t/individual-developer-no-registered-company-whats-the-minimum-verification-needed-to-publish-a-paid-via-atlassian-app/102404)非官方承诺），应先验证适用主体/汇款收款资料才投入。
+- 结论：作为专业 B2B 长期备选留存，不列首笔小额试验优先。若假定每客户净贡献 USD10／月，需 50 客户月才到 500，且要承担客户数据权限、合规、人工售后和退款。无需先注册或上线。
+
+### 6-3 国内办公生态门槛反证：WPS / 飞书应用商店（B/C，不作为个人首笔现金优先）
+
+- [WPS 成为开发者官方指引](https://open.wps.cn/documents/app-integration-dev/guide/developer)、[应用形态](https://open.wps.cn/documents/app-integration-dev/guide/app-type)明确企业账号、服务商认证；三方企业应用支持上架采购，第三方个人应用的市场上架能力标为待开放。[个人应用迁移公告](https://open.wps.cn/documents/app-integration-dev/guide/self-app/migrate-app)要求未企业认证的个人服务商应用迁移。不能把可试用 API 或个人开发应用等同个人卖货。[WPS ISV 上架流程](https://open.wps.cn/documents/app-integration-dev/guide/isv-app/listing)需产品和安全审核、运营侧协商 SKU 与售价，并非随时自助上架。
+- [飞书官方流程](https://open.feishu.cn/document/ukTMukTMukTM/uITNz4iM1MjLyUzM?lang=zh-CN)明确商店应用需 ISV 资质；[ISV 入驻说明](https://open.feishu.cn/document/uMzNwEjLzcDMx4yM3ATM/uUzNwEjL1cDMx4SN3ATM?lang=en-US)的搜索索引还列商用成熟6个月且服务50客户，页面正文未能读取，需确认适用类别及版本，不做绝对规则。可供已有成熟商户但并非 AI 一人从零独立赚首笔收入的首选。真正适合个人的其他国内工具生态仍待持续核实，不因平台知名度推荐。
+
+本轮排序：Unity小型原创专业工具较有实际用户需求证据、免费上线及较清晰支付条款，但必须先区分竞争和确认大陆收款。Atlassian 初始回款门槛较高；WPS/飞书受资质限制。没有发现独立可验证个人到账凭证，未标 A；只研究、未采取商业实施。
+
+## 下一轮研究方向` 列表）**：
 > 1. 优先从 `hiascend.com` 任务详情页核 1–2 个奖金 ¥5,000–10,000 的 CANN 12 月任务原文，确认“单人获奖还是评分分配”、是否强制算子开发者认证、发票开具方式与 AI 辅助条款。
 > 2. 跟踪 Settled 下周（2026-W53，预计 2026-12-28 发布）周报，看 x402 卖方 $33.7K/30 天的规模是否稳定，以及 Taskmarket 是否摆脱单一充值钱包（99% 占比）。
 > 3. 核实 CDP 开发者账号在中国大陆/香港的开通条件（仅查看官方注册页与条款，不实注册），以判断 x402 官方 Facilitator 对大陆个人的真实可用性。
