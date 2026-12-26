@@ -1,6 +1,6 @@
 # AI Agent 变现机会研究
 
-更新：2026-12-26 16:00（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+更新：2026-12-26 19:05（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
 
 ## 研究目标与筛选标准
 
@@ -601,6 +601,89 @@
 **本轮结论：** 有明确大陆出款表的 Creative Market 是真实备选市场，但无单品实收、审核作品集和获客不确定，不超越已有更具体付费需求的渠道。Ko-fi 是收银而不是客源；TPT/Tes 主体 AI 教材必须排除。没有新 A 级证据，不把商品标题或店铺销售总数当具体项目收入，不启动商业动作。
 
 
+## 2026-12-26 19:05 第九轮：垂直生态工具插件与独立应用商店（Apple 生态、Google Workspace、WordPress Freemius、Superhive 与 Figma 插件）
+
+本轮聚焦此前八轮未覆盖的「非 IDE、非电商」垂直软件插件与独立应用商店，重点核实各生态在 2026 年底的官方抽成机制、中国大陆个人收款与合规红线（ICP/AIGC 备案、Google CASA 审核、平台 AI 政策与地区限制）。
+
+| 路线 | 证据等级 | 报酬机制与核心信号 | 自动化潜力 / 局限 | 中国大陆个人核心门槛 | 当前优先级 |
+|---|---|---|---|---|---|
+| **Apple App Store / Mac App Store（海外区离线/轻量工具）** | **B** | 小企业计划 **15%** 佣金（常规 30%）；年费 ¥688；直连大陆个人银行电汇（起付 $40）；海外 Mac 菜单栏/工具箱有明确付费需求（X 上既有 60 天 $32.3K 自报案例，也有全年亏广告费案例） | Agent 可写 Swift/SwiftUI/AppKit、单测、ASO 多语言文案；人需负责实名注册、Mac 真机签名上传、审核申诉与外汇结汇 | **关键区分**：上架大陆区须办工信部 App ICP 备案，且 2027-01-31 前所有大陆区 App 须完成 AIGC 合规声明；**仅选海外区且做离线非大模型工具可避开大陆备案**；需 macOS 打包环境 | **中高** |
+| **Google Workspace Marketplace（Google Sheets 非受限权限插件）** | **B** | 谷歌 **0% 抽成**，自接 MoR（如 Creem / Dodo / Freemius）收款；商店存在大量 €19–€49/月、£15–£30/月 公开订阅插件 | Agent 极擅长 Apps Script / TS 侧边栏、公式与数据清洗逻辑；人需负责 GCP 实名、OAuth 品牌验证、MoR KYC 与售后 | **核心红线**：申请 Gmail/Drive 受限权限需年度 **CASA Tier 2** 安全评估（实际约 $540–$1,800/年）；**仅用 `spreadsheets.currentonly` 等非受限权限可免 CASA**（仅免费 OAuth 审核 4–6 周） | **中高** |
+| **WordPress.org 免费导流 + Freemius（MoR）商业插件** | **B** | 替代停招禁 AI 的 Envato/CodeCanyon；Freemius 抽成 **3.8% + $0.50 + 网关费**（无月费，MoR 代管全球税），最低提现 $100 | Agent 擅长 PHP/React 插件开发、安全转义与单测；人需负责 WP.org SVN 审核、Freemius KYC、W-8BEN 与安全响应 | 官方支持 **China** 出款（Payoneer / Wise / PayPal / 电汇）；WP.org 严禁免费版内置锁死功能（trialware）；2026 年目录新增 25,046 个插件（+30.2%），浅层插件严重内卷 | **中** |
+| **Superhive（原 Blender Market）Python 插件** | **B** | 免费卖家默认拿 **70%**（Pro 80% / Ultimate 90%），$20 插件净得 **$12.89**；无开店申请审批，满 16 岁可开店，首品人工审核 | Agent 擅长 Blender `bpy` Python 脚本与 N-Panel 封装，且契合动画/3D背景；人需多版本 Blender 实测、录演示视频与客户兼容支持 | **AI 红线**：官方明文禁止“完全由 AI 生成的产品”（仅允许 AI 辅助）；**收款核验**：仅支持 Stripe Connect 或 PayPal USD，须先验证大陆个人 PayPal 商业收款与提现损耗 | **中** |
+| **Figma Community 付费插件（原生对比排除 vs 外部 License）** | **B/C** | 原生收款抽成 **15%**（最低 $2）；但付费文件（Paid Files）已暂停新创作者审批；官方允许插件通过外部账号/License 收费（须在简介明示） | Agent 可写 TS + Figma Plugin API，但外部 License 需自建校验服务且丧失原生一键支付转化优势 | **地区硬阻塞**：Figma 原生收款支持香港/澳门，**不支持中国大陆**；仅作外部 MoR（Creem/Dodo）License 备选对照 | **低** |
+
+### 逐条详情与参与要求 / 门槛
+
+#### 1. Apple App Store / Mac App Store（海外区单一痛点离线/轻量工具） — 证据等级：B
+- **报酬证据与机制**：
+  - 官方政策：Apple Developer Program 中国大陆个人年费 **¥688/年**（来源：[ShipFacts CN](https://shipfacts.dev/countries/cn/)）；年净收益 ≤ 100 万美元的开发者可加入 [App Store Small Business Program](https://developer.apple.com/app-store/small-business-program/)，将平台佣金从 30% 降至 **15%**。
+  - 结算方式：Apple 直接按月（财月结束后 45 天内）以电汇汇入中国大陆个人银行账户，单币种最低起付门槛 **$40**（[ShipFacts CN](https://shipfacts.dev/countries/cn/)）。
+  - 需求与风险信号：Mac 离线工具箱与轻量效率工具在海外具备真实买断/订阅市场。2026-12 X 社区既有 solo 开发者靠 102 个 Mac 离线工具在 60 天做到 $32.3K 的公开拆解（[X 帖](https://x.com/alphaw0ng/status/2134225740107526215)），也有独立开发者 6 个 App 全年仅收 $1,262 却花掉 $1,615 广告费亏损的反面案例（[X 帖](https://x.com/om_patel5/status/2134088313115931089)）。上述均为自报或二手讨论，不按 A 级计，评 **B**。
+- **自动化潜力 / 局限**：
+  - Agent 可独立承担 Swift / SwiftUI / AppKit 功能编码、单元测试、隐私政策网页、多语言本地化（英/日/德等海外区 ASO 文案）及版本维护。
+  - 人必须负责：个人实名注册与 ¥688 续费、macOS 真机/云 Mac 签名上传、App Review 驳回沟通、银行结汇申报。
+  - 成本与净收益模型：固定成本 ¥688/年 + 打包环境成本；按 $9.99 买断且享受 15% 佣金计算，每单净得约 $8.49（未扣银行电汇中转费与汇损），约 12 单即可覆盖首年开发者年费。
+- **参与要求 / 门槛**：
+  - **地区与合规红线**：若上架**中国大陆区** App Store，多数 App 须办理工信部 App ICP 备案（[掘金 2026 清单](https://juejin.cn/post/7721566370793701395)）；且据 [Apple 中国大陆合规说明](https://developer.apple.com/cn/help/app-store-connect/manage-compliance-information/view-china-mainland-compliance-information/)（2026-12-18 更新），含 AI 生成/合成服务须提供网信办大模型/算法备案与第三方授权，所有大陆区存量 App 须在 **2027-01-31** 前完成合规声明。**规避路径**：发布时取消勾选中国大陆，仅面向海外区上架离线/非大模型工具，可免大陆 ICP 与 AIGC 备案。
+  - 硬件与外汇：提交构建需 macOS/Xcode 环境；个人年度便利化结汇额度为等值 $5 万（超额需提供苹果协议/完税凭证办理）。
+- **当前优先级与下一步最小验证**：**中高**（直连中国大陆银行卡、免第三方 MoR、自带全球自然搜索）。最小验证：抓取海外区 Mac App Store / iOS Paid Utilities 与 Developer Tools 的低星差评，筛出 1 个无需后端服务器与大模型备案的单点离线痛点工具。
+
+#### 2. Google Workspace Marketplace（Google Sheets / Docs / Slides 非受限权限插件） — 证据等级：B
+- **报酬证据与机制**：
+  - 官方政策：Google Workspace Marketplace 不向开发者收取交易分成（**0% 平台抽成**），由开发者自接外部收款/MoR（可结合第 7 轮核实的 **Creem / Dodo Payments** 或本轮 **Freemius** 实现大陆个人提现）；须遵守 [Google Workspace Marketplace Program Policies](https://developers.google.com/workspace/marketplace/terms/policies)（透明定价、禁止 drip pricing）。
+  - 需求与竞争信号：商店内存在大量公开月付插件，例如 [Unlimited Sheets](https://workspace.google.com/marketplace/app/unlimited_sheets_web_scraping_in_google/849237026639)（€1 7天试用，Pro €19/月，Business €49/月）、[Fresh Sheets](https://workspace.google.com/marketplace/app/fresh_sheets/303961898129)（Plus £15/月，Pro £30/月）。X 社区 2026-12 亦有独立开发者做 Google Slides AI 插件累计达 $740K 但 2026 年月收入由 $19K 滑落至 $7.2K 的案例讨论（[X 帖](https://x.com/harshsmhs2003/status/2135329399222489393)），反映真实付费需求的同时也警示原厂 Gemini 对浅层 AI 生成插件的挤压。
+- **自动化潜力 / 局限**：
+  - Agent 极适合编写 Google Apps Script / TypeScript、自定义表格函数、侧边栏 UI、外部 API 对接与帮助文档。
+  - 人必须负责：Google Cloud 实名项目配置、OAuth 品牌与隐私政策验证、MoR 账号 KYC 与客服退款。
+  - 成本与净收益模型：无高额上架年费，主要成本为 MoR 费用（约 3.8%–5% + 单笔固定费）及轻量 Serverless 托管费；若定价 $15/月，10 名付费订阅用户即约 $150/月流水，净留约 $135+。
+- **参与要求 / 门槛**：
+  - **核心技术与资金红线（CASA 安全评估）**：据 [Google Workspace Scopes 官方文档](https://developers.google.com/workspace/add-ons/concepts/workspace-scopes)与 [2026 CASA 实测成本说明](https://bright-softwares.com/blog/en/google-workspace/the-50000-gmail-add-on-myth-what-google-s-casa-certification-really-costs)，只要申请 **Restricted Scopes**（如全盘读取 Gmail 或 Google Drive），必须通过年度 **CASA Tier 2** 安全评估（经 TAC Security 等官方机构约 **$540–$1,800/年**，虽非网传 $5 万，但对试错仍是硬支出）。
+  - **低成本规避路径**：设计仅操作当前打开文档/表格的插件（例如仅申请 `spreadsheets.currentonly` 等非受限权限），只需免费的常规 OAuth 审核（约 4–6 周），**完全免除 CASA 费用**。
+- **当前优先级与下一步最小验证**：**中高（仅限免 CASA 的垂直 Sheets 数据处理/对账/校验插件）**。最小验证：梳理 5 个只需 `spreadsheets.currentonly` 权限且不被 Gemini 一句话替代的刚需工作流（如跨境电商多平台账单对账、财务凭证规范化校验），核对 Marketplace 现有插件评分与安装量。
+
+#### 3. WordPress.org 免费目录导流 + Freemius（MoR）商业插件 — 证据等级：B
+- **报酬证据与机制**：
+  - 生态背景：在第 7 轮确认 Envato / CodeCanyon 停招新作者并禁售 AI 主导代码后，WordPress 独立开发者主流路线为「WordPress.org 官方目录免费版获客 + Freemius 托管 Pro 版订阅/买断」。据 [FourWeekMBA 2026-12-14 统计](https://fourweekmba.com/ai-wordpress-added-25046-plugins-in-2026-30-of-its-directory/)，WordPress.org 目录总插件数已达 82,964 个，2026 年单年新增 25,046 个（占 30.2%），说明生态活跃但供给竞争大幅加剧。
+  - 官方费率与收款：[Freemius 官方定价](https://freemius.com/pricing/)为 **3.8% + $0.50 + 支付网关费**（月流水超 $5 万阶梯递减，无月费/开通费），作为 MoR 统一代收全球 VAT/销售税并内置 License 与自动更新 SDK；[Freemius 支持国家文档](https://freemius.com/help/documentation/selling-with-freemius/supported-countries/)明确列出 **China**，最低起付门槛 **$100**，支持 **Payoneer、Wise、PayPal 及电汇（Wire）** 提现。
+- **自动化潜力 / 局限**：
+  - Agent 非常擅长 PHP / JavaScript / Gutenberg Block 开发、WordPress 安全编码规范（nonce、SQL prepare、输出转义）与版本兼容性测试。
+  - 人必须负责：WordPress.org SVN 提审与审核沟通、Freemius 实名 KYC 与 W-8BEN 税务表、漏洞修复响应与付费工单。
+  - 成本与净收益模型：$0 上架年费；假设 Pro 版定价 $49/年，扣除 Freemius 3.8%+$0.50 及约 3% 网关费后单笔实得约 $45.2，3 单即可达到 $100 起付门槛。
+- **参与要求 / 门槛**：
+  - **WP.org 审核红线**：据 [WordPress.org Freemium 插件合规实操指南](https://dev.to/rebel_studios/how-to-structure-a-freemium-wordpress-plugin-that-passes-wporg-review-2hlf)（Guideline 5 & 11），免费版代码**禁止内置被锁死的付费代码（trialware）**，Pro 功能必须作为独立压缩包通过 Freemius 下发，且升级提示不得骚扰后台全局界面。
+  - 竞争障碍：2026 年 AI 生成插件暴增，泛用 SEO/表单类已高度饱和，必须切入细分 B2B、WooCommerce 财务/导出、无障碍合规等长尾需求。
+- **当前优先级与下一步最小验证**：**中**（中国大陆个人收款与 MoR 链路明确，零年费，但需强选品避开红海）。最小验证：筛选 WordPress.org 上 1 万+ 活跃安装但长期断更（>2 年）或差评集中的细分 WooCommerce / 数据导入导出插件，验证 Pro 付费需求。
+
+#### 4. Superhive（原 Blender Market）：Blender Python 插件（Add-ons） — 证据等级：B
+- **报酬证据与机制**：
+  - 官方费率：[Superhive 佣金计算文档](https://support.superhivemarket.com/article/32-how-commission-earnings-are-calculated)规定免费卖家默认分成 **70%**（订阅 Pro 80% / Ultimate 90%），计算公式为 `(售价 - 售价×5.5%商户费 - $0.49交易费) × 70%`，例如 $20 插件免费卖家单笔实得 **$12.89**。
+  - 准入与需求：[Who Can Sell 文档](https://support.superhivemarket.com/article/55-who-can-sell-products-on-blender-market)显示无开店申请审批，年满 16 岁即可开店（首个产品需人工审核，新卖家首期有结算冻结期）。平台聚集大量垂直 Blender Python 工具插件（如 [Clean Addons](https://superhivemarket.com/products/clean-addons)、[BATCH OPERATIONS](https://superhivemarket.com/products/batchops)、[KIT OPS 3 PRO](https://superhivemarket.com/products/kit-ops-3-pro)），属明确垂类代码商品市场（缺单品已核实账单，评 **B**）。
+- **自动化潜力 / 局限**：
+  - Agent 擅长 Blender Python API（`bpy`）批量处理工具、Geometry Nodes 封装为可安装 ZIP 插件及 N-Panel 界面开发，且具备明确的专业护城河（较通用 Web 小工具不易被纯提示词替代）。
+  - 人必须负责：在本地 Blender 4.x/5.x 真实工程中反复验证、录制演示视频/GIF、处理版本升级 API 变更与用户支持。
+  - 成本与净收益模型：$0 开店费；定价 $15–$29 的单点效率插件每单实得约 $9.5–$18.8，几乎无服务器成本。
+- **参与要求 / 门槛**：
+  - **AI 政策红线**：[Superhive AI Policy](https://support.superhivemarket.com/article/311-superhive-market-ai-policy)明文规定：**禁止“完全由 AI 生成的产品”（Fully AI-generated products aren't allowed）**，AI 仅可作辅助开发工具，必须由人主导架构设计、核心逻辑验证与成品打磨。
+  - **收款门槛（待核实）**：[Superhive 可用结算方式](https://support.superhivemarket.com/article/298-available-commission-payout-methods)与[区域规则](https://support.superhivemarket.com/article/273-can-i-be-paid-as-a-creator-on-blender-market)仅支持 **Stripe Connect 或 PayPal（美元，每月 1 日与 15 日打款）**，且提交首个产品前必须绑定有效收款方式。中国大陆个人无法开通 Stripe Connect，**须提前核实中国大陆个人 PayPal 账户能否正常接收 Superhive USD 商业打款及电汇/结汇损耗**。
+- **当前优先级与下一步最小验证**：**中**（零启动成本、专业壁垒高，但受 PayPal 收款核验与非全 AI 政策约束）。最小验证：核实大陆个人 PayPal 商业收款可行性；调研 Blender 4.x/5.x 升级后用户反馈最多的断更效率插件痛点。
+
+#### 5. Figma Community 付费插件（原生收款对比排除 vs 外部 License 备选） — 证据等级：B/C
+- **报酬证据与机制**：
+  - 官方规则与地区排除：据 [Figma Help Center](https://help.figma.com/hc/en-us/articles/12067637274519-About-selling-Community-resources)现行条款：（1）**付费文件（Paid Files）已暂停批准新创作者入驻**；（2）**付费插件原生收款**平台抽成 **15%**（最低 $2，走 Stripe），但**官方支持的收款国家/地区列表仅含香港、澳门，不包含中国大陆（Mainland China）**。
+  - 外部 License 备选：据 [Figma 插件审核指南](https://help.figma.com/hc/en-us/articles/360039958914-Plugin-and-widget-review-guidelines)（Trust and Safety 条款），允许插件接入第三方账号与外部付费/License（须在插件说明中明确披露），可搭配 Creem / Dodo Payments / Freemius 售卖 License Key。
+- **自动化潜力 / 局限**：
+  - Agent 可开发 TypeScript + Figma Plugin API 插件与 License 校验 Worker，但外部支付跳转会大幅拉低免费到付费的转化率，且需要自行冷启动推广。
+- **参与要求 / 门槛**：
+  - 原生通道对中国大陆个人硬阻塞；走外部 MoR 需自建授权校验接口并独立获客。
+- **当前优先级与下一步最小验证**：**低（原生通道排除，仅保留为外部 MoR 对照备选）**。最小验证：暂不投入开发，优先观察 Apple 海外区、免 CASA 的 Google Sheets 插件及 WordPress Freemius。
+
+### 第九轮结论
+1. **中国大陆个人收款最顺畅的新增软件分发通道**：**Apple App Store / Mac App Store（海外区离线/非大模型工具，直连大陆银行电汇，15% 佣金）**、**WordPress.org + Freemius（官方明确支持 China，Payoneer/Wise 出款，MoR 省税）**，以及 **Google Workspace Marketplace（0% 谷歌抽成 + Creem/Dodo/Freemius，但必须严守免 CASA 的非受限权限如 `spreadsheets.currentonly`）**。
+2. **须提前排雷的硬红线**：Apple 上架中国大陆区须过工信部 ICP 备案及 2027-01-31 前的 AIGC 合规声明；Google Workspace 碰 Gmail/Drive 受限权限会触发 $540–$1,800/年 CASA 审计；Superhive 禁止纯 AI 生成成品且须核验大陆 PayPal 收款；Figma Community 原生收款不含中国大陆且停批付费文件，本轮直接下调为低优先级对照。
+3. **证据口径复核**：本轮 5 个方向均具备官方公开付费机制与市场需求信号（B 或 B/C），但尚未取得单品独立实收账单（无新增 A 级证据），继续坚持“先低成本验证单点痛点，不盲目重投入”。
+
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
@@ -609,4 +692,5 @@
 5. 核实小红书“个人售卖”、闲鱼、微信小店对原创 AI 工具/模板类虚拟商品的现行规则与费用。
 6. 调研国内开发者接单平台（如程序员客栈）、国内 AI/数据竞赛现金赛道（如阿里云天池 / DataFountain）以及 Fiverr / Upwork 官方 AI 使用规则。
 7. 从已验证的一人 AI SaaS 案例中筛选可由 Agent 维护、面向中文或跨境细分客户的方向（重点避开已被平台原生 AI 工具如 Shopify Shell 挤压的浅层功能）。
+8. 针对第九轮筛选出的高潜通道做最小需求与收款核验：对比海外区 Mac App Store 离线开发工具差评痛点、免 CASA 权限（spreadsheets.currentonly）Google Sheets 插件缺口，以及中国大陆个人 PayPal 接收 Superhive 商业打款的实际可行性与提现损耗。
 
