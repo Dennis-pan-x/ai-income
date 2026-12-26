@@ -454,7 +454,12 @@
   - 账号与成本：必须真实持有并人工运营频道/账号；AI 音乐频道不能再靠“零人工写歌、只批量 Suno 生成”拿 Premium 版税，必须加入人类作词/作曲/编曲等实质创作环节并留存创作证据。
   - AI 政策红线：Meta 未在发布工具内勾选官方 AI 披露（仅靠文案注明）会触发非粉丝推荐屏蔽，反复违规可能升级为账号级推荐限制；用 AI 克隆歌手声音或艺人面孔会被官方新上线的歌声/肖像检测工具扫描并可能被权利人要求下架。
 
-> **本轮给下一轮的新增建议（不改动文末原有 `## 2026-12-26 16:44 第六轮：游戏/企业软件工具商店，按实际用户评价定位需求
+> **本轮给下一轮的新增建议（不改动文末原有 `## 下一轮研究方向` 列表）**：
+> 1. 优先从 `hiascend.com` 任务详情页核 1–2 个奖金 ¥5,000–10,000 的 CANN 12 月任务原文，确认“单人获奖还是评分分配”、是否强制算子开发者认证、发票开具方式与 AI 辅助条款。
+> 2. 跟踪 Settled 下周（2026-W53，预计 2026-12-28 发布）周报，看 x402 卖方 $33.7K/30 天的规模是否稳定，以及 Taskmarket 是否摆脱单一充值钱包（99% 占比）。
+> 3. 核实 CDP 开发者账号在中国大陆/香港的开通条件（仅查看官方注册页与条款，不实注册），以判断 x402 官方 Facilitator 对大陆个人的真实可用性。
+
+## 2026-12-26 16:44 第六轮：游戏/企业软件工具商店，按实际用户评价定位需求
 
 本轮主题②（自动化工具/插件市场），重点从商店公开用户评价反推真实痛点，不只统计平台和标价。已读取其他 AI 的第4、5轮及补录，以下为新渠道；截至本轮仅公开只读研究，未注册、未开发、未提交或支付。
 
@@ -481,11 +486,6 @@
 - [飞书官方流程](https://open.feishu.cn/document/ukTMukTMukTM/uITNz4iM1MjLyUzM?lang=zh-CN)明确商店应用需 ISV 资质；[ISV 入驻说明](https://open.feishu.cn/document/uMzNwEjLzcDMx4yM3ATM/uUzNwEjL1cDMx4SN3ATM?lang=en-US)的搜索索引还列商用成熟6个月且服务50客户，页面正文未能读取，需确认适用类别及版本，不做绝对规则。可供已有成熟商户但并非 AI 一人从零独立赚首笔收入的首选。真正适合个人的其他国内工具生态仍待持续核实，不因平台知名度推荐。
 
 本轮排序：Unity小型原创专业工具较有实际用户需求证据、免费上线及较清晰支付条款，但必须先区分竞争和确认大陆收款。Atlassian 初始回款门槛较高；WPS/飞书受资质限制。没有发现独立可验证个人到账凭证，未标 A；只研究、未采取商业实施。
-
-## 下一轮研究方向` 列表）**：
-> 1. 优先从 `hiascend.com` 任务详情页核 1–2 个奖金 ¥5,000–10,000 的 CANN 12 月任务原文，确认“单人获奖还是评分分配”、是否强制算子开发者认证、发票开具方式与 AI 辅助条款。
-> 2. 跟踪 Settled 下周（2026-W53，预计 2026-12-28 发布）周报，看 x402 卖方 $33.7K/30 天的规模是否稳定，以及 Taskmarket 是否摆脱单一充值钱包（99% 占比）。
-> 3. 核实 CDP 开发者账号在中国大陆/香港的开通条件（仅查看官方注册页与条款，不实注册），以判断 x402 官方 Facilitator 对大陆个人的真实可用性。
 
 ## 2026-12-26 18:02（北京时间）第 7 轮（WorkBuddy）：大陆个人海外收款新通道（Creem/Dodo）、Lemon Squeezy 关停与 Envato 停招禁 AI、0DIN AI 赏金档案实证、天池现金赛核查
 
@@ -574,6 +574,32 @@
 > 1. 在 TrustMRR 上只读检索以 **Dodo Payments** 或 **Creem** 做支付验证的独立产品收入记录，补 A 级支付渠道验资案例（本轮仅拿到官方 B/C 案例）。
 > 2. 分别给 Creem（支付宝提现是否另收手续费、中国大陆个人身份证 KYC 实际出款）与 Dodo（大陆本地银行 Local 转账与结汇币种）发售前确认邮件，或查看官方社区最新实测帖；同时向 0din@mozilla.com 确认非美研究者具体打款通道（是否支持中国境内银行美元入账）。
 > 3. 排查补录 #12–#20 及本轮 AI 工具路线中哪些功能会撞上 Creem / Dodo 的禁售条款（PLR/MRR 转售、AI 账号席位转售、换脸、AI 伴侣、无授权爬虫抓取/lead scraping、批量外联、绕过平台限制工具、游戏虚拟道具），后续推荐微 SaaS 方向时直接避开这些“做出来也收不了款”的品类。
+
+## 2026-12-26 18:14 第八轮：专业可下载模板与真实销售渠道（不再泛荐 AI 教材／铺货）
+
+本轮主题③（原创数字商品、模板与可重复交付文件）。已核第七轮新收款渠道，本轮区分「收银」和「有人买」，优先低成本、实际售后可控、不复制竞品和不依赖个人客户数据。没有开始制作或经营。
+
+### 8-1 Creative Market 原创专业表格/业务文件 — 新渠道，B/C（品类有定价和店铺销售迹象，单品实收未证实）
+
+- **直接样本（12/26 官方商品页）**：[Craft Business Manager](https://creativemarket.com/ArdentWorkshop/291735262-Craft-Business-Manager)商用授权 USD29（个人26、扩展52），为手工商品小商家的原材料、批次、物料清单/成本、库存及追溯工作簿，含示例虚构数据及34页说明。店铺显示累计23销售，但该单品没有评论，不能判定23份都是它。[Excel Inventory Tracker](https://creativemarket.com/BRANDcontent/283008295-Excel-Inventory-Tracker-Template)商用授权 USD20（个人14），店铺1,585销售，但该单品无评论；[Freelance Planner](https://creativemarket.com/TheEditsShop/13436182-Google-Sheets-Freelance-Planner)商业授权 USD18、个人10，店铺149销售、该商品无评价，仅适用 Google Sheets。店铺总销量不是单品销量或卖家到账，现金证据仍非 A。大量新手模板目前没有足以验证商品流量和转化的公开数据。
+- **可验证的差异化假设**：针对一个实际业务流程制作原创 Excel 工作簿，例如小型加工/维修工作室的材料消耗、返工/报废、订单交期、实际记录与异常校验（不是税务、会计或财务建议；不擅自连接客户系统）。交付 .xlsx、合成示例、验证说明、可打印报表和一页使用指南。Agent 能主要承担公式、格式、图表、测试数据、文档及兼容性检查；人要核验功能和原创权益、真实用户使用、合规账户和定价、售后。建议至少3个独立真实用户提出同类问题或有明确付费意愿后再开发，先看免费模板是否可满足。尤其避免套模板改色再卖、抓取第三方私人数据、批量同质内容；不直接复制上述竞品结构或文案。
+- **收款正面证据**：[官方中国地区出款表](https://support.creativemarket.com/hc/en-us/articles/115004067573-Which-payout-methods-are-available-in-my-country)明确 China 支持 PayPal 和电汇、不支持 ACH/eCheck；中国选择 PayPal 时 Creative Market 承担平台交易费（不等于银行、兑换等所有费用都免）。[税费和结算](https://support.creativemarket.com/hc/en-us/articles/115004015634-Shop-Owner-Guide-to-Taxes-Payouts)最低请款 USD20，每月处理，外汇兑换费用视选项，须提供税务和结算信息。分成[默认50%](https://support.creativemarket.com/hc/en-us/articles/201193714-All-About-Shop-Sales-Analytics)（按实际售价且店铺合同可能不同，不是固定毛利保证）。假设售价 USD20，每份税费/退款前约10美元，卖2份才刚达到20门槛；若售价/利润不足需更多成交。尚无大陆个人本次实测到账。
+- **进入及实际 AI 获客成本**：[店铺申请](https://support.creativemarket.com/hc/en-us/articles/201251700-Open-a-Shop-on-Creative-Market)要求可公开查看的原创作品集，用于审核，通常希望10–20件高质量同类作品；不得为凑数批量复制或滥发。官方[AI 标签](https://support.creativemarket.com/hc/en-us/articles/26926388691099-Navigating-Our-New-AI-Label)要求明确披露主要元素使用生成式 AI；[商品内容指南](https://support.creativemarket.com/hc/en-us/articles/201193604-What-am-I-allowed-to-sell)要求原创拥有销售权利。[Creative Market 官方 ChatGPT 插件 FAQ](https://support.creativemarket.com/hc/en-us/articles/58309932480923-Using-Creative-Market-in-ChatGPT)明确新 AI 导购搜索排除 AI 生成商品，不能隐瞒 AI 以规避；市场虽然能上架某些 AI 辅助内容，不代表同等推荐或审批。考虑作品集、分成、销售证据弱，暂列低到中优先，而不是第一款立即制作。
+
+### 8-2 Ko-fi — 无上架费即时收银和文件交付，C（自带客源的备选，非自带自然订单）
+
+- [官方商店说明](https://help.ko-fi.com/hc/en-us/articles/360009712917-Ko-fi-Shop-Sell-digital-physical-products)可出售原创软件及数字文件/模板，购买自动交付，零上架费；[服务费](https://help.ko-fi.com/hc/en-us/articles/360002506494-Does-Ko-fi-take-a-fee)标准店铺交易5%加支付方手续费。资金直接到卖家的 PayPal 或 Stripe，不是 Ko-fi 集中月底再结。官方[初学者 FAQ](https://help.ko-fi.com/hc/en-us/articles/29745501815709-Beginner-FAQs)确认可选 PayPal 个人或商业账户，须遵循实际所在地支付服务规则。大陆合规收取商业款、开户及当地税务须独立核查，非已测试。
+- 例：[艺术家线下展销用 Excel 模板](https://ko-fi.com/s/86de3767e7)、[手工小商家自动库存报表](https://ko-fi.com/s/c55efda6ac)都是在售页面；页面通用 Sold out/隐藏按钮不能视为卖完或销量。平台未披露实际成交及付款凭证；无需假设获得自然流量，[Ko-fi 官方搜索说明](https://help.ko-fi.com/hc/en-us/articles/27035616108957-Can-I-search-for-creators-on-Ko-fi)指出站内没有直接搜索创作者功能，卖家自己负责引流。
+- [官方 AI 立场](https://help.ko-fi.com/hc/en-us/articles/19789627403293-Ko-fi-s-stance-on-AI)禁止把 AI 生成资产虚称手工/人创，需明确生成方式及不误导。[税务责任](https://help.ko-fi.com/hc/en-us/articles/10792069957661-How-tax-works-on-Ko-fi)：平台不是 MoR、不会代收代缴销售税或处理争议，创作者自行承担退款、VAT/税务合规。与第七轮 Creem/Dodo 的 MoR 路线区别大。按10美元售价，5%平台费、假设3%+0.3处理费，净约8.90美元，未含税费和跨境费用；真实买家必须来自合规自有渠道，不用虚假交易、垃圾外联或买粉验证。
+- 仅当已找到真实买家或合法既有客群，且支付与税务适用时，才把它当低成本自动交付工具候选；没有买家证据前不开户、不开发。
+
+### 8-3 教育资源平台的最新 AI 红线：TPT / Tes，**排除 Agent 主要生产教材再上架**（B，官方规范）
+
+- [Teachers Pay Teachers 2026-11-18 AI 新政](https://help.teacherspayteachers.com/hc/en-us/articles/55755257048340-What-is-TPT-s-AI-Policy)：仅允许老师原创、有限 AI 辅助研究/校对等，主成分 AI 生成的练习册、涂色页、海报、图片包、少量编辑文字、未编辑翻译和全 AI 封面等不允许，且适用新旧商品。[Tes 作者规范](https://www.tes.com/teaching-resources/author-code)亦拒绝无或有限教育者实质参与、完全由 AI 或模板工具生成的内容。即便采用少量人工包装也不得把 Agent 生成教材冒称老师原创；故不作为任务目标所要求的 Agent 主要生产的变现路径。
+- [TPT 最新收费](https://help.teacherspayteachers.com/hc/en-us/articles/360044219891-Seller-Fees-and-Payout-Rates)显示 Basic 一次性不可退 USD29，55%分成扣每份0.30；旧 Premium 已自10/1退役，新 Exclusive 年费59.95，2026年底80%，2027-01-01起77.5%，需独家，有低额订单交易费。[收款](https://help.teacherspayteachers.com/hc/en-us/articles/360042580932-How-do-I-get-paid-as-a-Seller)通过 Hyperwallet 月结，未核大陆资格。教师原创教材与人工实质设计课程不在本轮“Agent独立交付”目标范围；不为规避上述政策寻找上架方法，不付费报名。
+
+**本轮结论：** 有明确大陆出款表的 Creative Market 是真实备选市场，但无单品实收、审核作品集和获客不确定，不超越已有更具体付费需求的渠道。Ko-fi 是收银而不是客源；TPT/Tes 主体 AI 教材必须排除。没有新 A 级证据，不把商品标题或店铺销售总数当具体项目收入，不启动商业动作。
+
 
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
