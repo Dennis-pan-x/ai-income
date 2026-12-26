@@ -1135,6 +1135,127 @@
 - **优先级：** 高于泛数字商品或无已确认付费需求的Agent市场；先验证国内合规交付、可复现的技术成本和实际首单。后续研究可优先比较国内可用实时语音/字幕API、企业付费及真实渠道、面向跨境企业的低成本试用方案。尚未开展外部商业活动。
 
 
+## 2026-12-27 00:04（北京时间）第 16 轮（WorkBuddy）：Wirestock 转型 AI 训练数据与“人类原创”导向核查、Dreamstime 官方 AI 图规则、2027 图库降佣新政、Telegram Stars 出金限制与 Discord/猿急送准入排雷
+
+本轮承接第 14 轮末尾留下的图库收口问题与国内接单新池建议，切入 4 条新线：① 核查 Wirestock 是否还能当“代分发多图库”工具（结论：业务模式已根本改变）；② 补齐官方明确接受标注 AI 图片的 Dreamstime 细则，并收口 Pond5、Depositphotos 的拒 AI 官方原文与 **2027-01-01 即将生效**的图库降佣政策；③ 核查 Telegram Bot/Mini App 用 Stars 卖 AI 数字服务的官方奖励单价、隐藏扣费点与 Fragment 加密出金卡点，以及 Discord 原生应用变现的地区排除；④ 用合同原文（而非 GEO 推广文章）核对国内猿急送的真实验收、结算与费率口径。只做公开资料核查，未注册账号、未提交身份证/人脸、未上传素材或接单。
+
+### 16-1 补充更正与新核查：Wirestock 已不是“代分发到多图库”的中介，2026 年起主业转向 AI 训练数据（且官方重点主打人类原创数据） `待评估`
+- **状态**：`待评估`（本条同时是对第 14 轮末尾方向建议 1 的**补充更正**：此前建议把 Wirestock 当作“AI 生成元数据 + 代分发到多图库的中介”，新证据表明该旧模式已停止承接新素材；转型后的 AI 训练数据授权平台本身真实运营、资金与融资背景可核，但新上传素材强制进入不可退出的数据集授权池，且纯 AI 生成图在现行定制项目中的可接空间受限）。
+- **什么项目**：付钱方主要是大模型公司 / AI 实验室（买家），它们为“权属干净、可用于训练/微调的多模态数据集或定制创意内容”付费；创作者（供给方）通过三条路径拿钱：① **固定报酬项目（Fixed Payment / Paid per approved asset）**——按项目 brief 要求的题材与规格提交作品，按审核通过的件数拿固定单价；② **按次授权提成（Commission Based）**——审核通过的内容上架授权项目，每次被授权抽取官方所称的 50% 佣金；③ **Dataset Deals 数据集交易池**——新上传素材自动打包授权给数据集买家分池。注意：**2026-01-20 之后新上传的素材不再被送去 Shutterstock 等传统图库分销**。
+- **怎么做**：AI Agent 可在**明确允许 AI 素材的具体项目/池子**内承担：解析 brief 的题材/分辨率/风格硬规格 → 按规格生成或辅助修改素材 → 批量筛分辨率、噪点、构图与手指/五官畸形 → 去重（避免同一提示词的近似变体）→ 按上传规范填写英文标题、描述与关键词并勾选/注明 AI 来源、记录所用模型名称与授权依据。必须真人负责：注册并确认年满 18 岁、接受不可退出的数据集许可条款、填写收款（PayPal/Payoneer）与税务信息、**本人亲自完成不计报酬的入门测试任务（unpaid test task）并等待审核入池**、对人物/真实财产授权书（Model/Property Permission）与原创权属签字担保、人工判断每条 brief 是否允许 AI 生成素材、处理拒稿与申诉。严禁把他人图库素材或未授权模特图改吧改吧提交（指南明确从 Unsplash/Freepik/Pexels 下载搬运可致永久封号）。
+- **地址**：
+  - 平台官网 https://wirestock.io/ （curl 200）、创作者卖内容页 https://wirestock.io/creators/sell-your-content （curl 200）
+  - 官方服务条款（生效日 2026-01-20，含 Dataset Deals、付款与 AI 内容条款，curl 200） https://wirestock.io/docs/terms-of-use
+  - 官方内容指南（旧 `/submission_guidelines` 现跳转至 https://wirestock.io/docs/submission-guidelines ，curl 最终返回 200） https://wirestock.io/submission_guidelines
+  - 官方 A 轮融资公告（主打 human-made creative data，curl 200） https://wirestock.io/blog/wirestock-raises-23m-series-a 与 About 页 https://wirestock.io/about-us （curl 200）
+  - TechCrunch 融资与模式报道 https://techcrunch.com?p=3120665/ （对脚本 UA 返回 403，正文已通过搜索全文逐段核对）
+  - 对 2026 年 4 月 Portfolio/Marketplace/Premium 退役与条款的第三方整理（curl 200） https://origindatapartners.com/guides/wirestock-review 与单价结构整理 https://www.aiworkexpert.com/blog/wirestock-pay-rates （curl 200）
+- **有没有成功案例**：**B（官方付费与结算机制明确、有公开真实的定制数据采集任务与知名机构融资；累计付款数字来自公司 CEO 在媒体采访中的自报汇总，非独立审计，也不是单人净收入案例）**。
+  - **公司层面累计出金（非个人案例，B 级公司自报口径）**：TechCrunch 2026-05-14 报道，Wirestock 完成 **$23,000,000（2300 万美元）A 轮融资**（Nava Ventures 领投，SBVP、Formula VC、I2BF 参投）；CEO Mikayel Khachatryan 在采访中称公司年化收入运转率（run-rate revenue，非已审计全年净利）约 **$40,000,000**、**累计已向创作者支付 $15,000,000**，客户包括 6 家大型基础模型公司，平台注册艺术家/设计师超 70 万。注意：官网 `about-us` 页面另写 `$6M+ Paid to Creators`（不同页面更新时点/口径不一致），应以带日期的 TechCrunch 2026-05 采访口径作上限参考、并明确其自报属性。这些均为**全平台累计总支出，不是单个创作者收益，也未扣除创作者自己的拍摄/生成/审核时间成本**。
+  - **官方条款算例（D 级示意数字，不当真实成交）**：服务条款 Dataset Deals Method 1 的官方算例为：你贡献 100 件、全池共 10,000 件参与、买家整单付 $10,000，则你得 `100/10,000 × (50% × $10,000) = $50`。这是公式演示，不是真实订单记录。
+  - **实际单价公开度低（C 级）**：Fixed Payment 项目按每份 brief 单独定价，官方不公布统一单价；CEO 早年（2024 年 VentureBeat 采访，见上述单价整理页）给出的区间是批量采购低可至几分钱/件、特定急需素材可达约 **$15–$20/张**，属于历史口述区间而非当前保底报价。入门测试任务**无报酬**。
+- **参与要求 / 门槛**：
+  - **重大转型时间线与旧业务退役（避免被旧攻略误导）**：官方条款明文：自 **2026-01-20** 起不再向内容市场（content marketplaces）提供新上传内容，旧已授权素材按原条款执行。据第三方对官方 2026 年 4 月通知的整理，Portfolio、Marketplace 与 Premium 付费会员计划随后退役（Premium 订阅者退款，未获批素材被移除，旧已获批素材转入按次授权项目），Challenges 挑战活动也已停办。网上任何“用 Wirestock 一键把 AI 图铺到 Shutterstock/Adobe Stock 赚版税”的教程（包括本文件 14 轮建议里的旧设想）均已过时。公司本身未倒闭（2026-05 仍在融资扩张），部分英文自媒体写“Wirestock shut down”指的是其旧图库分销业务而非主体注销。
+  - **强制不可退出 + 许可在注销后继续有效（核心风险）**：条款原文写明新上传内容**自动加入 Dataset Deals Program，且 `there is no option to opt out`**（只有 2026-01-20 前已明确 opt-out 的旧素材保留退出状态）；授权方式可选 Method 1（按件数占比乘买家实付的 50%）或 Method 2（混合打包场景下的动态分配），选择权归 Wirestock。你授予的是全球、非独占、可转让、可多层级再许可的授权；**即使注销账号，已提交内容的许可与下游再许可继续存续**，买家无需把内容从已训练的模型、系统或服务器中删除。
+  - **收款、起付门槛与注销罚金**：只支持 **PayPal 和 Payoneer** 两种出款方式，按月自动结算上月收入；最低起付额为 **PayPal $30 / Payoneer $50**（未达滚存到下月）。**陷阱条款**：若在余额未达起付线时主动注销账户，条款约定此后**每月从该余额中扣除 $20 资金管理费**（$30 余额不到两个月即扣光）；若因违约被平台封号，平台有权扣留应付版税作为违约金（liquidated damages）。大陆个人可走 PayPal 跨境收款结汇（11-1 节单证约束）或 Payoneer（11-1 节拒个人账户来款/年费口径约束，但 Wirestock 属平台对商户打款而非个人转账，具体入账以 Payoneer 审核为准）；中国港澳台未被条款单独排除，但条款只写“年满 18 岁”，未公布逐国白名单，具体项目 brief 可能另设地区限制。
+  - **AI 内容政策的“三处温差”（本项目对 Agent 最关键的边界）**：① 旧版通用《Content guidelines》仍保留“AI-Generated content”章节，写明接受 AI 艺术/插画，但要求标题、描述、关键词均注明 AI 并含 `AI, generative` 等关键词、填 AI 权限表注明所用模型（如 Midjourney/Stable Diffusion 等）、拟人面部需 property permission form、基于真人需 model release，且禁止近似刷屏、名人/品牌/IP、手指眼睛畸形；② 但现行《Terms of Use》明确写着 Wirestock 可基于**任何理由或无需理由、不另行通知且不承担责任**地屏蔽、删除或移除任何 AI-Generated Content，上传时**任何含 AI 成分的内容都必须主动标明**；③ 2026 年官网首页、About 页与官方 $23M 融资公告的核心卖点已全部改成 **“Human-made AI training data”**（人类原创训练数据），并公开讨论纯合成数据导致的模型坍缩风险。因此，**纯 AI 生成图绝不能默认能进高单价定制项目**，只能逐条确认 brief 允许 AI 后再做；通用池挂授权分成（50%）单价与频率均不透明。
+  - 成本与技能：加入不收报名费（旧 Premium 已取消），但要付出免费测试任务与拍摄/生成/精修成本；许可商用工具链、权属干净与人工精修能力比“批量提示词出图”更决定通过率。
+
+### 16-2 Dreamstime：官方中文 FAQ 明确接受标注 AI 图片（版税与普通图相同），但禁 AI 真人面部与 AI 编辑类，$100 起付 `待评估`
+- **状态**：`待评估`（本轮新渠道，补齐第 14 轮图库名单；官方中文规则页与 FAQ 相互印证平台接受 AI 图片且已有数千万级 AI 库存，但起付门槛 $100 高于 Adobe Stock 的 $25，且人脸/编辑类限制比 Adobe 更硬）。
+- **什么项目**：全球买家在 Dreamstime 购买照片、插画等素材的商业授权（Royalty Free）或扩展许可，平台按授权类型和净销售额向供图者分版税。AI 生成图若符合上架条件，版税规则与普通上传图片相同。付钱方是需要合规商用素材的企业、设计师与营销人员。
+- **怎么做**：AI Agent 可执行：选题与低竞争细分场景调研 → 用拥有完整商用权的生成工具出图（工具付费档往往才授予完整权利，需先核条款）→ 自动筛除任何正脸/可识别真人特征与新闻编辑题材 → 放大与检查到 **JPG ≥ 3MP**、修掉手部/五官/伪影缺陷 → 生成英文标题与描述并**明确写入“由 AI 生成”说明**、归类到指定 AI 类目 → 做相似图去重。必须真人负责：注册供图者账户与实名/税务表格提交、逐张终审画面与商业可用性、在后台勾选类目与确认权利声明并提交送审、处理拒稿通知、申请付款与收款账户绑定及个税申报。FAQ 提到 FTP 上传通道，但**送审与上架仍须逐批经平台人工/规则审核**，不能把 FTP 当成“免审自动上架接口”。
+- **地址**：
+  - 平台/上传入口 https://cn.dreamstime.com/upload （WebSearch 全文核对官方原文；脚本 curl 被 403 反爬拦截）
+  - 官方中文《供图者相关问题 FAQ》（含 `faq4623` AI 指南、`faq23` 收款方式、`faq208` 到账时间，WebFetch 读取成功，curl 403） https://cn.dreamstime.com/faqs-detail-2
+  - 官方中文 AI 生成内容接受规则页（含库内 AI 文件实时计数，WebSearch 核对，curl 403） https://cn.dreamstime.com/ai-generated-images
+- **有没有成功案例**：**B（官方分成比例、起付金额与出款通道明确，官方中文规则页自报平台内已收录 68,278,689 个 AI 生成文件，证明平台确有 AI 素材供给与交易机制；未查到经支付渠道独立核验的“AI 投稿人单笔净到账”凭证，也无 A 级案例）**。
+  - **官方版税比例（`cn.dreamstime.com/upload` 原文，非保底单价）**：官方写明非独家供图人按净销售额享有 **25%–50%** 版税，独家供图人（Exclusive contributor）所有销售享 **60%** 收入分成并另有上传奖励；具体落点受授权类型（普通下载/订阅/扩展许可）影响。官方 FAQ 明确“**AI 生成图像的版税与普通上传图像的版税相同**”。注意：若签独家前必须看清协议锁定的是“该文件独家”还是“账号作品独家”，不要为 60% 把整盘素材误锁死。
+  - **起付与到账（官方 FAQ `faq23`、`faq208`）**：账户收入余额**高于 $100** 时可在管理区请求付款；可选银行支票（约 2 周寄达，大陆清收外币支票成本高）、PayPal、Payoneer 或 MoneyBookers（现 Skrill），后三种通常需几天到 1 周，**周末不付款**。注意中文 FAQ 把 Payoneer 括号译作“Dreamstime 预付的万事达卡”，与常见 Payoneer 全球收款账户的表述有出入，实操前务必以后台绑定的实际渠道选项为准，不能想当然绑 Payoneer USD 虚拟账户。美版税预扣与 W-8BEN 提交要求按后台 Tax/税务页面提示执行。
+  - **68,278,689 是“库内 AI 文件数”不是销量**：官方 AI 规则页显示该数字（本轮 2026-12-26 抓取时点口径），它只证明平台收这类货、供给已极庞大，**不代表平均每张图能卖出去**，切勿当成收入案例引用。
+- **参与要求 / 门槛**：
+  - **AI 规则细节（按更严格的 FAQ `faq4623` 执行，避免两个官方页面措辞差异踩坑）**：① 上传者必须拥有图像完整权利（部分 AI 工具只有付费订阅用户才获完整权利）；② 必须选择类目 **`Illustrations & Clipart / Generative AI`**，且标题或描述中明确说明是 AI 生成（宣传页写“描述必须说明”，为稳妥建议标题/描述都写清，不靠文件名）；③ **人物限制从严**：FAQ 明确“不应上传生成的真人面部图像，因为无法为其提供模特授权书”“作为一般规则不接受 AI 生成的真实人物图像”，仅列出可能的例外：卡通/动漫风格外观角色、从背后拍摄看不见脸或在颈部裁剪（**FAQ 特别注明侧视图不接受**）、不显示可识别特征的身体部位；宣传页 `/ai-generated-images` 写的“能出具模特授权书即可传生成面部”与 FAQ 实操口径不一致，**按不能传 AI 人脸设计生产流水线最稳妥**；④ **不接受 AI 编辑类（Editorial）内容**，只能走商业授权；⑤ 文件格式 **JPG、至少 300 万像素（3MP）**；⑥ 接受任何 AI 工具生成、符合质量与指南的图。
+  - 地区与收款：官方中文页面齐全，未把中国大陆、中国香港、中国澳门排除在供图人之外；无粉丝门槛、免费注册上架。收款依赖 PayPal / Payoneer / Skrill 等，大陆个人仍需按 11-1 节解决结汇与单证留存；$100 起付意味着新图床在出单前可能需数月才能首次提现。
+  - 人工与成本：主要成本是具备商用授权的生成工具订阅与人工修图/审稿时间；批量近似换皮、五官畸变、乱码文字与关键词堆砌都会被拒，影响账号通过率。
+
+### 16-3 图库政策补充更新：Pond5、Depositphotos 官方确认拒收投稿人 AI；2027-01-01 起 Shutterstock 砍为两档版税（最高图版税 40%→25%），Depositphotos 被报道最高降佣 25% `待评估`
+- **状态**：`待评估`（本条属**政策更新 + 拒投名单补充排雷**：此前 14-6 已核 Shutterstock / Getty iStock / Alamy 拒 AI，并把 Pond5、Depositphotos 列为待查；本轮用官方 FAQ 原文坐实这两家同样拒收投稿人 AI，同时发现 5 天后即生效的 2027 年降佣新规——它直接解释了为什么“传统图库躺赚版税”预期必须整体下调）。
+- **什么项目**：核查传统微利图库对“投稿人上传 AI 生成素材”的最新准入，以及买家端 AI 生成器与 2027 年分成改革对作者收入池的影响。这类平台向素材买家收授权费，但**并不是所有平台都把买家付费分给 AI 素材上传者**。
+- **怎么做**：**对纯 AI 生成图片路线，Pond5、Depositphotos、Shutterstock 均无可执行投稿步骤**。AI Agent 唯一能合规做的工作是：维护素材血缘台账（区分相机实拍、非生成式软件绘图、AI 生成/AI 局部修改）→ 在分发队列里按平台域名做硬过滤（`pond5.com`、`depositphotos.com`、`shutterstock.com` 直接拦截 AI 文件）→ 只把带明确 AI 标记的合规批次送往 14-1 Adobe Stock、14-2 Magnific 和 16-2 Dreamstime。必须真人：核对每次上传前的平台最新条款、不把买家用平台 AI 生成的图误当投稿渠道、承担版权保证责任。
+- **地址**：
+  - Pond5 官方投稿 FAQ（`Do you accept AI-generated content?` 条目，curl 200，旧 `?p=79` 已跳到此地址） https://contributor.pond5.com/faq/
+  - Pond5 官方版税与出款说明（curl 200） https://contributor.pond5.com/getting-started/payout-overview/
+  - Pond5 官方博客介绍买家端 VideoAI（Google Veo） https://blog.pond5.com/81436-ai-stock-the-future-of-video-creation-on-pond5/ （curl 200）
+  - Depositphotos 官方 FAQ《Can I upload AI-generated files to DepositPhotos?》（curl 200） https://depositphotos.com/faq/article/23198060694674.html 与《Why don't you accept AI-generated images from contributors?》（curl 200） https://depositphotos.com/faq/contributor/article/23974734202514.html
+  - Depositphotos 官方许可协议第 6 节（买家用平台 AI 生成的文件不入共享库，curl 200） https://depositphotos.com/license.html 及官方 $29/月 Unlimited 新套餐公告（curl 200） https://blog.depositphotos.com/depositphotos-unlimited-plan.html
+  - Shutterstock 官方中文《供稿人收益结构常见问题》（curl 200，短链跳正式文章） https://submit.shutterstock.com/help/zh-CN/articles/10594653
+  - PhotoTrend 对 Shutterstock 与 Depositphotos 2027-01-01 降佣的报道（curl 200） https://phototrend.fr/en/2026/12/shutterstock-depositphotos-cut-photographer-royalties-2027 与 PetaPixel 2026-12-10 报道（curl 403 反爬，正文经搜索核对） https://petapixel.com/2026/12/10/shutterstock-to-cut-contributor-royalties-to-photographers-for-2027
+- **有没有成功案例**：**B（平台官方拒 AI 政策、官方版税表与 2027 新费率规则明确；Depositphotos 2027 具体新单价尚未公开，该部分标 C）**。对“AI 投稿人在这三家拿版税”而言，不存在合法成功案例（D 级不可行路线）。
+  - **拒 AI 官方原文证据（B，机制事实）**：
+    - **Pond5**：官方 FAQ `Do you accept AI-generated content?` 原文回答：Contributor Agreement 要求上传者必须是内容所有者，因此**不能接受 AI 生成内容由投稿人在市场上传和授权**（`we cannot accept content generated by AI to be uploaded and licensed by contributors in our marketplace`）。Pond5 现在给买家提供的 **VideoAI（接 Google Veo）**是面向买家的付费生成工具，不改变投稿人不得传 AI 素材的规则。若投非 AI 实拍/传统作品，官方版税参考为：非独占视频 30%、独占视频 40%、照片/音乐/音效/AE 模板 30%、数据集授权 20%，每月 15 日满 **$25** 自动出款，渠道 PayPal / Payoneer / Skrill（选 Skrill 每次扣 **4%** 费用）——再次提醒这组数字**只给合规人类作品，不给 AI 投稿**。
+    - **Depositphotos**：官方 FAQ 明确 `DepositPhotos does not accept AI-generated files for upload to our stock platform from our contributors`；另一 FAQ 解释原因是原创性与版权难以核验，平台选择与 **Bria.ai** 合作使用自家 AI 生成器。官方给买家页面写的“创作者获补偿”指的是 Bria 训练数据集的授权归属补偿机制，**不是开放个人投稿 AI 图入口**。其许可协议第 6 节也写明买家用平台 AI 生成器出的图**不会加入共享图库被他人使用**。
+  - **2027-01-01 Shutterstock 版税结构剧变（官方 FAQ 已上线，B）**：2027 年 1 月 1 日起，原 6 档（15%–40%，按日历年下载量逐月升级）改为**只有两档**：**Standard = 图片 15% / 视频 15%**；**Signature = 图片 25% / 视频 30%**。所有人初始均为 Standard，等级不再按下载量逐月爬升，而是每年年末按作品集综合评估（活跃度、制作价值与真实性、商业共鸣等）决定下一年等级，年内不升。对原本 40% 顶格的供稿人，图片版税最高降到 25%（相对降幅 **37.5%**，单笔 $100 授权从 $40 最多变 $25，若评不上 Signature 只剩 $15）。**对 AI 路线的含义**：Shutterstock 本来就禁投稿人 AI，但它官方降佣逻辑直言受生成式技术竞争与固定成本影响——这说明**“人类低价图库版税”本身正在被生成式供给压价**，对 Adobe Stock / Dreamstime 上纯靠铺量的 AI 图长期议价能力也是负面信号，不能用 2023–2024 年的版税旧文推算未来收益。
+  - **2027-01-01 Depositphotos 降佣与 $29 无限下载套餐（B/C，部分新单价未公开）**：据 PhotoTrend、PetaPixel 报道，Depositphotos 在 2026-12-09 通过博客/邮件向供稿人宣布 **2027-01-01 起各产品线与各等级佣金下调最高 25%**，保留 Green/Bronze/Silver/Gold/Platinum 五级；现行单次购买佣金 30%–38%、订阅下载 $0.25–$0.33，若按上限 25% 降幅折算单次购买约落 22.5%–28.5%，但**官方新费率明细表未对外完整公开**（C 级推算，不要当官方已公布单价）。同时官方已推出 **$29/月（美区月付价）Unlimited 套餐**，给买家提供 1.9 亿+ 图片不限量下载和不限量 Nano Banana AI 出图——买家侧“包月不限量”普及通常会摊薄单次下载单价，具体对投稿人分成的稀释幅度官方未披露。
+- **参与要求 / 门槛**：对纯 AI 素材：Pond5、Depositphotos、Shutterstock 硬排除。若要上传非 AI 实拍作品到这三家，需过证件实名、税务表（W-8BEN 等）与人工审核，收款走 PayPal/Payoneer 等；但这属于传统摄影/设计劳动，不符合“AI Agent 独立生产核心商品”的目标。对仍开放 AI 的 Dreamstime（16-2）和 Adobe Stock（14-1），应把“拒投平台过滤”写进自动化分发脚本的第一道开关，避免误传触发违约。
+
+### 16-4 Telegram 机器人 / Mini App 用 Stars 销售 AI 数字服务：Bot API 原生自动化链路完整，但出金走 Fragment 加密奖励且官方明示不保证各国可用 `待评估`
+- **状态**：`待评估`（本轮新渠道。它是少数**官方明确允许 Bot 程序自动接单、自动扣款、自动发货**的平台——不存在小红书/微信那种“禁脚本代发”矛盾；真正的死穴在出金端：奖励经 Fragment 以加密资产 Gram（原 Toncoin）发到 TON 钱包，且 Telegram 官方条款明确不保证 Fragment 对特定国家/用户可用、用不了也不赔。对中国大陆个人属于高出金合规风险路线）。
+- **什么项目**：海外 Telegram 用户在 Bot 或 Mini App 内购买 AI 生成额度、付费订阅、数字文件、工具解锁或付费内容，用 Telegram Stars 支付。开发者（卖家）赚取 Stars 余额，之后按 Telegram 设定的奖励价值（**$0.013/Star**）通过 Fragment 换取加密资产奖励，或按 **$0.02/Star** 折算成仅限给自家 Bot 投流的广告额度。付钱方是购买数字功能的终端用户。
+- **怎么做**：**收款、交付与订阅扣款可几乎 100% 由 Agent/程序自动完成**（官方 Bot API 原生支持）：用 `@BotFather` 建 Bot → 用户发起购买时 Bot 调 `sendInvoice`（数字商品 `currency` 必须填 **`XTR`**，第三方支付 `provider_token` 留空）或生成订阅 invoice → 用户付款触发 `pre_checkout_query`，后端**必须在 10 秒内**调用 `answerPrecheckoutQuery` 回复确认，否则交易自动取消（官方文档明确警告）→ 收到 `successful_payment` 后自动发放 AI 额度/文件/会员权限并保存 `telegram_payment_charge_id` 用于售后退款（`refundStarPayment`）。Agent 还能自动做模型推理、额度计量、订阅到期续费提醒与对账。必须真人负责：注册并保管好拥有 Bot 的 Telegram 账号（官方条款 6.3 明确账号丢失/被盗则 Bot 与其内 Stars 可能被永久清除）、开启并保管两步验证（2FA）密码（提现必须所有者本人输 2FA 密码，**没有 Bot API 接口能代发起提现**，需调 MTProto `payments.getStarsRevenueWithdrawalUrl` 拿 Fragment 页面）、连接本人 TON 钱包地址并在 Fragment 页面人工确认、搭建可响应人工诉求的客服渠道处理 `/paysupport` 与退款、承担税务申报。
+- **地址**：
+  - 官方数字商品 Stars 支付文档（curl 200） https://core.telegram.org/bots/payments-stars 与 Bot Payments 文档 https://core.telegram.org/bots/payments
+  - 官方 Bot Platform 开发者条款（`https://telegram.org/tos/bot-developers`，6.2、6.2.1、6.2.4–6.2.7 全部原文核对，curl 200）
+  - 官方 Stars 服务端 API 文档（含 `stars_revenue_withdrawal_min` 与 Gram/nanograms 单位，curl 200） https://core.telegram.org/api/stars 与 `getStarsRevenueWithdrawalUrl` https://core.telegram.org/method/payments.getStarsRevenueWithdrawalUrl
+  - 官方 Bot API（`subscription_period` 参数核对，curl 200） https://core.telegram.org/bots/api 、官方 Stars 上线博客 https://telegram.org/blog/telegram-stars
+  - Fragment 官网 https://fragment.com/ 与 Fragment 服务条款（运营主体 LEGACY ENTERPRISES GROUP S.A.，注册于巴拿马，curl 200） https://fragment.com/terms
+- **有没有成功案例**：**C（官方奖励单价、扣费规则与 API 交付结算机制明确，但官方奖励单价不等于买家实付价；未查到中国大陆个人通过 Fragment 提现 Gram 并合规结汇人民币的可核验案例，本文件也不把未核验网帖自述收入列为成功案例）**。
+  - **开发者每 Star 官方奖励（Bot Developer Terms 6.2.4 原文）**：`Developers can receive an equivalent of 0.013 USD worth of rewards for each Telegram Star`——即**每收到 1 颗可结算 Star，奖励价值 $0.013**（毛奖励，未扣链上转账/交易所/换汇成本与税费）；折成现金前最多需冻结等待 **21 天**（6.2.4 原文 `up to 21 days`）。若把 Stars 用于给自己 Bot 投 Telegram Ads，官方按 **$0.02/Star** 给广告额度（6.2.3，**这是广告金不是现金**，别混成收入）。注意：用户买 Star 的价格随 Apple/Google 内购、地区税费与渠道浮动（第三方实测常见约 $0.014–$0.02/颗），官方明确声明 **$0.013 奖励值与用户购买成本没有任何直接联系**，且 Telegram 可自行调整奖励值——因此**不要写“平台固定抽成 35%”这种不严谨结论，直接按到手 $0.013 反推定价**。
+  - **官方示例与起提配置（区分条款与客户端实时配置）**：官方 `/api/stars` 文档原文以 `withdrawing one thousand stars`（提现 1,000 Stars）说明按客户端配置 `stars_usd_withdraw_rate_x1000` 折算美元等值，最低提现门槛由实时配置 `stars_revenue_withdrawal_min` 与状态字段 `withdrawal_enabled` 决定（第三方工具站 2026-12 读取示例配置显示最低约 1,000 Stars，按 $0.013 约合 **$13**，但**以你提现时客户端显示值为准，不是 ToS 固定常数**）。官方 API 文档中提现余额单位已使用 **`nanograms`（1/1,000,000,000 Gram）**，即原 Toncoin 更名后的 Gram（链仍为 TON），提到 Fragment 页面提交 **TON 钱包地址**；而 Fragment 自身条款第 5 节又写明奖励的**币种与支付方式由 Fragment 自行决定**（给运营方留了调整空间）。
+  - **三个容易漏算的官方扣费/损耗点（均已逐字核原文）**：① **私聊话题（topics）15% 不可退手续费（6.2.6）**：若 Bot 在私聊开启了 topics 功能，开启期间内该 Bot **所有后续 Stars 购买都会被 Telegram 自动扣留一笔不可退还的 15% 费用**（关闭后还有一段技术延迟才停止计费）——不需要该功能就保持关闭；② **有效期 3 年（6.2.7）**：赚取的 Stars 自收到起 3 年内未提现或未投广告，直接作废从余额扣除；③ **退款自负且 Telegram 不仲裁（6.2.1）**：用户通过 `/paysupport` 要求合理退款时，开发者须用 `refundStarPayment` **全额退还 Stars（免手续费原路退回）**，未交付就要退，款项从 Bot 余额扣，Telegram 不替你处理买家纠纷。未查到公开透明的“普通小 Bot 月收入中位数”官方统计。
+- **参与要求 / 门槛**：
+  - **数字商品必须只用 Stars，违规可被下架或终止（6.2 原文）**：在 Bot 内卖数字商品/服务（含 AI 次数包、会员、课程、电子文件），**禁止走 Stripe、PayPal 或外部收款链接替代**（Apple/Google 商店内购规则要求）；若被发现用其他支付系统卖数字商品，先收到通知，不整改则 Bot 可能被**从应用商店版 Telegram 中隐藏或直接终止 Bot Platform 资格**。实物商品和线下服务才走第三方支付网关。另所有 Bot 必须能响应 **`/paysupport`** 并处理支付问题；卖订阅的 `subscription_period` 相关接口（如付费群邀请链接）官方限定为 `2592000` 秒（30 天）周期，Bot 付费内容订阅亦按官方 Bot API 订阅参数规范执行，不能随意自定义扣款日。
+  - **出金地区硬风险（6.2.4.1 原文，对大陆个人是核心劝退点）**：Telegram 官方白纸黑字写明：奖励处理外包给 Fragment（LEGACY ENTERPRISES GROUP S.A.）；Fragment **可能因监管等因素无法向某些用户或某些国家发放奖励**；并且“你的政府、互联网服务提供商或其他相关当局可能直接或间接阻止你访问或使用 Telegram、Telegram Stars 或 Fragment”；**如果你因此无法使用 Fragment、收到奖励或按预期获益，Telegram 概不负责，也不提供任何替代补偿、退款或奖励**。官方未公布 Fragment 奖励的国家白名单，**本轮未查到中国大陆或中国香港/澳门在 Fragment 奖励发放上获得官方保证的证据**。同时 Telegram 在中国大陆非直接可正常访问网络，服务条款 6.2.4.1 本身就把这种网络阻断列为开发者自担风险。
+  - **加密资产与税务合规（中国大陆特别警示）**：提回来的是 **TON 链上的 Gram 加密资产**，不是美元/人民币银行转账，也不是 PayPal。在大陆变现须把 Gram 转到交易渠道卖出换人民币——这会触发中国大陆对虚拟货币交易炒作的监管限制与银行反洗钱/涉赌涉诈冻卡风控；香港、澳门虽监管框架不同，也须本人完成合规持牌渠道 KYC、资金来源说明与税务申报，不能使用他人身份代提。账号门槛：无粉丝要求、建 Bot 免费；主要启动成本是服务器/模型 API 推理费（若卖包月无限量，用户滥用会直接烧穿毛利）和获客成本。对大陆个人综合优先级评**低**，仅建议熟悉海外用户生态且具备合规境外收款/加密结算条件的主体作为备选研究。
+
+### 16-5 排雷：Discord 原生 Premium Apps 变现仅限美国、英国、欧盟开发者，全部走 Stripe 打款（含价格平价与禁抓群聊训练条款） `待评估`
+- **状态**：`待评估`（专项准入与 AI 政策排雷；网上不少“做个 Discord AI Bot 卖订阅月入几千刀”的教程把欧美开发者的原生收款门槛隐去，本轮用官方开发者文档原文核对，中国大陆、中国香港、中国澳门均被原生机制挡在门外）。
+- **什么项目**：开发者给 Discord 社群做工具型 Bot / 嵌入应用（Premium Apps），向服务器成员卖用户订阅、服务器（Guild）订阅、永久解锁或消耗型额度（如 AI 生成次数）。买家是 Discord 社群用户或群主，平台代收后向开发者团队打款。注意“原生 Premium Apps 收款”和“自己在 Bot 里放外部网站付费链接再解锁身份组”是两条不同路线，本条核的是前者。
+- **怎么做**：若你是符合地区资格的团队（大陆/港澳个人不适用），AI Agent 可写 Bot 逻辑、处理 slash 命令、做 SKU 权益校验（消耗品扣额度、订阅到期回收权限）与自动交付。必须真人：团队所有者年满 18 岁并完成 Stripe 实名入驻、绑定企业/个人税务与银行信息、在开发者后台完成 **App Verified（应用认证）** 并归属到 Developer Team、开启团队邮箱验证与 2FA、发布可访问的服务条款链接、配置提现设置并**通过 Discord 人工出款资格审核**（审核以给所有者开工单的形式进行，不是自动打款）。平时运营严禁用脚本批量私信拉客或刷服务器活跃。
+- **地址**：
+  - 官方启用变现文档（含地区限制、Stripe 出款与资格清单，curl 200） https://discord.com/developers/docs/monetization/enabling-monetization
+  - 官方帮助中心《Premium Apps Payout》（费率、$100/$25 门槛与 45 天账期，curl 403 反爬，全文经搜索核对） https://support-dev.discord.com/hc/en-us/articles/17299902720919-Premium-Apps-Payout
+  - 官方 Developer Policy（Monetization Requirements 及第 5、6、13、17–21 条，WebFetch 全文读取成功） https://discord.com/developers/docs/policies-and-agreements/developer-policy
+  - 官方 Monetization Terms（帮助中心链接，curl 403） https://support.discord.com/hc/en-us/articles/5330075836311-Monetization-Terms
+- **有没有成功案例**：**B（官方付费机制、费率、结算周期和地区准入明确；对中国大陆、中国香港、中国澳门开发者而言，原生 Premium Apps 不存在可合规入驻收款的成功案例，此类宣传套用到国内身份属于误导）**。
+  - **费率与出款周期（官方帮助中心 Payout 页原文）**：开发者在团队累计总销售额（cumulative gross sales）**前 $1,000,000 内拿用户付款总额的 85%，再减去适用的支付处理费与交易手续费**，平台费率为 15%；累计总销售额超过 $1M 后平台费率回到 **30%**（开发者 70%，另扣处理费；注意基数是用户支付总额再减手续费，不是“干净到手 85% 无支付费”）。首次出款须应用赚到**首个 $100**（扣除相关费用后口径）并**通过 Developer Support 人工资格审核**（官方原文 `Payouts are not automatic`）；后续结算周期起付门槛 **$25**（不足滚存）。打款时间为**每个自然月结束后 45 天内**（例：1 月订单最迟 3 月 17 日左右才出款，再叠加 Stripe 入账时间），退款与拒付由开发者承担。所有款项**全部通过 Stripe** 结算（`Discord processes all payouts through Stripe`）。
+  - **没有可核验的中国区到账案例**：官方明确写 `Premium Apps is not currently available outside of these regions`（美/英/欧以外），故大陆/港澳个人声称“靠 Discord 原生商店直接提现美元”的案例均不可信（D）。通过 Patreon/Ko-fi/外部 MoR 解锁角色属于外部电商收款，成败取决于自带社群流量，与本条原生机制不能混为一谈。
+- **参与要求 / 门槛**：
+  - **地区硬排除**：官方开发者文档步骤 3 原文：如果你位于**美国、欧盟或英国以外**（Outside of the US, EU or UK），`Premium Apps is not currently available outside of these regions`，提现引导直接不给非上述地区开放；帮助中心 Payout 页同样标注 `available to developers based in the US, UK, and EU`。**中国大陆、中国香港、中国澳门均不在 US/EU/UK 之列**，即使买家遍布全球，开发者本人也无法开通原生打款。另 Developer Portal 需建 Developer Team、App 必须通过验证（通常要求较大服务器规模或符合平台认证审核标准）且仅用 slash 命令或获批的 `Message Content` 权限。Server Subscriptions（服务器订阅）同样限制美国本地服务器所有者与美国 Stripe 账户，不可作为替代。
+  - **价格平价红线（Developer Policy · Monetization Requirements）**：在 Discord 支持 Premium Apps 的地区（自 2024-10-07 起规则），凡提供付费功能/权益的开发者**必须同时支持用户通过 Discord Premium Apps 购买**，且**在 Discord 上提供的付费价格不得高于其他支付渠道的价格**（`no higher than the prices at which they are offered through other payment options`）。意味着即便在欧美区，也不能靠“在 Bot 里把用户赶到外部便宜网站付钱”绕开官方抽成。
+  - **与 AI Agent 强相关的平台红线（Developer Policy 原文编号）**：第 5 条**未经用户明确许可不得主动联系用户**（点名频繁发不请自来的私信）；第 6 条**不得向用户发与 Bot 功能无关的广告/营销**；第 13 条**不得用 Bot 或用户号虚增服务器成员，也不得为维持服务器活跃而自动刷消息**（直接封杀“挂机群聊活跃度代运营/暖场机器人包月”这类灰产玩法）；第 17、18 条不得把 API 数据披露给数据经纪/广告网络等变现服务或出售 API 数据；第 20 条**不得抓取/挖掘（mine or scrape）Discord 上的数据**；第 21 条**未经 Discord 明确许可，不得用从 API 获取的消息内容训练机器学习或 AI 模型（包括大语言模型）**——所以“爬 Discord 社群语料自动微调垂直模型卖钱”违反开发者政策。
+  - 成本与结论：原生路线大陆/港澳个人直接排除，不必花时间做 MVP 后才发现开不了 Stripe 收款；外部 MoR 卖角色解锁路线不受此直接收款地域限制，但客源获取与社群运营才是主成本，且仍受上述禁群发私信、禁刷活跃规则约束。
+
+### 16-6 猿急送（国内人民币托管技术接单）：协议核实“5 天默认验收”优于行业均值，但协议不写 8.6% 费率、时间制月结，且需求为筛选匹配非公开海投 `待评估`
+- **状态**：`待评估`（本轮新渠道，回应第 14 轮末尾对国内非纯比稿外包池的核查建议；平台仍在正常运营、有明确法人主体与较新的用户协议，验收条款比猪八戒友好，但**官方协议与自家社区推广文章的费率/结算口径存在不一致**，且不是 Agent 能自由抓取海投的公开单池）。
+- **什么项目**：国内企业/雇主把软件外包、小程序、AI 应用/数据类开发需求发到猿急送（运营主体：**北京人人优服科技有限公司**，统一社会信用代码 `91110105MA005JAT71`），将费用托管到平台；工程师通过平台简历/技能匹配接单，分项目制（一口价按里程碑）或时间制（按工时）交付，雇主验收后平台放款并收取服务费。付钱方是有明确开发预算的企业雇主；**驻场岗位明确要求人去企业现场办公**，不属于远程 AI 交付。
+- **怎么做**：AI Agent 可承担：维护结构化技能档案与案例材料 → 对平台推送过来的匹配需求快速拆解工作量与报价建议 → 编写代码/脚本、单元测试、接口文档与里程碑交付说明 → 自动生成每日工时记录草稿与进度汇报（**需本人核对后再提交**）。必须真人负责：手机号注册与履历审核（平台官方社区文章称要求至少 1 年技术经验、审核 1–3 个工作日）、**本人提交真实姓名、身份证号、银行卡号并完成人脸活体核验**（否则平台暂停打款）、与雇主/客户经理沟通需求与变更确认、每日核对工时记录并处理 24 小时异议、正式提交完工申请、开票/配合税务资料或个税申报，以及雇主 dispute 时亲自协商。协议 4.1 规定工程师**仅接收经平台筛选匹配的需求信息**且雇主付款前联系方式互不可见，所以**不能做爬虫批量搜单 + 自动私信雇主海投**。
+- **地址**：
+  - 平台官网 https://www.yuanjisong.com/ （curl 200）
+  - 《猿急送用户协议》官方页（版本 v1.2，生效 2022-11-01，页面标注最后更新 **2026-07-15**；WebFetch 全文读取成功，裸脚本 UA 返回 403 反爬） https://www.yuanjisong.com/Home/Index/agreement
+  - 平台官方域名下社区文章《从注册到提现手把手教你猿急送全国程序员接活流程》（8.6% 服务费与宣传结算口径来源；属平台社区内容而非合同原文，WebSearch 全文核对，curl 403） https://www.yuanjisong.com/community/insight/article-3678
+- **有没有成功案例**：**B（官方担保托管、默认验收与实名打款机制真实有效，官方社区自报有大量成交记录；但成交规模属平台自报未独立审计，未查到“AI Agent 独立交付并净到账”的具体订单凭证）**。
+  - **平台规模自报（非个体收入，B/C 自报口径）**：猿急送官方社区文章（2026 年）自报截至 2026 年 6 月入驻技术人才 **132 万余名**、服务企业 **3.5 万余家**、累计成交项目**突破 5 万次**；宣传价格区间为整包项目常见 **1 万–8 万元**（大型项目 30 万元以上）、时间制指导价 **500–800 元/人天**、短期驻场 **600–900 元/人天**。注意：上述文章自身在部分段落注明为面向下单决策的推广内容（含“脱敏示意描述”），价格是市场指导价而非保底单价，个人工程师到手要扣服务费并自行承担税费（协议 4.5 规定税费由工程师依法自行申报，平台有代扣代缴或要求开票义务时有权直接从结算款扣税）。
+  - **对 Agent 有利的合同验收条款（协议 3.3、3.4 原文）**：**项目制**——工程师提交完工申请后，需求方应在 **5 天**内完成测试验收，**逾期未操作验收或未提出书面异议的，视为确认项目合格，平台依约向工程师打款**（对比 14-5 猪八戒的 7 天更短，且针对的是“提交完工申请后”起算）；**时间制**——每日提交工作记录，需求方 **24 小时异议期**内未提异议视为工时记录有效（3.3、4.2）。这两条能把“雇主拖着不验收”的尾款风险关进合同笼子（前提是资金已托管到平台，且需求边界事先写清）。
+- **参与要求 / 门槛**：
+  - **费率与结算口径“协议 vs 推广文章”打架（务必签约前核订单页）**：① **服务费率**：猿急送官方社区多篇文章统一写“平台按项目总托管金额收 **8.6%** 服务费”，**但现行《用户协议》v1.2 正文没有写 8.6% 这个数字**，只规定严禁私下交易时平台有权追偿佣金。协议 **10.1** 明确“协议与页面宣传/运营材料表述不一致的，以本协议为准”，且协议未附当前费率表——因此 8.6% 只能暂作社区参考值（C），**下单前必须让平台在合同/订单确认页写明实际扣费比例与有无其他费用**。② **结算周期**：社区文章称“验收通过后 3–5 个工作日结算”；但协议 **4.3** 明确写**时间制按月结算（30 兼职天周期）**，3.4 只针对项目制验收后打款。若做时间制，现金流按**月结**预算而不是 T+5 天；且 4.3 同样确认需求方确认完工后打款，没有承诺托管单以外的无条件垫资。
+  - **地区、实名与收款**：适用中国大陆法律（**9.1 明确“不含港澳台地区”**），打款前强制要求**真实姓名 + 身份证号 + 本人银行卡号 + 人脸活体核验**（2.2、4.3），未通过可暂停打款——这意味着核心适配**持有大陆居民身份证与大陆银行卡的个人**；中国香港/澳门居民持回乡证等证件能否通过后台人脸与银行卡校验，协议未列明，不能默认支持。结算人民币到本人银行卡，无跨境结汇问题。
+  - **违约、退出与质量责任重（Agent 交付风险必须有人兜底）**：① **5.1 严禁绕过平台私下交易**（含私下交换联系方式、线下转账、跳单），违者平台可封号、追偿平台佣金并追收违约金；② **4.4 工程师中途退出须提前 3 天申请**，且平台只负责再次撮合、不保证找到替代人，**因退出造成的项目延期或损失由工程师自行承担**——如果 Agent 烂尾或算力中断，人必须顶上，不能直接跑路；③ **5.2、6.1、6.4** 规定代码后门、BUG、知识产权侵权及项目损失由工程师本人负责，平台对履约结果与技术质量不承担连带责任，争议资金可被冻结暂缓打款（6.3），平台调解意见仅供参考、不具强制执行力（7.4）；④ 协议 **1.4** 特意声明宣传页上的“1 小时退款、源码交付、质保、免费换人”等是服务介绍与运营引导，**不构成对工程师的刚性合同承诺**，一切以具体订单确认内容为准；⑤ 账户注销在**项目未完结或有未决争议时暂停处理**（8.2）。
+  - 成本与最小验证建议：注册无公开报名费（警惕任何要求先交保证金/会员费才能接单的非官方私信——官方协议 5.1 也要求交易走平台内），主要投入是履历审核与需求沟通时间。若测试，建议只做**非驻场、远程项目制、里程碑能在 3–7 天内客观验收**的小单（如特定格式数据清洗脚本、接口对接、小型内部工具），把验收指标写进订单确认文本，充分利用“5 天未书面异议视为合格”条款；优先避开需求模糊的整包与需要现场驻岗的日结岗位。
+
+**下一轮方向建议（供后续轮次参考，不修改文末原列表）**
+1. **Wirestock 实测前的零上传核查**：先只注册看后台当前开放的 Fixed Payment brief 列表，统计其中明确写“允许 AI-generated”的比例与标注单价（不先上传素材，避免一上传就锁进不可退出的 Dataset Deals）；同时确认大陆 PayPal 接收 Wirestock 付款时是否要求提供项目验收单作为结汇单证。
+2. **Dreamstime 与 123RF/Vecteezy 对照**：若走图库 AI 路线，Dreamstime（16-2）受 $100 起付和禁 AI 人脸限制，下一轮可核 123RF、Vecteezy 官方投稿页对 AI 的现行原文规则（第三方 2026-10 盘点称两家接受标注 AI，但本轮未逐一读官方条款原文，暂不写成已验证结论）。
+3. **Telegram Stars 与 Discord 外部收款替代**：Telegram Stars 若继续推进，先由本人测试 Fragment 对目标国家/地区奖励页面的实际可达性（不要先攒大额 Stars 或开启私聊 topics 触发 15% 扣费）；Discord 在大陆/港澳只能走“外部 MoR（Creem/Dodo）+ Bot 角色解锁”的非原生路线，下一轮可核 Discord 对这类外部结账链接在 Bot 消息与简介中的具体披露要求。
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
