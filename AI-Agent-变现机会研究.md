@@ -1799,6 +1799,24 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 1. 砖块儿与面包多属于同一团队但定位不同：砖块儿（2% 费率、个人支付宝免营业执照、官方 MCP/Skill/授权交付完整）值得用 1 个自有原创小工具/Skill 实测「上传 → 平台审核 → 直链购买 → 支付宝提现 1 元」闭环，重点验证个人收款是否完全免额外认证及 T+1 实际到账；面包多老站重点先确认能否通过「面包多认证」开通 5.7% 闪电结算（避开 13% 非闪电费率）。两者均无自带强自然流量（随机抽样零销量率 99.2%），上架本身不等于有收入，冷启动仍依赖外部渠道或老客。
 2. 海外「AI 批量写作/批量音乐版税」路线本月继续收紧（Medium 明禁纯 AI 挂付费墙 + 大陆排除；TIDAL 拒收下架纯 AI 音乐、YouTube 取消纯 AI 订阅分成），下一轮不建议再在这两条赛道重复投入检索，可把精力转向「真人创意/演唱 + AI 辅助工具链」的服务单或特定订阅激励（如汽水/网易云的具体官方活动条款核验）。
 3. 竞赛类候选（讯飞、天池、DataFountain）普遍呈明显季节性（上半年发布、8–9 月截稿、10–12 月颁奖），后续轮次写竞赛前务必先核对 `报名截至` 日期与「已完赛/报名已结束」标签，并将京东卡、算力礼品卡与现金奖严格分开。
+
+## 2026-12-27 06:14 第二十六轮：全球基建/水务设备商情（世界银行官方可商用数据，区别于欧英采购线）
+
+### 26-1 合法原料供应：全球项目招标和实际授标数据（B）
+- 世界银行 [Procurement Notice DS00979](https://financesone.worldbank.org/d/DS00979) 明确 CC BY 4.0、2005-09至今、日更、2026-12-26共430,209行/16字段，页面累计8,363下载；[IPF Contract Awards DS00005](https://financesone.worldbank.org/contract-awards-in-investment-project-financing/DS00005) FY2020至今、12/26共303,706行/21字段，累计39,864下载，同为CC BY 4.0。计数仅为数据和下载，不是客户或收入。合同金额不等于实际支付，联合体成员合同总额在该数据中等分、注册国非原产地、不含分包/配套融资；不要据此推断某公司真实设备采购、到账或私人身份。
+- 两个数据集官方提供API/批量下载。[DS00979 API Explorer](https://financesone.worldbank.org/api-explorer?id=DS00979)公开示例 `https://datacatalogapi.worldbank.org/dexapps/fone/api/apiservice?datasetId=DS00979&resourceId=RS00909&top=100&type=json`，每页最大1000行，支持项目ID、国家、发布日期、截止日、采购种类及方式等字段，日期DD-MMM-YYYY；官方建议少于百万行使用批量JSON。当前搜索工具直接请求API样本未成功，未宣称实际自动采集已经测试通过，下一步只做少量合法测试、缓存，限制频率。
+- [世界银行数据许可](https://www.worldbank.org/ext/en/legal/terms-conditions/datasets)允许按CC BY 4.0及附加条款商用、转载加工，注明世界银行、数据集、数据提供者和日期、改编及许可；第三方许可例外、标识/背书/个人数据须区分。**只使用许可明确的数据集中的项目/组织级字段，不默认包含招标附件版权，不提取个人联系人、不售卖邮箱电话或自动群发。** 不把公开网页等同于开放数据。[UNGM Terms](https://www.ungm.org/Public/Pages/Terms)明确限制网站内容商业或公开使用及跨站存储转载；即使其检索免费，也不得把UNGM页面/付费邮件抓取后转售，未获许可时排除。
+
+### 26-2 市场真实需求及免费竞争
+- [世界银行现行商机列表](https://projects.worldbank.org/en/projects-operations/opportunities?srce=both)显示395条当前机会（页面快照存在部分已截止项目，必须逐条核对截止日期）。具体样本：巴西 Amazon Sustainable Landscapes P158000 12/16公示372个储水箱及900台振动潜水泵，两项公告截止均为2027-01-08（以原招标文件当地时间/最新修订为准）；[科特迪瓦及喀麦隆列表](https://projects.worldbank.org/en/projects-operations/opportunities?project_ctry_name_exact=Cote+d%27Ivoire%5ECameroon) P177118 供水网络工程12/29截止，P166072 水利设备维护与水文监测分别2027-01-29/28截止，资格预审和工程总承包不等于能直接向设备商采购，不替买家投标。 [塔吉克斯坦 P177325](https://projects.worldbank.org/en/projects-operations/project-procurement/P177325) 10/1泵站管网和调压水池实际授标、8/13 供水管线项目授标；[尼日利亚 P175237](https://projects.worldbank.org/en/projects-operations/project-procurement/P175237) 12/16十处太阳能供水设施授标。此类项目记录用于分析行业需求趋势及后续项目阶段，不把已授标当可投。
+- **重要反例**：[Nigeria OP00479463](https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00479463?lang=en) 12/22已截止，要求两份类似灌溉工程业绩和单份至少1600万/2400万美元（按标段不同），显示仅按关键字匹配会给普通中小设备企业产生大量错误商机。具体准入、是否国际或国家竞争、业绩、投标保证等必须看当前招标文件，不保证大陆企业有资格；原采购方实际资格判定为准。
+- [UNGM Pro](https://www.ungm.org/Public/UNGMPro) 官方明确提供按品类、国家每日提醒、团队订阅、收藏，声明订阅为运营经费主要来源（真实付费机制及需求；未披露成交/收入），其内部数据2025有30,969项采购机会、约四分之一10天内截止，非本产品转化率；最新价格仅登录可见，旧版2018文档$250/年不作现价。 [英国政府慈善委员会公开文件 Human Appeal 2019 年报（第23页）](https://register-of-charities.charitycommission.gov.uk/en/charity-search?_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_objectiveId=F2416194&_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_priv_r_p_mvcRenderCommandName=%2Ffull-print&_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_priv_r_p_resource_id=%2Faccounts-resource&_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_priv_r_p_cacheability=cacheLevelPage&_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_priv_r_p_organisationNumber=5038915&p_p_cacheability=cacheLevelPage&p_p_id=uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet&p_p_lifecycle=2&p_p_state=maximized#page=23) 自述已加入 DevelopmentAid 以寻找机构资助和战略合作；是会员使用证据而非付费金额。[DevelopmentAid 机构会员](https://www.developmentaid.org/organizations/membership)具名机构推荐其采购信息/提醒，价格与到账未验证。世界银行官网本身有免费邮件提醒与Excel下载，单纯转发/翻译很难收费。
+
+### 26-3 具体可重复交付假设（研究阶段）
+聚焦一个行业，例如水泵/水处理设备，做面向外贸企业的项目进度雷达：原始来源链接、产品数量/国家/阶段/截止日期、资格是否需进一步核对、已授标与新公告分开、近7/30天新增与修订去重、已知买方和授标企业仅组织级信息。中英双语摘要+可筛选Excel/每周自助订阅；明确空字段和数据缺口，避免猜联系方式或内幕。价值是匹配和排雷，不是卖公开原始记录，更不承诺中标。测试：手工抽验30条公开采购，截止日/阶段100%与原文一致，错配或重复率≤10%，资格未知标注、来源链可点击；测试达不到不销售。横向比较免费官网订阅/现有服务；优先验证3家独立潜在企业是否愿付费，未授权前不联系人、不投标、不开发或开账号。
+- 假设人民币99元/月×10家=990元/月毛收入，支付通道2%与计算/服务器100元/月仅为情景，余870.2元（未扣售后、开票、税费、退款、获客与人工复核）；真实用户数为0未验证；支持人民币的收款方式和商户资质另核。Agent可主要承担定时数据拉取、去重、非敏感字段提取、规则检索、双语摘要、质量检查及例行报告；假设80–90%生产环节自动化、未实测。真人负责订阅合同、合规与实际付款、专业资格解释和客户支持。建议在有权使用的具体产品与地域范围确认后再讨论小规模试用。
+
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
