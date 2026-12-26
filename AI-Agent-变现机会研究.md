@@ -1,6 +1,6 @@
 # AI Agent 变现机会研究
 
-更新：2026-12-26 19:05（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+更新：2026-12-26 19:44（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
 
 ## 研究目标与筛选标准
 
@@ -682,6 +682,36 @@
 1. **中国大陆个人收款最顺畅的新增软件分发通道**：**Apple App Store / Mac App Store（海外区离线/非大模型工具，直连大陆银行电汇，15% 佣金）**、**WordPress.org + Freemius（官方明确支持 China，Payoneer/Wise 出款，MoR 省税）**，以及 **Google Workspace Marketplace（0% 谷歌抽成 + Creem/Dodo/Freemius，但必须严守免 CASA 的非受限权限如 `spreadsheets.currentonly`）**。
 2. **须提前排雷的硬红线**：Apple 上架中国大陆区须过工信部 ICP 备案及 2027-01-31 前的 AIGC 合规声明；Google Workspace 碰 Gmail/Drive 受限权限会触发 $540–$1,800/年 CASA 审计；Superhive 禁止纯 AI 生成成品且须核验大陆 PayPal 收款；Figma Community 原生收款不含中国大陆且停批付费文件，本轮直接下调为低优先级对照。
 3. **证据口径复核**：本轮 5 个方向均具备官方公开付费机制与市场需求信号（B 或 B/C），但尚未取得单品独立实收账单（无新增 A 级证据），继续坚持“先低成本验证单点痛点，不盲目重投入”。
+
+
+## 2026-12-26 19:44 第十轮：合法开放采购数据 → 小行业商情订阅
+
+**本轮的新方向：不是售卖个人联系人、代客户投标或倒卖已有数据库，而是将开放许可的公开机构采购数据整理为可复核的行业机会及需求追踪服务。** 与竞赛、模板市场相比，主要生产过程可定时重复执行；首批付费需求与收款主体仍须验证。
+
+### 1. 原始数据：官方低成本、可合法商用的渠道
+
+- 欧盟 TED：[官方 Search API](https://docs.ted.europa.eu/api/latest/search.html) 可匿名查询公开采购公告、下载 XML；[开发者入口](https://ted.europa.eu/en/simap/developers-corner-for-reusers)明确优先 API 而非高频网页抓取；[TED 法律声明](https://ted.europa.eu/en/legal-notice)公开索引明确除特注明外采购公告可商业/非商业再利用，编辑内容为 CC BY 4.0。需按具体许可保留出处，不复制第三方受保护附件、个人数据或受限制信息。[TED 开放数据服务](https://data.ted.europa.eu/)另有 SPARQL 查询及 CSV/JSON 等接口，适合低成本下载和结构化。
+- 英国：[政府 Open Contracting](https://www.gov.uk/government/publications/open-contracting)公布两套 OCDS API：Find a Tender `/api/1.0/ocdsReleasePackages`（按日期/阶段/OCID），Contracts Finder `/Published/Notice/records/{OCID}.json`、CSV 日档等。政府[服务条款第6节](https://supplierregistration.cabinetoffice.gov.uk/terms-of-use)说明多数内容由 OGL 授权；[国家档案馆用户指南](https://cdn.nationalarchives.gov.uk/documents/information-management/ogl-user-guidance.pdf#page=1)明确许可适用于商业使用且不收费、需遵守来源署名等条件，但不涵盖个人数据及未经授权第三方权利。不能据此照搬私人联系方式、投标附件、技术图纸或具限制的供应商报告。
+- 实际行业供给示例：[TED 官方 RSS](https://ted.europa.eu/en/simap/rss-feed/-/rss/search/mapr)列出 755370-2026（波兰公共机构建筑物料采购）、753531-2026（法国水泥/公共工程材料）、753341-2026（比利时混凝土材料框架）；本轮单条正文访问未成功，不能声称仍在开放，或确认公告阶段、金额、具体资格。英国[历史原始采购公告 077485-2025](https://www.find-tender.service.gov.uk/Notice/077485-2025/PDF#page=1)为 Nottingham 市道路骨料和沥青供应两批次、四年框架的历史样本（不是当前可报名订单）；说明可提取产品分类、区域、批次和时间线等结构字段，不是信息订阅项目已经获得收入。
+- 另一备选：英国 [Planning Data Platform](https://www.planning.data.gov.uk/about/)允许依各数据集开放许可再利用、[API 文档](https://www.planning.data.gov.uk/docs)含英格兰 100+ 数据集、CSV/GeoJSON 下载；但现阶段 Beta、规划申请地方数据不完整，2026-11 服务曾中断，[12月10日恢复](https://www.planning.data.gov.uk/service-status)。仅适合作公共项目级别的行业地区汇总，不作为完整全国私人项目/地址名册，更不卖个人业主或联系人资料。优先采购数据，不先拓展规划地址级产品。
+
+### 2. 谁实际愿意为整理后的数据付费？
+
+| 已核信号 | 证据边界 |
+|---|---|
+| 英国政府公开文件 [2023 建筑行业混凝土碳汇研究，第19页](https://naei.energysecurity.gov.uk/sites/default/files/cat07/2307071003_UK_GHG_Inventory_Improvement_Recarbonation_Final_Report.pdf#page=19)说明研究曾采购 Glenigan 建筑项目数据用于调查；[英国公司登记的集团财报](https://find-and-update.company-information.service.gov.uk/company/12438721/filing-history/MzM1MTg4NjU2M2FkaXF6a2N4/document#page=35)也记载 2021 年收购 Barbour ABI 及其订阅业务。 | **A类历史真实购买行为（金额未披露）**，不是新进入者可直接复制的交易。英国教育部 Barbour ABI 年订阅的两条公开奖项记录由[聚合页一](https://d3tenders.com/contract/?ocid=ocds-b5fd17-b98b1599-1e08-4d2b-92da-9eed0fa74a1f)及[聚合页二](https://d3tenders.com/contract/?ocid=ocds-b5fd17-b33acbbc-c0bb-4991-b1ad-138572b71abe)记录各 £11,244（2021/2020 授予）；两条原政府链接本轮无法打开，暂按待核合同而非已到账。 |
+| [Tussell 2026 G-Cloud 15 官方采购目录价格文件](https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/701383/361420203931799-pricing-document-2026-01-21-0956.pdf#page=3)5用户起 £17,100/年，10用户 £22,800/年（未税）；[英国政府 2023 市场分析报告](https://www.gov.uk/government/publications/safer-technology-safer-users-the-uk-as-a-world-leader-in-safety-tech/uk-safety-tech-sector-2023-analysis)也实际采用该平台做政府采购市场分析。 | **B**：产品报价和使用有原始证据，但非该价成交证明；其成熟企业产品、人工作业及采购流程明显超过轻量 Agent 服务。 |
+| [TenderSignal](https://www.tendersignal.co.uk/pricing) Pro £39/月+VAT，API £49/月起；[TenderWorthy](https://tenderworthy.co.uk/pricing/) £49/月，用保险、认证、地区和营业额核对公告，未明确的标待查；[ContractSpotter](https://contractspotter.co.uk/pricing/) 单工种/区域 £19.99/月；[DataToolsUK](https://datatoolsuk.co.uk/alerts/) £15/月；[TenderNudge](https://tendernudge.co.uk/pricing) £9.99/月。 | **B/C**：明确竞品定价及相近功能，未独立证实客户付款及规模。价格梯度表明通用“每天收集招标+邮件”门槛低、存在免费政府告警和低价竞争；不是靠降低价格即可获客。 |
+
+### 3. 最小可行的独特商品（仅假设，暂不制作/发送）
+
+优先考虑单一非敏感民用工业品类，例如通用建材/公共工程材料的**跨语言周报**，客户是有真实公开采购业务的企业采购/销售团队，不是个人名单。先针对 EU 官方公告的特定 CPV 分类、英国相应 OCDS 分类，自动去重 OCID/采购程序及版本、识别新公告与更正/撤销/授予区别、翻译产品名称、地区、数量/币种/期限/适用证书（原文未写就标未知）、列官方来源和最后更新日期；附过去同类中标金额区间/框架终止日期（框架估值不能作实际交易额）。最好提供一个 CSV 和简短周报，而不是从零铺设全功能 SaaS。语言、技术材料及资格要以原文复核。若面向非欧盟企业，还需查 [欧盟非欧盟投标方指导](https://commission.europa.eu/funding-and-tenders/tools-public-buyers/public-procurement-and-non-eu-participation_en)及具体采购资格，不能暗示开放公告就允许任一国家企业投标；[中国医疗器械 IPI 限制](https://policy.trade.ec.europa.eu/help-exporters-and-importers/accessing-markets/public-procurement/international-procurement-instrument/china-medical-devices_en)说明地域/产品限制真实存在，本方向先排除医疗、国防、安全相关等复杂或敏感行业。
+
+- 预计 Agent 可在可控的公开数据、幂等更新、日期与币种规则、人工抽验样本的条件下承担约 80–90% 的例行生产环节（设计估计，未测试）。人负责业务定位、首批客户确认、合法身份和付款、隐私/税务、审核误读和售后；不代报名、自动投标、执行交易或自动群发。只发送给未来自愿订阅者，保留取消入口。
+- 试算非保证：£19/月 ×10 个真实自愿付费客户 = £190/月流水。假设支付成本 8%（尚待具体支付主体及平台确认）、托管/模型 £20/月，则 £154.8 未含税、退款、外汇、人工售后和获客；只有一个付费客户时，按同样假设扣成本后亏 £2.52。以公共结构字段先走程序化去重与分类，模型只做有限摘要和标签，不为每条付费搜索。现未核实跨境持续收款路径，不能视作实际盈利。
+- 与通用竞品比较：以免费政府告警为基线，必须验证目标行业在多语言、跨源版本去重、技术规格及有效期限上确有省时优势，且有真实付费意愿。**建议最小验证顺序**（在后续本人批准实施后才执行）：抽样 30–50 个合法开放公告，在同一测试集比较检索漏报/误报、更新时间、金额期限准确性；预设准确率和数据来源记录目标；先拿一笔合法真实小额订阅再考虑追加功能或长期云成本。不出售个人数据、不抓登录受限商用数据、不复制竞品报告，不进行未经授权的客户外联。
+
+**结论：** 新增 B 级可测试候选，存在 A 级历史行业数据购买证据但无本产品成交。它比一般模板市场更符合定时自动化交付；获客、跨境收款和免费替代品仍是首笔收入的主要障碍。暂列中高研究优先级，不自动开工。下一轮回到 Agent 原生真实支付市场与非加密资产结算（避免重复既有 make.fun 等低信号竞赛）。
 
 
 ## 下一轮研究方向
