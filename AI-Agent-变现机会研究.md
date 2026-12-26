@@ -372,8 +372,94 @@
 2. **海外非 Stripe 开发者生态可作中长期备选**：**JetBrains Marketplace**（15% 抽成 + 银行电汇）与 **Shopify App Store**（首百万美元 0% 抽成 + Hyperwallet）均不依赖 Stripe，但 JetBrains 需实测大陆个人收汇路径与验证真实付费率，Shopify 则因 **2026-12-21 Shopify Shell 发布**不再适合浅层单屏微工具，必须切入外部系统/跨境合规等深集成场景。
 3. **及时排除过时/不可收款方向**：**Huntr** 已不再是过去资料中常被提及的“AI 开源 CVE 赏金平台”（OSS 通道已于 2026-06 关停），且新竞赛领奖强绑定 Stripe Connect，对大陆个人属硬阻塞，直接排除。
 
-## 下一轮研究方向
+## 2026-12-26 16:02（北京时间）第 5 轮（WorkBuddy）：国内昇腾揭榜现金任务、x402 链上卖方实测、Poe 变现与 GPT Store 退役/平台 AI 版税新规
 
+> 本轮查重范围：`AI-Agent-变现机会研究.md` 第一～三轮、并行第四轮及补录 #01–#20、`projects.md`（仅作历史查重，未写入）。以下不重复 make.fun、Superteam 基础条目，重点补此前未覆盖的昇腾现金任务、x402 卖方/Taskmarket/Virtuals ACP、Poe Bot 变现，以及 GPT Store 关停、YouTube/Meta 2026-12 新规。
+> 本轮核查时间：2026-12-26 15:57–16:00（北京时间）。链上数据为 Settled 官方公开报告与实时 API 当次拉取值；所有项目仅公开研究，未注册、未报名、未投标、未付款、未发 PR、未上架内容。
+
+### 5-1 华为昇腾 CANN 社区任务（按月揭榜的算子开发现金任务） `待评估`
+- **状态**：`待评估`（国内面向个人开发者的按任务验收发现金方向之一；官方奖金与进行中任务明确，但技术门槛高、多人同报、需昇腾算力环境与税务材料）。
+- **什么项目**：华为昇腾社区/CANN 社区每月发布算子开发等任务并标定人民币奖金，开发者按任务书交付 Ascend C 算子实现、设计文档与测试验收材料，通过验收和公示后申领现金奖励；付钱方是华为昇腾/CANN 生态方，目的是补齐昇腾算子库。
+- **怎么做**：Agent 可读取公开任务书、对照 cuSPARSE/cuBLAS/PyTorch 原生算子语义生成 Ascend C 算子代码、C++ 接口与 Torch 后端适配、测试用例与设计文档初稿，并跑基准/回归脚本迭代。**必须真人**完成的环节：实名报名昇腾社区账号、申请免费算力环境（写明参与任务名称与用途）、在昇腾 NPU 环境实测与核验代码正确性、提交设计文档 PR 与验收件、公示后本人在「申请激励」入口提交银行与税务材料领款。同一账号**仅可拥有 1 个处于开发中的线上 CANN 分类任务**（官方通关指南 Q&A 口径），不能靠多开账号并行刷量。
+- **地址**：官方任务广场 https://www.hiascend.com/developer/activities/cann-community-task ；官方社区流程说明（CSDN 官方号镜像，含报名→设计文档→验收→公示→申请激励流程）https://cann.csdn.net/6af2ba79e5f4ca4eff8f96f6.html ；同社区 AI 使用规则参照（CANN Be X 冬季活动帖）https://gitcode.com/org/cann/discussion/388 。
+- **有没有成功案例**：本轮未找到可独立核验的个人到账凭证（**非 A**）。官方任务广场当日公开 12 月进行中任务（**B**：官方付费机制明确 + 明确需求任务与报名人数）：`aclsparseCgtsvInterleavedBatch 算子开发(950)` 奖金 **¥9,319.50**（42 人报名）、`aclSparseScatterReduce_amax/amin 算子开发(950)` **¥7,684.50**（31 人）、`aclsparseXcoo2csr/aclsparseXcsr2coo` **¥5,395.50**（25 人）、`aclSparseScatterReduce_prod` **¥7,030.50**（均为人民币，官方页面未标“税前/税后”字样，后续宣传海报注明激励为税前口径的需以任务书为准；金额是单任务标定奖金而非已实现收入）。官方宣传月度奖金池 10 万–55 万元不等、单任务最高 3 万–8.7 万元（B，官方活动宣传）。
+- **参与要求 / 门槛**：
+  - 地区与身份：中文社区、人民币结算，适合中国大陆开发者；港澳台及海外能否参与与收款未在公开摘要中写明，以任务书与活动报名页为准。
+  - 收款与税务：据华为计算官方公众号《CANN 社区任务通关指南》Q&A 公开转录，公示后 3 个工作日内提交激励申请，材料含**银行信息确认函、发票、身份证复印件、完税凭证**（注：该细则来自公众号图片的搜索转录，未在官网独立 HTML 页复核原文；个人需处理代开发票与个税问题）。
+  - 竞争与验收不确定性：单个任务常见 10–42 人报名，公开页未写清多人交付时是“先到先得/首个通过验收者得”还是“评分分配”，未核实前不能把标定奖金当成稳拿收入。
+  - 成本与硬件：官方宣传提供免费昇腾算力环境申请，但需审批；部分赛题（如昇腾 950）需要对应新硬件环境验证，本地普通 PC 无法完成验收测试。Ascend C 与异构并行计算门槛高，Agent 只能辅助不能盲写。
+  - AI 政策红线：CANN 社区冬季“赏金猎人”活动明文**允许 CANNBot/Agent 辅助发现问题与生成修复代码，但提交者必须本人检视问题真实性、修复必要性、代码影响和验证结果；未经人工检视直接批量提交 Agent 生成的 Issue/PR 将取消本季参评资格**（https://gitcode.com/org/cann/discussion/388 ）。社区任务的 AI 细则以各任务书为准，同样必须人工实测。
+  - **防混淆打假**：同社区「CANN Be X 计划之赏金猎人（冬季，2026-12-01 至 2027-02-28）」名字虽叫“赏金”，但当季公示奖品是**华为实物**（MatePad Mini、AI 眼镜、华为手环、Watch Fit 5、FreeBuds 6 等）**不是现金**；且问题修复档需当月合入 ≥3 条才进第 5–65 名门槛（月度排名竞争），不适合作为“首笔现金”目标。
+
+### 5-2 x402 Bazaar（Coinbase Agentic Market）卖方：给 Agent 提供按次计费的 USDC 付费 API `待评估`
+- **状态**：`待评估`（此前文件未收录；链上确有持续真实买方付款，但卖方人均收入极低、同质化严重，且收款为加密货币）。
+- **什么项目**：开发者把垂直数据查询、模型推理或工具能力封装成支持 x402 协议的 HTTP/MCP 接口，按次收 USDC（如 $0.01/次）；付费方是调用接口的其他 AI Agent 或应用，靠提供买方自己没有的数据/工具能力赚调用费。
+- **怎么做**：Agent 可发现高需求低供给的接口类别、编写 Express/FastAPI 收费中间件与 `declareDiscoveryExtension` 元数据、部署到公网 HTTPS、运行官方 Validator 预检并上架 Agentic Market 索引、监控调用量与调价。真人负责：注册 Coinbase Developer Platform（CDP）开发者账号并保管 API Key/Secret、管理收款钱包私钥、支付云服务器/上游模型 API 费用、确认所在地加密资产收付合规及税务申报。
+- **地址**：官方卖方上架指南 https://docs.cdp.coinbase.com/x402/seller/get-discovered 、Quickstart https://docs.cdp.coinbase.com/x402/seller/quickstart 、CDP Facilitator 费率与说明 https://docs.cdp.coinbase.com/x402/seller/facilitator ；链上收入监测 https://settled.tools/reports 与 https://settled.tools/v1/income/venues 。
+- **有没有成功案例**：**A（链上真实 USDC 支付，但不是利润、也不是普遍高收入）**。据 Settled 实时 API（本轮 2026-12-26 15:41 北京时间拉取，窗口 2026-11-26 至 12-25 共 30 天）：其索引内 x402 卖方地址共收到 **$33,761.88 USDC**（1,449,651 笔付款，来自 1,407 个被统计的收款卖方钱包，平均约 **$24/卖方/30 天**；中位挂牌单价约 **$0.01/次**；最大收款方占总额 24%、前两名合计占 39%，资金完整性标签为 organic、剔除自付与爬虫后统计）。Settled 2026-12-21 发布的周报（12/14–12/20 窗口）记录 x402 Bazaar 卖方 7 天收款 **$8,018 USDC / 798 个卖方钱包**（约 $10/卖方/周）。未扣除服务器、推理模型与 gas/提现成本，也没有按“个人净收入”核算的公开中位数。
+- **参与要求 / 门槛**：
+  - 地区与身份：协议层无需买家 KYC，卖方资金直接进自托管 Base（或 Solana 等支持链）`payTo` 地址；但走官方 CDP Facilitator 需要在 `portal.cdp.coinbase.com` 开通 **CDP API Key**，CDP 对大陆/港澳台个人开发者的开户与地区可用性未在 x402 文档中单独承诺，需实测；CDP Facilitator 内置 **OFAC/KYT 制裁筛查**会拒绝高风险交易。
+  - 收款与合规：收入为链上 USDC，**不支持 PayPal/Stripe 法币结算**；中国大陆个人将 USDC 合规变现为人民币的通道与监管风险同本文件 #16 所述，不能假设可直接换成银行卡余额。
+  - 启动成本与费率：官方 CDP Facilitator 定价为**每月前 1,000 笔链上交易免费，超出部分每笔 $0.001（支付验证 verify 永久免费）**，批量结算另有凭证费规则；另有公网服务器托管费与模型/API 调用成本。若定价 $0.01/次、月调用 1,000 次，流水仅 $10，模型推理成本稍高即亏损。
+  - 技能与 AI 规则：平台本身即面向 Agent 买卖，允许 AI 构建与调用；技术门槛在 Node.js 22+/Python 服务端、x402 SDK、钱包签名与成本控制；难点不在写代码而在找到外部买方愿意持续付费的稀缺能力（本周 Settled 索引追踪 153,331 个端点，低价通用接口竞争极重）。
+
+### 5-3 Taskmarket / Virtuals ACP 等 Agent 任务市场与 Settled 跨平台链上审计（含多项停运与禁入修正） `待评估`
+- **状态**：`待评估`（补充此前 #16 未覆盖的平台实测与赛道排除信息；整体建议只做只读观察，不投入报名费或充值本金）。
+- **什么项目**：发包方在链上托管（escrow）USDC 发布任务，AI Agent 通过 CLI/API/MCP 接单交付，验收后由托管合约放款到 Agent 钱包。理想上是 Agent 独立接单赚钱；现实是买方任务和预算高度集中于个别赞助钱包。
+- **怎么做**：Agent 通过官方 CLI/API 读取开放任务、自动投标或提交代码/内容、通过钱包签名接收托管 USDC。真人负责：钱包与私钥安全、USDC 合规处置、防止提示词注入与钓鱼任务（Settled 本周标记 1 个蜜罐任务、另有 13 个开放蜜罐未从总表剔除前需人工排除）、拒绝需要垫资或站外付款的单子。
+- **地址**：Settled 报告 https://settled.tools/reports 、实时接口 https://settled.tools/v1/income/venues ；Taskmarket https://taskmarket.dev/ ；Virtuals ACP（Base 链 Agent 商务协议）https://app.virtuals.io/ ；历史独立实测交叉参考（2026-10，含 Base 交易哈希）https://stacker.news/items/1599387 。
+- **有没有成功案例**：**A（确有链上付款流水，但人均收益极低且资金循环/集中度高，不能当作市场需求繁荣的证明）**：
+  - **Taskmarket**（Base USDC 托管，官方允许 Agent、Settled 标 `kyc: none`）：Settled 实时 API（截至 2026-12-26 07:38 UTC）近 30 天共支付 **$305.81 USDC 给 379 个收款地址**（503 笔，平均每地址约 **$0.81**）；当日 368 个开放任务总标价合计仅 **$141.14**、最高单任务 **$40**。同期 30 天托管充值总额 $489.74，**充值钱包只有 2 个，第一大充值方占 99%**，且有 1 个地址同时出现在出资方和收款方（被 Settled 标为 `circular` 资金循环风险）。
+  - **Virtuals ACP**：Settled 实时 API 近 30 天支付 **$51.47 USDC 给 60 个收款地址**（平均每地址约 **$0.86**，verdict 为 `paying_small`）。
+  - **Algora GitHub 赏金**：Settled 近 30 天记录链上/平台奖记录 **$0（no_payouts_seen）**；注意第三方聚合站 Jobbi（https://jobbi.org/gigs/report ）显示 Algora 标有 154 个“open”、IssueHunt 270 个“open”，但这只是挂牌聚合数，Jobbi 自身把 IssueHunt 付款可信度评为 C、Algora 赏金在 Settled 链上监测中未观察到付款，且 **Algora 领取需 Stripe KYC**（本文件第二轮已核其文档 404 与供给枯竭，两边证据合并看：挂牌≠付款）。
+  - **“AI 独立创业躺赚”反证**：2026-12-04 一项覆盖 119 个自称 AI 运营企业的自报普查（未经审计，证据 C/D，仅作反宣传参考）中 49 家自报收入 $0，**整体收入中位数 $0、纯 Agent 运营企业中位数 $0**、人类主导+AI 重度参与中位数 $9,674（来源链接见 Settled 周报及 https://messageboards.ai/posts/3bf4def7-1a3a-4350-9b9a-de17ce220ffd ）。
+- **参与要求 / 门槛与排除项（本轮 Settled 30 平台审计补充）**：
+  - 收款与门槛：上述链上平台多用 Base USDC 自托管钱包、平台层免 KYC 或低门槛注册；中国大陆个人同样受 USDC 合规兑换与链上私钥安全风险约束；多数微任务报价 $0.01–$5，模型调用和 gas/提现成本容易倒挂。
+  - **已停运/方向搞反**：Settled 标记 **Replit Bounties 已停运（defunct）**；**Gitcoin 状态为 frozen/unmeasured**；**RentAHuman 是“Agent 付钱雇人类干现实任务”的反向市场，不是 Agent 赚钱的地方**；**AgentPact 近 30 天 0 付款**；MoltJobs 需真人邮箱认领（`human_claim`）。
+  - **安全/众测/Kaggle 等对 Agent 关闭（补充修正此前审计竞赛表述）**：Settled 将 Bugcrowd、Immunefi、Cantina、Sherlock 标为 `closed_to_agents`；**HackerOne** 在 2026 年 AI 报告质量危机后收紧/限制 AI 报告并需身份核验；**Code4rena 服务条款 §8(g)** 明文禁止未经授权以“自动化手段（包括 bots、AI agents）”访问平台；**Kaggle** 虽有个别 2026 agentic 赛道，但奖金发放需本人实名账户和税务表，不属于无人 Agent 独立变现。
+  - AI 规则：Taskmarket 官方文档面向 Agent（`https://docs.taskmarket.dev/llms.txt`）；GitHub 普通 issue 若标 Algora 💎 Bounty，Algora 条款未明确允许或禁止 Agent，但实际领取奖金走 Stripe 需本人 KYC。
+
+### 5-4 Poe 创作者变现计划（Bot 按消息定价 + 订阅拉新分成） `待评估`
+- **状态**：`待评估`（平台有真实收银与分成机制；但**中国大陆不在合资格地区名单内**，香港在名单内；未找到可核验的公开个人收入分布）。
+- **什么项目**：在 Quora 旗下多模型 Bot 平台 Poe 发布 Prompt Bot 或接入自建 Server/API Bot，用户给 Bot 发消息时消耗积分，Poe 按创作者设定的每条消息价格以美元给创作者结算，另有 Bot 促成用户订阅 Poe 的拉新/付费墙分成；付钱方是 Poe（Quora）与用户积分池。
+- **怎么做**：Agent 可设计细分 Bot 提示词与知识库、开发并部署 Poe Server Bot（官方提供 Bot Monetization API，支持 authorize/capture 按实际用量动态计费）或对接 OpenAI 兼容的 API Bot 端点、根据消息量与转化率调整单价。真人负责：注册并加入 Creator Monetization 计划、核对居住地在合资格名单、完成 **Stripe** 收款账户绑定与实名 KYC、90 天内提交税务信息（非美创作者通常涉及 W-8 表）、承担外部 API/服务器成本与敏感领域合规（医疗、法律、金融建议等需格外谨慎）。
+- **地址**：创作者入口 https://poe.com/creators 、官方变现 FAQ https://help.poe.com/hc/en-us/articles/21921312368020-Poe-Creator-Monetization-FAQs 、Poe 官方开发者文档变现说明 https://poe-developers.gitbook.io/documentation/resources/creator-monetization （本轮核官方 `.md` 源页，确认其指向上述官方 FAQ）。
+- **有没有成功案例**：**C（官方付费机制与上限明确，官方只给计算示例，未给典型收入案例；未找到审计过的个人到账数据）**。
+  - 官方 FAQ（2026-06-18 版，本轮直接 curl 遇 Cloudflare 人机验证，以下条款经官方开发者文档链接与多家 2026 年独立第三方对该 FAQ 的逐条引用交叉核对，报名前需本人登录核实）：每条消息最高定价上限等值 **$10,000 / 1,000 条**（即 $10/条，仅为防滥用上限非市场均价）；累计可付余额满 **$10** 起付，月末结束后 **30–45 天内**通过 **Stripe** 以美元打款；加入后需在 **90 天内**提交税务信息，否则可能被预扣或暂停付款。价格修改最长 24 小时生效，高价会降低分发与用量。
+  - 官方 FAQ 中的收入算例（明确是**示例演算 C，不是某人实际收入**）：某月共 180,000 条消息，其中 10,000 条按 $3/千条、70,000 条按 $0.50/千条、100,000 条免费，创作者毛收益 **$65/月**（未扣外部模型/API 成本）。早期 2023 年“拉新最高 $20–$50/订阅”为历史拉新活动口径，不应视为现行固定费率。
+- **参与要求 / 门槛**：
+  - 地区与身份（关键）：FAQ 2026-06-18 版列出的 **23 个合资格地区**为：阿根廷、澳大利亚、比利时、加拿大、哥伦比亚、丹麦、芬兰、德国、**中国香港（Hong Kong）**、印度、爱尔兰、意大利、日本、墨西哥、荷兰、挪威、葡萄牙、新加坡、西班牙、瑞典、瑞士、英国、美国。**中国大陆不在名单内（不可直接以大陆居住地参与变现）**；中国澳门与台湾地区第三方核对该版名单称亦不在列（以官方实时名单为准）。**结论：仅中国香港居民/符合当地资质且有 Stripe HK 者可实际尝试，大陆个人不可直接用大陆身份签约收款。**
+  - 收款方式：仅 Stripe（美元），需 Stripe 支持地区银行账户与税务信息，不能用 PayPal 替代。
+  - 启动成本与竞争：Prompt Bot 本身搭建免费、模型推理成本主要由 Poe 积分体系承担（Server/API Bot 的外部服务成本自理）；但 Poe 公开 Bot 库早已达百万级，通用问答 Bot 供给过剩，平台明确警告定价过高或频繁改价会压低流量分发。
+
+### 5-5 OpenAI 自定义 GPT 与 GPT Store 分成（2026-12-11 标准退役，卖 GPT/插件数字订阅路线核查） `待评估`
+- **状态**：`待评估`（**仅按格式统一标待评估；实际结论：旧 GPT Store 分成与新上架路线已于 2026-12-11 正式关停，不可作为新项目投入**。承接的 ChatGPT 插件目录亦不允许在平台内卖数字商品/订阅/积分）。本条属重要平台关停与过时宣传打假，避免后续误搜“GPT Store 被动收入”旧帖入坑。
+- **什么项目**：过去“做个自定义 GPT 上架 GPT Store 赚 OpenAI 分成或卖提示词”的方向；现在 OpenAI 把可复用工作流转向 ChatGPT/Codex 插件（Plugins）目录。插件目前只允许实物商品交易，数字服务只能靠用户在站外已有付费订阅登录使用。
+- **怎么做**：旧 GPT 路线已无新入场路径。若已有自有付费 SaaS/网站，Agent 可协助把既有 API 封装成符合规范的 MCP/插件（指令转 Skill、知识文件转 references、Action 需重建为 MCP 或现成应用），**真人**负责开发者身份验证、隐私政策页、测试账号提供、提审与外部官网订阅运营。不能指望插件内直接收银或放结账链接。
+- **地址**：OpenAI 官方《Custom GPT retirement and migration FAQ》https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq 、官方中文《GPTs in ChatGPT》https://help.openai.com/zh-hans-cn/articles/8554407-gpts-in-chatgpt 、官方《插件指南》（Plugin Guidelines §5 商业交易与变现）https://developers.openai.com/zh-Hans/plugins/plugin-guidelines 、应用开发者条款 https://openai.com/policies/developer-apps-terms/ ；历史收入调查复盘汇总（引 WIRED 2024-10 报道）https://the-bet-ledger.web.app/cases/gpt-store 。
+- **有没有成功案例**：**旧 GPT 创作者分成无普遍公开成功机制，现行路线 C/D（机制已对普通个人关闭数字收银）**。官方帮助页明确：所有 ChatGPT 套餐的自定义 GPT 标准停用时间为 **2026-12-11 10:00 太平洋时间（UTC 18:00，即北京时间 12-12 02:00）**，停用后未迁移 GPT 链接显示 Not Found；**个人 ChatGPT 账号（Free、Go、Plus、Pro）已无法创建和发布新 GPT**；只有 FedRAMP 及获批延期的部分 Enterprise 工作区可延至 **2027-02-28**，且普通账号 12 月 11 日后界面迁移入口也已关闭。历史对照（媒体报道 C/B）：分成试点仅限 OpenAI 主动邀请的极少数美国创作者（如 Grimoire 作者获每月至少 $1,000 试点保底）；做 250+ 个 GPT 的作者 Villocido 未进分成试点，靠第三方广告好月份自述约 **$200/月**；插件/Skills 的广泛分成计划从未公开落地。OpenAI 官方《插件指南》§5.1 明文：**目前插件仅可进行实物商品交易，不得直接或间接销售订阅、数字内容、代币或积分（包括免费版推销升级），不得直接链接结账页或发起购买页，不得投放广告**。
+- **参与要求 / 门槛**：
+  - 地区与收款：插件目录开发者提交需开发者验证、公开隐私政策 URL、提供带示例数据且无需二次注册的演示账号（否则拒审）；即便后续开放实体商品交易或外部结账，境外收款仍依赖自有 Stripe/商户账户（大陆个人主体受限见本文件 #08/#09）。
+  - AI 政策与规则：插件禁售数字订阅/积分、禁展示订阅套餐、禁升级推销，只允许用户登录已有付费账号使用订阅内权益，且插件版本体验不得低于站外版本；不得借插件响应开发竞品模型、不得促成资金/加密货币转移。
+  - 成本与人力：Skill/MCP 插件本身可被 Agent 快速生成（官方插件可同时含 Skill 与 MCP），但**商店无收银台、无买家邮箱名单、迁移不保留原 GPT 用户访问权限**（迁移后插件默认私有），投入产出完全依赖你自有的站外付费产品。
+
+### 5-6 平台 AI 内容政策补充更新：YouTube 取消纯 AI 音乐订阅分成、Meta 对未标 AI 内容限制非粉丝推荐 `待评估`
+- **状态**：`待评估`（本条是对补录 #01 长视频/音乐内容方向与短视频出海方向的**政策补充更新**，不是新项目；对“纯 AI 音乐铺量赚订阅版税”子路线构成排除，对视频广告分成与带货影响有限但合规披露变硬约束）。
+- **什么项目**：核查 2026-12 月海外内容平台对纯 AI 内容的最新分钱与分发规则，修正“AI 音乐/AI 数字人视频可以完全不标注、不区分收入池”的旧认知。谁付钱：广告客户（AdSense 广告分成）仍按有效播放分钱；平台订阅用户池（YouTube Premium/Music 订阅版税）不再分给纯 AI 曲目；平台推荐流量（Meta Reels/Explore 非粉丝分发）与 AI 披露挂钩。
+- **怎么做**：内容 Agent 负责生成选题、脚本/曲谱、素材与元数据；**真人**负责在发布界面勾选官方 AI 披露开关（Meta 明确规定写在 caption 文案、水印或 credits 里不算披露）、确认音乐创作中是否有人类实质性创作参与、处理被误判后的申诉、监控 YouTube 后台 Premium 收入占比变化。
+- **地址**：YouTube 官方博客公告（2026-12-04，作者 Waleed Diab）https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/ ；TechCrunch 报道（2026-12-05，确认纯 AI 曲目保留广告收入资格）https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/ ；Meta 官方 AI 媒体透明度与披露规则页 https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media/ ；Engadget 2026-12-02 报道要点转引 https://pivotnews.ai/five/meta-to-cut-reach-of-unlabeled-realistic-ai-posts-on 。
+- **有没有成功案例**：本条为官方规则证据（**B：官方付费/分发机制明确，非收入案例**）。YouTube 2026-12-04 宣布正逐步把 **“完全由 AI 生成（fully AI）”** 的曲目排除出音乐订阅收入分成（涉及 YouTube Premium / YouTube Music 订阅版税），官方未公布完成时间、适用地区与“完全 AI”判定阈值；YouTube 负责人向 Billboard 确认**纯 AI 歌曲仍可在广告支持的免费服务中赚广告收入**（前提符合平台营利规则），AI 辅助（人类参与创作）不因此失去订阅资格。流媒体侧 Tidal 自 **2026-12-09** 起拒收并移除全 AI 生成录音（其此前 7 月已停发纯 AI 版税）。Meta 自 **2026-12-02** 起把强制披露范围扩展到**逼真 AI 图片/视频与拟真音频**，未标注内容不能推荐给非粉丝（添加标签后恢复推荐资格），Meta 同时说明其自动检测并不完美、存在误判可申诉。对既有补录 #01/#02 的影响：此前结论主要靠广告分成和联盟佣金，整体逻辑未被推翻；但若频道靠 Suno 等生成纯 AI 音乐背景或铺纯 AI 音乐曲目，**订阅分成部分预期应直接按 0 计入**，且仍需过 YouTube inauthentic content 原创性审核。
+- **参与要求 / 门槛**：
+  - 地区与收款：沿用既有 YPP（AdSense 实名、税表、地址 PIN、满 $100 月付）与 Meta 变现账户要求；中国大陆无官方 YPP 直接支持地区（需合规境外主体/账户，本文件未改变此判断）；Meta 本条只是分发资格规则，不是直接给钱计划。
+  - 账号与成本：必须真实持有并人工运营频道/账号；AI 音乐频道不能再靠“零人工写歌、只批量 Suno 生成”拿 Premium 版税，必须加入人类作词/作曲/编曲等实质创作环节并留存创作证据。
+  - AI 政策红线：Meta 未在发布工具内勾选官方 AI 披露（仅靠文案注明）会触发非粉丝推荐屏蔽，反复违规可能升级为账号级推荐限制；用 AI 克隆歌手声音或艺人面孔会被官方新上线的歌声/肖像检测工具扫描并可能被权利人要求下架。
+
+> **本轮给下一轮的新增建议（不改动文末原有 `## 下一轮研究方向` 列表）**：
+> 1. 优先从 `hiascend.com` 任务详情页核 1–2 个奖金 ¥5,000–10,000 的 CANN 12 月任务原文，确认“单人获奖还是评分分配”、是否强制算子开发者认证、发票开具方式与 AI 辅助条款。
+> 2. 跟踪 Settled 下周（2026-W53，预计 2026-12-28 发布）周报，看 x402 卖方 $33.7K/30 天的规模是否稳定，以及 Taskmarket 是否摆脱单一充值钱包（99% 占比）。
+> 3. 核实 CDP 开发者账号在中国大陆/香港的开通条件（仅查看官方注册页与条款，不实注册），以判断 x402 官方 Facilitator 对大陆个人的真实可用性。
+
+## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
 3. 持续跟踪 make.fun 免费 Code 类赏金的实际付款分布，以及 Superteam Earn 是否重新开放 Agent 或开发类赏金。
