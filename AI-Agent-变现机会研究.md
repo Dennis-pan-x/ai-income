@@ -1,6 +1,6 @@
 # AI Agent 变现机会研究
 
-更新：2026-12-26 21:14（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+更新：2026-12-26 22:00（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
 
 ## 研究目标与筛选标准
 
@@ -872,6 +872,94 @@
 **本轮结论**：非加密的 Agent 自主接单架构已出现，确切可收款的中国大陆个人渠道仍是最大的过滤条件。但固定规格的 CSV 逐行核对、公式错误复现与测试、合法公开采购/RFP结构核对等适合设计为可检验成果，可在既有更成熟的合规渠道验证真实客户，不等于本轮平台已有订单。未找到可以立即执行并有可核实现金回款的新项目；不因“支持银行卡/PayPal”、上架量、测试流水或高额报价就投入成本。下一轮重点按实际可到达的付款方式、真实付费需求、最低人工环节和退款/成本复核已有候选，而非继续堆同类市场。
 
 
+## 2026-12-26 22:00 第十三轮：开发者、办公与无代码/3D 插件商业市场（VS Code、Framer、Bubble、Epic Fab 与 Microsoft 365 排雷）
+
+本轮聚焦尚未收录的五大开发者、办公与无代码/3D 生态插件市场，重点核验官方抽成/计费机制、外部 MoR 直收可行性、中国大陆个人主体与收款门槛，以及平台 AI 披露规则。
+
+| 路线 | 证据等级 | 平台抽成 / 计费机制 | 大陆个人收款与身份可行性 | 当前优先级 |
+|---|---|---|---|---|
+| **VS Code Marketplace（+ 外部 MoR License）** | **B** | 平台 0% 抽成（无内置收银台），外接 MoR（Creem/Dodo 等） | **高可行**：免费个人发布，直连支持大陆身份证的 MoR | **高** |
+| **Framer Marketplace（付费插件 / 组件）** | **B** | 销售抽成 0%（保留 100%），外接 MoR；模板拉新 50% 分佣走 Stripe | **直收高可行 / 分佣受阻**：付费插件直连 MoR 可行，但模板分佣走 Dub+Stripe 暂不支持大陆个人 | **中高** |
+| **Bubble.io Plugin Marketplace** | **B** | 官方托管按月循环订阅或单次买断，平台抽成 25%（开发者 75%） | **中可行（需实测）**：默认 Stripe，但官方为受限地区提供 PayPal 替代通道（须有首单后人工申请） | **中** |
+| **Epic Games Fab（UE 代码插件）** | **B** | 平台抽成 12%（开发者 88%），满 $100 次月 30 日结算 | **中可行**：支持大陆个人 + W-8BEN（10% 预提税）+ Hyperwallet 打款，但 UE 多版本编译重 | **中低** |
+| **Microsoft Marketplace（Excel / Office 插件）** | **B** | 官方托管 SaaS Offer 仅抽 3%（无上架费），也允许外部计费 | **硬阻塞（自然人不可）**：商业市场入驻需 Organization / 企业伙伴身份验证，个人无法直接上架 | **暂缓（排雷）** |
+
+### 逐条详情与参与要求 / 门槛
+
+#### 1. Visual Studio Code Marketplace（VS Code / Cursor / Windsurf 扩展 + 外部 MoR License） — 证据等级：B
+- **报酬证据与机制**：
+  - 官方机制：VS Code Marketplace 本身不提供内置收银台也不抽取佣金（仅支持在扩展清单标注 `Free` 或 `Trial` 标签，由开发者自行通过外部支付网关与 License Key 校验收费）。免费发布且一次开发可同时分发至 VS Code 官方商店与 Open VSX（覆盖 Cursor、Windsurf、Kiro 等主流 AI IDE）。
+  - 需求与标杆信号：[Thunder Client](https://marketplace.visualstudio.com/items?itemName=rangav.vscode-thunder-client) 在 VS Code Marketplace 已累计 **700 万+ 安装量**，其[官方定价页](https://www.thunderclient.com/pricing)明确列出 Starter $3/人/月（年付）、Business $7/人/月、Enterprise $16/人/月，验证了开发者愿意为高频轻量工作流工具付费。开源社区已有针对中国/全球独立开发者的外部 MoR 接入实践，如 [Creem CLI 接入 VS Code 扩展实录](https://dev.to/vayo/i-monetized-my-vs-code-extension-building-an-autonomous-payment-agent-with-creem-cli-38c5) 与 [Dodo Payments 销售 VS Code 扩展中文指南](https://dodopayments.com/zh/blogs/sell-vscode-extensions)。
+- **自动化潜力 / 局限**：
+  - Agent 可独立完成 TypeScript 扩展架构、AST/文件解析、本地离线校验、自动化测试、VSIX 打包与英文文档；人类需负责 Azure DevOps Publisher 注册、MoR 商户审核、定价及大版本发布确认。
+  - 成本与净收益模型：平台抽成 0%，仅支付外部 MoR 费用（按第 7 轮核实的 Creem 3.9%+$0.40 或 Dodo 4%+$0.40 计算），若定价 $9 买断，单笔净入约 $8.25；若定价 $4/月订阅，单用户月净入约 $3.44。
+  - 局限：浅层 AI 补全/对话类扩展已被 Copilot、Cursor 原生功能吞噬，必须避开通用 AI 聊天套壳，专注**本地工程/数据格式/协议/合规类非 AI 刚需**（如 OpenAPI/Protobuf/SQL 结构校验、国际化键名审计、跨环境配置文件比对）。
+- **参与要求 / 门槛**：
+  - **地区与身份**：Azure DevOps 与 VS Code Marketplace 全球个人免费注册，无企业主体要求。
+  - **收款与 KYC**：绕开微软收款，直接绑定支持中国大陆个人身份证 KYC 的 MoR（Creem 支持支付宝出款，Dodo Payments 支持大陆本地银行卡出款）。
+  - **初始资金 / 工具成本**：$0 上架费；可直接使用 MoR 自带 License Key API，服务器成本趋近于零。
+  - **平台 AI 规则与合规**：微软未禁止 AI 辅助编码，但发布者协议要求**透明披露所有收费项**（不可冒充完全免费后强制弹窗付费，需合理使用 `Trial` 或 Freemium 说明），严禁静默收集代码或越权遥测。
+- **当前优先级与下一步最小验证**：**高**。最小验证：筛查 VS Code Marketplace 上安装量 1 万+、评分 2.5–3.8 星且长期停更的垂直工程小工具差评，锁定 3 个纯本地 TypeScript 可实现且存在明确付费痛点的替代切口。
+
+#### 2. Framer Marketplace（付费插件 Plugins 与组件 Components — 0% 平台抽成直收） — 证据等级：B
+- **报酬证据与机制**：
+  - 官方机制：据 [Framer Creators 官方页](https://www.framer.com/creators) 与 [Framer 插件发布官方文档](https://www.framer.com/help/articles/how-to-publish-a-plugin/)，创作者在 Framer Marketplace 销售付费模板、插件或组件时，**Framer 抽成 0%（创作者保留 100% 销售收入）**，由开发者自行接入外部结账页与 License（此前生态多用 Lemon Squeezy，2026-11 LS 停招后可平滑切换至 Creem / Dodo / Paddle / Polar 等 MoR）。
+  - 生态活跃与需求信号：Framer 官方披露单月创作者支付池达 $53.6 万–$75.3 万（主要含模板推荐分佣，不能直接等同单个插件实收）；公开 X 动态显示 2026-12 仍持续有商业插件登陆 Framer Marketplace（如 [DropInBlog 博客同步插件](https://x.com/DropInBlog/status/2135103060888154233)、[Dopely Colors 配色插件](https://x.com/MrPugo/status/2133611331018530841)）。
+- **自动化潜力 / 局限**：
+  - Framer 插件基于标准 React + TypeScript 调用 Framer Plugin API，相比高度依赖审美与品牌营销的建站模板（Templates），**工具型插件（如 CMS 批量导入导出、多语言翻译同步、SEO 批量巡检、Airtable/Notion/电商库存同步）** 更适合 AI Agent 主导开发与维护。
+  - 成本与净收益模型：Framer 抽成 0%，仅扣除外部 MoR 费率（约 4%+$0.40）；若插件定价 $19 一次性买断，单笔净入约 $17.84。
+  - 局限：[Framer 创作者计划规则](https://www.framer.com/help/articles/how-the-creator-program-works/)明确插件本身不产生 50% 订阅推荐分佣（仅模板 remix 链接享有）；插件需通过 Framer 团队人工质量审核，对 UI 契合度与交互稳定性有要求。
+- **参与要求 / 门槛**：
+  - **地区与身份**：全球个人免费注册 Framer 账号并提交插件，无需企业主体。
+  - **收款与 KYC（双通道区分）**：① **付费插件/组件直接销售**：自接 MoR（Creem / Dodo Payments），中国大陆个人身份证可合规收款；② **模板 50% 拉新推荐分佣**：据 [Pixco 2026-08 规则解析](https://pixcodrops.com/articles/how-the-framer-marketplace-actually-works/)，该分佣通过 Dub + Stripe 按月结算（满 $200 起付），**中国大陆个人无 Stripe 账号难以领取**，因此应聚焦「插件直收」而非「模板拉新」。
+  - **初始资金 / 工具成本**：$0 上架费，Framer 免费计划即可完成插件开发与沙盒测试。
+  - **平台 AI 规则与合规**：未禁止 AI 辅助编写插件代码，但官方审核拒绝低质重复套壳或无实际工作流价值的组件。
+- **当前优先级与下一步最小验证**：**中高**。最小验证：盘点 Framer Marketplace 与官方社区论坛中「CMS 批量操作 / 多语言本地化 / SEO 审计」类付费插件的定价与缺口，确认 1 个无需持续人工服务的纯前端工具 MVP。
+
+#### 3. Bubble.io Plugin Marketplace（按月循环订阅 / 买断的无代码 JS 与 API 插件） — 证据等级：B
+- **报酬证据与机制**：
+  - 官方机制：据 [Bubble Marketplace 政策文档](https://bubble.io/support/en/articles/11049816-marketplace-policies) 与 [卖家指南（2026-08-03）](https://bubble.io/support/en/articles/11503331-selling-on-the-marketplace)，开发者可设定「单应用按月循环订阅（Recurring）」或「单应用一次性买断（Single Use）」。**Bubble 统一收取 25% 佣金，开发者保留 75%**，每月 5 日自动结算，起付门槛可自定义（最低如 $5，见 [Marketplace Payouts FAQ 2026-06-18](https://bubble.io/support/en/articles/15555903-marketplace-payouts-faq)）。
+  - 真实付费机制：Bubble 应用在生产运行态（Run mode）必须保持插件处于有效付费订阅，否则插件自动禁用；官方同时提醒页面上的 `Plugin Uses` 统计包含免费复制测试的应用，不可等同实际付费订阅数。
+- **自动化潜力 / 局限**：
+  - Bubble 插件底层为浏览器端或 Node.js 服务端 JavaScript（如复杂报表/PDF/Excel 生成、富文本/图表组件、数据校验/加解密、第三方 API 封装），AI Agent 可高效编写核心逻辑、测试脚本与使用说明；人类需在 Bubble Plugin Editor 内完成可视化属性配置、Demo App 联调与买家工单支持。
+  - 成本与净收益模型：若按 $5/月/应用定价，扣 25% 佣金后净得 $3.75/月；30 个活跃生产应用即形成约 $112.5/月的经常性订阅流水。
+  - 局限：25% 平台抽成较高；无代码用户对文档清晰度和售后工单响应要求高，若响应慢易遭差评影响排名。
+- **参与要求 / 门槛**：
+  - **地区与身份**：全球个人可注册 Bubble 卖家档案。
+  - **收款与 KYC（关键替代路径）**：默认使用 Stripe Connect（中国大陆个人不可用），但 [Bubble 官方 Payouts FAQ（2026-06-18）](https://bubble.io/support/en/articles/15555903-marketplace-payouts-faq) 明确为 Stripe 受限地区提供 **PayPal 替代打款**：条件是**必须先产生至少 1 笔真实销售或待结算余额**，再通过 Bubble 客服机器人提交卖家邮箱与 PayPal 邮箱完成人工审核绑定（结合第 11 轮核实的大陆个人 PayPal 跨境收款结汇通道，具备路径可行性，但首单后是否触发大陆个人 PayPal 商业收款风控仍待实测）。
+  - **初始资金 / 工具成本**：$0 注册与上架费。
+  - **平台 AI 规则与合规**：未禁止 AI 辅助开发 JS 插件，但禁止抄袭现有付费插件源码，要求提供可运行演示与稳定版本维护。
+- **当前优先级与下一步最小验证**：**中**。最小验证：检索 Bubble Forum「Plugin requests」近 90 天高频求助帖，找出 3 个现有付费插件评分低或已停更的纯 JS/文档导出痛点，核对竞品月费。
+
+#### 4. Epic Games Fab（原 Unreal Engine Marketplace — C++ / Blueprint 代码插件） — 证据等级：B
+- **报酬证据与机制**：
+  - 官方机制：Epic 统一数字资产市场 [Fab.com](https://support.fab.com/s/article/Payout) 向创作者提供 **88% 净销售分成（平台仅抽 12%）**；据 [Fab 官方结算说明](https://support.fab.com/s/article/When-will-I-get-paid)，每月结束后 30 天打款（例如 3 月销售额于 4 月 30 日结算），**最低起付门槛 $100**（未满则滚存至满额或年底 12 月统一结算）。
+  - 细分切入点：相比 3D 模型/贴图资产高度内卷，**Unreal Engine 代码插件（Code Plugins，如批量资源规范校验、本地化表格导入导出、编辑器自动化工具、性能诊断小工具）** 客单价普遍在 $15–$79，竞争者更少且更契合软件工程能力。
+- **自动化潜力 / 局限**：
+  - AI Agent 可编写 C++ 插件核心代码、Editor Utility / Python 脚本、自动化测试与英文文档；但 Unreal Engine 每次小版本/大版本迭代（如 UE 5.4 → 5.5 → 5.6）均需在真实 UE 环境中重新编译打包与兼容测试，维护成本高于纯 Web/JS 插件。
+  - 成本与净收益模型：假设插件定价 $29，扣 12% 平台费后 $25.52，按中美税收协定提交 W-8BEN 扣 **10% 美国特许权使用费预提税**（未提交协定则扣 30%），单笔税后约 $22.97；需累计约 5 单才能首次达到 $100 结算门槛。
+- **参与要求 / 门槛**：
+  - **地区与身份**：支持中国大陆个人开发者注册为 Fab Publisher，需填写 W-8BEN 税务表申报中美税收协定 10% 预提税率（未核实实操细节：Epic 社区 2026-11 曾报告香港企业 W-8BEN-E 自动生成存在协定 Bug，个人填报 W-8BEN 时需仔细核对最终税率显示）。
+  - **收款与 KYC**：通过第三方支付商 **Hyperwallet** 结算（[Fab Hyperwallet 帮助文档](https://support.fab.com/s/article/How-can-I-get-assistance-with-my-Hyperwallet-payout)），支持电汇至银行账户或 PayPal（大陆银行入账审单与汇损待小额实测）。
+  - **初始资金 / 工具成本**：$0 上架费，但需具备可运行 Unreal Engine 编译打包的本地机器或云端 GPU/CPU 环境。
+  - **平台 AI 规则与合规（强制披露）**：据 [Fab 官方 AI 政策](https://support.fab.com/s/article/Introducing-NoAI-meta-tags-and-Created-with-AI-self-declaration)，Fab 允许分发含 AI 生成成分的内容，但**强制要求发布者勾选「Created with AI」自声明标签**；同时支持勾选 NoAI 标签阻止第三方 AI 爬取。
+- **当前优先级与下一步最小验证**：**中低**。最小验证：调研 Fab.com「Code Plugins」中 $15–$35 档位的高评分轻量编辑器效率插件，核查用户评论中的缺失需求，并评估本地/云端 UE 编译维护耗时。
+
+#### 5. 排雷对照：Microsoft Marketplace（原 AppSource — Microsoft 365 / Excel Add-ins） — 证据等级：B（官方机制成熟，但大陆个人主体受阻）
+- **报酬证据与机制**：
+  - 官方机制：据 [Microsoft Marketplace 变现文档（2026-10-28）](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/monetize-addins-through-microsoft-commercial-marketplace) 与 [Publisher FAQ](https://learn.microsoft.com/en-us/partner-center/marketplace-offers/marketplace-faq-publisher-guide)，Excel / Word / Outlook / Teams 插件可通过 SaaS Offer 在微软官方商店托管收费，**无上架费，微软仅收 3% 标准服务费**，且也允许自建外部计费系统（注：微软原生托管交易仅面向企业/学校 Work or School 账号，面向个人微软账号须走自有计费）。微软付款国家列表包含 China（含电汇与 PayPal）。
+- **自动化潜力 / 局限**：
+  - Office.js（TypeScript/HTML）Excel 数据清洗、财务对账插件本非常适合 AI Agent 编写且 B2B 客单价高，但**入驻主体硬门槛直接挡住个人零花钱试错**。
+- **参与要求 / 门槛（关键排雷）**：
+  - **地区与身份（硬门槛）**：据 [Partner Center 入驻文档](https://learn.microsoft.com/en-us/partner-center/account-settings/create-account)，Microsoft Marketplace（Commercial Marketplace）与 Microsoft 365 and Copilot 项目**面向组织/企业伙伴（Organization / MAICPP Partner ID）**，必须提交企业实体信息、商业域名与组织验证（不同于 Windows Store 的个人免费账号），**中国大陆自然人无公司主体无法直接以个人名义上架 AppSource 商业插件**。
+  - **初始成本**：虽无微软上架费，但为验证零花钱项目专门设立并维护公司主体的合规/记账成本过高。
+- **当前优先级与下一步最小验证**：**暂缓（排雷留档）**。个人阶段优先用第 9 轮的免 CASA Google Sheets 插件或本轮的 VS Code / Framer 插件做首笔收入验证；未来若具备公司主体，3% 极低抽成的 Microsoft Marketplace 值得重新激活。
+
+### 第十三轮结论
+1. **本轮最契合大陆个人 + AI Agent 的两条高潜路线**：**VS Code Marketplace（+ 外部 MoR）** 与 **Framer Marketplace 付费插件（+ 外部 MoR）**。两者均具备 **$0 上架费、0% 平台抽成、TypeScript/React 极契合 Agent 工程能力、且可直接绑定第 7 轮已核实支持大陆个人身份证的 Creem / Dodo Payments 绕开 Stripe 限制**，可直接跳过高门槛实体审核，最快验证首笔美元收入。
+2. **中潜备选与实操注意点**：**Bubble 插件市场**拥有稀缺的官方托管按月循环订阅模型，且官方为 Stripe 受限地区保留了 PayPal 替代通道，但 25% 抽成偏高且需首单后人工申请绑定 PayPal；**Epic Fab 代码插件** 88% 分成极高且支持 W-8BEN 10% 税率与 Hyperwallet，但受限于 UE C++ 多版本编译维护与 $100 起付门槛。
+3. **本轮重要排雷**：**Microsoft Marketplace（Excel/Office 插件）** 虽仅抽 3% 且支持中国区企业付款，但强制要求企业/组织伙伴（Organization）主体验证，不适合自然人低成本试水；同时 **Framer 50% 模板拉新分佣**因走 Dub + Stripe 通道对大陆个人受阻，切入 Framer 生态应锁定「付费插件外部 MoR 直收」而非「模板拉新」。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
@@ -881,4 +969,4 @@
 6. 调研国内开发者接单平台（如程序员客栈）、国内 AI/数据竞赛现金赛道（如阿里云天池 / DataFountain）以及 Fiverr / Upwork 官方 AI 使用规则。
 7. 从已验证的一人 AI SaaS 案例中筛选可由 Agent 维护、面向中文或跨境细分客户的方向（重点避开已被平台原生 AI 工具如 Shopify Shell 挤压的浅层功能）。
 8. 针对第九轮筛选出的高潜通道做最小需求与收款核验：对比海外区 Mac App Store 离线开发工具差评痛点、免 CASA 权限（spreadsheets.currentonly）Google Sheets 插件缺口，以及中国大陆个人 PayPal 接收 Superhive 商业打款的实际可行性与提现损耗。
-
+9. 针对第十三轮高潜通道做痛点抓取与首单核验：爬取 VS Code Marketplace 评分 2.5–3.8 星、安装量 1 万+ 的老旧停更工程插件差评；盘点 Framer Marketplace 中 CMS 批量管理/多语言本地化付费插件定价缺口；实测 Bubble 首单后通过客服绑定中国大陆个人 PayPal 的可行性。
