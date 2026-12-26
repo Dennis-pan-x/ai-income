@@ -1,6 +1,6 @@
 # AI Agent 变现机会研究
 
-更新：2026-12-27 00:14（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+更新：2026-12-27 01:05（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
 
 ## 研究目标与筛选标准
 
@@ -1277,6 +1277,72 @@
 - **下一步最小验证（仅计划）**：先比较国内千问和豆包两家对同样经授权的10分钟跨语言合成商务样本，分别按全场耗时和供应商计费用量测实际成本，记录10组数值/型号准确率、译文首字及最终稳定延迟P50/P95、噪音与重叠、长会断线/恢复、未翻译尾句、静音费用、不同语言口音。模型输出与合同关键数值必须人工确认。只有完成真实数据权属/隐私、平台许可与内部测试，再试首次小额企业包；优先不花广告费、不购资源包。尚无新可立即争取的明确付费订单，本轮结果是可降低首单验证风险的技术选择与真实需求证据。
 
 
+## 2026-12-27 01:05 第十八轮：独立工具/Mod 分发平台、高分成模板市场、技术电子书与国际 AI 现金赛（含付费技术写作 AI 红线排雷）
+
+本轮聚焦尚未收录的 5 个具体细分方向：独立开发工具商店（itch.io）、高分成无代码模板市场（Webflow Marketplace）、游戏 Mod 下载分红（CurseForge Authors Rewards）、技术自助出版与付费技术写作 AI 红线对照（Leanpub + 43 家付费技术写作项目普查），以及中国大陆可参与的国际 AI 现金赛（Zindi）。
+
+| 路线 | 证据等级 | 报酬机制与公开需求信号 | 核心门槛 / 限制 | 当前优先级 |
+|---|---|---|---|---|
+| **18-1 itch.io 独立开发与创作辅助工具（Tools 分类）** | **B** | 开放分成（0%–100% 自设，默认 10%）+ 通道费约 2.9%+$0.30；平台代收满 $5 可提现至 PayPal / Payoneer；Tools 付费榜存在 $14.99–$49.99 明确标价工具，单品实收销量未公开 | 无上架费；须完成 Tax Interview（W-8BEN）；强制勾选生成式 AI 分类披露（含 Code）；自然流量偏游戏，工具类需站外导流 | **中高**（零成本试错入口） |
+| **18-2 Webflow Marketplace 模板创作者（95% 分成 + Fulfillment Links）** | **B** | 2025-10 起官方模板分成升至 **95%**（平台留 5%）；新增 Fulfillment Links 支持站外自收款一键交付；头部团队累计售出 4,000+ 模板，新人转化未公开 | 官方市场内置收款走 Stripe Connect（不支持中国大陆主体直接开户）；新人一次限提 1 个模板且审核严苛；绕行 Fulfillment Links 需自带流量 | **中**（大陆个人优先评估 Fulfillment Links + MoR） |
+| **18-3 CurseForge Authors Rewards Program（游戏 Mod / 插件下载分红）** | **B** | 月度广告/订阅收入池每日发积分，**1 Point = $0.05 USD**；接入 Tremendous（200+ 国家/地区，免额外注册，含即时 PayPal 等选项）及 Payoneer，$5 档起兑 | 零定价摩擦（玩家免费下载），但单次下载分红极薄且随月池波动；超 60 天未登录暂停计分；Tremendous 大陆端实际可用提现项待实测 | **中**（适合代码型 Agent 长尾维护） |
+| **18-4 Leanpub 技术电子书（80% 版税）＋ 付费技术写作 AI 红线排雷** | **B** | Leanpub 80% 版税、每月 7 日经 Wise/PayPal 自动打款；另据 2026-11 对 43 家付费技术写作项目（$100–$900/篇）实测，**0 家接受披露后的 AI 生成正文** | Leanpub 鼓励 AI 辅助/翻译但明文禁 AI Slop 及 AI Agent 直接操作账号；付费技术写作不可做全自动写稿，仅限人写 + AI 辅助代码/校对 | **中低**（Leanpub 需自带流量；技术投稿排雷全自动） |
+| **18-5 Zindi 国际 AI / 数据科学现金竞赛** | **A/B** | 官方已完赛页可核 ITU €6,000 / €35,000 等真实获奖榜单；第三方赛事索引显示截至 2026-12-26 有 5 场开放赛合计约 $63,800（如 ITU TelcoRetrieve €20,000、AI Agents for RAN €20,000、AMD $10,000），单场官方条款待逐一核验 | 排名制零和博弈（通常仅前 3 名有奖）；部分 RAG/大模型赛题需自付 GPU 算力；获奖需提交可复现代码、KYC 及跨境电汇/PayPal 收款核验 | **中**（高上限能力验证，非稳定现金流） |
+
+### 逐条详情与参与要求 / 门槛
+
+#### 18-1 itch.io 独立开发者与创作辅助工具（Tools 分类）｜证据等级：B
+- **报酬证据与机制**：据 [itch.io 官方收款文档](https://itch.io/docs/creators/payments)，平台实行 Open Revenue Sharing（创作者可自设 0%–100% 抽成，默认 10%），叠加 PayPal/Stripe 通道费（常规 2.9% + $0.30/笔；官方示例 $10 售价按默认 10% 分成实得 **$8.41**）。选择「Collected by itch.io（itch.io Payouts）」代收模式时，交易满 7 天解冻、余额满 **$5.00** 即可申请提现至 PayPal 或 Payoneer（人工风控审核通常 10–14 天）。官方付费工具频道可核实活跃标价，如 [dev-tools 付费榜](https://itch.io/tools/store/tag-dev-tools) 的 Code Leak Detector（$29）、[developer 付费榜](https://itch.io/tools/store/tag-developer) 的 Unity Optimizer（$14.99）、[programming 付费榜](https://itch.io/tools/store/tag-programming) 的 Aevra AI Desktop Agent（$49.99）；页面不公开销量，故仅构成定价与供给证据而非成交实证。
+- **自动化潜力 / 局限**：Agent 可独立完成离线桌面/CLI 实用工具（游戏资源批处理、本地化校验、敏感信息扫描、Sprite/Shader 辅助工具）的开发、跨平台打包、文档和示例录制素材准备；人必须负责实名税务面试、收款配置、真机验收与退款处理。按 $15 售价、10% 默认分成测算，单笔净得约 $12.76（扣除 $1.50 平台分成与约 $0.74 支付费）；主要局限是 itch.io 自然流量偏游戏玩家，开发工具类目转化高度依赖 Reddit / X / GitHub / Devlog 站外导流。
+- **参与要求 / 门槛**：
+  - **地区与身份**：全球个人可免费注册，无上架费与年费；
+  - **收款与 KYC / 税务**：大陆个人可通过「Collected by itch.io」绑定 PayPal（配合第 11 轮核实的 PayPal 中国跨境收款结汇）或 Payoneer 提现，须完成官方 Tax Interview（非美个人提交 W-8BEN 避免默认 30% 预扣税）；
+  - **账号 / 粉丝 / 成本**：零粉丝、零初始资金门槛；
+  - **平台 AI 规则与合规**：据 [itch.io 官方生成式 AI 披露更新](https://itch.io/t/4309690/generative-ai-disclosure-tagging)，平台强制要求在项目设置中分类披露是否使用生成式 AI（细分 Graphics、Sound、Text & Dialog、Code 四项用于搜索过滤）；不禁止 AI 辅助编码，但隐瞒披露面临举报或下架风险。
+- **当前优先级与下一步最小验证**：**中高**。最小验证：抓取 `itch.io/tools/top-sellers` 付费工具前 30 名的定价、评论与更新记录，筛选 1 个游戏/独立开发高频刚需离线工具做需求对照。
+
+#### 18-2 Webflow Marketplace 模板创作者（95% 分成 + Fulfillment Links）｜证据等级：B
+- **报酬证据与机制**：据 [Webflow 官方 2025-10-21 模板创作者升级公告](https://webflow.com/blog/template-creator-enhancements) 与 [社区公告](https://community.webflow.com/community-news/post/sell-anywhere-earn-more-exciting-updates-to-template-creator-program-V4a4MxRfuFwAnA5)，Webflow 已将官方市场付费模板创作者分成提升至 **95%**（平台仅留 5% 覆盖全球支付基础设施），并推出 **Fulfillment Links（履约链接）**，允许创作者在官方市场之外自定价、自选支付工具售卖模板并向买家提供一键导入链接。官方博文提及头部模板团队累计售出 4,000+ 模板，佐证 B2B/代理商买单意愿，但单人新创作者首单周期与转化率未公开。
+- **自动化潜力 / 局限**：Agent 可高效完成细分行业（SaaS、AI 产品官网、跨境外贸、垂直服务业）的信息架构、CMS 字段设计、响应式样式规范、SEO 元数据与演示文案；人必须在 Webflow Designer 内完成视觉精细度打磨、交互动效校验与审核返工。官方要求新人一次只能提交 1 个模板，且质量评分卡所有项须达标（「Good」），无法靠批量铺货过审。
+- **参与要求 / 门槛**：
+  - **地区与收款硬门槛**：免费 Starter 工作区即可制作模板，但官方市场内置分账依赖 **Stripe Connect**（Stripe 不支持中国大陆主体直接开户，大陆个人无法直接绑定官方市场内置收款）；
+  - **可行替代路径**：利用官方新推的 **Fulfillment Links**，在独立站接入支持大陆个人身份证 KYC 的 MoR（如第 7 轮核实的 Creem / Dodo Payments）收款后一键交付，但需自行解决获客流量；
+  - **资质与 AI 合规**：须通过 [Template Designer 申请](https://webflow.com/templates/applications) 并满足严格原创与无障碍设计规范，纯套壳或低质拼凑模板拒审率高。
+- **当前优先级与下一步最小验证**：**中**（无海外公司主体时仅看 Fulfillment Links 路线）。最小验证：确认中国大陆个人 Webflow 账号在不绑定 Stripe 的情况下能否正常生成 Fulfillment Links，并调研 Webflow 市场内 AI/SaaS 类高价模板（$79–$129）的样式空白。
+
+#### 18-3 CurseForge Authors Rewards Program（游戏 Mod / 插件下载分红）｜证据等级：B
+- **报酬证据与机制**：据 [CurseForge Reward Program FAQ](https://support.curseforge.com/support/solutions/articles/9000197902-reward-program-faq)，平台每月从上月广告与订阅收入中划拨积分池并每日分配，**1 Point = $0.05 USD**。据 [CurseForge Tremendous 上线公告](https://blog.curseforge.com/introducing-tremendous-a-game-changing-payout-solution-for-curseforge-authors/) 与 [Tremendous Payments FAQ](https://support.curseforge.com/support/solutions/articles/9000255367-tremendous-payments-faq)，作者无需额外注册 Tremendous 账号即可在后台商店实时兑付积分（覆盖 200+ 国家/地区，集成 PayPal、地区直连打款、礼品卡等），同时保留 Payoneer 月结路径；最低 $5 档位即可兑换 PayPal 存款。免费下载即计分，无买家付费决策摩擦。
+- **自动化潜力 / 局限**：AI Agent 非常适合开发和维护 Minecraft（Java / Fabric / NeoForge）、World of Warcraft（Lua）等长青游戏生态的功能型实用 Mod/插件（UI 增强、物品整理、性能优化，尤其是每次游戏大版本更新后的快速移植维护）。人需负责游戏客户端实机联调、玩家反馈响应及合规审核（官方规定连续超 60 天未登录将暂停累积积分）。局限在于单次下载收益微薄且随月度收入池波动（官方不承诺固定千次下载单价），需要持续维护刚需插件或矩阵积累长尾下载。
+- **参与要求 / 门槛**：
+  - **地区与收款**：全球个人可免费加入，需按要求提交税务表单（W-8BEN）；虽然 Tremendous 宣称覆盖 200+ 国家且支持 PayPal，但**中国大陆地区在 Tremendous 商店中实际可选的现金/PayPal 选项与汇损尚未实测核验**；
+  - **成本与账号**：零资金、零粉丝门槛，但项目须先通过安全与人工审核上线；
+  - **平台 AI 规则与合规**：允许使用辅助工具开发代码，但严禁搬运/盗用他人源码、植入恶意或混淆代码及异常刷下载。
+- **当前优先级与下一步最小验证**：**中**。最小验证：盘点 Minecraft 1.21+ 或 WoW 当前版本评论区呼声高但原作者停更的 MIT/开源许可实用 Mod（合法 Fork 维护或全新实现），并实测账号后台 Tremendous 对中国大陆的可用兑付方式。
+
+#### 18-4 Leanpub 技术电子书（80% 版税）＋ 付费技术写作项目 AI 红线排雷｜证据等级：B
+- **报酬证据与机制**：
+  - **Leanpub**：据 [Leanpub 官方版税文档](https://leanpub.com/help/how-and-when-do-you-pay-royalties/)，自助出版技术电子书/课程可获 **80% 版税**，每月 7 日通过 **Wise 或 PayPal** 自动打款，支持“边写边卖（In-Progress）”按章节更新收款。
+  - **付费技术写作排雷对照**：据 2026-11-08 发布的 [DEV Community 实测普查](https://dev.to/munimv2/i-checked-what-54-writing-contests-and-43-paid-tech-writing-programs-say-about-ai-0-1aa3)（基于 4,200+ star 的 CommunityWriterPrograms 清单，逐页抓取 43 个单篇稿酬 $100–$900 的付费技术写作项目，其中 38 个可读）：**0 家接受带披露的 AI 生成正文**，7 家明文封杀 AI 稿件（含 Twilio、MSSQLTips、Airbyte、Civo、Simple Talk，部分声明启用 AI 检测工具且违者永久封禁）；仅允许有限辅助（如 Stack Overflow 2026-10 声明与 Simple Talk 均允许 AI 用于调研/提纲/语法检查，但成文必须由人类完成）。
+- **自动化潜力 / 局限**：据 [Leanpub 2025-07-31 官方公告《No AI Slop!》](https://leanpub.com/blog/no-ai-slop/)，Leanpub **明确鼓励作者用 AI 做翻译、课程制作与单本书辅助，但严禁 AI Slop（低质批量生成书）且明文禁止 AI Agent 直接操作 Leanpub 账号**，要求“人类创作/策展 + AI 工具增强”。因此合理分工是 Agent 跑通全部代码实验、生成基准数据与多语种翻译，由人类撰写核心工程洞察与定稿。付费技术投稿则**明确排除“Agent 自动写稿赚稿费”路径**。
+- **参与要求 / 门槛**：
+  - **地区与收款**：Leanpub 免费发布，大陆个人优先选 **PayPal** 收版税（Wise 对大陆个人账户功能受限，未核实直收结汇）；
+  - **流量与门槛**：Leanpub 站内自然发现较弱，需依托 GitHub 开源项目、X 或技术博客自带读者；
+  - **AI 红线**：Leanpub 严打批量低质 AI 书；付费技术写作项目普遍严禁 AI 代写正文。
+- **当前优先级与下一步最小验证**：**中低**（Leanpub 适合作为工具/开源项目的配套变现；付费技术投稿仅作人工写作备选，不纳入 Agent 全自动路线）。最小验证：统计 Leanpub 畅销 AI/工程实战类电子书（$15–$30）的页数、目录结构与读者评论，评估是否值得结合现有工程经验试写一本短小精悍的实战手册。
+
+#### 18-5 Zindi 国际 AI / 数据科学现金竞赛｜证据等级：A/B
+- **报酬证据与机制**：Zindi 长期承接企业与国际组织（如 ITU、AMD 等）赞助的真实行业 AI 现金赛，官方已完赛页面可核验多笔真实奖金与获奖榜单（如 [ITU Specializing LLMs for Telecom Networks €6,000](https://zindi.africa/competitions/specializing-large-language-models-for-telecom-networks/leaderboard) 与 [ITU The AI Telco Troubleshooting Challenge €35,000](https://www.zindi.africa/competitions/the-ai-telco-troubleshooting-challenge)）。据第三方汇总 [全球 AI 大赛 Zindi 列表](https://aicontest.nietzsci.com/zindi/)（截至 2026-12-26），当前有 5 场在报赛事、总奖金约 $63,800 且标注中国大陆可报（含 `TelcoRetrieve Challenge` €20,000、`AI Agents for RAN Challenge` €20,000、`AMD Global Physical AI Behavioral Safety Challenge` $10,000 等；**单场官方实时页面、截止时间与赞助商地区细则须报名时在 `zindi.africa` 逐场复核**）。
+- **自动化潜力 / 局限**：编码与实验型 AI Agent 高度适合在数据科学竞赛中自动迭代特征工程、RAG 检索管线、超参调优与模型集成；人需把控赛题理解、防数据泄露、GPU 算力预算及最终代码复现提交。最大局限在于**排名制赢家通吃**（通常仅 Top 3 拿现金），且大模型/仿真赛题存在云端 GPU 费用风险，净收益高度不确定。
+- **参与要求 / 门槛**：
+  - **地区与身份**：免费注册参赛，多数国际赛允许中国大陆个人报名（须逐场核对赞助商是否含特定出口/制裁条款）；
+  - **收款与 KYC**：获奖后须提交完整可复现代码与身份核验，奖金多走国际电汇或 PayPal（大陆个人收跨境电汇的入账申报、中转行扣费及具体支持方式待单场官方规则复核）；
+  - **成本与规则**：无粉丝门槛，但需承担自用 GPU/API 实验成本，且须严格遵守单场关于外部数据、开源模型许可与团队人数上限的规定。
+- **当前优先级与下一步最小验证**：**中**（适合作为 Agent 工程与算法能力的“高上限冲奖”验证，不可作为稳定零花钱基盘）。最小验证：在 `zindi.africa` 核验 `TelcoRetrieve Challenge`（截止 2027-01-14）与 `AI Agents for RAN Challenge`（截止 2027-02-06）官方赛题页的奖金发放细则与算力需求，用极低成本跑通 1 次基线提交评估与榜单前列的指标差距。
+
+### 第十八轮结论
+1. **最适合大陆个人低成本启动的两个新通道**：**itch.io 付费开发/创作小工具**（默认 10% 开放分成、$5 起付 PayPal/Payoneer、明确允许披露后的 AI 辅助编码）与 **CurseForge 游戏实用 Mod 分红**（零买家付费门槛、代码型 Agent 擅长版本迁移维护，前提是先实测 Tremendous 大陆端可用提现项）。
+2. **明确排除/降级的陷阱**：**付费技术写作项目**（43 家实测 0 家接受 AI 生成正文，不可做 Agent 全自动写稿）；**Webflow 官方市场内置收款**（依赖 Stripe Connect 对大陆主体不友好，仅可保留 Fulfillment Links + 外部 MoR 作为备选）；**Zindi 现金赛**具备真实企业现金池，但属于排名制高波动赛道，适合练兵冲奖而非稳定现金流。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
@@ -1287,3 +1353,4 @@
 7. 从已验证的一人 AI SaaS 案例中筛选可由 Agent 维护、面向中文或跨境细分客户的方向（重点避开已被平台原生 AI 工具如 Shopify Shell 挤压的浅层功能）。
 8. 针对第九轮筛选出的高潜通道做最小需求与收款核验：对比海外区 Mac App Store 离线开发工具差评痛点、免 CASA 权限（spreadsheets.currentonly）Google Sheets 插件缺口，以及中国大陆个人 PayPal 接收 Superhive 商业打款的实际可行性与提现损耗。
 9. 针对第十三轮高潜通道做痛点抓取与首单核验：爬取 VS Code Marketplace 评分 2.5–3.8 星、安装量 1 万+ 的老旧停更工程插件差评；盘点 Framer Marketplace 中 CMS 批量管理/多语言本地化付费插件定价缺口；实测 Bubble 首单后通过客服绑定中国大陆个人 PayPal 的可行性。
+10. 针对第十八轮筛选出的高潜通道做最小核验：抓取 itch.io/tools/top-sellers 前 30 付费工具痛点与定价；实测 CurseForge Tremendous 对中国大陆个人的实际可选现金提现项；核查 Webflow Fulfillment Links 能否由大陆个人账号无 Stripe 绑定直接生成，以及 Zindi 当前在报 RAG/Agent 赛题的官方奖金发放细则。
