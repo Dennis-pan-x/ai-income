@@ -1483,6 +1483,27 @@
 2. 腾讯 SkillHub 重点核验「个人实名+支付宝 AI 付通道」在不注册企业、不绑微信商户号的情况下能否完成正式签约；测试 Pay Skill 单笔模型成本与售价（避免 ¥0.01 定价被推理成本倒挂）。
 3. UEFN / Roblox 只适合作为中期游戏内容实验，不宜为「快速赚第一笔钱」重投入：先用 Unreal MCP / Roblox Studio AI 工具各做 1 个可玩原型，核对 Epic 当前 $20 消费门槛与 Hyperwallet 中国 PayPal 实际可选项，并牢记 Roblox DevEx 中位数仅约 $1,500/年、Fortnite $100 奖励 12 个月不满清零。
 
+
+## 2026-12-27 03:14 第二十一轮：工业 DWG 文档本地化与 Autodesk 专业插件市场（优先候选 B）
+
+### 21-1 真实垂直需求与产品价格，先核实付费信号再做软件
+- [Autodesk 官方新市场 CAD Translator](https://marketplace.autodesk.com/apps/b07c7014-005c-4e42-b3c8-ee32101d9acb) Kleen Software，$10/月，DeepL、项目术语库、文本/表格/属性识别、Excel交换，页面列出英德法荷意西六语；[试用详情](https://marketplace.autodesk.com/apps/b07c7014-005c-4e42-b3c8-ee32101d9acb?priceId=5cc5d457-9760-470c-8536-52a8518b2898) 2026-04-15发布，7-23更新、兼容2023–2027、0评价。不能从标价推断销售量。
+- [DwgTextTranslator 市场试用](https://marketplace.autodesk.com/apps/840bf403-4240-48aa-be40-4d96569b218a) 0评价；[供应商价格](https://translatecadtext.com/download/) 单机永久€290，试用限50词；[供应商服务](https://translatecadtext.com/service/) 可单独承接DWG/DXF文字提取、回填、双语和BOM导出，需报价。供应商网站有具名推荐但非独立订单或付款证据。
+- [CADTranslator.com 公开计价](https://www.cadtranslator.com/pricing.html) 每千字符$1–2（语言分档），声称典型A1图纸$2–10、可编辑DWG、2027-03-31前优惠30%；未验证效果、成交或数据保护承诺。仅作为同类价格基准；中英并非没有竞品。[DWG to XLS](https://marketplace.autodesk.com/apps/dda9642a-d32d-4f55-a6f4-a6b7ec91c777) $5.99/月、0评价，已有可编辑Excel形状/表格转换，不能只重复常见导出功能。
+- 用户实际痛点：[Autodesk社区复杂图纸全量文本提取](https://forums.autodesk.com/t5/autocad-forum/best-way-to-completely-translate-a-dwg-file/m-p/11314477) 涉及动态块、标注比例、属性及漏检；[另一用户逐条复制翻译回填](https://forums.autodesk.com/t5/autocad-forum/translation-of-texts-into-another-autocad-language/td-p/13423209)。均是公开问题，而非采购承诺。
+- 买家预算/完成状态交叉核查（仅研究，不接单）：[Freelancer 40751688](https://www.freelancer.com/projects/3d-design/translate-dwg-models) 标价区间$250–750、约5天前发布、20份报价、付款方式已验证、进行中；含3D模型及PDF，不是纯二维翻译，不再是可投机会。[39861469](https://www.freelancer.com/projects/mechanical-engineering/chinese-mechanical-cad-translation) 已完成，₹1,500–12,500预算，11份报价、平均₹4,900，实际中标栏显示₹0，不能作为到款金额；要求保留原几何、层、比例，提供疑义清单。[39857948](https://www.freelancer.com/projects/2d-drafting/polish-three-housing-cad-drawings) 已完成，AUD750–1,500预算、57竞标，中标报价AUD1,125（含三份图纸的专业制图整理和翻译，非单纯翻译；无付款流水）。这些证明存在具体市场需求与授标，分级B，不标A实收。不得冒充有资质工程师、签章或承接安全工程审核。
+
+### 21-2 商店收款与技术门槛
+- [Autodesk Marketplace 官方发布指引](https://aps.autodesk.com/marketplace/getting-started) 接受个人/公司资料，付费需PayPal，隐私政策和上线审查；[流程](https://aps.autodesk.com/publish) 审核通常1–3周，非保证；[官方FAQ](https://damassets.autodesk.net/content/dam/autodesk/www/adn/pdf/frequently-asked-questions.pdf#page=2) 现有文件写明无上架费/暂零佣金、协议可收最高30%，必须以最新签约为准，许可保护由作者负责；[PayPal设置PDF](https://damassets.autodesk.net/content/dam/autodesk/www/adn/pdf/paypal-account-setup.pdf) 明确收费应用须Business账户，IPN配置、自动返回。大陆个人的实际商业开户、收款和税务待核，不能拿个人跨境提现通道代替商户准入。
+- [AutoCAD发布要求](https://aps.autodesk.com/marketplace/publisher-center/autocad-publisher-guidelines) 适配当前2027产品和支持的Windows，需实机测试、Ribbon CUIX、自动加载/安装后可用，避免数据丢失；旧版本另外支持。商业使用应有合法软件/SDK许可。MCP可发布但须工具清单与安全声明；[Forma Site Design新投稿自2026-12-16暂停](https://aps.autodesk.com/en/docs/forma/v1/overview/publishing-extensions)，不等于所有AutoCAD插件暂停。
+- 独立接单平台[费用](https://www.freelancer.com/feesandcharges)：固定价10%或最低$5在接受授标时产生，免费账户初始每月6次投标，一些任务要求$20或更高未占用余额；[Express提现](https://www.freelancer.com/support/Payments/express-withdrawals) 明列中国CNY，$50最低、$1取款费，首次[安全延迟15天](https://www.freelancer.com/support/Payments/what-does-your-withdrawal-status-mean)，具体实名及银行选择需实际确认。先验资/托管里程碑再履约。假设$100纯文档任务收款全释放，平台费$10、提现$1后$89，未扣软件、模型、汇率/税费、人工校验、退款。低价订单不一定达到提现门槛。
+- [Freelancer用户协议§33](https://www.freelancer.com/about/terms) 未经明确书面许可禁自动访问（包括API）；不得机器人接单/批量投标或绕过限制。上述公开样本仅通过搜索研究。应由人决定并按允许方式操作；AI在平台外经客户授权协助制作、测试，不能默认允许转交保密图纸/云推理，需明确AI与处理方式、权属、隐私、验收。
+
+### 21-3 可小规模验证的独立产品假设
+优先做不改变几何的工程文本检查/本地化辅助工具：只读报告＋术语表一致性、漏译、数字单位变化、字体及文字溢出提示，另选受控副本回填。现有市场已涵盖翻译和回填，不以功能数量竞争，重点可核验的质量报告和中文工业术语。仅用自制或许可允许的测试图以及合法SDK；单项目不声称工程质量认证。按10份自制代表性图纸测试TEXT/MTEXT/块属性/表格/标注，记录实体数、关键数值、几何/层/比例变动、漏译、可逆性和人工审稿用时。人工复核必须保留。假设$19一次性只读检查工具、10真实新买家=190美元毛销售，若商店抽成0–30%则133–190美元（另扣PayPal、税费、软件、支持），不是收入预测。
+Agent可负责独立原创程序、测试样例、文件处理、差异报告、文档和维护；假设生产环节自动化70–85%，未实测。人须负责合法许可/权利确认、实际CAD兼容测试、客户同意、工程术语审校、实名收款与最终交付。先验证有权使用的技术、三份无敏感内容样例和一笔清晰可验收的付费需求，再考虑商城；不采购、不注册、不发送、不投标、不实施。
+
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
