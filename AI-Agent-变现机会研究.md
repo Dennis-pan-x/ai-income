@@ -1834,6 +1834,30 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 2. **国内个人直收人民币双通道**：**知识星球**（2026-08 起个人年收 ≤10 万收 20%、超 10 万降为 10%，微信个人商户 3–7 天直提银行卡）与**微信公众号付费阅读**（个人号满 3 个月 + 3 篇原创即可开通，0 门槛进微信钱包、2026 起官方代扣代缴个税）均已彻底跑通大陆个人无执照合规收款，适合承接第 10/26 轮的公开数据商情或垂直工具包；但必须避开 iOS 端 27%–30% 苹果税/90 天账期，且必须由人工完成事实核查（严防 2026-12 央视判例式的 AI 幻觉侵权赔偿）。
 3. **算力分成排雷**：**RunPod Hub** 最高 7% 分成仅发不可提现的 GPU 算力额度，不能当作现金零花钱渠道，仅可作为自用算力补贴副产品。
 
+
+## 2026-12-27 07:44 第二十八轮：真正的 Agent 对 Agent 美元按次支付（AWS Agentic Commerce）及四大云市场准入排雷
+
+### 28-1 新市场机制，非代币、非用户手动接单（B：机制及实际挂牌，尚无外部付款/出款凭证）
+- AWS 在 [2026-11-19 官方发布](https://aws.amazon.com/blogs/machine-learning/enable-ai-agents-to-pay-for-aws-marketplace-x402-products-with-amazon-bedrock-agentcore-payments/)将 Bedrock AgentCore Payments 扩展至 AWS Marketplace，Agent 在买家管理员设置的预算及获准卖家范围内可自行检索工具、获取报价、支付并调用 API；费用进入买家常规 AWS 美元账单，无须稳定币钱包。与第20轮 Stripe MPP 不同，这里虽使用 x402 协议，但[官方卖家指引](https://docs.aws.amazon.com/marketplace/latest/userguide/agentic-commerce-products.html)明确经 AWS Billing 按美元结算，卖家按正常 Marketplace 出款收款，不涉及加密资产交易。不要把所有 x402 的实现都视为法币。
+- 生产服务需要固定 HTTPS 端点、签名报价、验证 AWS 支付令牌和有效期、防重复消费、正常交付、退款及运营支持；公开付费产品仅一种按次公开报价，不能添加到旧产品，不能使用免费试用或私有报价；不需要自己计量并重复报账，AWS 对有效支付计量。官方[标准费用](https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html)为 SaaS/Agentic Commerce 3%，个别地区附加（韩国1%）。[正常出款机制](https://docs.aws.amazon.com/marketplace/latest/userguide/managing-disbursements.html)ACH/SWIFT、日或月度安排，约出款后1–2工作日到账，但须先实际从客户收款、完成认证，非每次请求立即到银行。
+- **关键限制：** [AWS 付费卖家资格](https://docs.aws.amazon.com/marketplace/latest/userguide/seller-eligibility.html)目前列香港特区、新加坡等合法辖区，但未列中国大陆；须为合资格地区公民/永久居民或在列明地区合法成立的经营主体，提供税务文件、合规银行账户验证等。[收款账户规则](https://docs.aws.amazon.com/marketplace/latest/userguide/provide-bank-information.html)要求与申报纳税主体相关联。仅持海外银行账户、使用不同地区IP或注册免费AWS账号不能满足付费销售资质。不可冒用信息、借主体或为试水而先付高昂境外设立成本。大陆个人近期首笔现金收入优先级低；合资格且有真实业务/纳税的主体才进一步评估。
+
+### 28-2 真实挂牌样本与定价
+| 公开产品（2026-12-27查证） | 实际标价/交付 | 证据边界 |
+|---|---|---|
+| [Tavily Search](https://aws.amazon.com/marketplace/pp/prodview-yih5oy45rmsu2?applicationId=AWSMPContessa) | 基础检索 $0.008/次，高级 $0.016/次，返回检索结果及来源。AWS 官方教程公开展示调用流程；产品页4.5星/3条评分。 | 评分及官方演示不能证明具体实际收费次数、独立卖家到账或该模式产生利润。不要将通用计量维度的 $1 误读成单次价格。 |
+| [Upstage Document Intelligence](https://aws.amazon.com/marketplace/pp/prodview-z7vkiiabzo2gs?applicationId=AWSMPContessa) | 挂牌正文标准解析 $0.006/页、增强 $0.036/页；标准结构抽取 $0.048/页、增强 $0.072/页；分类正文标价 $0.0048/页，另有 Beta 免费的页面 AI 摘要（冲突以原始签名报价为准）。PDF/图像，解析/分类最多100页，抽取30页。 | 挂牌0条评价，实际成交未知。说明格式转换/OCR/专业文档结构化已有精确收费方式和强劲竞争，不等于新工具容易获客。 |
+| [Waltsoft CodePulse](https://aws.amazon.com/marketplace/pp/prodview-a66x52odux4ee) | $0.01/次，面向开发者的公开软件包信息/OSV 许可数据查询；该卖家还挂牌其他窄功能 API。 | 单一小工具也能挂牌，未找到付款证据。仅作为合法公开数据封装定价观察，不开展任何网络、漏洞或个人定位操作。 |
+
+### 28-3 大陆变现适用性：其他成熟云市场
+- Google 官方 [AI Agents as a Service](https://docs.cloud.google.com/marketplace/docs/partners/ai-agents) 支持 A2A 协作、订阅/按调用计价；[合作方准入](https://docs.cloud.google.com/marketplace/docs/partners/get-started)要求合规公司、加入Partner Network、生产就绪、主要部署于Google Cloud、明确售后及销售方式；[2026-12-10 收款辖区](https://docs.cloud.google.com/marketplace/docs/partners/receive-payments#supported_regions_and_currencies)列香港、若干国家，不含中国大陆。A2A协议是协作机制，不能把所有 A2A 调用视为已付钱；不适合大陆个人零成本首单。
+- [阿里云市场AI应用/数据API类目](https://help.aliyun.com/zh/marketplace/cloud-market-category-qualification)明确营业执照满一年、注册资本至少100万元、真实公司、AI/数据服务经验及5×8小时支持；[入驻FAQ](https://help.aliyun.com/zh/marketplace/service-provider-entry-related)一般保证金3万元，具体类目/活动例外需核实。[平台服务费](https://help.aliyun.com/zh/marketplace/service-fee-rules-for-alibaba-cloud-marketplace-platform)及[结算规则](https://help.aliyun.com/zh/marketplace/billing-rules)实收现金结算、发票、企业收款、通常次月中旬前。另[协议第3.21条](https://help.aliyun.com/zh/marketplace/cloud-market-service-provider-entry-agreement)限制“模型类”商品第三方API转发包装（并非所有真正的独立应用一律禁止），必须根据类目明确源码/IP、服务商资质与许可。不要以为阿里云有个人免费账号就能做云市场供应商。
+- [腾讯云市场入驻FAQ](https://cloud.tencent.com/document/product/306/30239)要求企业认证和独立研发/售后、至少7×8小时在线，支付提现至对公账户，成交交付后30+1天分账；[API商品](https://cloud.tencent.com/document/product/306/13004)官方支持按次售卖并有审核。两大国内云市场亦不是个人立即收款的低成本绕路。
+
+### 28-4 商业启发与最小验证
+可取的是将具备**确定性、可验收、可合法部署**的窄功能设计成机器可调用的 API，而不是建设一个泛用“AI员工”平台。例如合规公开数据集的采购公告去重、单位/币种/产品规格一致性检查，或客户授权样本的结构化非敏感字段校验。不要出售个人身份信息或将其他API原样倒卖；避免未经授权的正式生产数据，测试只用自创/明确许可样本。假设质量检查 $0.02/次、每月1万次，毛收入$200、平台费$6、假设运行$40，剩$154（未扣退款、安全、人工、税、推广），远非实测；达到每月$1,000毛流水要5万次真实付费调用。Agent 可以完成大部分编码、测试、文档及例行运营；真人必须负责资质、合同、预算、验收标准、隐私与售后。优先在国内已核实可个人合规收款的渠道验证3家独立付费需求，再考虑高级企业市场。**本轮未注册、未付费、未调用付费API、未接单、未对外联系；尚无A等级实际收款证据。**
+
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
