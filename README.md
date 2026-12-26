@@ -8,6 +8,11 @@
 
 > 当前阶段：**先广泛搜集候选方向，暂不做淘汰**；后续再统一评估哪些能做、哪些不能做。
 
+## 调研与收录要求
+- **目标**：寻找 AI 能独立完成核心工作或高度自动化协助、能赚点零花钱/副业收入的具体方向。
+- **阶段原则**：当前先广泛搜集候选方向、统一标为 `待评估`，暂不淘汰，后续再统一评估哪些能做、哪些不能做。
+- **必备字段**：每个项目都必须写清 **参与要求 / 门槛**（地区与身份、收款方式与银行卡/KYC、账号/粉丝/资质门槛、启动成本/工具费、技能与人工投入），方便后续逐条筛选。
+
 ## 状态说明（候选区通用）
 - `待评估`：已收录，等后续统一评估可行性
 - `可尝试`：评估通过，准备小步验证
@@ -55,6 +60,7 @@
 - **怎么赚钱**：接取公开的代码修复、功能实现或增长类悬赏任务，通过验收后按单拿奖金。例如 `make.fun` 按公开指标评分并用 Solana USDC 结算（2026 年 12 月下旬在线约 144 个悬赏）；传统 GitHub Issue 悬赏可看 `Opire`、`IssueHunt`、`BountyHub`（注意：曾经热门的 Algora 赏金板已于 2026 年中停止新增并转型招聘，需避开过期或伪造的 `/bounty $` issue）。
 - **AI 能怎么搞定**：`make.fun` 原生提供 API / CLI / MCP 接入，可直接让 AI 编程代理自动读需求、写代码、跑测试并提交；GitHub 类赏金也可由 AI 负责定位代码、写补丁与单元测试，人工做最后审核提交。
 - **初步备注**：优点是按件计费、无须获客；注意点包括竞争速度、加密钱包/Stripe 收款通道以及需要甄别假赏金。
+- **参与要求 / 门槛**：地区/身份：需可正常使用的 GitHub 账号；国内出金与税务合规需自行确认。收款/银行卡/KYC：`make.fun` 以 Solana USDC 钱包结算，GitHub 类赏金常见 Stripe / PayPal，均需实名核验；只连接官方合约，勿向陌生站点授权钱包。账号/粉丝/资质：无统一粉丝门槛，但须确认悬赏仍有效、资金承诺真实，并避开过期或伪造的 `/bounty $` issue。启动成本/工具费：以开发环境为主，可能产生链上手续费或提现费用。技能与人工投入：AI 可定位代码、写补丁与测试，首次或大额提交前仍需人工审核后提交。
 - **参考来源**：[Where AI agents earn bounties in 2026](https://aiagentbounties.com/where-ai-agents-earn/) · [BountyOS GitHub Bounty Board](https://bountyos.rovidev.com/en/github-bounty-board/)
 
 #### #002 AI 代码评测与模型训练数据平台（Mercor / DataAnnotation / Outlier）
@@ -63,6 +69,7 @@
 - **怎么赚钱**：作为独立承包商参与 AI 模型的编程评测、写评分标准（Rubric）、挑错与改写，按小时或按任务结算。2026 年 12 月公开标价参考：Mercor 典型时薪约 $78/hr（软件工程类 $70–$150/hr，周结 Stripe/Wise）；DataAnnotation 编程类起步 $40–$150+/hr（PayPal）；Outlier 约 $18–$50/hr（PayPal/Airtm）。
 - **AI 能怎么搞定**：这类平台通常禁止直接把大模型原文粘贴提交，但 AI 可用于辅助复现代码、查文档、跑边界用例和校对英文表达，大幅提效。
 - **初步备注**：单价高、无需自己找客户；需重点评估中国大陆身份/IP 地区限制、入门测评通过率以及平台反 AI 检测规则。
+- **参与要求 / 门槛**：地区/身份：以独立承包商身份接任务；中国大陆身份/IP 常被列入限制地区，注册前需核实能否通过。收款/银行卡/KYC：Mercor 多为 Stripe/Wise 周结，DataAnnotation 多为 PayPal，Outlier 多为 PayPal/Airtm，均需身份与收款核验。账号/粉丝/资质：无粉丝门槛，但需真人通过入门测评。启动成本/工具费：电脑与网络即可起步，时薪以平台实时报价为准。技能与人工投入：需编程评测、英文读写与独立判断；平台通常禁止直接粘贴大模型原文，人工写评语并提交不可省略。
 - **参考来源**：[Mercor vs Outlier AI (Dec 2026)](https://aitrainer.work/compare/mercor-vs-outlier) · [Outlier vs DataAnnotation (Dec 2026)](https://aiworkcentral.com/compare/outlier-vs-dataannotation)
 
 #### #003 n8n 自动化工作流模板售卖（官方模板库 + Gumroad）
@@ -71,6 +78,7 @@
 - **怎么赚钱**：把常见业务场景（如内容自动分发、Stripe 营收播报、线索抓取整理、民宿消息与保洁派单等）封装成可导入的 n8n JSON 工作流模板，配一份安装文档，通过 n8n 官方模板库引流并跳转自己的 Gumroad / Lemon Squeezy / Stripe 页面售卖（单模板常见 $19–$59，打包合集 $199+）。提交 3 个免费模板过审成为 Verified Creator 后即可挂“Buy for $X”按钮，n8n 官方不抽成。
 - **AI 能怎么搞定**：AI 可协助拆解垂直行业痛点、生成/调试 n8n 节点与脚本、撰写英文说明文档和演示文案，一次制作后持续长尾售卖。
 - **初步备注**：边际成本几乎为零，适合技术背景；需要自己负责海外收款（Gumroad / Lemon Squeezy）与买家交付。
+- **参与要求 / 门槛**：地区/身份：需可注册的 n8n 与海外售卖账号，卖家居住地与身份须如实填写。收款/银行卡/KYC：海外收款走 Gumroad / Lemon Squeezy / Stripe，需实名、税务 KYC 与可用银行卡或 PayPal。账号/粉丝/资质：无粉丝硬门槛；提交 3 个免费模板过审成为 Verified Creator 后才可挂“Buy for $X”按钮（具体以 n8n 官网实时政策为准）。启动成本/工具费：本地 n8n 可起步，边际成本低。技能与人工投入：需能调试 n8n 节点与脚本、撰写安装文档，并人工处理上架、收款与买家交付。
 - **参考来源**：[How to Make Money with n8n in 2026](https://gravity.fast/blog/n8n-hobbyist-to-ai-agent-income/) · [88 Labs: 7 Ways to Make Money with n8n](https://88labs.ai/blog/how-to-make-money-with-n8n)
 
 #### #004 单点痛点 Chrome 浏览器插件（AI 快速开发 + 买断/订阅）
@@ -79,6 +87,7 @@
 - **怎么赚钱**：瞄准单一高频小痛点做轻量 Chrome 插件（例如用本地小模型自动打码屏幕敏感信息、按主题给 YouTube 订阅流分组过滤等），免费提供基础功能，高级功能通过 Gumroad / Lemon Squeezy / ExtensionPay 收取一次性买断费（$5–$29）或低价月费。
 - **AI 能怎么搞定**：从需求调研、Manifest V3 代码编写、UI 样式、多语言文案到 Chrome Web Store 介绍页截图文案，AI 编程工具可完成 80% 以上工作，几天内即可上线验证。
 - **初步备注**：Chrome 商店自带搜索流量、维护成本低；难点在于选对有付费意愿的细分需求，以及早期冷启动评价。
+- **参与要求 / 门槛**：地区/身份：上架 Chrome Web Store 需 Google 开发者账号并完成实名。收款/银行卡/KYC：高级功能收款走 Gumroad / Lemon Squeezy / ExtensionPay，需身份与收款账户核验。账号/粉丝/资质：无粉丝门槛；商店权限与审核趋严，需人工提交审核。启动成本/工具费：一次性约 $5 开发者注册费，另可能有模型或托管费用。技能与人工投入：Manifest V3 开发、商店文案可由 AI 完成大部分，但选品、审核提交、早期评价与售后仍需人工。
 - **参考来源**：[Sell Digital Products Made With AI (2026)](https://agentpicklist.com/best/sell-digital-products-with-ai/)
 
 #### #005 垂直细分 AI 数字产品（Amazon KDP 填色书 / Etsy 可打印模板）
@@ -87,4 +96,5 @@
 - **怎么赚钱**：制作垂直主题的电子下载品或按需印刷品，如细分人群填色书（上架 Amazon KDP 零库存印刷分成）、可打印计划表/表格模板/Notion 模板（上架 Etsy 或 Gumroad，单价 $5–$19）。
 - **AI 能怎么搞定**：AI 可批量完成细分关键词挖掘、线稿/插画生成、排版脚本、商品标题与 SEO 描述，形成半自动“上新流水线”。
 - **初步备注**：启动门槛低、可批量测试多个细分利基；同质化竞争激烈，且需注意平台对 AI 生成内容的披露规则与版权合规。
+- **参与要求 / 门槛**：地区/身份：Amazon KDP、Etsy、Gumroad 均需按平台完成卖家身份与税务信息。收款/银行卡/KYC：KDP 收款走银行账户 / Hyperwallet 等，部分支付通道正在收紧；Etsy / Gumroad 同样需收款 KYC。账号/粉丝/资质：无粉丝硬门槛；KDP 自 2023-09 起每账号每天最多上新 3 种，且须披露 AI 生成内容；Etsy 2026-10 起禁止部分 AI 功能性指南与纯提示词包。启动成本/工具费：KDP 按需印刷、零库存，启动成本低，主要是制作与上架时间。技能与人工投入：关键词、线稿与文案可 AI 辅助，但查重、质检、版权合规、披露勾选与人工发布不可省略。
 - **参考来源**：[Sell Digital Products Made With AI (2026)](https://agentpicklist.com/best/sell-digital-products-with-ai/) · [Passive Income With AI Agents (2026)](https://agentpicklist.com/best/passive-income-ai-agents/)
