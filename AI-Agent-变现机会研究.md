@@ -1999,6 +1999,112 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 3. **高上限博弈与排雷**：**DrivenData** 存在真实高额现金奖池，但必须避开 NASA/NIH 等《America COMPETES Act》美籍限领赛题，仅参与非联邦全球开放赛；**Replicate** 对个人社区模型无自助现金分成，正式排雷。
 
 
+## 2026-12-27 10:12（北京时间）第 32 轮（WorkBuddy）：安全赏金平台 AI 政策分化与付费提交制、Kaggle 在报 Agent 现金赛与出款规则、迪拜 Agent 竞赛 grant 条款深核、ElevenLabs 声音克隆奖金地区限制
+
+### 32-1 HackerOne Hackbot「人机协同」赏金规则精确化、官方出款通道与 GitHub 安全赏金档位 `待评估`
+- **状态**：`待评估`（对第 5 轮“Settled 将 HackerOne 标为限制 AI 报告”的**补充精确化**：HackerOne 并非一刀切封禁 AI，而是 2026-12-10 生效新版行为准则明确允许“人类在环”的 Hackbot 并同等享赏金资格，严禁全自动提交）。
+- **什么项目**：安全研究员（或安全团队）在 HackerOne / GitHub Security Bug Bounty 向厂商提交其资产的真实可利用漏洞，由厂商支付美元赏金（谁付钱：漏洞所属厂商/GitHub；为什么付钱：在漏洞被恶意利用前购买修复优先级与外部安全测试）。Agent 可承担资产侦察、攻击面梳理、PoC 脚本编写与报告结构化草稿，但**必须真人实际复现验证并亲自提交**。
+- **怎么做**：① Agent 辅助阅读目标范围与政策（Scope/Out of scope）、做合规频率内的被动/低强度侦察与 PoC 构造、辅助撰写含复现步骤与影响说明的英文报告；② **真人必须亲自运行并验证 PoC**（HackerOne 明禁 fully autonomous 自动提交，仅视频无文字复现步骤直接 N/A），由真人操作账号提交并与 triage 审核员沟通；③ 补全税务表单（非美个人 W-8BEN）与身份核验（ID verification）后选择 PayPal / 加密货币 / 银行转账收款。**真人必须环节**：漏洞真实性验证、最终提交点击、审核问答、税务与 KYC、收款账户实名一致维护。
+- **地址**：[HackerOne Code of Conduct（2026-12-10 生效）](https://www.hackerone.com/policies/code-of-conduct)、[HackerOne Payment Preferences](https://docs.hackerone.com/en/articles/8395720-payment-preferences)、[HackerOne Payment FAQs](https://docs.hackerone.com/en/articles/8399426-payment-faqs)、[GitHub Bug Bounty Rewards](https://bounty.github.com/rewards.html)、[GitHub Bug Bounty Rules](https://bounty.github.com/rules.html)、[GitHub Bug Bounty FAQ](https://bounty.github.com/faq.html)
+- **有没有成功案例**：**证据等级 C**（官方付费机制、明确档位与结算规则齐全，本轮未核到具体个人税后到账凭证）。
+  - GitHub 官方公开单价：Public 计划 Critical **$10,000** / High **$5,000** / Medium **$2,000** / Low **$250**；Private 计划 **$30,000+ / $20,000 / $7,500 / $1,000**；Defense in depth 类仅发纪念品（swag）无现金。VIP（Hacktocat）邀请参考线：1 个 Critical 或 2 个 High 或 4 个 Medium 或 7 个 Low（达标不保证邀请，每月审核）。
+  - HackerOne Hackbot 四原则（By the Rules / **Human-in-the-Loop** / **Bounty Eligible** / Accountable）：官方明确人类操作者使用合规 AI 辅助与传统方式**同等享赏金资格**；但禁止批量低信号、未验证/虚构、幻觉细节报告与危险测试，违规可被剥夺私密项目资格、限流、停权或移除；禁止用隐藏提示注入（prompt injection）操纵 H1 AI 分诊。
+- **参与要求 / 门槛**：
+  - **出款与税务（HackerOne 官方文档实测）**：PayPal 无最低金额门槛、约 1–2 天到账；BTC/USDC 钱包最低 $15 且须年度 ID 核验；银行转账 Currencycloud Normal（本地）最低 $50、Priority（SWIFT）最低 $100，约 1–10 天；须先有获批税表（非美 W-8BEN）与 ID verification；收款账户名必须与税表姓名一致（第三方账户禁用，违规可停号）；**暂停或未领款项超过 9 个月会被没收**；月初月末不打款。
+  - **大陆 / 港 / 澳**：三者均不在 GitHub 国家级 OFAC 制裁排除名单内（仍须个人不在 OFAC 制裁名单上）。大陆个人可优先评估 PayPal 收款后跨境结汇至本人银行卡（联动 11-1 成本），或 Currencycloud 银行电汇；港/澳按当地 PayPal/银行与税务规则。**严禁用他人身份或第三方银行卡代收**。
+  - **平台红线与成本**：GitHub 允许不过量流量的自动化工具（如 2 分钟 65,000 请求属过量），违规可封 GitHub 账号和 IP；仅首个可复现报告获奖，重复报告无奖。收入为税前单次赏金而非保底工资，新人冷启动需投入大量学习时间与测试时间。
+
+### 32-2 开源安全赏金「生死/门槛」最新变动（curl 停赏、Node.js 撤销 Signal 门槛）与 GitHub「bounty」标签沙盒诱饵实证 `待评估`
+- **状态**：`待评估`（含旧结论修正与平台排雷，避免 Agent 把算力和 API 预算砸进零赏金或假任务池）。
+- **什么项目**：开源项目方或平台赞助方为开源软件漏洞/问题修复支付赏金；本轮同时核查三类开源赏金生态的真实任务供给与规则突变。
+- **怎么做**：① 选项目前先用官方安全政策页核实“当前是否仍发现金”（不能看旧榜单或旧博客）；② 若做 Node.js 等仍经 HackerOne 结算的项目，由 Agent 辅助审计代码与构造测试用例、真人本地复现后走官方 HackerOne 渠道提交；③ 对 GitHub 上打 `bounty` / `$50` 标签的仓库，先用 GitHub API 区分 `issues` 与 `pull_requests` 数量及仓库自述用途，避开自动化训练用沙盒仓库。
+- **地址**：[curl 现行漏洞披露政策](https://curl.se/docs/bugbounty.html)、[curl 作者在 HackerOne 的报告页](https://hackerone.com/curl)、[Daniel Stenberg：curl 赏金终结（2026-01-26）](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/)、[Daniel Stenberg：curl 安全流程再迁移（2026-02-25）](https://daniel.haxx.se/blog/2026/02/25/curl-security-moves-again/)、[Node.js 撤销 Signal 门槛官方公告](https://nodejs.org/en/blog/announcements/hackerone-signal-requirement)、[第三方排雷脚本参考 bounty-scam-detector](https://github.com/LiJerome/bounty-scam-detector)、[本轮实测沙盒仓库 oss-hunter-livefire](https://github.com/tine1117/oss-hunter-livefire)
+- **有没有成功案例**：
+  - **curl 历史真实赏金已终结（历史金额证据 B，官方维护者自述累计额；当前状态为排雷）**：作者 Daniel Stenberg 官方博客确认 curl 赏金于 **2026-01-31 正式终止**，历史累计确认 **87 个漏洞、支付超 $100,000 美元**；停赏直接原因是 2025 年报告确认率从 >15% 暴跌至 **<5%**（AI slop 泛滥，维护者会对 AI 垃圾报告封禁并公开点名）。2026-03-01 起报告渠道虽重回 HackerOne，但作者明确写 **“The reward money is still gone”**；现行 `curl.se/docs/bugbounty.html` 原文：“There is no bug bounty and the curl project never offers rewards for reported vulnerabilities.”（重定向至 vuln-disclosure 页，仅低于 HIGH 严重度可选 GitHub 私密报告，不收邮件）。
+  - **Node.js Signal 1.0 门槛已撤销（修正旧信息）**：Node.js 曾于 2026-02-19 因假期涌入 30+ 低质量 AI 报告而要求 HackerOne Signal ≥ 1.0；但官方公告页 **UPDATE 2026-12-23** 明确 Signal ≥ 1.0 要求**已不再生效**，不再因 Signal 自动关闭报告，安全团队逐份人工审核——新研究员当前不会被 Signal 1.0 自动拦截，但低质 AI 报告仍会被人工判无效并拉低信誉。
+  - **GitHub「bounty」标签沙盒诱饵一手实证（非赚钱案例，属任务供给审计）**：仓库 `tine1117/oss-hunter-livefire`（创建于 2026-06-01，仓库 size 仅 6 KB，自述 `Sandbox fixture for testing an automated OSS bounty-solving workflow`）GitHub API 显示 `open_issues_count=160`，本轮逐页拉取 `/issues` 核实其中 **159 个是互相竞争的 Pull Request、仅 1 个纯 issue（#1，标签 `$50`/`Bounty`，84 条评论）**。说明公开搜索到的部分高悬赏开源 issue 实为测试自动化解题 Agent 的沙盒靶场，真实付费成交概率极低。
+- **参与要求 / 门槛**：
+  - **真人必须环节**：自行核实项目最新 bounty policy 是否仍承诺现金、人工确认漏洞真实性与唯一性、真人签署 HackerOne 协议与税务表。
+  - **成本与风控**：严禁向零赏金项目发送自动化扫描垃圾报告（会被公开点名/封禁，且损害 GitHub/HackerOne 账号信誉）；使用 GitHub API 或搜索筛选赏金任务时务必排除 `pull_request` 字段非空的条目，并核查仓库创建时间、体积与 README 是否注明 sandbox/fixture。
+
+### 32-3 Immunefi（Web3 漏洞赏金与审计竞赛）——Studio MCP、Credits 付费提交制、AI 条款冲突与真实奖池分布核查 `待评估`
+- **状态**：`待评估`（高收益与极端头部集中并存；2026 年起引入付费提交 Credits 与邀请制 Studio，Agent 自动化提交存在协议级冲突）。
+- **什么项目**：DeFi / 区块链协议项目方在 Immunefi 托管漏洞赏金或付费审计竞赛（Audit Competition），安全研究员提交可导致资金损失/协议风险的智能合约漏洞报告换取 USDC 或项目代币奖励（谁付钱：Web3 项目方/竞赛赞助池；为什么付钱：保护链上 TVL 安全）。
+- **怎么做**：① 真人申请/获取 Studio 邀请并自购 USDC 积分激活（或走普通 Hunter 流程），Agent（Claude Code / Codex 等）通过官方 **Studio MCP** 读取 Signals、Instascope、Blueprint、Workspace 与 Review 结果辅助审计代码；② 付费提交前用 Studio Review 预检争取 green 灯（可免提交费），但**真人必须实质理解漏洞、独立验证影响并亲自修改定稿提交**（官方 Clickwrap 协议禁止提交 AI 生成的报告）；③ 获奖后提供以太坊等指定链钱包地址接收 USDC/代币，部分项目需通过项目方 KYC。**真人必须环节**：漏洞利用路径验证、报告实质撰写与责任承担、KYC、钱包私钥安全与代币变现合规。
+- **地址**：[Immunefi 公开 Rules](https://immunefi.com/rules/)、[Clickwrap 协议示例（Origin Protocol Safe Harbor 内嵌条款）](https://immunefi.com/bug-bounty/originprotocol/safe-harbor/)、[Immunefi Studio 官方公告](https://immunefi.com/blog/company-announcement/immunefi-studio-the-all-in-one-research-suite-for-the-ai-era)、[Immunefi Credits 官方公告](https://immunefi.com/blog/company-announcement/immunefi-credits)、[Plether 审计竞赛信息页](https://immunefi.com/audit-competition/plether/information/)与[官方排行榜](https://immunefi.com/audit-competition/plether/leaderboard/)、[Immunefi 全局赏金榜](https://immunefi.com/leaderboard/)、[Immunefi 自身赏金页](https://immunefi.com/bug-bounty/immunefi/information/)、[Stacks 赏金页（STX 代币发放示例）](https://immunefi.com/bug-bounty/stacks/information/)
+- **有没有成功案例**：**证据等级 B**（官方公开排行榜累计赏金台账与已完结竞赛逐人奖金分配明细，USD 计价、USDC 发放，本轮尝试多个公共 RPC/浏览器核验链上出款日志受 403/超时限制，故不虚标为逐笔链上签名或银行到账的 A 级）+ **C**（收费机制）。
+  - **Plether 审计赛真实奖池分布（2026-11-02 至 11-16，$80,000 池，USDC on Ethereum，官方页面注明本赛 KYC not required）**：官方排行榜精确统计 **235 名有奖金/排名记录的参与者**：冠军 deltabear **$21,526**、亚军 $11,250、季军 $9,150（前 3 合计 $41,926 占 **52.4%**）；前 10 名合计 $61,749 占 **77.2%**；**中位数仅 $2**；**189/235（80.4%）奖金不足 $100**，217/235（92.3%）不足 $1,000（整数四舍五入求和 $80,001 与池子差 $1）。绝大多数参与者扣除提交费/时间成本后接近零收益甚至倒贴。
+  - **全局具名累计榜（更新于 2026.12.27 00:00 UTC，平台台账口径）**：#1 Barracuda3172 累计 **$14,439,800**（7 份付费报告）；saurik $2,000,042（1 份）；Zhiyuan $1,118,757（38 份）；长尾对比：#55 thehoneybadger **$14,519 / 44 份**（均份约 $330），#57 gzeon **$219,740 / 79 份**。证明顶级巨奖真实存在但极端集中，均份数百美元才是普通中腰部常态。
+- **参与要求 / 门槛**：
+  - **AI 政策「公开 Rules 宽、签约 Clickwrap 严」冲突（核心红线）**：公开 `rules/` 仅禁“缺少影响信息的 AI/扫描器报告”；但项目内嵌 Clickwrap《Security Researchers Terms & Conditions》第 1(03) 条**无条件禁止** “submitting AI-generated/automated scanner bug reports”。**须按更严协议执行**：Agent 只能做辅助分析/工具脚本，报告须真人实质撰写验证，绝不能全自动扫描直投。
+  - **Credits 付费提交与 Studio 成本**：2026-11-02 上线 Credits（1 credit = $1，USDC 购买，不能当赏金提现替代），用于提交费、调解费、账号验证费与 Studio；赏金提交收费自 **2026-03-24**、竞赛自 **2026-04-10** 起施行。只有有效报告、他人有效报告的重复、私有已知问题、调解胜诉等才退等额 credits（每两周批处理，已知问题关闭须给登记时间/公开出处，否则按私有已知不退；无效/超范围/违规/公开已知不退）。账号验证费在验证后累计 1 份有效报告且准确率 ≥25% 可退（用 Human Passport 验证免费）。
+  - **Studio 门槛**：2026-11-18 起**邀请制（invite-only）**开放；Solo Hunter 激活须**每季度自购 ≥300 USDC 积分**（赚来的积分不能激活，购买积分 12 个月有效）。Studio MCP 支持 Agent 读取研究数据，但从 Agent 直接送草稿进 Review 官方写明仍在 “in testing”；Review 官方 LinkedIn 口径每次 **20 credits（$20）**、出绿灯后 **20 分钟内**提交免提交费（博客写约 7 分钟出结果）。竞赛页面仅写“每份报告收提交费，金额提交时才显示”，非公开固定价。
+  - **大陆 / 港 / 澳与测试红线**：主网/公共测试网测试**永封且零赏金**；奖励以 USDC（Ethereum 等链）或 STX 等项目代币发放（Stacks 页证实部分用代币而非稳定币，存在币价波动风险），多数项目要求政府证件 KYC 与居住地核查，排除 OFAC/UNSC 制裁国家（大陆不在国家级 OFAC 制裁名单，但须逐项目核对）。**大陆个人接收 USDC 后 OTC 兑换人民币存在冻卡与合规风险**（参见 16-4），港/澳亦须走合规持牌渠道兑换；无智能合约安全功底的新手极不推荐付费刷赛。
+
+### 32-4 Google - Agent Harness on Physical-Engineering's Last Exam（PLE）$400,000 竞赛（Kaggle） `待评估`
+- **状态**：`待评估`
+- **什么项目**：Google 在 Kaggle 举办的工程 AI Agent Harness（智能体外壳/脚手架）设计挑战赛，由 Google 赞助奖金（总池 **$400,000 美元**），奖励能最便宜、最高准确率驱动大模型完成结构/土木/电气/机械工程长周期任务的 Agent 框架（谁付钱：Google；为什么付钱：通过公开竞赛征集低成本高可靠的工程 Agent harness 方案并推动模型工程能力基准）。
+- **怎么做**：① Agent 辅助搭建 `harness.py` / `serve.py` 工程任务执行框架（任务拆解、工具调用、结果自检、重试策略），在 29 个公开 dev 任务上用本地开源模型或个人 API key 离线生成并缓存 `artifacts/`；② 本地用 Docker 跑通 `uv run python -m kit check` 与 `kit artifacts` 校验（artifacts 目录 ≤512 MiB、≤10,000 文件、无 LFS/软链），打包 GitHub 仓库（commit SHA 固定）并在 `submission.yaml` 将 `model_api` 切换为官方 `google-cloud/<id>` 模型；③ 真人撰写 ≤2,000 词英文 Kaggle Writeup（含封面与 3 张图，如实披露本地生成 artifacts 所用模型与 judge）并提交。Stage 2 评测在断网沙盒进行（屏蔽自定义 key、外部模型服务器与 web search，由 Google 免费提供模型 key）。**真人必须环节**：理解工程领域评分逻辑、本地算力/API 预算决策、仓库开源合规检查、Writeup 审核与最终提交、中奖后身份税务文件签署。
+- **地址**：[竞赛主页](https://www.kaggle.com/competitions/physical-engineerings-last-exam)、[官方规则 Rules](https://www.kaggle.com/competitions/physical-engineerings-last-exam/rules)、[Google Cloud 官方介绍博客](https://cloud.google.com/blog/products/ai-machine-learning/introducing-physical-engineerings-last-exam-for-agents)
+- **有没有成功案例**：**证据等级 C**（官方明码奖金池与赛程有效，2027-01-26 才公布获奖结果，目前无已支付获奖凭证）。
+  - 奖金仅发前三名：第 1 名 **$250,000**、第 2 名 **$100,000**、第 3 名 **$50,000**（无任何入围保底奖）。
+  - 时间线：2026-11-09 开赛；**终交截止 2027-01-05 23:59 UTC（北京时间 2027-01-06 07:59）**（Overview Timeline 未单列更早的报名截止，但须遵守规则提前报名）；Stage 1 评审 2027-01-19 完成（Top 100 晋级 Stage 2）；Stage 2 结果与获奖者 **2027-01-26** 公布。
+  - 竞争烈度与基线参考：约 472–497 支队伍（不同页面快照 11,900+ entrants）；官方共 85 个任务（29 公开 dev + 56 隐藏测试），Google 官方自测 14 个前沿模型搭配 7 种 harness 的基线**全部低于 50 分**，且模型差异远大于 harness 差异。
+- **参与要求 / 门槛**：
+  - **获奖硬门槛（纯排名博弈）**：每队仅一份有效提交、队伍上限 **5 人**；只有进入 Stage 2「性能-成本 Pareto 前沿」且均分 **≥0.138** 的前 3 名才能获奖。官方页面在赞助模型数量上有 8 与 11 两处不一致表述，提交时以 `submission.yaml` 当时可选列表为准。
+  - **开源与数据许可**：提交代码须以 Apache-2.0 或 MIT 开源、文档 CC BY 4.0，须含 `LICENSE` 文件；竞赛数据为 **Competition Use Only**（不得商用或另作训练用途）。外部 LLM API 调试费用与本地 Docker 算力成本完全前置自负，不保证回报。
+  - **大陆 / 港 / 澳**：不在 Kaggle 常规地区排除名单（排除克里米亚/DNR/LNR/古巴/伊朗/朝鲜及部分版本中的叙利亚与 OFAC 制裁对象），按居住国判定；奖金通过 **Payoneer** 发放（详见 32-5），须 14 天内提交领奖材料。
+
+### 32-5 Kaggle 另外三项在报现金赛（文本模型归因 / 实时游戏 Agent / 精灵计算器）与 Payoneer 发奖规则、ARC Prize 2026 过期缓存打假 `待评估`
+- **状态**：`待评估`
+- **什么项目**：三项当前仍在报名期内的 Kaggle 现金竞赛，适合 Agent 承担建模、代码优化与解法搜索，按最终榜单名次瓜分固定美元奖金（谁付钱：竞赛赞助方/主办方，经 Kaggle 统一结算；为什么付钱：征集特定 AI 基准与优化问题的最优算法）。
+- **怎么做**：
+  - **Name That LLM**（文本归因）：Agent 提取 18 个候选 LLM 文本风格/ n-gram / 语义特征，训练分类器优化 balanced accuracy，产出断网 Notebook 提交 `submission.parquet`；真人负责特征方向把关与提交额度管理。
+  - **Generalist Gaming Agent**（实时游戏 Agent）：Agent 编写从原始画面帧实时输出键鼠动作的决策策略（含轻量视觉模型/启发式策略蒸馏），真人负责在 Kaggle 提供的高显存 GPU 环境下调试时延与稳定性（不可暂停思考）。
+  - **Santa 2026 - The Elf Calculator**（程序合成/搜索优化）：Agent 用大模型+遗传/启发式搜索为 1,000 道 48 寄存器四则运算寻找最短指令序列，直接上传 CSV 提交；真人控制外部 LLM 调用成本以符合 Reasonableness Standard。
+  - **真人必须环节**：三赛均须真人确认报名/组队合并截止时间、管理 Final Submission 选择、中奖后 14 天内交齐税务/身份材料（Santa 还须赛后 14 天内论坛发布详细解法 write-up）。
+- **地址**：[Name That LLM](https://www.kaggle.com/competitions/name-that-llm)、[Generalist Gaming Agent（评测规则页）](https://www.kaggle.com/competitions/generalist-gaming-agent/overview/evaluation)、[Santa 2026 Overview](https://www.kaggle.com/competitions/santa-2026/overview)与[Rules](https://www.kaggle.com/competitions/santa-2026/rules)、[Kaggle 官方员工确认 Payoneer 发奖帖](https://www.kaggle.com/discussions/general/598875)、[Kaggle 官方规则模板（Payoneer 条款示例）](https://www.kaggle.com/competitions/build-with-gemma-ml-nashik/rules)、[打假对照：SEO 站旧缓存页](https://bamsuni.com/money/zh/kaggle-jingsai-jiangjin-zhinan/)、[ARC Prize 官方 2026 Archive](https://arcprize.org/competitions/2026/archive)、[ARC Prize 2026 Kaggle 页](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3/overview)
+- **有没有成功案例**：**证据等级 C**（官方奖金与规则明确，均在赛中，尚无本届付款记录）。
+  - **Name That LLM**：总池 **$50,000**，分给**前 10 名各 $5,000**（获奖面比前三名通吃宽）；训练集 2,699 段文本、隐藏测试约 4,000 段。报名/组队合并截止 **2027-01-06 23:59 UTC**，终交截止 **2027-01-14 23:59 UTC**。限制：Notebook CPU/GPU ≤9 小时、**断网（internet off）**、允许公开免费外部数据/预训练模型、输出 `submission.parquet`；队伍规模约 9,403–11,688（不同时间快照差异），竞争极激烈。
+  - **Generalist Gaming Agent**（GARC 主办）：总池 **$50,000**，第 1–5 名分别为 **$16,000 / $12,000 / $9,000 / $7,000 / $6,000**。报名/合并截止 **2027-02-22 23:59 UTC**，终交截止 **2027-03-01 23:59 UTC**。赛题为 32 个实时浏览器游戏（10 类），原始画面帧→键鼠动作；Notebook ≤9h、断网、提供 **RTX Pro 6000（96GB）GPU**、允许公开预训练模型。
+  - **Santa 2026 - The Elf Calculator**（Google LLC 赞助）：总池 **$50,000**（第 1 名 $12,000、第 2/3 名各 $10,000、第 4 名 $8,000 + **Rudolph 奖 $10,000** 给指定统计窗口内累计霸榜第 1 最久的队伍；注意 rules 写窗口起点 11-17、overview 写 11-18 的细微差异）。报名/合并截止 **2027-01-21 23:59 UTC**，终交截止 **2027-01-28 23:59 UTC**；直接传 CSV（≤100 次/天、最终选 2 个 Final Submissions、无 public/private 榜分割）；外部工具/LLM 成本受 Reasonableness Standard 约束。
+  - **过期缓存打假**：SEO 站 `bamsuni.com` 仍展示 `ARC Prize 2026 Paper Track $450,000 17 days to go` 的缓存倒计时横幅；但 ARC Prize 官方 2026 Archive 与 Kaggle 官方页证明 **ARC Prize 2026 已于 2026-11-02/03 截止提交、2026-12-04 公布获奖者**，现已关闭不可报。**任何竞赛均须以官方 Timeline 的 UTC 日期为准，切勿信 SEO 聚合页缓存的“xx days to go”。**
+- **参与要求 / 门槛**：
+  - **发奖方式与周期**：Kaggle 官方员工（Addison Howard）在官方论坛确认发奖供应商为 **Payoneer**，官方规则模板明确 “prizes are distributed via Payoneer”。获奖通知后 **14 天内**必须交回全部领奖文件（否则弃权顺延下一名），收齐后约 **30 天**发奖；奖金为扣预扣税后的净额（非美个人交 W-8BEN），团队默认均分。
+  - **大陆 / 港 / 澳收款与合规**：三地区均不在 Kaggle 排除名单内（排除按居住国判定）。大陆个人需本人实名注册 Payoneer 接收美元并结汇至本人境内银行卡，须注意 Payoneer 个人结汇费率、提现门槛及个人账户接收企业批量付款/个人转账的限制（联动 11-1 的费率与豁免门槛口径，具体以后台实际入账审核为准）；港/澳可结汇至本地银行港币/美元账户。Notebook 断网约束意味着所有模型权重、依赖包与数据必须在提交前打包好，外部 API 调试成本前置且不可在评测阶段实时调用。
+
+### 32-6 迪拜 Create AI Agents Championship（单项 $150,000 grant 的官方 T&C 深核：不可兑现金 + 必须迪拜本地公司执照） `待评估`
+- **状态**：`待评估`（金额高但不是“个人白捡现金奖”，官方条款含设迪拜公司与非现金兑换硬约束）。
+- **什么项目**：迪拜商会数字部门（Dubai Chambers Digital，DCDE）举办的全球 AI Agent 创业锦标赛，总资助池 **USD 750,000 grants**，面向未完全商业化的 AI Agent 创意/原型/早期 MVP 项目，按四赛道评冠军并给予创业资助（谁付钱：迪拜官方机构 DCDE；为什么付钱：吸引 AI Agent 创业项目落地迪拜、在当地注册公司并形成产业生态）。
+- **怎么做**：① 个人或 ≤6 人团队围绕 Societal（社会）/ Personal（个人）/ Business（商业）/ Youth – Top Youth-Led Venture（青年，负责人报名时 <21 岁）赛道开发全新 AI Agent prototype/MVP；② Agent 辅助搭建可现场演示的完整 Agent 工作流、英文 pitch deck、demo video 与项目摘要；③ 2027 年 5 月第一周入围 Grand Final 的团队**本人飞赴迪拜现场**用英文做完整可用 Agent 演示并答辩；④ 获奖后按官方 T&C 在迪拜设立或持有有效 trade license 的本地公司，依 grant 规则用于产品开发与迪拜业务落地。**真人必须环节**：赴迪拜现场决赛与演示、通过阿联酋安全审查（Security Clearance）、注册/维护迪拜公司执照、签署 grant 协议、配合官方媒体宣传。
+- **地址**：[英文官方主页](https://www.dubaichamberdigital.com/en/create-ai-agents)、[中文官方主页](https://www.dubaichamberdigital.com/zh/create-ai-agents)、[官方报名意向页](https://www.dubaichamberdigital.com/en/create-ai-agents-register-your-interest)
+- **有没有成功案例**：**证据等级 C**（官方 grant 机制与金额明确，非现金奖励，首届 2027 年 5 月才决赛，无已拨付凭证）。
+  - 奖金结构：四赛道（Societal / Personal / Business / Youth）冠军各获 **USD 150,000 grant**；四位冠军之一再获 Dubai AI Agent of the Year 称号与额外 funding（当前官网未单列额外金额；早期新闻稿曾写迪拉姆口径与 AED 100 万年度奖，**以现行英文官网 USD 750,000 grants 口径为准**）。
+  - 关键时间：2026-10-07 开放，报名免费；官方 Timeline 写注册关闭与作品提交均在 **January 2027**（**未公布具体几月几号几点**，纠正旧新闻稿“12 月截止”的说法，也切勿自行假设为 1 月 31 日，须关注官网公告）；2027 年 1 月选 24 支半决赛队；**2027 年 5 月第一周在迪拜 Grand Final**。
+- **参与要求 / 门槛**（均来自官网弹窗官方 Terms & Conditions 原文 §1–§12）：
+  - **身份与执照硬门槛（§1）**：任何人不分年龄地域可报，**报名阶段无需 trade license**；但**所有获奖者（含境外已持照公司）必须设立或拥有持有效 trade license 的迪拜本地公司才能领取资助**。迪拜公司注册、牌照年费、当地办公/签证与年度合规成本官方未给预算，**15 万美元中很大一块可能被设司与持牌成本抵消**，投入前必须先向主办方书面确认分期拨付节奏与允许开支范围。
+  - **奖金不可兑现金（§4，核心避坑）**：原文明确资助用途为完成开发与在迪拜建立业务（funding），且 **“Prizes are non-transferable and may not be redeemed for cash or any other substitute”**（不可转让、不可兑换成现金或其他等价物）——绝不能当成可自由支配的 15 万美元现金奖金。
+  - **其他严条款**：§8/§9 参赛资格与赴迪拜出席受阿联酋 **Security Clearance** 审查约束，审查不过直接取消资格；§10 DCDE **不承担任何开发、差旅、食宿费用**（赴迪拜机票酒店全自理），且参赛者须声明作品“从未以任何形式使用过”且非他人所有（已完全商业化或既有项目不符）；§3 评委可无理由拒稿且裁决终局不可申诉；§2 禁政治/宗教/不良内容并须符合 UAE 法律；§5 保留 IP 但授予 DCDE 免费非独家宣传许可（AI 生成素材的第三方版权瑕疵由参赛者自负）；§6 须配合媒体宣传；§11–12 条款可随时修改、迪拜法院管辖。
+  - **大陆 / 港 / 澳与操作提示**：无国籍排除（只要通过 UAE Security Clearance），但语言要求英文提交与答辩。本轮实测未登录直接访问报名表单页会出现 Liferay 提示 “You do not have the permission to access the upload fields on this form.”，须先注册/登录官方门户再上传文件。综合评级：**极低现金确定性、高落地成本**，只适合本来就计划在迪拜设立公司的团队。
+
+### 32-7 ElevenLabs Voice Library 声音库奖金与配音演员招募（2026-12-07 新上粤语 Standard 岗，Stripe Connect 出款排除大陆/澳门） `待评估`
+- **状态**：`待评估`（**不是纯 AI 自动赚钱项目**，而是真人贡献嗓音资产给平台克隆后拿奖金与分成；AI 仅能做报名材料与流程辅助，严禁合成声音套娃或脚本代报）。
+- **什么项目**：ElevenLabs 向全球配音员/母语者购买专业语音克隆（Professional Voice Cloning, PVC）授权，录制者获得一次性奖金（粤语岗 **US$500**）以及付费订阅用户使用其克隆音色产生的最高 **25% 分成**（谁付钱：ElevenLabs；为什么付钱：扩充多语种高质量标准口音的 AI 音色库供全球用户订阅使用）。
+- **怎么做**：① 真人本人（不得代录）按语种与性别要求录制约 30 秒干净 demo（MP3 ≥192 kbps）提交对应职位申请；② 收到官方 Offer 后，录制 **≥30 分钟**符合技术规格的干净音频并完成官方 **voice captcha** 验证创建 **PVC**（仅 PVC 有财务奖励，普通 Instant Voice Clone 不参与奖金）；③ 在 Voice Library 开启 earnings、设置通知期 **≥365 天**并发布音色，审核上线满 **14 天**发放一次性奖励（每人限一次）；④ 余额通过 **Stripe Connect** 定期提现。**Agent 能做**：辅助整理 demo 命名/上传清单、撰写英文申请说明、核对 LUFS/峰值指标脚本与收益对账表格；**真人必须做**：本人嗓音录制、声学环境布置、voice captcha、税务表与 Stripe KYC、持续音色维护。全自动 Agent 无法替代核心嗓音供给。
+- **地址**：[中文配音职位列表（本轮实测 24 个开放职位）](https://elevenlabs.io/zh/voice-actor-jobs)、[粤语男声 Standard 职位页](https://elevenlabs.io/zh/voice-actor-jobs/job/9b583f84-ed0c-4148-a0f1-944bb212b40a)、[粤语女声 Standard 职位页](https://elevenlabs.io/zh/voice-actor-jobs/job/5bb0c6ff-19cd-40f6-8be1-630feee6f2bc)、[Voice Library 条款 VLA](https://elevenlabs.io/zh/vla)、[英文 Program Terms](https://elevenlabs.io/voice-library-rewards-program)、[官方 payouts 页](https://elevenlabs.io/payouts)
+- **有没有成功案例**：**证据等级 C**（官方岗位明码 $500/$250 与分成比例清晰）+ 平台自报累计口径（未审计、非个人中位数，单列参考不作 B 级成交证据）。
+  - **粤语新岗实测**：两个粤语 Standard 职位均发布于 **2026年12月7日**，奖励 **US$500 一次性奖金 + 付费订阅用户使用最高 25% 分成**（免费用户调用不计分成）；部分其他语种 Standard 岗（如越南语）职位卡为 **US$250**。
+  - **平台自报规模（非审计）**：VLA / payouts 页头与职位底部存在 `$30M+ / 25,000+` 及 `17,000+ 创作者 / 20,000+ 音色 / 累计超 $30M` 等口径差异，均属平台自报累计发放宣传数字，不能视为个人平均收益（且分成高度依赖该音色被付费用户选中使用的次数）。
+- **参与要求 / 门槛**：
+  - **地区与收款硬排除（决定性限制）**：奖励与分成全部通过 **Stripe Connect** 发放（余额 **>$10** 约每周一付——帮助中心写“每两周”、职位页写“约每周”，以实际后台结算批次为准；首笔付款前须提交 W-8BEN/W-9 税表并可能核身，VLA §7 明确余额非存款、不可转让）。粤语职位页官方实测支持地区列表约 59 个国家/地区，**含中国香港特别行政区、台湾、新加坡等，但不含中国大陆，也不含中国澳门**。因此**中国大陆与澳门个人无合规出款通道**（除非本人真实具备香港等支持地区的身份、地址、税务身份与 Stripe Connect 支持的当地银行账户，严禁伪造地区资料）。香港个人可凭香港身份证与本地银行账户走 Stripe Connect（以 W-8BEN 非美身份申报）。
+  - **录音硬指标与成本**：粤语母语自然 Standard 口音、年龄 ≥18 岁；需声学处理的安静房间 + 录音棚级麦克风与防喷罩（非普通手机耳机可敷衍达标）；响度 **-24 至 -18 LUFS**、峰值 **< -3 dBTP**、仅允许轻度处理，官方标注耗时 30 分钟至 3 小时（不含改录重录）。
+  - **AI / 真人红线与追回条款（Clawback）**：VLA §3 只能用**自己的声音**（不得用他人声音或自己声音的修改版，不得位于美国伊利诺伊州——生物识别法限制）；官方靠 **voice captcha** 保证本人克隆。Program Terms §2/§8 **明禁 bots、scripts、多账号与自动化提交**，并明禁 **synthetic-of-synthetic PVC**（用 AI 合成声音再去克隆套娃）与重复刷号；§7 **Clawback 条款**规定已发奖金也可追回并从余额/未来奖金中扣回；§6 奖金形式（现金/账户额度或组合）原则上由平台裁量、以 Offer/职位页公布为准（接 Offer 邮件时务必书面确认是现金奖励而非平台额度）；停止分享后老用户仍有 ≥365 天访问权，**6 个月内取消发布奖金可能被暂停**。
+
+### 本轮结论与下一轮建议（不修改文末既有研究方向列表）
+1. **安全赏金：AI 不是全面封禁，而是“人类在环 + 平台付费/严协议”分化**。HackerOne 2026-12-10 CoC 允许合规 Hackbot 且同等有奖（32-1），Node.js 12-23 撤销 Signal 1.0 自动拦截（32-2）；但 Immunefi 进入 Credits 付费提交时代，Plether 赛 235 名得奖者中位数仅 $2、80.4% 不足 $100（32-3），叠加 Clickwrap 禁 AI 生成报告条款与 USDC 大陆变现冻卡风险，**普通无安全功底个人不建议付费刷 Web3 审计赛**。
+2. **Kaggle Agent/建模现金赛真实在报但属高竞争排名博弈**（32-4、32-5）：PLE $40 万仅前三名且须 Pareto 前沿均分 ≥0.138；`Name That LLM` 前 10 各 $5,000 获奖面稍宽但对手上万队。统一 Payoneer 发奖与 14 天交件规则明确，主要门槛在算法硬实力与前置算力/API 投入；同时务必避开 SEO 聚合站的过期倒计时缓存（如已结束的 ARC Prize 2026）。
+3. **高奖金宣传的三重排雷**：curl 早已无现金赏金（32-2）；GitHub 搜到的 `$50` bounty issue 有沙盒靶场诱饵（159 个竞争 PR 抢 1 个 issue）；迪拜 $150,000 是**不可兑现金、必须设迪拜持牌公司且赴现场决赛**的创业 grant（32-6）；ElevenLabs 粤语 $500 岗奖励真人嗓音且 Stripe Connect **不支持中国大陆和澳门**（32-7）。下一轮可继续深挖：HackerOne 上对 AI 辅助友好的低竞争公开项目清单，以及 Kaggle `Name That LLM` 等断网文本任务在 9h CPU/GPU 约束下的小模型低成本方案。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
