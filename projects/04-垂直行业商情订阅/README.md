@@ -101,3 +101,27 @@
 ### 2026-12-27｜Dot｜04-004：单项目、首笔收入优先
 
 负责人决定不贪多，逐一验证项目。当前只推进 04 的基础商情周报；高级拓客会员作为后续升级，不提前研发；其余三个项目暂不启动商业化。第一阶段唯一商业目标为独立客户自愿支付第一笔订阅费（实际到账，而非试用、注册或口头意向）。先完成可信周报样本及可重复生产验证，经负责人批准再邀请试用并验证付款；未收到付费前不扩大行业、开发复杂功能或大量投入。若试点无付费意愿，先复盘价值和需求、调整交付，而非同时启动其他项目。
+
+### 2026-12-27 13:44（北京时间）｜Dot｜04-005：第二次公开源试跑，英国 OCDS 与欧盟截止时刻/GPA 字段
+
+本轮优先完成基础商情周报可靠性验证，不启动高级会员、网站、获客或收费。
+
+**英国 Find a Tender（新增实际 API 测试）：** [英国 2026-10-21 官方说明](https://www.gov.uk/government/publications/procurement-act-2023-short-guides/buyers-and-suppliers-how-to-use-the-central-digital-platform-the-enhanced-find-a-tender-service-html) 明确结构化 OCDS 数据可按 OGL 3.0 再利用；[API 官方指引](https://www.gov.uk/government/publications/open-contracting) 和 [参数文档](https://www.find-tender.service.gov.uk/apidocumentation/1.0/GET-ocdsReleasePackages)。真实 GET 测试 `https://www.find-tender.service.gov.uk/api/1.0/ocdsReleasePackages?updatedFrom=2026-12-01T00:00:00&updatedTo=2026-12-27T05:44:00&stages=tender&limit=100`，按返回的 cursor 下一页读取，HTTP 200，100+23=123 条 release，123 个不同 release ID、122 个不同 OCID；7 天窗口单独试跑为 14 条。响应 license 字段为 OGL 3.0。不能把 release 数当独立商机数；以 OCID+release ID 和版本时间识别修订。服务未提供按 CPV 搜索参数，须在本地解析已获取的分类和标题；遇 429/503 应按 Retry-After 暂停，不绕限制。只输出非个人字段，未保存或转载联系人及标书。
+
+- 以标题水泵、水处理、污水等及 CPV 421221/429123/452521/651 等筛查，本批未找到明确直接设备商机。扩大到水/过滤/排水词及 42122/42912 等代码，筛出两个近似候选但不适合本期：英国 NHS Lanarkshire [120477-2026](https://www.find-tender.service.gov.uk/Notice/120477-2026) 通风与水咨询服务（2027-01-20 12:00Z 截止）；University of Glasgow [119954-2026](https://www.find-tender.service.gov.uk/Notice/119954-2026) 水稳定同位素分析仪（2027-01-28 12:00Z 截止，实验室仪器非通用水处理设备）。均为官方 API 字段，尚未逐条比对网页/原招标文件；未纳入正式周报。样本仅是 API 在特定查询条件下返回的记录，不代表英国全国无其他商机。
+- **结论：** 英国数据通路可用，但该批目标品类覆盖弱，不为凑数量加无关线索；暂以 TED 和世界银行的明确相关线索为主。
+
+**TED 二次复跑：** 同 04-001 的原查询，HTTP 200，再次返回 21/21 个唯一公告编号。按 [官方可检索字段列表](https://docs.ted.europa.eu/ODS/latest/reuse/field-list.html) 新增 `deadline-receipt-tender-time-lot`、`gpa-lot`、`submission-language`、`reserved-procurement-lot`、`identifier-lot`。八条旧样本截止日期在两次 API 响应中 8/8 相符，本次均为 cn-standard；以下是实测新增字段，不代表已核实具体投标资格或原招标文件。字段列表是公告层聚合的标段值，多标段、缺失字段不得盲目按数组索引拼接。
+
+| 原样本编号 | API 截止（公告当地时刻及 UTC 偏移） | GPA 字段 | 递交语言 | 标段数 |
+| --- | --- | --- | --- | --- |
+| [845968-2026](https://ted.europa.eu/en/notice/-/detail/845968-2026) | 01-07 23:59 +01:00 | false | 西语 | 1 |
+| [849911-2026](https://ted.europa.eu/en/notice/-/detail/849911-2026) | 01-08 08:00 +02:00 | true | 立陶宛语 | 1 |
+| [856431-2026](https://ted.europa.eu/en/notice/-/detail/856431-2026) | 01-12 12:00 +01:00 | true | 匈牙利语 | 1 |
+| [857115-2026](https://ted.europa.eu/en/notice/-/detail/857115-2026) | 01-12 10:00 +01:00 | false | 斯洛伐克语 | 1 |
+| [870143-2026](https://ted.europa.eu/en/notice/-/detail/870143-2026) | 01-15 13:00 +01:00 | false | 西语 | 1 |
+| [888472-2026](https://ted.europa.eu/en/notice/-/detail/888472-2026) | 01-04 23:59:59 UTC | false | 葡语 | 1 |
+| [900288-2026](https://ted.europa.eu/en/notice/-/detail/900288-2026) | 02-04 10:00 +01:00 | true | 德语 | 1 |
+| [902109-2026](https://ted.europa.eu/en/notice/-/detail/902109-2026) | 01-25 10:00 +02:00（两标段） | true/true | 拉脱维亚语（两标段） | 2 |
+
+所有日期为 2027 年，8 条 reserved-procurement 字段均为 none。GPA true/false 与中国供应商的资格不是同一件事，正式产品必须在官方原招标文件和适用规则核实后标注，不能自动判为可参与。完整性/重复性只验证同一 API 读数，当前单条 XML、网页独立对照仍未完成；30 条验收不能宣称通过。[TED 法律声明的公开索引](https://ted.europa.eu/en/legal-notice) 明确公告通常可商用再利用、编辑内容 CC BY 4.0，有第三方权利与个人数据例外；[官方再利用开发文档](https://docs.ted.europa.eu/api/latest/search.html) 明确开放 Search API 给商业数据使用者，正式周报需署名。下一步只做同一行业周报样本：依实际公告分类与标段识别排除非设备项，复核 30 条原公告和真实截止/资格；不在 API 字段缺失时填猜测值，不将此试采当订阅收入。
