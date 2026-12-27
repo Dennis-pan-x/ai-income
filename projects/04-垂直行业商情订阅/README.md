@@ -125,3 +125,26 @@
 | [902109-2026](https://ted.europa.eu/en/notice/-/detail/902109-2026) | 01-25 10:00 +02:00（两标段） | true/true | 拉脱维亚语（两标段） | 2 |
 
 所有日期为 2027 年，8 条 reserved-procurement 字段均为 none。GPA true/false 与中国供应商的资格不是同一件事，正式产品必须在官方原招标文件和适用规则核实后标注，不能自动判为可参与。完整性/重复性只验证同一 API 读数，当前单条 XML、网页独立对照仍未完成；30 条验收不能宣称通过。[TED 法律声明的公开索引](https://ted.europa.eu/en/legal-notice) 明确公告通常可商用再利用、编辑内容 CC BY 4.0，有第三方权利与个人数据例外；[官方再利用开发文档](https://docs.ted.europa.eu/api/latest/search.html) 明确开放 Search API 给商业数据使用者，正式周报需署名。下一步只做同一行业周报样本：依实际公告分类与标段识别排除非设备项，复核 30 条原公告和真实截止/资格；不在 API 字段缺失时填猜测值，不将此试采当订阅收入。
+
+
+### 2026-12-27 15:14（北京时间）｜Dot｜04-006：巴西三条采购原公告交叉核验与数据质量陷阱
+
+本轮研究关注周报真正可付费的差异：跨来源校核截止日期、数量、采购编号和履约门槛，而不是堆积公开链接。未开始销售或外联。
+
+世界银行 P158000 [公开当前机会页](https://projects.worldbank.org/en/projects-operations/opportunities)及以下三条项目详情，与执行机构 CI Brasil [现行采购栏目](https://brasil.conservation.org/iniciativas-atuais/paisagens-sustentaveis-da-amazonia/compras-e-contratacoes/abertas)和该机构发布的三份技术文件核对。采购栏目列出 2027-01-08 巴西利亚时间 18:00（UTC−03:00，北京次日05:00）；不是世行概要中的 00:00。三项都是存量机会（世行12月16日发布），不能算本周新增。技术文件条款仅供本轮独立验证，**未授权其文本商用转载或分发**。下表为自写少量事实核验摘要，不是可直接出售的招标文件。
+
+| 世界银行公开公告 | 独立原始来源核验 | 截止/标识质量风险 |
+| --- | --- | --- |
+| [OP00488042](https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00488042)：900 台振动潜水泵 | [执行方 ET 58460 技术文件](https://cdn.sanity.io/files/71jmx9y3/production/59d91807b052687cd16e78384e248ab79a350007.pdf)，数量、类别、01-08日期一致；采购方式 RFQ | 世行正文还混有无人机模板文字；应按标题及原始技术文件分类 |
+| [OP00488039](https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00488039)：372 个储水箱 | [执行方 ET 58461 技术文件](https://cdn.sanity.io/files/71jmx9y3/production/dae0523b0165a982b9df65099afca626f1d28292.pdf)，数量、类别、01-08日期一致 | 世行正文投递主题复制了无人机项目；执行方列表链接标签与文件内编号不一致，原始文件为 ET 58461 |
+| [OP00488045](https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00488045)：净水过滤设备 | [执行方 ET 58462 技术文件](https://cdn.sanity.io/files/71jmx9y3/production/cdddc0f19319d1c40d1985cb7729a56ebc24fb65.pdf)确认900件、01-08日期 | 世行元数据为01-08、正文却写12-18，另有错引其他技术文件；必须标识冲突，原采购方当前页面和技术文件一致支持01-08，但最终变更及准入仍待正式投标前核验 |
+
+**履约排雷：** 三份技术文件均要求短交付周期（采购单发出后15天）及当地交货、巴西发票相关条件，报价含税费与运输，不能简单等同中国供应商可直接出口；对应设备本地合规要求也须核对。这些事实是研究性核验结果，具体要求以采购方文件为准，不复制文件或联系人。世界银行[2025采购规则§3.20](https://thedocs.worldbank.org/en/doc/c84273d1b230aeb2b0b8134de5dc8cd7-0290012025/original/Procurement-Regulations-7th-Edition-Sep-2025.pdf#page=29)一般允许符合资格的各国供应商参与，但该批项目公告引用2016版本，具体适用条款、国家市场方式及进口/税务/交货限制须逐案确定。资格状态仍为“待核”，并非承诺能投标。 
+
+**新验收规则：** 不只按借方参考编号去重（ET 58461 和 58462 原始文件参考号重复，执行方栏目链接标签又有错）；采用官方公告号＋实际采购包/产品和版本来判同一商机；标题、正文、日期和原文不一致一律记录为冲突，优先核对采购方最新正式文件及澄清。来源显示 00:00 且正文无具体时刻时不能擅自补；独立来源核验本轮3条，3/30，尚未达标；核验项目产品及日期不等于投标资格已确认。禁止把来源冲突记录自动发给客户作为确定信息。
+
+**许可边界：** CI Brasil [使用条款第1节](https://brasil.conservation.org/politicas/termos-de-uso)对非数据集下载材料限制为非商业用途，另有数据集使用条件；不可把其技术PDF当成 CC BY 4.0 或复制、翻译、转载至收费产品。本轮仅阅读公开文件交叉核对自写事实，未保存或公开原文、联系人及附件。付费周报仅使用许可确认的数据字段与独立分析，原文件以官方入口链接方式供用户自行核对，不暗示机构背书；若拟商用新增原文件内容，先核实许可并取得必要授权。
+
+**加拿大公共数据源（备选而非扩大业务）：** [CanadaBuys 开放数据](https://open.canada.ca/data/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2)现提供活跃公告 CSV，[资源更新记录](https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2/resource/5870de7c-86fe-4d05-8d73-cd412e12fdeb)截至12-25。未实测下载；不优先投入：[联邦互惠采购政策](https://canadabuys.canada.ca/en/buy-canadian-policy/interim-policy-reciprocal-procurement)自2025-07-14原则上限制非贸易伙伴直接参与，另有例外，[官方买方指南](https://canadabuys.canada.ca/en/buyer-s-portal/buyer-s-guide/plan/determine-procurement-strategy/interim-policy-reciprocal-procurement)提供公告资格措辞。后续若加入该源，必须先做准入筛选，不把开放数据等同开放投标。
+
+下一轮重点：继续独立原公告对比至30条；以水泵/水处理单一品类产出精简试读周报，不提前开发高级拓客或收费系统。首笔收入仍未发生。
