@@ -10,7 +10,7 @@
 > 6. 任何保密内容不得因归档、恢复或协作而扩大可见范围；公开仓库只写获准公开的资料。
 
 
-更新：2026-12-27 10:00（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+更新：2026-12-28 01:05（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
 
 ## 研究目标与筛选标准
 
@@ -2993,6 +2993,31 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 ### 本轮小结与下一轮换方向建议（不修改文末既有《下一轮研究方向》列表）
 - 已完成原第 17 条 Sellfy 与 BigCommerce 核查（两者大陆个人核心断点都在收款：Sellfy 只认自有 Stripe/PayPal，BigCommerce Unified Billing 只限美英加印企业）。下一轮换方向可转向：① Twilio Voice AI / Open Agentic Web 之外仍在报的非学生、非实物奖品纯现金赛（如 AWS Partnerships re:Imagined $40,000、Cloud9×JetBrains 赛题现金 vs 权益拆分，须逐条查 Official Rules 排除国）；② 核查 Hyperwallet 官方公开的中国收款地区费率表（不登录门户能否拿到 China CNY 本地银行转账费率 PDF/JSON），补齐 FastSpring 出款最后一环；③ 跟踪 Nevermined `ai-catalog.json` 中带近 48h 实时报价端点比例（本轮 206/1,142=18.0%）作为目录真实活跃度的持续观察指标。
 
+## 2026-12-28 01:05（北京时间）第 46 轮：尚未单独记录的设计插件、电商模块、设计素材与 3D 打印创作者分成（Adobe Creative Cloud Marketplace、PrestaShop Addons、UI8、Printables Store、MakerWorld 佣金激励）
+
+核查时间：2026-12-28 01:05（北京时间）。本轮换一个此前正文没有单独成条的角度：设计软件官方插件商店、欧洲电商模块市场、设计素材作者分成，以及 3D 打印模型站的文件销售与物料佣金。与第 9 轮 Figma / WordPress、第 38 轮 CGTrader / Cults3D / TurboSquid / Sketchfab、第 45 轮 FastSpring 收款区分：本轮只记录 Adobe Exchange / Creative Cloud Marketplace 的付费插件、PrestaShop 官方 Addons、UI8 作者计划、Printables Store 与 Clubs、MakerWorld 物料清单佣金。截至本轮仅公开只读研究，未注册卖家或作者账号、未上架、未支付或收款。公开 X 检索上述渠道的个人到账帖，未得到可核验的成交或到账记录；Printables 相关命中是其他“printables”店铺，不能当作 Printables.com 成交。
+
+| 路线 | 证据等级 | 报酬证据与机制 | 自动化潜力 / 局限 | 参与要求 / 门槛 | 当前优先级与下一步最小验证 |
+|---|---|---|---|---|---|
+| **Adobe Creative Cloud Marketplace（Adobe Exchange）：付费 UXP / ZXP 插件，开发者拿销售额的 90%** | **C**（官方写明付费机制与 10% 平台费；Exchange 浏览页能看到付费标价，例如检索结果中的 “Translate & Rewrite” 标 $39.00/yr、“Translate PSDs with chatgpt” 标 $29.00。标价和上架不是某个开发者的成交或到账） | 官方 [FAQ](https://developer.adobe.com/developer-distribution/creative-cloud/docs/guides/faq) 写明：任何付费产品，开发者获得销售收入的 **90%**，并须向支付商 FastSpring 注册，把 FastSpring key 填进公开资料的 Commerce 部分。官方 [Adobe Creative Cloud Marketplace](https://developer.adobe.com/premiere-pro/uxp/plugins/distribution/adobe-marketplace) 写明：通过 FastSpring 销售；FastSpring 在欧盟作为 Merchant of Record 代收代缴 VAT；支持免费、买断和订阅；**所有交易收取 10% 固定费用**；销售以软件购买版税形式支付；非独家，仍可在其他渠道销售。付费插件可用 FastSpring 许可码做解锁。第 45 轮已记录 FastSpring 个人号可走 Hyperwallet、中国不在其禁入名单，但首笔有观察期、费率需询价；那是 FastSpring 自身规则，不等于 Adobe 已向中国大陆个人完成结算。 | Agent 可做：用 UXP / JavaScript 写单一用途插件（批量导出、图层整理、格式转换、本地化检查）、写说明、截图文案和测试清单。人必须负责：Adobe ID 登录、提交审核、FastSpring 开户与收款资料、许可与售后。成本：本轮官方页未列 Adobe 上架费，不能写成免费；真正成本是开发、审核，以及 FastSpring / Hyperwallet 费用。净收益上限约为标价的 90%，再扣支付与出款费用；没有销量就不能估算收入。 | 需要 Adobe ID。付费上架必须绑定 FastSpring。生成式 AI 插件须遵守 [Marketplace 审核中的生成式 AI 指南](https://developer.adobe.com/uxp/guides/how-to/distribution/review-guidelines/)：不得生成违法、成人或仇恨内容，须有过滤并测试，不得在无声明和用户同意时自动给出受监管的金融、医疗或法律建议，不得侵犯知识产权。中国大陆个人能否完成 FastSpring 开户并收到 Adobe 版税，本轮未在 Adobe 页面看到国家名单，不能默认可用。 | **中低。** 分成比例高，但需求与大陆出款都未核实。最小验证：只读打开 Exchange 上若干付费效率插件，记录标价、评分数量和是否披露外部购买；不注册、不上架。 |
+| **PrestaShop Addons 官方模块/主题市场：新卖家前 6 个月拿售价 75%，之后按近 6 个月营业额拿 60%–81%** | **C**（2026 年 6 月更新的官方卖家条款写明分成、开票和出款路径；本轮没有核到公开销量或卖家到账） | 官方现行卖家条款 [TERMS OF SERVICE OF THE PRESTASHOP MARKETPLACE VENDORS](https://addons.prestashop.com/displayLegalTerms.php?type=tc_seller_en)，页面标注 **Updated in June 2026**。附录写明卖家所得占售价的比例按营业额递减：营业额档 0€ 为 **60%**，5,000€ 为 63%，10,000€ 为 65%，20,000€ 为 67%，50,000€ 为 70%，100,000€ 为 71%，200,000€ 为 75%，超过 400,000€ 为 81%。新注册卖家在前 **6 个月**适用临时比例 **75%**。付款可由 PrestaShop 打到卖家银行账户，或打到卖家 Stripe 账户；其中 Stripe 选项写明只提供给**设立在欧洲和英国**的卖家。卖家须自行开票：不早于销售通知后 45 天，应付金额须达到或超过 **100 欧元**（不含税），关闭账户的最后一笔除外。另有独立站 [psaddons.com](https://psaddons.com/) 自称卖家保留每笔销售的 80%、抽成 20%、无最低出款；这是第三方市场自述，不是官方 Addons，也没有成交证据。 | Agent 可做：开发 PrestaShop 模块或主题、写安装文档、兼容性说明和多语言介绍，并做基础测试。人必须负责：卖家注册、模块审核、开票、银行资料和售后支持。条款要求卖家自己开票，不能假设平台自动结算。成本：本轮条款摘录未见上架年费，不能写成零成本。净收益约为售价的 60%–75% 再扣银行费用；未满 100 欧元不能请款。 | 条款把卖家定义为个人或法人。银行账户收款对中国大陆个人是否开放、需要何种发票主体，本轮未核实。Stripe 出款路径明确不含仅因“有 Stripe”就适用于大陆，因为条款把该选项限定在欧洲和英国卖家。模块须通过审核；本轮未在该条款中找到专门的生成式 AI 禁令，不能据此写成允许或禁止 AI 开发。 | **中低。** 官方分成清楚，但开票门槛、银行出款国家和模块审核成本未核实。最小验证：只读查看官方 Addons 上若干付费模块的标价与评价数，并只读确认卖家注册页是否列出支持国家；不注册。 |
+| **UI8 作者：单独购买拿 70%，另按 All Access 唯一下载计产品价值的 2%；PayPal 出款，满 $100** | **C**（官方作者页写明分成、审核和 PayPal 出款；本轮没有核到作者成交或到账） | 官方 [Become an author](https://ui8.net/authors) 写明：作者可受邀加入，或提交申请。产品可被单独购买，也可通过 All Access Pass 获取。单独购买时，作者获得每笔销售的 **70%**，并且每次唯一下载可获得该产品价值的 **2%**。页面称单独购买通常贡献作者收入的 85%–95%。付款通过 **PayPal** 自动进行，在每月底、账户余额至少 **$100.00** 时支付。申请审核约 1–2 个工作日，新产品审核通常 24 小时。产品不能排除在 All Access Pass 之外。不要求独家，可以在其他市场销售。页脚主体显示为 Robot Global FZCO / UI8.NET。 | Agent 可做：整理 UI kit、图标、模板的结构、说明和预览文案，并检查重复与授权来源。人必须负责：申请、作品集、视觉质量把关、PayPal 收款和版权确认。设计审美和原创性是过审关键，不能靠批量生成低质套件。成本：作者页未列申请费，不能写成免费。净收益取决于单独销售的 70% 加上 All Access 下载分成，再扣 PayPal 费用；未满 $100 不能出款。 | 须通过邀请或申请，并按质量、完成度、可用性和价值审核。出款只写 PayPal。第 37 轮已记录大陆新个人 PayPal 卖家收款限制，因此大陆个人 PayPal 出款不能默认成立。本轮未在作者页看到 AI 生成作品的专门条款，不能写成允许 AI 素材。 | **低。** 有官方分成，但申请制、设计门槛和 PayPal 出款叠加。最小验证：只读查看作者条款是否另有 AI 作品规则，以及公开作品页是否展示销量；不申请。 |
+| **Printables Store 与 Clubs：文件下载平台费 20%，订阅平台费 10%；款项进入创作者自己的 Stripe 账户** | **C**（官方创作者条款写明费率和 Stripe 直达创作者账户；本轮没有核到具体创作者的销售或到账） | 官方 [PRINTABLES CLUB & STORE TERMS AND CONDITIONS FOR CREATORS](https://www.prusa3d.com/page/printables-club-and-store-terms-and-conditions-for-creators_236503/) 写明：订阅付款的平台佣金为 **10%**，数字内容下载付款的平台佣金为 **20%**。买家付款经 Stripe **直接进入创作者的 Stripe 账户**，Prusa 不代收；平台费由 Stripe 直接从创作者 Stripe 账户扣取。条款示例：10 美元订阅，平台费 10% 即 1 美元，Stripe 费按 2.9% + 0.3 美元计 0.59 美元，创作者余额增加 8.41 美元。注册创作者时须由 Stripe 做身份验证；没有已验证的 Stripe 账户就不能开设或运营商店。官方商店上线说明 [Printables Store Launch](https://blog.prusa3d.com/printables-store_87810/) 写明开店免费、无月费，平台费 20%，另有货币转换和 Stripe 费用。与第 38 轮 Cults3D 等 3D 模型商店不是同一平台。 | Agent 可做：参数化建模、生成打印说明、渲染预览、整理授权说明。人必须负责：实物试打、尺寸与支撑检查、Stripe 身份验证、税务和售后。纯生成模型若不能实际打印，退款和差评风险高。成本：开店无月费；每笔下载扣 20% 加 Stripe 费。净收益不是标价本身。 | 必须拥有并验证 Stripe 账户。本文件此前多轮记录 Stripe 不支持中国大陆主体直接开户，因此大陆个人这条收款路径默认受阻，除非另有可用的 Stripe 主体；本轮未看到 Printables 提供非 Stripe 出款。AI 模型是否允许销售，本轮没有打开 Printables 官方 AI 规则原文，第三方文章称站点用 AI 标签并允许浏览者隐藏 AI 模型，**未作为官方结论**。 | **低（大陆个人）。** 费率清楚，但收款绑定 Stripe。最小验证：只读核对 Printables 官方是否公布 AI 模型销售规则，以及 Stripe 支持国家是否包含中国大陆；不注册。 |
+| **MakerWorld 创作者佣金激励：模型页物料清单带来的有效购买，按订单金额支付 3%–15% 现金佣金** | **B**（官方规则写明现金佣金机制和开通条件，并给出平台统计口径的收入描述；该统计是平台自述，不是可独立核验的个人到账） | 官方 [MakerWorld Creator Commission Incentives Rules](https://wiki.bambulab.com/en/makerworld/tutorials/creator-commission-incentives)，页面显示最后编辑 12/07/2026。规则写明：用户通过模型页 BOM（物料清单）下单，或购买该模型的专属套件时，已开通权限的创作者可按完成订单金额获得 **3%–15%** 销售佣金，佣金以现金进入账户。示例区间：Maker’s Supply 套件和零件 3%–15%；CyberBrick 套件和零件 15%（限时）；Bambu 耗材 5% 及以上；Bambu 材料 5% 及以上。官方称截至 **2026-03-01**，部分创作者仅靠佣金激励已达到每月超过 **1,000 美元**，并注明这只是参考、不保证收入。开通条件满足任一即可：粉丝 ≥ 500；成功上传至少 1 个 CyberBrick 模型；过去 12 个月 BOM 累计销售额 ≥ 100 美元；或过去 12 个月 BOM 有效订单 ≥ 20。退款率超过 30% 则不开通。权限通常在满足条件后 1–2 个工作日开通，延迟期间订单不补佣。规则生效日写为 2026-03-24。佣金可通过 Wallet 提取。社区论坛旧帖称钱包出款当时只能选 Airwallex、不能选 PayPal，那是用户讨论，不是本轮核对的现行官方出款名单。普通积分能否兑现金，本轮不把它算作这条佣金收入。 | Agent 可做：设计可打印模型、整理 BOM 对应的官方零件和耗材、写装配说明。人必须负责：实际打印验证、确认 BOM 与模型相关、账号与提现资料。把无关商品塞进 BOM 可能被关闭佣金权限。成本：上传本身本轮未见收费；收入取决于他人是否通过 BOM 购买官方物料，不是模型下载本身。 | 有粉丝或订单门槛，新账号不能立刻拿佣金。提现渠道、最低金额和中国大陆账户是否可用，本轮官方佣金页只写 Wallet，未列出国家。MakerWorld 社区指南要求 AI 生成内容标注；众筹另有“AI 辅助须有显著人工创意投入”的规则，不能直接等同于普通模型上传禁令。本轮未把第三方积分兑美元价格写入本条。 | **中。** 官方现金佣金和平台收入描述存在，但门槛、提现和 AI 边界仍需只读补核。最小验证：只读查找 MakerWorld 钱包提现的官方渠道与支持地区，并抽查公开模型页是否展示 BOM；不注册、不上传。 |
+
+### 本轮结论
+
+1. **Adobe Creative Cloud Marketplace 官方写明付费插件开发者获得 90%，平台固定费用 10%，收款走 FastSpring。** 浏览页存在付费标价，但标价不是成交。大陆个人出款取决于 FastSpring / Hyperwallet，本轮未在 Adobe 页面看到国家名单。证据为 C。
+2. **PrestaShop Addons 2026 年 6 月卖家条款仍保留新卖家前 6 个月 75%、其后按营业额 60%–81% 的分成。** 请款须自行开票，且通常须满 100 欧元；Stripe 出款只写给欧洲和英国卖家，银行账户路径对大陆个人是否可用未核实。证据为 C。
+3. **UI8 官方作者页写明单独销售 70%，All Access 唯一下载另计产品价值 2%，PayPal 满 $100 出款，且需申请或邀请。** 证据为 C。
+4. **Printables Store 下载平台费 20%、Clubs 订阅平台费 10%，钱直接进入创作者 Stripe 账户。** 大陆个人若无法开通 Stripe，这条路径默认受阻。证据为 C。
+5. **MakerWorld 对 BOM 带来的有效物料购买支付 3%–15% 现金佣金，并有粉丝或订单门槛。** 官方称截至 2026-03-01 部分创作者每月佣金超过 1,000 美元，这是平台自述。证据记为 B，但不等于已核验的个人到账。
+6. 公开 X 检索未找到上述五条渠道可核验的个人到账记录。Shopware 技术合作伙伴页写明成为技术伙伴需要签约，并包含收入分成和年费，但本轮打开的页面没有写出具体比例和年费金额，故不单列成候选。MyMiniFactory 官方 AI Policy 写明不允许销售依赖 AI 生成内容的产品，包括缩略图和模型本身，本轮只作为排除线索，不列为可变现方向。
+
+### 本轮小结与下一轮检索建议（不修改文末既有研究方向列表）
+
+下一轮可换尚未单独记录的角度，例如只读核查 Shopware 技术伙伴合同中的年费和分成比例是否有公开文本，或只读核查 FlutterFlow Marketplace 创作者分成比例与出款方式。仍只做公开只读研究，不注册、不上架。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
@@ -3011,6 +3036,7 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 15. 针对第三十八轮：只读复核 Cults3D 官方 80% 分成、最低出款与默认“无 AI”过滤原文（本轮官网被 403 拦截，数字来自搜索摘录）；只读核对 CGTrader/Hyperwallet 对中国大陆个人的可选出款方式；不要把 TurboSquid（拒收 AI 生成内容）或已关闭的 Sketchfab Store 再当作 AI 素材销售渠道。可另选尚未收录的角度，例如 Buy Me a Coffee 出款国家名单，或 Salesforce AgentExchange 付费上架审查费（与第十二轮 agentsexchange.ai 不是同一平台）。
 16. 针对第四十一轮：只读核查 Opera 扩展商店是否存在面向开发者的付费或分成机制；只读核对 Automation Workflows 的银行转账出款是否列出支持国家，以及中国大陆账户是否可用。不要把商店免费下载量或上架数量当成付费成交。
 17. 针对第四十三轮：只读核查 Sellfy 自建数字商品店的月费、年销售额上限，以及其依赖的 Stripe/PayPal 对中国大陆卖家是否可用；或只读核查 BigCommerce App Marketplace 的开发者准入与是否存在平台分成。不要把目录下载量、主题标价或贡献者人数当成付费成交。
+18. 针对第四十六轮：只读核查 Shopware 技术伙伴合同是否公开年费与扩展销售分成比例；只读核查 FlutterFlow Marketplace 创作者分成与出款方式。不要把 Adobe Exchange 付费标价、PrestaShop 模块标价或 MakerWorld 平台自述的月收入当成已核验的个人到账。
 
 
 ---
