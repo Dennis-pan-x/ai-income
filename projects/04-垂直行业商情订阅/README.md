@@ -190,3 +190,22 @@ TED Search API 原查询再次HTTP 200、21条，加入[官方字段](https://do
 - **跨境准入不同于欧洲：** [哥伦比亚采购机关 C-999/2024](https://relatoria.colombiacompra.gov.co/conceptos/c-999-de-2024/)、[C-1256/2025](https://relatoria.colombiacompra.gov.co/conceptos/c-1256-de-2025/)说明无哥伦比亚住所或分支的外资投标者通常免RUP登记，但必须以合法原始文件直接证明各项资质，保险/担保主体须实际投标者。[外国供应商官方指南 p.8](https://www.colombiacompra.gov.co/wp-content/uploads/2024/08/cce_guia_proveedores_extranjeros.pdf#page=8)同样明确，**不等于免平台账户、投标保证金、经验、文件认证或个别本地限制**。任何直投资格须逐案核实，不建议规避限制。
 
 **下一轮方向：** 巴西[PNCP官方开放数据](https://www.gov.br/pncp/pt-br/acesso-a-informacao/copy_of_dados-abertos)和[查询接口文档](https://pncp.gov.br/manual-consulta/pt-br/latest/catalogo_de_servicos/consultar_contratacoes_com_periodo_de_recebimento_de_propostas_em_aberto.html)提供在受付期的采购与源系统链接；尚未实测，需核实具体商业许可、原公告和准入。先找到供应设备明细可独立复检的低门槛民用候选，取得可信样本；不能因查询命中数量多即认为可成交。目前尚未收到首笔收入。
+
+
+### 2026-12-27 21:14（北京时间）｜Dot｜04-010：巴西 PNCP 实际接口限流与第一期周报验收样式
+
+**巴西官方开放数据：** [PNCP开放数据](https://www.gov.br/pncp/pt-br/acesso-a-informacao/copy_of_dados-abertos)明确可无账户查询及下载供应用处理；[联邦 Decreto 8.777/2016 第2、3、4条现行文本](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2016/decreto/d8777.htm)允许自由使用联邦开放数据，联邦持有经济版权的数据库可免费使用，第三方版权另有条件；原数据署名、源日期、版本均保留。PNCP还汇集州、市及第三方系统数据，不能把联邦通则当成一切附件或所有地方来源的独立商用授权，需按来源确认。没有下载任何受限附件或记录采购联系人。
+
+**实际请求：** [API 2.0 §9.5](https://pncp.gov.br/manual-consulta/pt-br/latest/catalogo_de_servicos/consultar_contratacoes_com_periodo_de_recebimento_de_propostas_em_aberto.html) GET `https://pncp.gov.br/api/consulta/v1/contratacoes/proposta?dataFinal=20270103&codigoModalidadeContratacao=6&pagina=1&tamanhoPagina=50`（电子竞价，开放提案期）。50条分页成功，截止1/3、1/10、1/31分别返回总计2443、6507、11602条采购记录，各实际读取首50条但尚未完成字段审计或品类筛选，不作为目标行业数量。文档称可设500条，实际500与100均HTTP400（页长无效）；随后50条分页请求遇HTTP429，已停止，不更换身份、代理或绕过限制。下一次按服务允许的低频率、50条单页、增量查询，对429遵守Retry-After（若有），没有新证据则不继续批量请求。不能声称巴西新增水泵订单已找到或全量覆盖。接口提供采购唯一控制编号、状态、源系统链接、项目金额及收件日期；可在后续有明确小范围候选时核对明细与变更，不盲目下载全国数据。
+
+**跨境资格：** [巴西联邦采购外国供应商指引](https://www.gov.br/compras/pt-br/nllc/legislacao-14-133-por-tema/fornecedores/fornecedores-estrangeiros)及[IN SEGES/MGI 53/2023](https://www.gov.br/compras/pt-br/acesso-a-informacao/legislacao/instrucoes-normativas/instrucao-normativa-seges-mgi-no-53-de-28-de-dezembro-de-2023)明确可由未在巴西营业的外国企业通过SICAF提交等效资格文件（适用范围为联邦直接、自治机关及基金会）。这不是所有州、市及采购方式的资格保证；币种、翻译认证、履约主体、税务、交货地按原始招标规定逐案查证，不建议规避准入。
+
+**第一期周报内部版式验证（仅研究，不是可直接投标清单或实际对外产品）：** 以此前当日7/30条的独立来源核验作为样本；不重复计数。采购字段只来自允许再利用的结构化公告，另外以原公告核对风险、不复制原始附件或私人信息。下列为其中三种典型分类：
+
+| 研究样例 | 开放数据/原文入口 | 当前审阅结论 | 客户应看到的下一步 |
+| --- | --- | --- | --- |
+| 巴西水泵采购 | [世行 OP00488042](https://projects.worldbank.org/en/projects-operations/procurement-detail/OP00488042)；[采购方公告目录](https://brasil.conservation.org/iniciativas-atuais/paisagens-sustentaveis-da-amazonia/compras-e-contratacoes/abertas) | 原公告与聚合截止存在冲突；已核验为设备需求，但尚不能断言中国企业可投标。原采购方资料商业复用受限。 | 仅提供源链接、冲突提示；正式样刊在取得可商用结构化字段前不展示受限附件内容，先核实当地交付及资格。 |
+| 欧盟水务改造综合项目 | [TED 857115-2026](https://ted.europa.eu/en/notice/-/detail/857115-2026)；[斯洛伐克原公告1429238](https://www.uvo.gov.sk/vestnik-a-registre/vestnik/oznamenie/detail/1429238?cHash=e2727048e3dcfae405c8c6a2fca35a83) | 原公告日期与TED吻合，为综合项目，不是独立泵设备订单；资格待核。 | 归为供应链信号而非直投；先确认项目是否存在可分包的独立供货需求。 |
+| 哥伦比亚水务工程 | [SECOP II开放数据](https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Procesos-de-Contrataci-n/p6dx-8zbt)；[Borbur原公告](https://community.secop.gov.co/Public/Archive/RetrieveFile/Index?DocUniqueIdentifier=&DocumentId=906428575&InCommunity=False&InPaymentGateway=False#page=9) | 编号多个阶段应合并，前置意向期已结束，不能用尚未到期的报价截止推断仍能报名。 | 从直投清单排除；标为阶段结束，若未来有公开授标，可另列供应链信号。 |
+
+**首期验收指标与下一轮：** 报告首页必须同时显示「确认可直投」「资格待核」「综合项目/供应链信号」「排除：前置已截止/限制」四类及数量；目前确认可直投为0，不把未通过的候选包装成付费机会。独立原公告品类+截止核验仍7/30。优先补充能找到低门槛直接供货采购的国家源，并对已核样例复查变更；首次样刊仅一页，交付前必须再次确认当期状态、许可、时区和字段，不因30条验收目标添加无价值条目。已有证据足以验证风险筛选有意义，但没有客户付款证据；商业目标仍为首笔收入，不扩大品类、不建网站、不增加高级会员、不实施营销。下轮可查巴西小范围官方查询是否恢复，或转至许可明确的另一国结构化源。 
