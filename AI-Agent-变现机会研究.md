@@ -2733,6 +2733,195 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 
 下一轮可换尚未单独记录的角度，例如只读核查 Sellfy 作为自建数字商品店的月费、销量上限，以及它依赖的 Stripe/PayPal 对中国大陆卖家是否可用；或只读核查 BigCommerce App Marketplace 的开发者准入与是否存在平台分成。不要把目录下载量、主题标价或贡献者人数当成付费成交。仍只做公开只读研究，不注册、不上架。
 
+## 2026-12-27 22:13（北京时间）第 44 轮（WorkBuddy）：闲鱼官方 AI 托管与第三方 Agent 禁令、Upwork 官方 MCP 开放与投标红线、Mindrift 排除含港澳中国、OneForma 中国收款税务、BOOTH 费率与出款收紧、ArtStation 自营结账关停迁 Gumroad、Godot 与 FlippedNormals 排雷
+
+核查时间：2026-12-27 22:13（北京时间）。本轮插入前刚执行 `git pull --rebase`，识别到并发写入的最新一轮为「## 2026-12-27 22:02（北京时间）第 43 轮：Opera 扩展商店、Obsidian 社区插件、Ghost 主题展示市场、IconScout 素材分成与 Squarespace Extensions 准入」，故本轮顺延编号。全部检索与取证均为公开只读核查：未注册任何新卖家/兼职账号、未上架商品、未支付或收款。本轮聚焦三类此前证据不足的问题：① 平台官方自带 AI 托管与外部 Agent 自动化的法律/协议边界（闲鱼、Upwork）；② AI 训练数据兼职的真实地域排除、出款税务与模型厂商新规（Mindrift、OneForma、OpenAI 政策）；③ 数字商品与 3D/素材渠道在 2026 下半年的费率、结算与关停剧变（BOOTH、ArtStation→Gumroad、Godot、FlippedNormals）。凡官方网页对裸 UA 返回 Cloudflare 403 的链接均已通过 WebSearch 全文索引核对正文。
+
+### 44-1 闲鱼「托管无忧卖」官方 AI 托管、自动续期与叠加费率；第三方 Agent 被法律声明明令禁止（补充更新「补录 #04」） `待评估`
+- **状态**：`待评估`（官方协议与收费规则证据 **B**；卖家托管后净增收无已核凭证，收益证据 **C**）
+- **补充更新说明**：此前「补录 #04 闲鱼官方自动发货虚拟商品」写的是“服务费约 0.6%–1.6%（第三方口径）”，当时未核到官方 AI 托管协议与第三方 Agent 边界；第 11 节只记录普通二手交易。新证据来自闲鱼在 `terms.alicdn.com` 公示的现行官方协议原文（本轮全部实测 HTTP 200 并核读条款）及 2026-04 鱼小铺费率调整公示。
+- **什么项目（谁付钱、为何付钱）**：卖家在闲鱼卖二手实物或卡券/充值/游戏服务等，报名平台官方「托管无忧卖」后，由**平台内置 AI** 代替卖家做私聊议价回复、动态调价、改标题/描述/图片以换取曝光与成交；另有「放心买 PLUS」对特定类目承诺 10/30 分钟发货。付钱方：买家支付货款（含运费等），闲鱼平台按成交额划扣基础软件服务费、软件服务费及无忧卖服务费。**注意**：这是平台自己用 AI 服务卖家，不是外部 AI Agent 替人托管开店——外部 Agent 已被官方明禁。
+- **怎么做（Agent 自动执行 vs 必须真人）**：
+  - 平台原生 AI 可做（官方允许且默认开启）：《托管无忧卖》§2.2.1 AI 自动回复以卖家名义私聊回应买家并按卖家设定的价格区间议价，与买家达成一致后**卖家必须履约担责**（默认自动开通，可关闭）；§2.2.2 AI 自动调价在卖家设最低价后动态调价、不低于最低价，但若叠加“小刀”等优惠以优惠后成交价为准；§2.2.3 AI 优化标题/描述/图片默认开通、事后通知卖家，除平台故意或重大过失外平台不承担修改责任。无忧卖仅对**平台圈选的卖家及商品**开放（§2.4）。
+  - 必须真人负责：实名认证与报名确认；设定价格区间与最低价；管理库存与周期（§1.7 **自动续期**：销售周期内报名库存未售罄会自动按周期结束价和剩余库存开启下一周期，须在下周期前手动取消；§1.3 报名库存售罄后若还有实际库存余额，仍按报名前价格继续享受服务并打“无忧卖”标收费）；销售周期内承诺不改类目、不主动涨价、不主动减库存、不下架删除（§2.5）；售后、退款、超时赔付与纠纷处理全由卖家承担。
+  - **外部 Agent 禁区（本轮最重要红线）**：《闲鱼社区法律声明》规定：未经闲鱼事先明确书面许可并完成安全合规评估，**任何第三方智能体或自动化程序不得访问、调用或操作闲鱼**，明文列举包括账户登录、搜索浏览获取商品信息、下单支付评价、售后维权、**闲鱼号/鱼小铺运营**等；违者平台可采取技术限制、风险处置并追究法律责任。因此“自研 Agent 批量上架/自动回复/自动改价/爬虫选品操作闲鱼”属违约与封号高风险路线，不能作为合规 Agent 变现项目推进。
+- **地址（平台/工具/证据 URL）**：
+  - 《闲鱼社区法律声明》（第三方智能体禁令）：https://terms.alicdn.com/legal-agreement/terms/suit_bu1_taobao/suit_bu1_taobao202103061039_91765.html
+  - 《闲鱼“托管无忧卖”服务协议》官方 PDF（2026-11-17 生效，10 页全文已核）：https://terms.alicdn.com/legal-agreement/terms/common_product_agreement/20260402112524304/20260402112524304_6_0_38745.pdf
+  - 鱼小铺软件服务费官方协议：https://terms.alicdn.com/legal-agreement/terms/b_end_product_protocol/20241224151421435/20241224151421435.html
+  - IT之家报道转引官方 2026-04-18 费率调整公示全文：https://www.ithome.com/0/940/559.htm
+  - 《闲鱼“放心买”卖家合作协议》（2026-12-07 生效）：https://terms.alicdn.com/legal-agreement/terms/c_end_product_protocol/20250625182800547/20250625182800547.html
+- **有没有成功案例（收入数字、GMV 与净收入区分、证据等级）**：本轮未核到任何普通卖家“无忧卖 AI 托管带来净增收”的银行到账或已验证净收益凭证；仅有官方收费与赔付规则可证机制真实，收益结果证据等级 **C**（收费机制本身属官方一手 B 级规则）。以下为官方费率下的**毛成交额（GMV）→ 净实收**测算，不是收入承诺：
+  - 无忧卖服务费 = 成交价（含买家实付、运费、平台红包、平台补贴）× 类目费率；协议 §3.2 未列明指定类目的**兜底费率为 14 天 3.5%、7 天（加速）7%、3 天（极速）10%**（指定类目按《闲鱼“无忧卖”准入类目及软件服务费费率表》，协议正文未附表）；确认收货实时划扣（§3.3）；**交易成功后不论何种原因退款，已扣的无忧卖服务费均不退**（§3.5）；官方协议明确**不承诺曝光或成交效果**（§4.7）。
+  - **费用叠加（§2.7）**：无忧卖服务费不影响另行支付「闲鱼社区基础软件服务费及软件服务费」。基础费方面，鱼小铺订单自 2026-04-18 起合计 **0.6% 基础费 + 1% 软件服务费 = 1.6%**，取消原单笔 60 元封顶与月超 10 笔/超 1 万元门槛豁免，按全额成交额（含运费、红包、补贴）计，订单退款已扣服务费不退；未入鱼小铺的普通个人卖家仍为 **0.6%**（单笔 60 元封顶、超门槛部分 1%）。若普通个人卖家被按兜底 14 天 3.5% 叠加 0.6% 基础费，合计名义费率可达成交额的 **4.1%**（若为鱼小铺卖家按 1.6% 叠加则达 **5.1%**，实际以所属指定类目费率表为准）。
+  - 违约成本：站外引流、引导非无忧卖订单等逃费行为（§4.3.2），除全额追缴服务费外另赔逃费金额 **50%**；骗补另赔补贴 **1.5 倍**（§4.3.1）。
+- **参与要求 / 门槛（地区、收款、账号资质、成本、AI 红线）**：需大陆实名闲鱼/支付宝账号，货款进入本人实名支付宝，平台费实时划扣。无忧卖非全员开放（§2.4 平台圈选）；鱼小铺亦为定向邀请（可上架 300 件商品并设库存 vs 普通个人 50 件/单品 1 库存，主动退出后 90 天才能再申请）。虚拟卡券/充值/游戏服务门槛更高：《闲鱼“放心买”协议》写明卡券、充值、游戏充值及游戏服务适用 **10 分钟发货**、游戏道具/电影票/门票等适用 **30 分钟发货**（具体类目以页面为准），卖家须按页面要求持续足额满足保证金要求并承担未履约退款/赔付；且协议允许按类目准入规则对符合条件商品设置默认开通保障（发布与报名页面须人工留意勾选，避免被动背上超时赔付）。**AI 政策结论一句话：用平台内嵌 AI = 官方允许且默认开启；接外部 Agent 自动操作闲鱼 = 法律声明明令禁止。**
+
+### 44-2 Upwork 官方 MCP 免费向所有账号开放，但禁止持续监控岗位库与自动绕过投标确认；资金动作必须网页本人确认（补充更新第 14 节 Upwork） `待评估`
+- **状态**：`待评估`（官方 MCP 开放机制与费率规则证据 **B**；本轮未新增个人已到账凭证）
+- **补充更新说明**：此前本文件第 14 节仅简写“Upwork 0%–15%（本轮未核实官方 AI 规则原文）”。新证据：① Upwork 官方 MCP 已面向**所有 Upwork 账号**免费开放（不再是早期邀请制 Beta）；② 现行《Upwork API & MCP Terms of Use》对 Agent 搜索与自动决策有成文约束；③ 非美国税务地址的 ACH 提现自 2026-09-01 起由免费改为 $2.99，而 CNY 本地银行转账为 $0.99。
+- **什么项目（谁付钱、为何付钱）**：海外客户（雇主）付钱在 Upwork 购买软件开发、数据、设计、写作等成果（固定价里程碑或小时合同），Upwork 提供托管与支付保护。Agent 借助官方 MCP 可以大幅压缩“找岗、读岗、写提案”的时间，但不能独立闭环接单收款——提案承诺、报价、合同确认和收款动作都由人担责。典型模式是“AI 辅助人接单交付”，不是“AI 全自动投标工作室”。
+- **怎么做（Agent 自动执行 vs 必须真人）**：
+  - Agent 可做（官方允许）：通过官方托管 MCP Server `https://mcp.upwork.com/mcp`（OAuth 2.1 动态客户端注册，兼容 Claude Web/Desktop/Code、ChatGPT、Cursor、Codex 及官方 Agent Plugin）在用户明确指示下搜索岗位、读取职位与客户资料、起草提案文本，经人确认后提交提案（**投提案照常消耗 Connects**），以及辅助查询合同与消息。官方定位原则是 “Money stays on Upwork”（资金留在 Upwork 体系内按规则流转）。
+  - 必须真人负责及协议红线（逐条有官方原文或明确引文）：
+    1. **禁止轮询监控全站岗位库**：现行《Upwork API & MCP Terms of Use》§4.1（已从官方 PDF 逐字核对）规定，搜索或浏览权限“仅限为执行特定、有文档记录、用户指示的任务所合理必要的访问”，且明确 **“does not authorize activity designed to enumerate or continuously monitor Upwork’s available content corpus”**（不授权旨在枚举或持续监控 Upwork 可用内容库的活动）。“Agent 每几分钟自动刷全站新岗”直接违反 §4.1。同节 §4.2 要求最小必要访问。
+    2. **禁止绕过确认与自动决策外包**：据第三方（`uphunt.io`）逐句引文核对同一官方条款，§5.2 禁结合 UI 自动化绕开授权范围与技术防护（含确认步骤）、禁规避限额；§5.8 禁让 Agent “make solely automated decisions that produce legal or similarly significant effects on a person”（自主决定并发出有报价约束力的提案正处灰色/高危地带）；§6.6 “凭证下发生的一切活动都是你的活动与责任”；§7.2/7.3 禁跨多账号/多 token 分摊负载或轮换 IP 规避限额；§6.5/§7.4/§17.3 允许 Upwork 立即无预警限流、暂停凭证并连同背后账号一起限制。官方 MCP Beta 期旧 PDF（`6a4d391d...pdf`）中的 Draft-Confirm/Binding 条款属历史邀请制 Beta 文本，仅作机制演进参考，不作现行通用条款引用。
+    3. **资金动作必须在网页本人完成**：接受 offer、放款、支付里程碑等所有资金操作必须在 `upwork.com` 网页由本人确认完成，不能交给 MCP 工具自动执行。
+    4. **严禁任何 bot/爬虫/浏览器自动投标插件**：帮助中心《Use bots and other automation properly》明确：任何运行速度超过真人的脚本、扩展或第三方服务均视为 bot，**效率工具不给例外**；明确点名禁止后台空闲轮询、自动刷新/监控插件、油猴脚本以及混用 session cookie 与 OAuth token 绕过客户端。即使申请到官方 API/MCP 权限，也禁止垃圾提案与抓取。
+    5. **客户禁 AI 时不得用 AI，禁代考**：Upwork Terms of Use（`upwork.com/legal/service-fees`）规定客户限制 AI 时不得用生成式 AI 大幅增强提案或交付物；禁止代写学术测试/作业；禁止垃圾提案。
+  - 履约阶段：代码/设计/报告可由 AI 起草，但**交付质量终审、客户沟通、里程碑验收与修改谈判必须真人负责**；小时合同须在 Upwork 官方时间追踪工具中记录真实工作，挂机代刷工时会导致支付保护失效。
+- **地址（平台/工具/证据 URL）**：
+  - Upwork 官方 MCP 介绍页（curl 触发 WAF 403，WebSearch 索引已核对正文与免费/全账号开放说明）：https://www.upwork.com/ai/mcp
+  - 官方 Agent Plugin 仓库（本轮 curl HTTP 200）：https://github.com/upwork/upwork-agent-plugin
+  - 现行《Upwork API & MCP Terms of Use》官方 PDF（HTTP 200，§1–§5 等原文已核）：https://upwork.pactsafe.io/versions/6aee3ae4b081bf43cecf8f43.pdf
+  - 第三方逐句引述核对参考（利益相关方工具商文章，小节号引用已交叉核对，非官方页面）：https://uphunt.io/blog/can-you-get-banned-upwork-mcp-automation-2026
+  - 帮助中心 bot 规则：https://support.upwork.com/hc/en-us/articles/43342677368467-Use-bots-and-other-automation-properly
+  - 服务费 0%–15% 说明：https://support.upwork.com/hc/en-us/articles/211062538-Freelancer-Service-Fees
+  - Connects 价格与退还规则：https://support.upwork.com/hc/en-us/articles/211062898-Understanding-and-using-Connects
+  - 收款方式与提现费总览：https://support.upwork.com/hc/en-us/articles/211060918-How-to-get-paid-on-Upwork
+  - Direct to Local Bank 币种表（含 China (CNY)，本轮 curl 200 核到）：https://support.upwork.com/hc/en-us/articles/211063888-How-to-withdraw-earnings-with-Direct-to-Local-Bank
+  - Direct to U.S. Bank 费率说明：https://support.upwork.com/hc/en-us/articles/227022468-Direct-to-U-S-Bank-timing-and-fees-explained
+- **有没有成功案例（收入数字、GMV 与净收入区分、证据等级）**：本轮未核到新的个人已到账银行流水，不拿论坛个人自报月入当已验证收入；证据等级 **B**（官方付费机制、公开岗位需求与明确费率齐全）。净收益测算（毛合同额 ≠ 净到账）：
+  - 合同服务费 **0%–15%/合同**，提交提案或收到 offer 时展示并锁定，合同生效后不再变动（官方帮助页 211062538）。补充核对官方《Fee and ACH Authorization Agreement》：常规默认条款写 flat 10%、Direct Contracts（自带外部客户）flat **5%**、Enterprise 客户通常 **10%**，具体以账户内合同锁定费率为准——**不要误以为 Upwork 市场投标普遍是 0% 服务费**。
+  - Connects **$0.15/个**，按包出售；每个岗位投标消耗 Connects 数量浮动。客户拒绝、选了别人、职位过期或你自己撤回提案均**不退** Connects；仅客户在建约前取消或 Upwork 因违规删除职位时退回 Connects（且退的是代币非现金）。
+  - 提现费与汇率：Direct to Local Bank 官方支持币种表明确含 **China (CNY)**，每笔 **$0.99**（官方说明部分收款行另收入账费，按 Upwork 汇率换本币可能存在价差；通常 4 个营业日内到账，12:00 UTC 截止，最低提现一般 $5 起，新收款方式有 **3 天**激活期）；非美国税务地址使用 Direct to U.S. Bank (ACH) 自 **2026-09-01 起每笔 $2.99**（此前免费，按税务地址而非开户行判断，用 Wise 美元户也照样收 $2.99）；美元电汇 **$50/笔**。此外固定价里程碑在客户批准后有安全期、小时合同按周计费周期结算后才可用（详见 211060918）。
+- **参与要求 / 门槛**：18 岁以上，须完成真实身份与税务信息验证（非美国税务居民填 W-8BEN），收款账户户名必须与 Upwork 已验证姓名一致（官方强调含中间名/特殊字符匹配，不一致会被标记拦截）。中国大陆不在 Upwork 受限制裁地区内，可选 CNY 本地银行转账（$0.99）；港澳个人按后台可选方式绑定。成本：Basic 账号免费起步（少量免费 Connects，用完须付费购买，投标越多沉没成本越高）；Freelancer Plus 属可选订阅（非必需）。真正的门槛是海外岗位竞争、英文提案与客户信任，而非写提案本身；严禁买号、借号、多开账号或用 VPS 池轮询岗位库。
+
+### 44-3 Mindrift（Toloka AI BV）AI 训练任务平台：官方条款将中国（明文含特别行政区即港澳）列为受限辖区，大陆及港澳个人直接排除 `待评估`
+- **状态**：`待评估`（平台官方准入与支付机制证据 **B**；官网时薪/月薪为宣传口径，收益证据 **B/C**，对大陆/港/澳个人结论为**明确排除**）
+- **什么项目（谁付钱、为何付钱）**：Mindrift（运营主体 Toloka AI BV）是一个 AI 数据与 RLHF 任务外包平台，任务包括模型回复打分、偏好排序、提示词编写、代码/医学/法律等专家问答与数据标注。付钱方是 Mindrift 平台（背后为模型研发客户），按**验收通过的任务固定单价**付给个人承揽者。此前本文件未单独收录 Mindrift 条目。
+- **怎么做（Agent 自动执行 vs 必须真人）**：表面流程是“注册 → 选专业领域 → 通过测试 → 领任务 → 按指南提交 → 审核验收后按件结算”。但对大陆及港澳居民，**合规流程在第一步就被官方条款封死**（受限辖区不能居住/提供服务/收款路由）。即使对符合条件的海外居民，官方同样要求真人干活：
+  - 官方账号规则页明确禁止 **scripts or bots**，一人一号，姓名必须与身份证件完全一致否则无法提现。
+  - 官方 FAQ 反欺诈规则原文：**“Do not submit AI-generated content unless the project guidelines explicitly allow it”**（除非项目指南明确允许，否则不要提交 AI 生成内容）；项目级条款可进一步限制自动化与生成式 AI 工具。
+  - 叠加 OpenAI 2026-12-17 生效的新 Usage Policies（见本轮 44-5）：用 ChatGPT/Codex 批量产出竞品模型的训练数据、rubric 或偏好打分本身违反 OpenAI 政策。
+  - 必须真人环节：证件与税务 KYC、考试、按项目细则逐条人工判断、申诉。绕过地理限制使用 VPN/代理会被官方直接定性为违约，可封号并**扣留款项（withholding Payments）**。
+- **地址（平台/工具/证据 URL，本轮全部实测 HTTP 200）**：
+  - 准入与地域限制条款（Toloka Platforms Terms of Use 组成部分）：https://mindrift.ai/legal/eligibility-and-geographic-restrictions
+  - 官方 FAQ（反 AI 内容、2026-12 暂停注册国家名单）：https://mindrift.ai/faq
+  - 官网主页（headline 单价宣传）：https://mindrift.ai/
+  - 支付 FAQ：https://general-mindrift.zendesk.com/hc/en-us/articles/14059329047452-Payment-FAQ
+  - 收款方式、手续费与限额表：https://general-mindrift.zendesk.com/hc/en-us/articles/32342289426844-Payment-methods-fees-and-limits
+  - Payoneer 提现说明（$1/次、每月 5 日与 20 日）：https://general-mindrift.zendesk.com/hc/en-us/articles/14059379085212-Withdrawing-funds-via-Payoneer
+  - Tipalti 提现说明（7 天等待期、最长 15 天处理）：https://general-mindrift.zendesk.com/hc/en-us/articles/30463810872988-Withdrawing-funds-via-Tipalti-bank-transfer-and-PayPal
+  - 账号使用规则（禁 bot/脚本、姓名一致）：https://general-mindrift.zendesk.com/hc/en-us/articles/14058862982812-How-to-use-your-account
+- **有没有成功案例（收入数字、GMV 与净收入区分、证据等级）**：官网宣传入门岗位 **$15–30/hr**、专家岗位 **$60–100+/hr**，首页宣传上限 **“Up to $5,400–$8,000/month”**；但官方同时说明报酬严格按验收通过的固定单价任务结算（按件而非实际工时），所谓时薪只是把任务定额折算成理想速度后的等效值。**本轮未核到普通个人已到账的银行流水**，因此这些数字属于官方自报宣传/等效折算（机制证据 **B**，收入水平证据 **B/C**，绝不列为 A 级已到账收入，也不把月薪上限当普通用户期望值）。平台成本与净到手扣减（非收入证据，属官方费用机制）：Mindrift 自身不抽成，但支付伙伴收费——**Payoneer 每次提现手续费 $1.00**，每月 **5 日和 20 日**两次打款（对应上半月与下半月报告期），最低绑定/提现额 **$20**；**Tipalti**（可选 PayPal 或银行转账两个独立项）最低 **$5**，**绑定或更改收款方式后有 7 天等待期**才能提现，打款处理数个工作日、**最长可达 15 天**。
+- **参与要求 / 门槛（重点地域红线）**：
+  - **中国含港澳全部被排除**：《Eligibility and Geographic Restrictions》在 Restricted Jurisdictions 中明列 **China**，并紧接着特别规定：**本页提及一个国家即包括其领土、属地和任何“special administrative regions”（特别行政区）**——即中国香港、中国澳门一并属于受限辖区。限制范围不仅是“不能从受限地注册”，还包括不得在受限地居住、从受限地提供服务，**或让位于受限地的收款账户参与路由付款**；证件住址位于受限国直接拒绝审核。
+  - 其他受限/暂停新注册名单（防止误读为仅针对中国大陆）：Operational unsupported 列表另含 **Taiwan（中国台湾）**、Switzerland 等；官方 FAQ 明确截至 **2026 年 12 月**，**Bangladesh、Ethiopia、Kenya、Nigeria、Pakistan** 暂停新注册（存量账号不受影响）。
+  - 其他门槛：部分敏感项目要求 **21+**；必须真实姓名与证件一致、从 Mindrift 账号内部绑定 Tipalti（自行去 tipalti.com 注册无效）、禁用 VPN/代理伪装位置。**结论：任何教中国大陆或港澳个人“做 Mindrift 月入几千美元”的教程，都与现行官方地域条款直接冲突，不予考虑、不投入时间。**
+
+### 44-4 OneForma（Centific 旗下）：大陆可正常参与但收款仅限人民币银行转账（月结、代扣劳务税），且是“人做平台验收”而非 Agent 独立变现 `待评估`
+- **状态**：`待评估`（官方收款/税务/账号规则证据 **B**；中国档具体单价不公开、无本轮核验到账凭证，收益证据 **C**；Agent 独立性结论：**不适合 Agent 代做**）
+- **什么项目（谁付钱、为何付钱）**：OneForma 是 Centific 旗下（前身 Pactera EDGE）的众包数据与搜索/地图/App 评估兼职平台，客户（科技公司/模型方）需要真实本地用户做搜索质量评估、地图 POI 核对、语音识别/方言转写、翻译校对与数据采集。付钱方是 OneForma 按项目采购订单（PO）结算给个人。与 Mindrift 不同，**OneForma 官方明确向中国大陆开放注册与任务，并提供人民币银行转账出款**——但它赚的是本地真人经验与工时费，不是 Agent 可独立接管的钱。
+- **怎么做（Agent 自动执行 vs 必须真人）**：
+  - 真人必须做：① 本人实名注册并填写真实履历，**一人一号**；② 限时资格认证考试——官方认证规则写明考试分三类（For Job 申请岗位必填 / Public 公开练习 / Private 招聘官邀请），限时 **15–90 分钟且一旦开始不可暂停**，及格线通常 **75%–85%**，多数仅约 **3 次尝试机会**，用完未过即标记 Failed 失去相关岗位资格（特殊情况须联系 Recruiter 申请加次）；问卷含**注意力检测题（attention checks）**；③ 申请具体岗位、按项目 SOW 与指南做搜索/地图评估，结果由客户/平台抽检质量，质量不达标不结算或拒付；④ 本人完成收款绑定并确保状态为 **Connected**，处理 Disputed PO（争议采购单）申诉与个税年度汇算。
+  - Agent/AI 辅助的有限空间：在**项目指南明确允许**且非保密受限的前提下，AI 最多辅助整理个人非敏感资料或理解英文指南；直接拿 AI 批量产出评估结论/标注答案代考或代做，既违反多数标注项目的反 AI 生成规则，又触碰模型厂商政策（见 44-5），还面临注意力检测与抽检封号。
+  - 账号安全红线（官方《protecting your account》原文）：使用**本人设备**（同一家庭最多 2 名专家）；真实位置与网络，**禁用 VPN、代理和设备模拟器，违者永久停用账号**；收款银行账户必须**本人独有**（不可与家人/他人共享账户）；被封后另开新号同样违规。官方申诉渠道为 Contact Us 表单（分类选 Account suspended or deactivated），客服目标 **3 个工作日**内回复。
+- **地址（平台/工具/证据 URL，除特别说明外本轮均实测 HTTP 200）**：
+  - 付款说明（China users: Bank Transfer (only option)）：https://www.oneforma.com/help-center/general-inquiries/how-payments-work-on-oneforma/
+  - 可用收款方式地区表（China | Bank transfer）：https://www.oneforma.com/help-center/general-inquiries/what-payment-methods-are-available-for-you/
+  - 付款周期说明页：https://www.oneforma.com/help-center/general-inquiries/i-need-help-understanding-payment-dates/
+  - 官方中文《个人兼职付款指南》PDF（2023-02 版，本轮实测 200）：https://www.oneforma.com/wp-content/uploads/2023/02/Oneforma_Payment_Guideline_RMB.pdf （注：网上流传的 `2024/05/Oneforma_Payment_Guideline_RMB_General.pdf` 旧链接本轮实测已返回 **HTTP 410 Gone** 失效，引用时须换用此链接）
+  - 账号保护规则（禁 VPN/模拟器/共享收款）：https://www.oneforma.com/help-center/general-inquiries/protecting-your-account/
+  - 认证考试规则（15–90 分钟、75%–85%、约 3 次）：https://www.oneforma.com/help-center/certifications/how-to-complete-certifications/
+  - 国家/地区岗位限制说明：https://www.oneforma.com/help-center/general-inquiries/i-want-to-understand-job-availability-and-location-restrictions/
+  - 第三方实地核对参考（2026-10-19 实测中国岗位与档位不公开单价，非官方页面）：https://www.liezhe.com/oneforma-jianzhi/
+- **有没有成功案例（收入数字、GMV 与净收入区分、证据等级）**：本轮未核到普通中国兼职者已到账的银行流水凭证，收益证据 **C**。能确认的是**结算规则明确**（机制 B）：官方通用帮助页写周结或双周结（多数项目双周结）、周期结束后通常 2–3 个工作日到账、最低起付通常 **$10 或等值**（不足滚存下期）；但中国人民币银行转账适用官方中文指南的**专属月结**规则（见下），不能拿通用“双周结”预期。公开页**不展示中国档具体单价**（只写 `Fixed rate per hour` 或 `Fixed rate per approved asset` 和 `Median at your tier`，须登录进后台才见本档金额）。第三方 `liezhe.com` 2026-10-19 实测 Open Projects 按 China 筛选出 3 个开放项目（全为搜索评估类，前两个要求每周至少 10 小时，全国当天全站共 25 个开放项目——仅为当日快照，随时间变动），同样无法给出未登录可见的中国时薪数。因此**任何公开宣称 OneForma 中国用户固定时薪多少美元的说法都缺乏当前公开页凭证**。平台不收报名费或任务解锁费（官方反诈口径）。
+- **参与要求 / 门槛（地区、收款、税务、成本）**：
+  - 地区与岗位：大陆身份证/中国地址可参与，但按国家筛出岗位只代表“用于发现机会”，官方明确**不等于确认资格或一定被选中**，还要看项目具体列出的语言、经验、每周最低工时与地点要求。
+  - **收款（大陆友好，无需 PayPal/海外卡）**：官方帮助页两处一致写明 **“China users: Bank Transfer (only option); Global users: Payoneer, PayPal, Tipalti”**（因国家与签约法律实体而异），必须连到 **Connected** 状态才会打款。
+  - **人民币填写规范（官方中文 PDF）**：币种选人民币（Chinese Yuan RMB）；账户名必须填与身份证/护照**完全一致的中文姓名**（不能填拼音、不能有空格，系统默认带出的拼音名要改掉）；银行名称用纯中文写清（如“中国银行”“中国工商银行”，不夹英文/拼音/标点）；银行账号不能有空格；证件填 18 位身份证号。旧 PDF 菜单名可能与新版后台略有差异。
+  - **结算周期冲突以中国月结为准**：官方中文 PDF 第 3 条写明自 2021 年 8 月起人民币付款改为**每月一次**，结算上月 26 日至当月 25 日完成且验收无误的任务，一般在**下月 10 日至 20 日之间**到账（PDF 原文举例：7 月付款对应 6 月 26 日–7 月 25 日验收任务，在 8 月 10–20 日到账）；若银行信息有误或月底 30 日仍未见 PO 更新需联系项目 PM / `rmb.payment.support@oneforma.com`。以具体项目详情页与合同说明为最终依据。
+  - **税务（必须真人自行汇算）**：企业按中国税法为个人兼职**代扣代缴劳务所得税**；次年 **3–6 月**个人须在「个人所得税」App 做年度综合所得汇算清缴，产生的补税或退税由个人承担（指南未给固定税率，实际按累进与扣除规则算，名义税前报酬 ≠ 净到手）。结论：OneForma 是本轮里少见的**大陆个人可直接银行卡收款**的正规渠道，但它是低自主性的真人工时兼职，不是“Agent 无人值守赚钱”。
+
+### 44-5 OpenAI Usage Policies（2026-12-17 生效）跨平台红线：禁止用 OpenAI 模型或输出为“替代 OpenAI 的模型”生产训练数据、rubric 或奖励/偏好反馈 `待评估`
+- **状态**：`待评估`（本条为跨平台合规红线记录，非独立创收项目；官方政策一手文本证据充分。变现含义：**用 GPT 系模型批量代做 AI 训练标注/RLHF 打分兼职的路线直接被封禁**）
+- **什么项目（针对的变现套路与谁受影响）**：大量副业教程教人“注册 AI 数据平台（RLHF 打分、偏好排序、写评分标准 rubric、筛选训练数据），直接用 ChatGPT/AI 自动批量化生成打分和标注去赚时薪/计件费”。本条影响所有接海外 AI 训练外包的个人与 Agent 工作流，不是某一家平台的内部规定，而是模型提供方的上位使用政策。
+- **怎么做（官方禁什么、边界在哪里）**：OpenAI《Usage Policies》自 **2026 年 12 月 17 日**起生效的版本明文规定：不得使用 OpenAI 模型或其输出去“generate, prepare, select, or supply training material or signals for models that are intended as alternatives to or substitutes for OpenAI models or services”（为意图作为 OpenAI 模型或服务的替代品/替代者的模型生成、准备、筛选或提供训练材料或信号），明确包括三类：
+  1. 创建或准备训练数据、训练任务、评分标准（rubric）或强化学习环境（RL environments）；
+  2. 提供用于训练的反馈，包括标签（labels）、分数（scores）、排名（rankings）、偏好（preferences）、奖励（rewards）或纠正（corrections）；
+  3. 筛选、过滤或验证训练数据、任务或轨迹（trajectories）。
+  **原文最关键的扩大适用句**：“These restrictions apply whether you perform the work yourself, for another party, or through someone acting on your behalf, **even if you do not train the resulting model**.”——即**就算你自己不去训练最终模型，只是受雇于标注平台替别人（模型厂商）生产这些数据/打分/排序，也在禁止范围内**。若项目客户确为 OpenAI 的竞品/替代模型厂商，用 ChatGPT/Codex/GPT API 辅助产答案或打分即违反 OpenAI 政策，可能导致 OpenAI 账号被封，并因平台侧“未授权 AI 生成内容”规则（如 44-3 Mindrift FAQ）被下游平台拒付或封号。边界：这条禁令针对“为替代模型生成训练材料/信号”，不是说所有合法编程、文案或一般资料整理都不能用 AI；但 AI 训练兼职平台本身又普遍默认禁未经允许的 AI 产出，两者叠加后留给“Agent 自动代做标注”的合规空间几乎为零。
+- **地址（平台/工具/证据 URL）**：OpenAI 官方 Usage Policies（本轮 HTTP 200 核读英文原文）：https://openai.com/policies/usage-policies
+- **有没有成功案例（收入数字、证据等级）**：本条不是收入项目，无成功案例可列；网上流传的“用 ChatGPT 自动刷 RLHF 任务日入 XX 美元”截图属无凭证自述（**D 级，仅作避坑样本不作成功案例**）。政策本身为 OpenAI 官方一手规则文本。
+- **参与要求 / 门槛**：凡在 Mindrift、OneForma 或其他数据标注/评估平台接单，必须同时满足两层合规：① **接单平台规则**（项目指南是否明确允许 AI 工具、禁脚本/bot）；② **底层模型服务条款**（若使用 OpenAI 模型且任务涉及为替代模型准备训练数据/反馈信号，则一票否决）。因此调研任何“AI 训练数据兼职”项目时，默认结论应为**真人亲自判断**，不能把“用现成大模型刷标注”写成可落地的自动化闭环。
+
+### 44-6 pixiv BOOTH 数字下载商店：费率涨至 5.6%+45 日元、2026-02 停付 Payoneer/WorldFirst，AI 仿特定作品/批量上架遭强化治理 `待评估`
+- **状态**：`待评估`（平台费率、出款与 AI 治理官方一手公告证据 **B**；卖家净收益无已核凭证，收益证据 **C**）
+- **什么项目（谁付钱、为何付钱）**：BOOTH 是 pixiv 旗下的创作者直销平台，支持「ダウンロード（数字下载）」商品——买家直接付费购买原创插画、Live2D/3D 模型、贴图笔刷素材、电子设定集等，平台自动交付下载文件。付钱方是终端粉丝/创作者用户；为何付钱：为原创 IP 审美、立绘/3D 模型质量或实用素材付费。对海外卖家而言，数字下载是**唯一无需日本物流与仓库的轻履约品类**。本文件此前未单独收录 BOOTH 条目。
+- **怎么做（Agent 自动执行 vs 必须真人）**：
+  - Agent 可协助：创作**原创**素材草稿（3D/2D/笔刷/材质等）、生成多语言商品说明草稿、整理 ZIP 包目录、检查预览图尺寸与版权素材清单。
+  - 必须真人负责：pixiv/BOOTH 账号注册与店铺设置、原创版权与 AI 生成边界终审（防止模型训练或提示词产出与特定角色/画师高度相似内容）、手动上架与定价、PayPal 身份验证与收款账户维护、买家咨询与税务处理。
+  - 不适合“Agent 批量铺货仿画风”：官方 2025-07-18 专项公告明确强化对“高度依赖特定作品/作家（角色/画风模仿）的 AI 生成商品”及**大量连续上架**行为的监控，并设阶梯处罚直至停号。用 Agent 批量改提示词、批量上架 AI 图做“睡后收入”属于官方重点打击对象。
+- **地址（平台/工具/证据 URL，本轮全部实测 HTTP 200）**：
+  - BOOTH 首页：https://booth.pm/
+  - 服务费计算说明（5.6% + 45 日元公式）：https://booth.pixiv.help/hc/ja/articles/115004576874
+  - 费率上调公告（2025-10-28 13:00 起由 22 日元调为 45 日元）：https://booth.pm/announcements/832
+  - 海外开店注意事项（PayPal 或日本银行出款、物流限制）：https://booth.pixiv.help/hc/ja/articles/360001199594
+  - 2026-02 起停付 Payoneer/WorldFirst/加密资产账户公告（配合日本 FSA 反洗钱）：https://booth.pm/announcements/899
+  - 汇款手续费（银行 200/300 日元、PayPal 平台侧 0）：https://booth.pixiv.help/hc/ja/articles/231284808
+  - 个人 PayPal 账户可作收款账户说明：https://booth.pixiv.help/hc/ja/articles/360014443334
+  - 《BOOTHにおけるAI生成作品への対応強化について》（2025-07-18 官方公告全文）：https://booth.pm/announcements/828
+  - 平台指南：https://booth.pm/guidelines
+  - pixiv 服务共通利用規約 / BOOTH 个别利用規約（§8、§9、§10 等，最新改定日 2026-11-12，本轮 curl HTTP 200 核读全文）：https://policies.pixiv.net/#booth
+- **有没有成功案例（收入数字、GMV 与净收入区分、证据等级）**：本轮未核到海外/大陆个人卖家可验证的已到账净收入凭证；平台有大量公开在售商品与明确费率，但公开销量/点赞不等于卖家已到账净收入，收益证据 **C**（费率与结算机制本身为官方一手 B 级规则）。以下是**官方费率算例（非真实成交记录）**：
+  - 服务费：数字下载商品 = **商品价 × 5.6% + 45 日元**（小数点以下进位；免费配布收 0；BOOST↑ 加价部分另收 5.6%）。注意很多旧教程写“5.6%+22 日元”已过时，自 2025-10-28 13:00 起固定单笔费翻倍至 **45 日元**。例如定价 500 日元的素材，服务费为 500×5.6%+45 = **73 日元**，未计出款成本前剩 **427 日元**（净留存约 85.4%，毛 GMV 500 日元）；低价 100 日元小素材扣 5.6+45→进位 51 日元后只剩 49 日元，固定费对低价商品挤压极重。
+  - 出款手续费：银行转账按每次汇款净额扣 **200 日元（<30,000 日元）或 300 日元（≥30,000 日元）含税**；PayPal 平台侧**不收汇款手续费**（但 PayPal 自身的提现/换汇/币种转换费另计）。
+  - 结算与**资金失效大坑**（BOOTH 个别利用規約 §10，2026-11-12 最新改定原文逐条核对）：每月 1 日至月末内「発送完了」（数字下载即购买完成交付）的订单，受取金额于翌月 1 日确定，在**支付月 20 日起 5 个营业日内**汇往支付月 **19 日 23:59** 时登记的账户；受取额 **≥5,000 日元自动汇款**，**201–4,999 日元**须在当月 19 日 23:59 前主动申请（未确认申请则自动滚存下期），**<201 日元**自动滚存（若持续满 6 个月未申请，平台会自动向登记账户打款，不会因单纯忘申请而作废）。真正的**货款失效**条款在 §10 后段：**因登记的收款账户或 pixiv Coban 资料不备/误登记导致无法汇款而逐月滚存，自“销售日（売上げた日）”起满 6 个月仍未解决时，视为卖家放弃受领，平台支付义务免除——货款直接失效**。此外还有四个易忽略扣点：① 付费商品定价下限为 **100 日元**（§9）；② 退会结算时若未付余额低于汇款手续费则**不予支付**；③ 商品权利关系（版权）有疑义或交易纠纷久拖未决时平台可**暂停汇款**；④ 新功能「受取金額ピクシブコバンチャージ」可把受取金换成 pixiv 站内预付货币「コバン（有償）」（须 19 日 23:59 前预约，适合在 pixiv 消费的创作者，但**换成コバン就不是现金了**）。这意味着 Agent/脚本铺完货不管收款配置与版权投诉，不仅赚不到钱还可能把收入拖没。
+- **参与要求 / 门槛（地区、收款断点、AI 红线）**：
+  - **海外出款仅剩两条路（2026-02 起进一步收紧）**：官方海外开店页明确“振込先は PayPal、または日本国内の銀行口座のみ”。官方公告 `899` 规定：为配合日本金融厅（FSA）强化反洗钱规定，**自 2026 年 2 月起逐步停止向资金转移服务商（Payoneer、WorldFirst 等）及加密资产服务商（CoinCheck、BitTrade 等）账户汇款**，已用此类账户收款的卖家必须改为日本国内银行账户或 PayPal。（第三方提到 Wise 属向事務局个案临时咨询的例外处理，不是可依赖的标准通道。）官方另明确 **PayPal 个人账户可以设为收款账户**，但视收款金额可能须先完成 PayPal 本人身份验证。
+  - **大陆个人叠加限制**：本文件 **37-1** 已核实 PayPal 中国自 2026-06-30 版协议后对**新个人账户卖家收款**的限制；叠加 BOOTH 视金额要求 PayPal 身份验证，大陆个人即便能开店，**稳定收商业货款与低成本提现换汇**才是最大瓶颈，而非做素材。
+  - 物流限制（排除实物）：海外店不能使用仅限日本国内收发的匿名配送（あんしん/ゆうゆう BOOTH パック），「倉庫から発送」也要求日本国内地址——无日本仓的海外卖家只能做数字下载。
+  - **AI 内容政策精确边界（不是一刀切禁 AI，而是严打车稿/画风模仿与批量霸榜）**：官方公告 `828` 规定，对“高度依赖特定作品/作家（角色/画风模仿）的 AI 生成商品”不仅把**全店商品排除出搜索结果**，还加强对这类商品及其大量连续上架的监控；确认违反服务共通利用規約第 14 条（禁止行为）第 5 项等情形——包括利用信息解析结果反复持续生成与特定第三方作品/肖像/声音相似的内容、或分发/销售助长此类行为的模型与工具——视情节分阶段或立即采取**商品强制非公开、店铺强制非公开、账号停用**；曾因违规被处理后换名义/换账号重复上架的，不论行为内容一律同样处置。纯原创、不仿特定 IP/画师的 AI 辅助素材未被一刀切禁止，但平台流量与风控明显向“真人原创辨识度”倾斜。
+
+### 44-7 ArtStation Marketplace 已于 2026-12-18 关闭自营结账并迁移 Gumroad：旧 CNY SWIFT 通道终结、新卖家须 Pro/Studio、尾款分批拖至 2027-03 `待评估`
+- **状态**：`待评估`（平台关停迁移、尾款排程与 Gumroad 费率官方一手证据 **B**；迁移后卖家收益无新样本凭证，收益证据 **C**；大陆个人新增销售**出款存在明显断点**）
+- **补充背景（此前文件 0 收录 ArtStation 条目，本轮为首次详录）**：本文件第 15-2 节等涉及过其他资产商店的收款规则，而 ArtStation 作为 3D/概念设计最大作品社区之一，本轮发生结构性剧变：**自营 ArtStation Marketplace 结账已在本轮核查日前（2026-12-18）关闭且官方确认永不重开自营结账**，Gumroad 接管所有新购买的 checkout、支付与文件下载；Prints shop 亦关闭自营（版画另走合作方迁移 FAQ）。ArtStation 本身不关站，作品集、关注与艺术家主页 **Store tab 保留展示**，但点击购买跳往 Gumroad；旧 Marketplace 商品链接重定向到艺术家 Store tab 或主页。本条不是“新赚钱红利”，而是**旧渠道关闭后的存量迁移与规则重估**。
+- **什么项目（谁付钱、为何付钱）**：3D 模型、材质笔刷、游戏美术资产、概念设计教程等数字商品创作者，把作品挂在个人主页 Store tab 展示，买家在 Gumroad 结账付款购买。付钱方是全球美术/游戏从业者与爱好者；为何付钱：为可直接用于项目的生产级美术资产与教程付费。Agent 若做此类项目，核心价值只能落在**生产原创可复用资产**（Blender 模型/材质/工具脚本）而非运营店铺本身。
+- **怎么做（Agent 自动执行 vs 必须真人）**：
+  - Agent 可协助：整理与质检迁移草稿（文件完整性、缩略图、标签、英文说明），按 Gumroad 迁移指南筛查敏感分级标记（Gumroad 允许含裸露的人体结构/解剖参考但**必须勾选仅成人可见**；而以性暗示摆姿/造型/焦点为重点的内容即使写“reference”也**禁止上架**）。
+  - **必须真人完成的关键动作（Gumroad 官方迁移指南逐字核对）**：① 每个 ArtStation 账号只能绑定 **1 个 Gumroad 店（1 对 1）**，通过 ArtStation 发送的**一次性邮件链接**登录同一个 Gumroad 账号（链接仅一次有效）；② **在 Gumroad 的 Payments settings 重新设置 payout method**——ArtStation 的银行收款资料不会带过来，**不保存 payout method 就无法发布任何商品**；③ 逐个检查迁移生成的草稿并**手动点击 Publish**（Gumroad 不自动发布草稿）；④ 处理售后与合规。
+  - 流量与历史清零成本：买家评价、评分与**销量历史不迁移**到 Gumroad（原店铺积累的 social proof 归零重来）；Gumroad 新销售有 **7 天等待期**后按周结算（余额达到 payout minimum 时）。
+  - 两个时间点别混淆：**2027-02-28** 是数字商品迁移截止日，**但 2026-12-18 后未完成迁移并发布的商品根本无法在任何平台被购买**（不是能拖到明年 2 月继续照常售卖）；老买家已购文件可在 ArtStation Library 下载至 **2028-12-31**（之后官方不再承诺保留）。12-18 前订单的退款、拒付、税务与买家支持仍归 ArtStation（结账关闭后支持 60 天）。
+- **地址（平台/工具/证据 URL，官方页面本轮全部 curl HTTP 200）**：
+  - ArtStation 官方迁移 FAQ（Sellers & Buyers，更新于 2026-11-20）：https://help.artstation.com/en/articles/18442391-artstation-marketplace-migration-and-gumroad-seller-and-buyer-faq
+  - ArtStation 官方 Marketplace 尾款打款排程 FAQ：https://help.artstation.com/en/articles/19080855-marketplace-migration-payout-schedule-and-faq
+  - Gumroad 官方 ArtStation 迁移操作指南：https://gumroad.com/help/article/360-artstation-migration
+  - Gumroad 官方定价页：https://www.gumroad.com/pricing
+  - Gumroad 官方费用细则帮助页：https://gumroad.com/help/article/66-gumroads-fees.html
+  - ArtStation 订阅页（主站 Cloudflare 403 未直抓，官方 FAQ 确认须 Pro/Studio）：https://www.artstation.com/subscribe.html
+  - Gumroad 出款规则（本文件 24-2 已核，交叉引用）：https://gumroad.com/help/article/13-getting-paid
+- **有没有成功案例（收入数字、GMV 与净收入区分、证据等级）**：迁移后新机制刚运行不足两周，本轮未核到卖家新通道已到账凭证；旧自营销量数据又不迁移，收益证据 **C**（官方关停与费率规则为 B 级一手证据）。费用与资金扣留测算（毛 GMV vs 净到手）：
+  - Gumroad 平台费：官方定价页标个人主页/直链成交 **10% + $0.50**、Discover 市场成交 **30%**、无月费（自 2025-01-01 起 Gumroad 作为 Merchant of Record 处理全球销售税）。但官方费用帮助页 `66-gumroads-fees.html` 进一步写明：10%+$0.50 部分**不包含信用卡处理费（另列 2.9%+$0.30）及 PayPal 费用**（Discover 30% 则是含全部处理费的包干价），自然月付费销售额满 $20,000 后当月新增直链单降至 5%+$0.50（退款掉出阈值会恢复）。从 ArtStation Store tab 跳转购买适用“直销”还是“Discover”档，ArtStation 官方 FAQ **未明确写明**，须以首笔真实结算为准；ArtStation 自身对迁往 Gumroad 的销售不另抽佣。
+  - **旧 Marketplace 自营余额尾款排程（留在 ArtStation 账上，不迁入 Gumroad）**：最后一次周付为 **2026-12-21**；此后按 2026-12-18 关店时余额档位分批支付，官方承诺 **2027-03-15** 前全部付清（均须扣除后续退款/chargeback，大额预留 30% 作防拒付准备金，官方解释后三笔即被扣 30% 部分的 40%/30%/30%）：
+    - 小额：2026-12-21 一次付 **100%**；
+    - 中额：2026-12-21 付 **70%**，余 **30%** 于 **2027-01-19** 付；
+    - 大额：2026-12-21 付 **70%**，余款于 **2027-01-19 付 12%**、**2027-02-16 付 9%**、**2027-03-15 付余下 9%**。
+    - 各收款方式的档位门槛（按美元计）：银行 ACH/EFT/PayPal 小额 <$85、中 $85–349.99、大 ≥$350；SEPA(EUR)/IACH/UK 小额 <$120、中 $120–699.99、大 ≥$700；**SWIFT 本地币（含中国 CNY）小额 <$140、中 $140–1,399.99、大 ≥$1,400；中国 USD SWIFT 小额 <$170、中 $170–3,499.99、大 ≥$3,500**。
+    - 两个资金风险：① 官方明确提示**更改收款资料会触发 2 周打款冻结**（资料正确就千万不要在尾款期改动）；② **低于渠道最低起付额、未完成收款设置或处于冻结中的余额不纳入本排程**，官方只承诺 **2027 年 1 月**通过邮件告知处理方案——小额长尾卖家余额存在被继续延后冻结的风险。
+- **参与要求 / 门槛（会员门槛与大陆出款断档）**：
+  - 会员门槛变化：公告前存量 Marketplace 卖家 grandfathered 免订阅保留 Store tab；**公告后新加入的卖家必须订阅 ArtStation Pro 或 Studio 付费套餐**才能在个人主页展示 Store 店铺（官方 FAQ 确认 Pro 定价不变，未在可直抓文本中列具体美元价，故不写未经直核的报价）。
+  - **大陆卖家收款断档（交叉引用本文件已核证据）**：旧 ArtStation 自营支持 **SWIFT 直接汇人民币 CNY 或美元到中国银行户**（官方尾款排程表逐字列明 China in CNY / China in USD SWIFT），但自营结账已于 12-18 永久关闭；迁到 Gumroad 后，据本文件 **24-2** 核实的 Gumroad 官方出款规则（`help/article/13-getting-paid`）：Gumroad 银行直接出款国家名单**不含中国大陆**，常规走 PayPal 出款（2% 出款费，有门槛与首次风控周期，PayPal Connect 明确排除大陆卖家），再叠加本文件 **37-1** 核实的 **PayPal 大陆新个人账户卖家收款限制**。结论：对没有合规境外主体/可正常接商业付款 PayPal 账户的大陆新卖家，ArtStation→Gumroad 迁移后的新销售变现通道已明显收窄，不宜当作低门槛新机会入场。
+
+### 44-8 3D/游戏资产平台双路排雷：Godot 官方新 Asset Store 尚不能上传付费资产；FlippedNormals 第三方 Marketplace 已永久关闭 `待评估`
+- **状态**：`待评估`（两条均为**当前无第三方付费上架通道**的平台状态核查；Godot 现状官方文档证据 **B**、付费收益目前属 **D/未开放**，FlippedNormals 关停官方 FAQ 证据 **B**）
+- **什么项目（谁付钱、为何付钱）与排雷原因**：很多 Agent 自动化教程喜欢教人“AI 写 Godot 插件上架 Godot 官方商店赚钱”或“做 Blender/3D 教程去 FlippedNormals 开店卖美元”。本轮核对两家官方一手页面，确认这两条路径**当前均不成立**：
+  - **Godot Asset Store（`https://store.godotengine.org/`，Godot Foundation 运营的新商店，仍处 beta）**：官方《Submitting to the Asset Store》文档原文：**“While paid assets can't be uploaded yet, there are some settings relevant to free assets. You can link to another website where you accept donations, such as Patreon or Ko-Fi.”**——即**当前根本不能上传付费资产**，只能免费上架并挂 Patreon/Ko-fi 等外部捐赠链接。外部捐赠链接≠商店销售：一来转化率极低，二来本文件第 38 轮已核 Patreon/Ko-fi 类平台对大陆个人收款的限制。
+  - **FlippedNormals Marketplace**：官方 FAQ（更新于 2026-03-18）明确因运营成本上升、市场收益下降、长期靠自营 Exclusives 收入与削减团队薪资补贴难以为继，**第三方 Marketplace 已于 2026-03-31 正式关闭（最后一天 live）**，最后一笔创作者打款在 **2026-04-15**，购买文件下载与 Creator Dashboard 已于 **2026-04-30 关闭下线**。公司品牌本身没倒闭，但新网站只做官方自营 **FlippedNormals Exclusives** 和 **FlipBoxes**（老买家凭购买回执邮件兑换 100% promo code 迁移到新产品），**不再开放第三方创作者开店**。
+- **怎么做（Agent 自动执行 vs 必须真人）**：两条当前都**没有 Agent 可代运营的商店内自动销售流程**。Godot 目前只能 Agent 协助开发免费开源插件/工具并在 `https://store.godotengine.org/` 提交免费条目（提交设置里 **AI usage disclosure（AI 使用情况披露）为强制必填项**——官方明确要求披露 AI 使用；文档还指出未来付费资源不可关闭评论选项），由真人维护仓库与外部捐赠页；FlippedNormals 已无任何第三方卖家入驻入口，无需再做。
+- **地址（平台/工具/证据 URL，本轮全部实测 HTTP 200）**：
+  - Godot 官方提交文档（含 “paid assets can't be uploaded yet” 原文与 AI usage disclosure）：https://docs.godotengine.org/en/stable/community/asset_store/submitting_to_asset_store.html
+  - Godot Asset Store 官方服务条款：https://store.godotengine.org/terms/
+  - Godot Asset Store 商店前台：https://store.godotengine.org/
+  - FlippedNormals 官方关停 FAQ：https://help.flippednormals.com/article/130-flippednormals-marketplace-closing-down-faq
+- **有没有成功案例（收入数字、证据等级）**：Godot 当前无官方付费资产成交（功能未开放，付费分成比例与收入均无公开数据，任何宣称“在 Godot Asset Store 卖插件已赚 X 美元”的说法按 **D 级/无平台机制支撑**处理；历史旧 asset library 不支持付费交易）。FlippedNormals 第三方 Marketplace 已关停，旧的个人卖家收入截图不代表现在还能入场（历史收益不作为当前机会证据）。官方关停与未开放事实本身属 **B 级一手证据**。
+- **参与要求 / 门槛（未来跟踪条件）**：Godot 服务条款写明运营方 Stichting Godot（荷兰基金会）仅为平台、**不是卖方（not the seller）**；未来付费选项须由基金会开放给特定 Provider，预留通过第三方收款（如 PayPal 或 Stripe）收款的机制，基金会按上传时指定费率扣 net commission（不可退）及销售税/VAT 或法定预扣税，但**至今未公布固定分成比例、开放时间表与大陆个人准入方案**。因此本轮仅将其列为**观察项**：等官方正式开放付费上传并公布费率与 payout 地区后再评估。FlippedNormals 直接排除。
+
+**本轮给下一轮研究的补充建议（不改动文末原有「下一轮研究方向」列表）：**
+1. 追踪 ArtStation 官方 2027 年 1 月关于低于起付额/冻结余额的邮件处理方案，并实测从 ArtStation Store tab 点击跳往 Gumroad 的成交到底计 10% 直销档还是 30% Discover 档。
+2. 查找闲鱼《“无忧卖”准入类目及软件服务费费率表》完整公示版本，核实指定类目真实费率与 3.5%/7%/10% 兜底费率的差距，寻找卖家公开后台对比数据。
+3. 排查其他仍支持大陆个人**人民币银行直连出款**且允许原创数字商品上架的正规市场（对标 OneForma 的银行转账优势但带商品复购属性），以及跟踪 Godot Asset Store 付费上传正式开放的官方公告。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
