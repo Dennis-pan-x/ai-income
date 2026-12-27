@@ -159,3 +159,19 @@
 - **欧盟资格门槛：** [WTO中国会员官方页](https://www.wto.org/english/thewto_E/countries_E/china_E.htm)仍将大陆中国列为政府采购委员会观察员；欧盟法院 [Kolin C-652/22（2024-10-22）](https://curia.europa.eu/site/upload/docs/application/pdf/2024-10/cp240183en.pdf) 与 [CRRC Qingdao C-266/22（2025-03-13）](https://eur-lex.europa.eu/eli/C/2025/2491/oj/eng)说明没有互惠采购协定的第三国经营者无同等待遇权；后案同时指出成员国不能在无欧盟授权下自行立法排除第三国经营者。因此 TED 的 GPA true 不是大陆企业准入证明，false 亦不能自动判定资格。按“直投资格已确认／需本地合规渠道核实／仅供应链需求信号／明确限制”分级，原始条款不可见则标待核，不能保证通过、建议绕开限制或假设海外公司即有资格。
 
 本轮结论：基础周报仍不扩大品类；有公开竞品定价，开放数据许可边界进一步明确。独立原公告3/30的验收进度未增加，不能声称完成。下一轮优先在西班牙官方开放源实测可读字段并与TED候选独立核对，或选许可明确且原采购文件可访问的来源，逐步完成可核实样本。暂无首笔付款。
+
+### 2026-12-27 18:14（北京时间）｜Dot｜04-008：国家级源实际获取与5条欧洲旧候选交叉核验
+
+本轮继续单行业基础周报验证。实际从[西班牙财政部643](https://www.hacienda.gob.es/es-es/gobiernoabierto/datos%20abiertos/paginas/licitacionescontratante.aspx)和[1044](https://www.hacienda.gob.es/es-es/gobiernoabierto/datos%20abiertos/paginas/licitacionesagregacion.aspx)官方链接下载Atom，HTTP 200。643首文件16.7 MB，496条更新、483个唯一条目ID、2272个分类字段，时间覆盖12/24 08:05至12/26 19:59（+01）；按原CPV前缀421221/429123及相关西语关键词筛查无目标设备候选。1044首文件9.5 KB、0条，仍含指向历史页的next链接，不能认为全国没有机会；仅验证首文件，不计整个12月覆盖。节日低流量、免费数据单期空缺均可能出现；正式周报不凑数。依法复用结构化源并保留出处、版本日期、许可；不从竞品复制资料。
+
+TED Search API 原查询再次HTTP 200、21条，加入[官方字段](https://docs.ted.europa.eu/ODS/latest/reuse/field-list.html) buyer-name、internal-identifier-proc、procedure-identifier、document-url-lot、estimated-value-proc/cur-proc。原8个候选中有2个采购方处于非本次普通民用市场的特殊监管行业，按试点单一民用范围排除，不继续研究或列为客户商机。余6条中5条已找到国家原始公告、采购平台索引或采购方文件作为独立核对入口，德国旧候选还未核验：
+
+| TED编号 | 独立原始来源及本轮核验 | 截止与资格状态 |
+| --- | --- | --- |
+| 845968-2026 | Tenerife 水务采购 [官方技术条件PDF](https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=kjG9u1%2FGSe0%2BrFZodX16Kxsj85sFDfxP%2B0gfmBFvrSifA1oC6OctFsGHR8IY5ZJBfCysILfp73lDnXBwrzoRvjlhX%2BIDLWHLhQtV900KZkHDdQD9RyhUmzT4jZ2In4zL&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=5) 标明52套脱盐组件（含9套备件），原文件金额€4,152,033与TED一致，含运输通关、需西语资料；文件签署于2025年，匹配现公告标题及金额但需复查最新版本。 | 1/7 23:59 +01为TED时区字段；采购地加那利群岛与西班牙本土时区有别，未核官方当前提交时钟，不称为已确认当地时刻；资格待核。 |
+| 870143-2026 | Tarragona 水务联合体[正式行政条件PDF pp.3–4](https://contractaciopublica.cat/portal-api/descarrega-document/302902448/0252816D1F7ED86CF38F7AAF79A2F033#page=3) 核实预计总值€2,501,160.11，并非可直接投标的基础价：基础价€2,273,781.92，另含10%可变更金额；需供应安装及调试，较高财务/同类项目经验门槛。 | TED 1/15 13:00 +01；原文件规定以平台公告时间为准，未独立确认具体截止时刻，非普通独立水泵订单；资格待核。 |
+| 857115-2026 | [斯洛伐克国家官方公告1429238](https://www.uvo.gov.sk/vestnik-a-registre/vestnik/oznamenie/detail/1429238?cHash=e2727048e3dcfae405c8c6a2fca35a83)，ID570783和程序UUID与TED一致；水务改造为供货、工程、试运行的综合包，7个月。 | 国家公告1/12 10:00与TED吻合，斯语电子递交；适合SME字段不等于大陆企业资格。 |
+| 849911-2026 | [立陶宛官方公共采购索引](https://viesiejipirkimai.lt/epps/quickSearchAction.do?d-3680175-n=1&d-3680175-o=2&d-3680175-p=64&d-3680175-s=awardDate&latest=true&searchType=cftFTS) 搜索索引记录ID10758792、林业育苗供水设备加安装、状态接受投标、1/8 08:00 EET一致；两源金额均显示0，不能解释为零预算，标记未公布或待确认。直接文件页未打开。 | 截止时刻在官方搜索索引与TED一致，但索引会变化，正式交付前再查当前公告；资格待核。 |
+| 902109-2026 | [拉脱维亚国家采购监督局索引](https://info.iub.gov.lv/?publicationType2=competition&withInflections=true) 同采购方及项目标题、1/25截止日、两标段；同一编号还对应另一地区无关项目，不能单凭JNP 2026/154匹配。 | 日期一致，具体10:00+02与标段细节仍仅TED；官方原标书未打开，资格待核。 |
+
+**验收分层：** 原有巴西3条，本轮新增3条独立官方公告/索引的品类及日期交叉比对（其中2条有时刻，1条仅日期），合计6/30。另2条西班牙原文件已做品类与金额/技术条件的部分核验，独立截止时间未完成，故不计入完成数。采购方身份/行业、金额含税及估计/预算性质、地方时区、同号异项目都应作为强制验收字段。尚无任何条目保证中国供应商能直接投标，现阶段只有研究样本，未对外发送或收费。此前20余条仅是自动检索候选，不作合规商机名单。继续只做民用水务设备单行业筛选。
