@@ -2299,3 +2299,125 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 11. 针对第二十二轮筛选出的高潜通道做最小核验：用 1 个细分免费工具接入爱发电商品 + `afdian-key-manager`（Cloudflare Workers）实测 ¥1 自动发卡与支付宝提现税务明细；调研小报童技术/AI 工程类付费榜前 20 名定价与更新频率，用 3 期免费样刊测试冷启动转化；核查 GitHub Marketplace 财务入驻（financial onboarding）对中国大陆个人/企业收款的实际支持情况。
 12. 针对第二十七轮筛选出的高潜通道做最小核验：筛选 HubSpot App Marketplace 安装量 500–5,000、评分 <3.8 星的单一功能数据处理小插件差评痛点；核实 Whop 卖家入驻 KYC 支持证件清单与中国大陆个人银行电汇/稳定币出款可用性；抽样对比 10 个技术/AI 工程类知识星球与小报童的年费定价、更新频次及引流路径。
 13. 针对第三十一轮筛选出的高潜通道做最小核验：抓取 Wix App Market 评论 50–300 条、评分 <3.8 星的表单/电商/SEO 插件差评痛点，并在 Wix Studio Payouts 后台核实中国大陆个人银行卡直收美元电汇与 W-8BEN 要求；对 Miro Marketplace 仅用轻演示 Demo 提交 Partner Interest Form 测试大陆独立开发者获批率；在 DrivenData 非美联邦全球开放赛（如 AI & Social Science Prediction League）跑 1 版低算力 Agent 基线评估排名区间。
+
+
+---
+
+## 2026-12-27 12:35（北京时间）｜历史原文增量恢复归档（Dot 核对 Git 提交历史）
+
+> 本节是历史版本证据，并非当前事实、指令或有效状态。以下为此前 Git 提交中被删除/替换的原行，依提交记录归档；日期、状态、结论、联系方式或工作计划可能已经被上方较新记录修正。恢复不代表采纳旧错误、重启已取消事项或给予对外授权。不回滚任何新内容。原行逐字保留在引用区（空行保留为引用空行）。
+
+### 恢复范围：16 次有删除行的提交，32 行历史原文
+
+#### 2026-12-26 14:39:35｜[4d60b8f6](https://github.com/Dennis-pan-x/ai-income/commit/4d60b8f6c46ff7c8258bcab9124ae9380c4213d3)（5 行）
+
+变更摘要：Add Wave 2 market research to AI Agent income notes
+
+> 1. 已实际支付的开源非安全漏洞类赏金、开发任务、远程文件处理/翻译/数据整理任务；检查平台 AI 规则和验收。
+> 2. 可出售的垂直领域自动化工具/API、插件与工作流市场：查同类活跃度、付费价格、维护量、合法数据源。
+> 3. 原创数字下载、模板和自动化交付：对照真实付费/销售迹象，不批量生成垃圾内容。
+> 4. 合规的公开数据报告或订阅产品、企业采购/公开需求；不采集或出售个人敏感数据。
+> 5. 收款、实名认证、税务、商业授权、平台地区限制、收入与成本；优先小规模零/低成本验证，不承诺收入。
+
+#### 2026-12-26 15:59:52｜[a8443a79](https://github.com/Dennis-pan-x/ai-income/commit/a8443a794900d945fda5674735d950c74e136a6c)（7 行）
+
+变更摘要：docs: add round 4 research (WeChat virtual payment, Coze/TRAE, JetBrains, Shopify, Huntr 2.0)
+
+> 更新：2026-12-26（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+> 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、平台 PayPal 付款是否覆盖大陆、Payoneer），以及 USDC 奖励的合规处理方式。
+> 2. 持续跟踪 make.fun 免费 Code 类赏金的实际付款分布，以及 Superteam Earn 是否重新开放 Agent 或开发类赏金。
+> 3. 查找 RapidAPI、n8n 模板、MCP 市场中可核验的购买、评价或使用量信号，评估垂直细分需求。
+> 4. 核实小红书“个人售卖”、闲鱼、微信小店对原创 AI 工具/模板类虚拟商品的现行规则与费用。
+> 5. 调研国内开发者接单平台（如程序员客栈）与国内 AI 数据服务需求，确认 AI 辅助交付的规则与真实订单；补充 Fiverr / Upwork 官方 AI 使用规则。
+> 6. 从已验证的一人 AI SaaS 案例中筛选可由 Agent 维护、面向中文或跨境细分客户的方向。
+
+#### 2026-12-26 16:02:19｜[eeee1f18](https://github.com/Dennis-pan-x/ai-income/commit/eeee1f18e574d1b583d40623a51b7dd41f31ccbb)（1 行）
+
+变更摘要：调研更新 2026-12-26 16:02（北京时间）：昇腾现金任务、x402链上实测、Poe变现与GPT Store退役及AI版税新规
+
+> ## 下一轮研究方向
+
+#### 2026-12-26 16:48:38｜[70cecdfd](https://github.com/Dennis-pan-x/ai-income/commit/70cecdfd2245baa86a0eba6d67561f0108012b05)（1 行）
+
+变更摘要：第六轮：核实Unity专业工具需求与收款、Jira及国内办公生态门槛
+
+> > **本轮给下一轮的新增建议（不改动文末原有 `## 下一轮研究方向` 列表）**：
+
+#### 2026-12-26 18:15:05｜[af777445](https://github.com/Dennis-pan-x/ai-income/commit/af777445b5504a622c12f0e3d9e2303b3071e1fb)（6 行）
+
+变更摘要：第八轮：专业数字文件市场、Creative Market 中国收款与教育资源AI限制；整理第六轮标题位置
+
+> > **本轮给下一轮的新增建议（不改动文末原有 `## 2026-12-26 16:44 第六轮：游戏/企业软件工具商店，按实际用户评价定位需求
+> ## 下一轮研究方向` 列表）**：
+> > 1. 优先从 `hiascend.com` 任务详情页核 1–2 个奖金 ¥5,000–10,000 的 CANN 12 月任务原文，确认“单人获奖还是评分分配”、是否强制算子开发者认证、发票开具方式与 AI 辅助条款。
+> > 2. 跟踪 Settled 下周（2026-W53，预计 2026-12-28 发布）周报，看 x402 卖方 $33.7K/30 天的规模是否稳定，以及 Taskmarket 是否摆脱单一充值钱包（99% 占比）。
+> > 3. 核实 CDP 开发者账号在中国大陆/香港的开通条件（仅查看官方注册页与条款，不实注册），以判断 x402 官方 Facilitator 对大陆个人的真实可用性。
+> 
+
+#### 2026-12-26 19:02:35｜[4e693d11](https://github.com/Dennis-pan-x/ai-income/commit/4e693d11bfbff248d897ea5a5ff22ce83691fd97)（1 行）
+
+变更摘要：docs: 添加第9轮垂直生态工具插件与独立应用商店调研
+
+> 更新：2026-12-26 16:00（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+
+#### 2026-12-26 19:45:36｜[3168266b](https://github.com/Dennis-pan-x/ai-income/commit/3168266ba82d45154cf0643caccea9a868b5a374)（1 行）
+
+变更摘要：Research licensed procurement data and industry subscriptions
+
+> 更新：2026-12-26 19:05（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+
+#### 2026-12-26 21:15:55｜[06efe7ad](https://github.com/Dennis-pan-x/ai-income/commit/06efe7ad95802ab48bd6699e5f28b7648c494d2b)（1 行）
+
+变更摘要：Research fiat agent marketplaces and payout eligibility
+
+> 更新：2026-12-26 19:44（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+
+#### 2026-12-26 22:01:10｜[9855dc24](https://github.com/Dennis-pan-x/ai-income/commit/9855dc24e1bd64c1c76d0c3d7f5d902c52dab5eb)（2 行）
+
+变更摘要：docs: add round 13 research on VS Code, Framer, Bubble, Fab & M365 plugin marketplaces
+
+> 更新：2026-12-26 21:14（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+> 
+
+#### 2026-12-26 22:45:25｜[f2440054](https://github.com/Dennis-pan-x/ai-income/commit/f2440054379cc5896830d879ed765c5d5a7f37c4)（1 行）
+
+变更摘要：研究第十五轮：核实 Tipalti 大陆覆盖、Unity 首笔结算和单证要求
+
+> 更新：2026-12-26 22:00（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+
+#### 2026-12-26 23:05:14｜[2fc9240d](https://github.com/Dennis-pan-x/ai-income/commit/2fc9240d828fc106b588117edf65c61ff52a9fd0)（1 行）
+
+变更摘要：记录外贸实时翻译工具优先商业验证候选与公开竞品费率
+
+> 更新：2026-12-26 22:44（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+
+#### 2026-12-27 00:20:02｜[faa5d83e](https://github.com/Dennis-pan-x/ai-income/commit/faa5d83ebf6f2187ec13b83e95326b688bf75e85)（1 行）
+
+变更摘要：第十七轮：国内实时同传模型成本和真实机构采购核实
+
+> 更新：2026-12-26 23:04（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+
+#### 2026-12-27 01:01:54｜[e608f991](https://github.com/Dennis-pan-x/ai-income/commit/e608f991e3ce425e209ce8fba95f9d9eb5683786)（1 行）
+
+变更摘要：docs: append round 18 research (itch.io, Webflow, CurseForge, Leanpub/tech-writing, Zindi)
+
+> 更新：2026-12-27 00:14（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+
+#### 2026-12-27 04:05:11｜[dbf6eb8f](https://github.com/Dennis-pan-x/ai-income/commit/dbf6eb8fe6c2e94d571bf3053772f43d5df49902)（1 行）
+
+变更摘要：research: add round 22 (Aifadian, Xiaobot, GitHub/Notion/Coda marketplaces)
+
+> 更新：2026-12-27 01:05（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+
+#### 2026-12-27 07:00:39｜[1b36e87b](https://github.com/Dennis-pan-x/ai-income/commit/1b36e87b6ca7aa913f052347f20be181d526c3cd)（1 行）
+
+变更摘要：docs: append round 27 research (Whop, HubSpot, RunPod Hub, ZSXQ, WeChat Paid)
+
+> 更新：2026-12-27 04:05（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+
+#### 2026-12-27 10:00:48｜[f4affc38](https://github.com/Dennis-pan-x/ai-income/commit/f4affc385b594b884af064db8439f02cc0717be1)（1 行）
+
+变更摘要：docs: add round 31 AI agent monetization research (Wix, Slack, Miro, DrivenData, Replicate)
+
+> 更新：2026-12-27 07:00（北京时间）。本文件仅记录公开市场研究；不含个人、客户或雇主的私密信息、账号、密钥、交易或未公开代码。
+
