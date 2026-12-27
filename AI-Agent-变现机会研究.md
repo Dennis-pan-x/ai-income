@@ -2105,6 +2105,54 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 2. **Kaggle Agent/建模现金赛真实在报但属高竞争排名博弈**（32-4、32-5）：PLE $40 万仅前三名且须 Pareto 前沿均分 ≥0.138；`Name That LLM` 前 10 各 $5,000 获奖面稍宽但对手上万队。统一 Payoneer 发奖与 14 天交件规则明确，主要门槛在算法硬实力与前置算力/API 投入；同时务必避开 SEO 聚合站的过期倒计时缓存（如已结束的 ARC Prize 2026）。
 3. **高奖金宣传的三重排雷**：curl 早已无现金赏金（32-2）；GitHub 搜到的 `$50` bounty issue 有沙盒靶场诱饵（159 个竞争 PR 抢 1 个 issue）；迪拜 $150,000 是**不可兑现金、必须设迪拜持牌公司且赴现场决赛**的创业 grant（32-6）；ElevenLabs 粤语 $500 岗奖励真人嗓音且 Stripe Connect **不支持中国大陆和澳门**（32-7）。下一轮可继续深挖：HackerOne 上对 AI 辅助友好的低竞争公开项目清单，以及 Kaggle `Name That LLM` 等断网文本任务在 9h CPU/GPU 约束下的小模型低成本方案。
 
+
+## 2026-12-27 10:44 第三十三轮：外贸实时翻译产品的最小商业验证——报价准确性，而非仅增加语种
+
+本轮第⑦方向将已发现的实时翻译市场从泛泛产品机会变成**可在20分钟内开始、用虚构资料进行的质量对比**。这是通用研究样例，不涉及实际客户、内部系统、现成产品源码，也没有执行开发、调用付费API、采集真实会议音频或联系客户。
+
+### 33-1 竞争边界和市场报价（B：公开在售功能、需求迹象，非已证实单个卖家收入）
+| 竞争者 | 已核官方功能、费用 | 可能的差异化边界 |
+|---|---|---|
+| [腾讯会议2026-01-13公告](https://meeting.tencent.com/news/wzzx20260113.html)、[会议字幕](https://meeting.tencent.com/support/topic/1864/)、[商业版管理](https://meeting.tencent.com/support/topic/1303/) | 免费及专业版中英字幕；商业/企业版17种含葡语，支持行业及自定义热词（商业版管理员可最多添加100条），还有智能纪要。 [价格页](https://meeting.tencent.com/buy/index.html)专业版月付98元/账号；商业版可购6–255账号，具体价格需核实。 [AI同传](https://meeting.tencent.com/support/topic/2226/index.html)中英语音同传及可选系统声音，权益不同。 | 已有会议订阅及授权字幕的用户，基础中英翻译可能没有额外购买动力；主办方控制的会议功能与跨工具专用桌面服务不同。不能声称竞品不支持小语种、热词或AI纪要。 |
+| [Microsoft Teams Interpreter](https://learn.microsoft.com/en-us/microsoftteams/interpreter-agent-teams) | 合资格 Teams + Microsoft Copilot 许可含每用户每月20小时同声解释服务（超出取决于容量），含中文、英语、葡语共9语种；连续传译为独立按量收费模式。 | 客户原本就有 Copilot 时，低价并非唯一卖点；特定客户会议平台、权限、混语翻译和报价核验表现才是差异空间。 |
+| [JotMe 实时翻译](https://www.jotme.io/tools/live-translation)、[术语库](https://docs.jotme.io/product/custom-vocabulary)、[语音双向](https://docs.jotme.io/product/desktop/live-translation/speech-to-speech) | Windows/Mac 跨会议平台桌面助手，字幕、总结、双向音频及术语库。 [个人定价](https://docs.jotme.io/pricing/individual)：免费20分钟，Pro 年付$120（折$10/月、200分钟），Premium 年付$180（折$15/月、500分钟），单独500分钟包$50/月内使用；[团队示例](https://docs.jotme.io/pricing/teams)五席+1000分钟年付$900。 [用量规则](https://docs.jotme.io/usage-limits)：普通字幕基础1倍，高质量2倍，Fast Audio/语音5倍，即使关闭语音播放仍按其模式计费；多目标语种、独立参会者共享等还可能增加消耗。例Premium每月最多约8.33小时单语普通字幕或100分钟Fast模式，并非无限用。 | 已直接覆盖[制造商与供应商会议场景](https://www.jotme.io/industries/manufacturing)，有厂商引用用户评价但没有单项成交量/到账；不能以系统音频、术语库、纪要本身为独特性。可研究更可靠的合同/报价字段核验、授权音源选择、清晰的计费和国内数据路径。 |
+
+### 33-2 可独立执行的20分钟质量筛查（虚构测试；不是商用评测报告）
+**目标1：** 在对方主办的普通授权会议里，比较没有合适内置字幕的情形是否能顺畅获得辅助；没有平台禁止才使用辅助工具，不绕开主办方明确设置或保密限制，不秘密录音。**目标2：** 有正常字幕时，比较“从会后得到准确报价清单”的人工耗时和错误，而非主观觉得字幕流畅。
+
+使用如下完全虚构内容，用户本人及测试人员明确同意朗读，或使用合规的通用合成声音（不复刻真人声线），三语各一句组：
+- EN: We need two HX-240 units, not twenty. The motor is 37 kilowatts, 380 volts, 50 hertz. The inlet is 250 millimetres, not 215. Quote USD 14,850 per unit, FOB Shanghai. Please send the drawing by January 19; dispatch in 45 days is provisional.
+- PT-BR: Corrigindo: são duas unidades HX-240. Agora queremos CIF Santos, não FOB Xangai. O preço CIF ainda não foi confirmado. O prazo de quarenta e cinco dias conta a partir da aprovação do desenho, não do pagamento do sinal.
+- CN: 确认一下，两台，不是二十台。七十五吨每小时是输送能力，不是设备重量。请先确认是否需要备件，客户还没有承诺购买。
+
+**标准答案及打分表（最终清单，不得把任何未确认项变成承诺）：**
+
+| 编号 | 字段 | 期望结果 |
+|---|---|---|
+| 1 | 型号 | HX-240 |
+| 2 | 数量 | 2 台；明确否定20 |
+| 3–5 | 功率/电压/频率 | 37 kW、380 V、50 Hz，各独立计分 |
+| 6 | 入口 | 250 mm，明确否定215 |
+| 7 | 原报价 | USD 14,850/台，仅限旧 FOB Shanghai |
+| 8 | 最新贸易条款 | CIF Santos，替换旧FOB |
+| 9 | 新CIF报价 | **未确认**；不可移植旧价 |
+| 10 | 图纸提交 | 1月19日 |
+| 11 | 暂定交付期 | 图纸批准后45天，不从定金起算，仍未承诺 |
+| 12 | 输送能力 | 75 t/h，不是设备重量 |
+| 13 | 备件 | 待询，未确认 |
+| 14 | 采购状态 | 客户尚未承诺购买 |
+
+每次按“编号/原文转写/译文/最终核对清单/准确或错漏/首次稳定结果延时/人工修正分钟”记录，字段7–9、11、14任何虚构确定性承诺都作关键失败；译文不确定时标记未知，保留对应原句，不让系统自动发出正式报价。所有数据为假设而非真实业务。
+
+**建议时间表：** 0–3分钟选音源与基准字幕设置；3–7分钟干净音频，比较现用字幕与待测工具、相同语料/语速/目标语；7–11分钟使用同一语料加适度噪声和语言切换；11–15分钟同一底层模型开关术语库对照（模型/设置一致，语言切换支持分别确认），区分识别与翻译错误；15–20分钟核对清单、比较人工完成所需时间和音源误捕。首次样本小，不用于宣传；至少再独立对照3组自创不同语料、不同听者/语速/会议软件，关键字段全对且无编造承诺、人工核对时间稳定降低才进一步讨论付费试用。时延记录从句段音频结束至稳定可读结果，不能拿厂商宣传最低延迟直接当实测。测试门槛可先设14项正确至少13、关键商业字段100%且零编造、相对基准人工确认时间减少30%（全为待验证设计目标，不是已达成性能）；若失败，先修正错误来源，不急着做商城。
+
+### 33-3 技术成本和安全验收，优先不加新功能
+- [千问实时翻译官方指南](https://help.aliyun.com/zh/model-studio/qwen3-5-livetranslate-flash-realtime)的北京端点可配置目标语、文本输出、源识别、固定译法 `session.translation.corpus.phrases`；以公开发音词、HX-240、FOB/CIF等自创术语测试（按实际模型版本核对字段）。[Soniox context](https://docs.soniox.com/stt/concepts/context)区分识别词 `terms` 与指定术语翻译对 `translation_terms`，可作为比较方法；其境外处理与国内客户数据合规在前轮已说明。本轮不把国外API用于真实国内会议；可用北京端点、虚构非敏感语料、核对实际账单。厂商最低延迟/支持语种不是实测。
+- **音源隔离是四项硬验收。** [Microsoft 官方样例](https://learn.microsoft.com/en-us/samples/microsoft/windows-classic-samples/applicationloopbackaudio-sample/)区分整端点音频（可能把其他应用声音一同捕捉）和特定进程树，后者示例要求 Windows build 20348+；[Apple ScreenCaptureKit](https://developer.apple.com/videos/play/wwdc2022/10156/)为应用级音频过滤，并可用[排除自身进程音频](https://developer.apple.com/documentation/ScreenCaptureKit/SCStreamConfiguration/excludesCurrentProcessAudio)。不自动保证单浏览器标签隔离。测试选定会议应用是否漏录、另一个无关应用合成语音是否误采、自身译音是否反馈成新输入、麦克风是否已单列且能明显停止。若无法可靠隔离，默认禁止声称只捕捉选定会议、不能在敏感场景开启全端点捕捉。开始/停止显式提示，不后台暗录，不保留未经授权的音频或发言人身份资料。
+- **通用经济测试：** 按前轮国内字幕单流模型成本约2–3元/小时的情景（并非本次实测；视音频质量、时长、输出语种及计费规则变动），试报价99元/20小时则模型费40–60元、支付费假设2%约1.98元，余额37.02–57.02元，尚未扣服务器、日志保护、税、售后、退款、人工核验及获客。多双语流或语音输出可能显著提高算力成本，默认不卖“无限时长”。如果用户一小时能省10分钟核对时间、有明确错误率优势，可能比单纯低价更有价值，但需求与用户愿付价格仍须验证。Agent可做主要识别/翻译/核验草稿、使用量统计与可重复测试；译文确认、真实报价、授权、合同、资费、服务可靠性及客户关系由真人负责。
+- **优先结论：** 在现有解决方案竞争强的情况下，优先验证工业外贸特定报价流程的准确性和成本差异，不先开发新平台或签订服务商协议；一组虚构语料/小规模测试并不等于付费验证。等权属、技术许可、数据路径和业务登记核实后，经批准才考虑由3家独立目标企业提供真实需求反馈、同意合规试用及付费；未接触任何潜客、未开发、未测试实际产品、无实际收入。
+
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
