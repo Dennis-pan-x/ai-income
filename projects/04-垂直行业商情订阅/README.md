@@ -379,3 +379,52 @@ TED Search API 原查询再次HTTP 200、21条，加入[官方字段](https://do
 - 首期范围：欧洲普通民用给排水离心泵；以TED合法公开数据为主，逐条核对官方原公告，提供真实采购阶段、变化、资格及商品匹配、行动建议。一页报告；39元单期作为首次真实付款的测试假设，99元四期须首单及交付后再讨论。无网站、扩品或高级拓客会员先行。
 - 已核独立公告9/30，确认可直投0条；前期核验发现的CPV漏召回、重复公告、标段金额、时间、投标资格和原产地风险均作为实施测试反例，不将未通过验证的内容报作可报价商机。
 - 每90分钟只执行一个可验收小步骤。下一轮09:14从I1开始：固定字段字典、目标品类与排除规则、9条基准及正反边界测试；实测失败先修复，达到验收才继续I2。不把定版授权解释为外联、发布、购买、收费、签约或处理真实客户资料的许可；这些实际动作仍需相应授权及合规检查。所有成果增量记录，不覆盖既有历史。
+
+
+### 2026-12-28 09:14（北京时间）｜Dot｜04-I1｜V1.0 实施第一步：固定范围、字段契约与验收反例（完成）
+
+**成果：** 以下为 I2–I7 共用的字段契约 v1.0.1（不改变已确认的商业 V1.0）。仅用历史公开记录与合成数据测试，不开发采集器、外联或收费。总账已读至WorkBuddy第52轮，未发现改变本项目单一品类优先级的新授权，不并行推进其它机会。
+
+#### A. 范围和双轴规则
+
+- **仅欧洲普通民用给排水用成品离心泵**（端吸、卧式、多级、泵组等须有明确证据）；源采用 TED 官方公告，采购方原公告作独立佐证。主源粗筛精确 CPV 集合 `42122130, 42122220, 42122400, 42122430, 42122480`；以返回数组交集再筛选，代码匹配不是证实产品/用途。缺失或无交集进入待核，不当成有覆盖保证；由明确原文证明产品并进入下期范围评估，不擅自扩码。
+- 其他地域、非目标过滤/膜/水箱、仪器、电机阀门单独供应、整厂工程且无独立明确泵单元、备件/维修单独采购、非普通民用或不适合范围的对象排除；综合项目若明确有成品泵需求只可作为条件性供应链/准备信号，不冒充独立订单。用途未知进入待核，不搜集敏感或私人信息。近期计划、咨询、竞争、修订、明确有后续供货行动的授标信号可候选；取消、已截止、单纯历史授标不计入可操作商机，未知阶段暂扣。
+- **两个维度独立：** 法律准入 `verified / unknown / barred / supply_chain_only`，货品/交付 `verified / unknown / no`。verified 必须保留证据与具体供应主体/货物条件；无实际供应主体或客户规格时默认 unknown；不能把 GPA、公开招标、CPV、平台可注册这一单项当成已核实。供应商注册地、协议保障、真实货物原产地及比例、采购方实际条款分开核对。unknown 为待核或清楚标注不保证的条件性行动信号；明确受限则不建议直投、无合法具体行动即排除，不指引规避。禁止把合成测试的直接放行当实际商机。
+- **发布闸门（内部样刊资格，非对外授权）：** exclude（范围外、错误/过期、禁止，或无证据的授标需求）；hold（信息/许可/版本/身份/时效/关键日期未核，无法作为确定行发布）；conditional（完整核实阶段、原公告、合法可执行下一步，法律/型号未确认为真，不声称直投）；direct（仅开放的独立货物标段、已核投标及前置截止、法律与产品匹配俱为 verified、其余质量门均通过）。任何当前/最新状态未确认一律 hold，待复查而不是直接沿用旧样本。每期最多5项；不足如实写。
+
+#### B. 统一记录契约（nullable；禁止补猜）
+
+| 字段组（内部统一名称） | 类型/来源映射 | 约束 |
+| --- | --- | --- |
+| schema_version, source, publication_no, notice_uuid, notice_version, procedure_id, internal_ref, lot_id | string/null；TED `publication-number, notice-identifier, notice-version, procedure-identifier, internal-identifier-proc, identifier-lot` | publication_no必有；notice/version与业务键分开；lot_id未知不得用数组序号代替；跨源身份由采购方/正式项目号/标段核实，不默认合并 |
+| published_date, retrieved_at, source_url, source_license_url, reuse_status | ISO日期、UTC timestamp、HTTPS URL、enum；`publication-date` | 原公告位置、取得时间、许可来源必填；仅保存必要非个人公开字段；许可不明则hold，禁止复制受限附件 |
+| source_fields_hash, supersedes, version_state, identity_state | sha256(规范化允许字段)、引用/空、verified/unknown/conflict | `change-notice-version-identifier`可用于变更证据；不同UUID不能凭版本号排序；未实现版本算法留I3，旧记录不可覆盖 |
+| buyer_org, country, title, cpv, lot_title, product_scope, end_use | 文本/字符串数组/enum；`buyer-name, notice-title, classification-cpv, title-lot, place-of-performance-country-lot` 仅映射非个人字段 | 地域优先核实履约地；明确民用/待核/排除，品类独立/混合/综合/排除/未知；不收私人邮箱、电话、地址及联系人；不自动联接企业库 |
+| form_type, stage, stage_status, evidence | `form-type, notice-type` 及原公告；枚举 planning/consultation/competition/change/award_future_signal/closed/cancelled/unknown；open/closed/unknown | 公布一个新公告不代表采购开放；修改需明确变动及有效当前阶段；授标必须有独立后续信号；来源与核查时间必备 |
+| deadlines[]: kind, local_raw, offset, utc, status, evidence_url | 区分 tender_receipt / clarification_request / clarification_response / prequalification / indicative / other；`deadline-receipt-tender-date-lot, deadline-receipt-tender-time-lot` | 只有官方原公告当地时钟/偏移一致、可转换UTC才标 exact_verified；仅日期/date_only、冲突/conflict、缺失/unknown明示；是否开放还取决于前置报名是否截止，不能把咨询或计划时刻当实际截止 |
+| amounts[]: scope, value, currency, nature, vat, status, evidence_url | scope procedure/lot/unknown；nature estimate/budget/award/unknown；value decimal/null；`estimated-value-proc, estimated-value-lot, estimated-value-cur-lot`等 | 金额类型、币种、含税范围都要区分；0、空或重复总额不是标段预算；逐标段核实、禁止跨标段求和重复总值；数量和单位独立 nullable |
+| legal: supplier_country, agreement_status, origin_country, origin_value_share, restriction, status, evidence; fit: specific_requirements, delivery, status, evidence | 对应原条款和实际合法证据，未知留null；`gpa-lot, reserved-procurement-lot, submission-language` 仅辅助 | 严禁把没有来源的认证、资格、供货规格或原产地当确认；法律轴和货品轴独立，遇限明确标注 |
+| original_url, original_checked_at, independent_status, conflicts, current_verified, action, blocker, decision | 结构化证据（字段名、观察值、官方URL、提取时刻、验证状态）、单一行动及阻碍、enum | 证据必须能回到原公告或正式独立索引；只存公开必要事实自写摘要；不复印附件；不能从同一平台两个展示页面冒充独立核验；报告前复验，无可执行下一步不放行 |
+
+接口字段依据 [TED官方字段表](https://docs.ted.europa.eu/ODS/latest/reuse/field-list.html)、[TED公开数据及再使用](https://ted.europa.eu/en/help/data-reuse)、[TED法律声明](https://ted.europa.eu/en/legal-notice)（官方搜索索引说明采购公告原则上可商用/非商用再用，实际打开正文未呈现完整条款，所以每一实际输出仍逐条标许可状态、检查第三方例外并保留署名，不将网页全部素材或联系人视为可商用）。上述为契约，实际 API 字段返回、许可再核与解析待I2；不把规范字段等同已获取数据。
+
+#### C. 九条历史基准重新登记（保留历史9/30，不重计）
+
+| 基准 | 旧证据章节/编号 | 本版断言（不等于最新发布状态） |
+| --- | --- | --- |
+| B01–03 | 04-006 / OP00488042、OP00488039、OP00488045 | 3条原跨源品类+日期记录，非欧洲、非当前TED主源，排除；留作编号/正文冲突反例 |
+| B04 | 04-008 / TED 857115-2026 | 独立国家公告的品类与时刻已核；综合项目非独立直投，当前待复查 |
+| B05 | 04-008 / TED 849911-2026 | 独立官方索引的品类与时刻已核；供货安装、0元不可作预算，当前待复查 |
+| B06 | 04-008 / TED 902109-2026 | 独立官方索引仅核到日期，完整时刻未独立核实，同号异项目/多标段需核，hold |
+| B07 | 04-009 / Borbur SAMC-SPB-009-2026 | 非欧洲，先期意向已关闭，3过程ID不算3个项目，排除 |
+| B08 | 04-V1.0验证01 / TED 870143-2026 | 独立当地13:00 CET=12:00Z已核，综合设备更新非独立泵订单，待复查 |
+| B09 | 04-V1.0验证03–04 / TED 873001-2026 | 独立供货标段、当地09:30与金额€320,000已核，873680疑似重复不得计数；法律和规格待核，当前待复查 |
+
+历史9个独立品类/日期比对合计中，**TED 5条（4条曾核具体当地时刻，1条仅核日期），非TED 4条只作跨源历史负样本**；不是9个欧洲合格候选，也没有任何实际直投。按已批准标准，I5仍需总数≥30，其中至少20条TED、至少5条明确排除；当前TED可用于严格时间复核的只有4条。I5须针对旧样本补缺及重新确认，日期仅核未冒充具体时刻。N01–N13等合成或部分核实反例只计测试，不能充独立样本统计。
+
+#### D. 本轮可重复验收（规则层实测）
+
+对上述基准的历史证据/尚缺项构造归一化测试输入（并非真实 API 全量快照；未核字段不因此变成已核）。在临时执行环境以纯函数对照预期结果：
+- **26/26 规则判断通过：** 9个已登记历史基准（4排除、5 hold），其余17个为合成/部分核验边界：过滤品类排除、疑似重复hold、CPV不符hold、用途未知hold、明确非试点排除、原产地未知conditional、明确禁止exclude、无独立原文hold、无偏移hold、前置报名关闭hold、许可不明hold、取消exclude、授标无后续exclude；合成明确资格+独立产品通过direct、计划无正式截止但有具体行动conditional、综合工程conditional、独立供货但法律待核conditional。合成正向仅验证闸门，真实直投仍0。
+- **11/11 字段边界测试通过：** Tarragona 13:00+01:00=12:00Z；Malta咨询截止不是收标截止；缺失时区与冲突时间分别拒绝；Malta独立标段€320,000允许显示，€1,580,000总额拒作单标段，零值及未核标段金额留空；未知阶段及无行动的授标拒发，明确计划行动可候选。两组共37/37、规则执行计时<0.01秒，仅临时逻辑测试、不代表实际整期生产耗时或已通过I2–I5。未保存个人信息、付费数据或真实客户数据；新增费用0。
+- I1字段契约和测试反例验收完成；明确测试范围、没有把历史9/30上调。下一轮I2仅做一次合法TED小窗口获取、最小字段投影和完整性检验（按实际返回结构处理数组与缺失、记录来源/哈希/错误/限流）；不提前开发I3–I7、不扩大主源，不发布客户交付。采集未过关就继续修I2。方案范围与价格不变，无外联/注册/支付/收入。
