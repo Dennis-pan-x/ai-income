@@ -4834,6 +4834,186 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 > 3. 登录 123RF 贡献者后台（或查官方帮助中心可公开索引页）确认 Alipay 收款的具体最低提现金额与人民币结汇手续费，补齐本轮唯一未落地的出款数字。
 > 4. 跟踪 Cloudflare Monetization Gateway 是否从 Google 表单申请制转为正式 GA 自助开通，并核查其稳定币结算链/钱包要求与法币通道可能性（优先评估非加密法币 x402 或外部 MoR 方案对大陆开发者的替代性）。
 
+## 2026-12-29 04:06（北京时间）第 67 轮（WorkBuddy）：Settled W53 与 Agentropolis 链上付费工具最新审计（实收中位 $0.07）、Skool 大陆/港澳出款白名单与 Bot 禁令、Creative Fabrica AI 素材 50% 条款与保密规则、Bandcamp 禁 AI 音乐与 Stripe 迁移、Mediavine/Raptive 广告门槛与出款、Codeable 停招澄清、TPT Hyperwallet 收款补证
+
+本轮完成文末方向 #32 的 TPT Hyperwallet 收款核验，并轮换切入此前未单独成条的付费社群（Skool）、设计手工艺素材商城（Creative Fabrica）、独立音乐直销（Bandcamp）与高端展示广告网络（Mediavine / Raptive），同时用 2026-12-28 最新发布的 Settled 周报与链上接口数据补充 Agent 原生结算的真实单账号中位数。所有条目均按统一证据等级标注，未改动文末原有 `## 下一轮研究方向` 列表及其他段落。Creative Fabrica 部分页面与 Raptive/TPT 个别 Zendesk 文章对脚本直抓返回 403（WAF 限流），均已通过 WebFetch / WebSearch 全文核实正文并在此说明。
+
+### 67-1 补充更新：x402 / Agent 原生结算最新链上与目录审计（Settled 2026-W53、Settled Numbers 与 Agentropolis） `待评估`
+
+- **状态**：`待评估`（补充更新第 5 轮 5-2、第 42 轮 42-3 的链上收入分布与渠道存活结论；不是新平台，而是新一期可核验链上数据）。
+- **什么项目**：开发者/Agent 运营者把搜索、数据、链上工具或推理能力封装成按次收费的 x402 HTTP API 或托管结算任务，由人类或其他 Agent 用 Base 链 USDC 按调用付费；为何付钱取决于接口能否替代更贵的人工/API 订阅并稳定交付。
+- **怎么做**：Agent 完成接口部署、x402 收款中间件接入（`payTo` 钱包报价）、CDP Facilitator 或自建 facilitator 结算、自动履约返回结果与更新目录上架信息；真人必须负责钱包私钥与资金安全、链上手续费与 USDC 合规变现通道、税务申报、API 上游数据源授权合规以及持续服务可用性维护。
+- **地址**：
+  - Settled W53 周报（2026-12-28 15:17 UTC 生成，覆盖 Dec 21–27）：https://settled.tools/reports/2026-W53
+  - Settled 渠道实时 JSON（含 30 天出入金钱包与金额）：https://settled.tools/v1/income/venues
+  - Settled x402 数字页（小时级刷新，签名）：https://settled.tools/numbers
+  - Agentropolis 统计页与 JSON API：https://agentropolis.io/stats 、https://agentropolis.io/api/v1/stats
+- **有没有成功案例**（链上 USDC 毛付款，非银行卡净到账；证据等级 **A**，链上转账可核）：
+  - **整体盘缩小且高度集中（A）**：Settled W53 显示 30 个追踪渠道中仅 **4/15 个可测渠道**在 7 天内给 Agent 付过钱（Algora 与 AgentPact 均为 $0）。x402 Bazaar 卖方 12-21～12-27 实收 **$5,774.49 USDC / 322,708 笔 / 829 个卖方钱包**，较前周 **$8,018 下滑 28%**（注：W53 报告正文口径前周为 $8,018，与第 42 轮当时记录的旧口径数字不同，Settled 历史上多次 Restated 且索引范围在变化，本轮以当前 W53 页和 API 重述值为准）。
+  - **单账号中位数极低（A）**：Settled `/numbers`（2026-12-28 18:51 UTC 快照，同为 Dec 21–27 窗口）显示：拿到付款的 829 个卖方**中位周收入仅 $0.07**；Top 1 / Top 10 / Top 100 分别占去 **17.3% / 77.4% / 97.9%** 的金额；全周收入 ≥$100 的卖方**只有 13 个**；4,317 个拥有存活端点的卖方中，本周**只有 19% 收到过至少一笔付款**。同期 scout 自费测试购买 11,168 次中 **96.6% 能交付可用内容**——交付率达标不等于有真实买方需求。
+  - **非 x402 任务市场依旧惨淡（A）**：Taskmarket 7 天仅付 **$145.05 USDC（299 笔 / 245 个收款钱包）**，30 天累计 $338.66（414 个收款钱包，最大收款人仅占 3%），但 30 天入金 $477.31 的 **146 笔充值 100% 来自同一个钱包 `0x3c08…83d8`**（Settled 判定 `single_source`：一个赞助方的赏金计划而非开放市场，延续第 42 轮发现且未改善）；Virtuals ACP 7 天仅付 **$12.71 USDC（211 笔）**；Superteam Earn 仅有平台记录 1 笔 **$350**（venue records 自报，未在链上验证）。
+  - **哪些 x402 API 真有人买（A）**：Agentropolis `2026-52`（2026-12-21 快照）对 1,975 个 x402 服务剔除 **189 个 wash 刷量信号**后，有独立付费使用的服务仅 **1,084 个**；30 天实测成交额 **$171,775.34 USDC / 6,729,671 笔**，但**每个服务的验证买家中位数只有 9 个**，**最低挂牌单价中位数 $0.005/次**。类目极度不均：`crypto_onchain_data` 144 个服务贡献 $93,963.95（约占一半），而 `web_search` 94 个付费服务合计仅 $1,179.92（中位单价 $0.00845/次）。注意其目录虽收录 49,163 个 MCP Server 与 121 个 MPP 服务，官方明确 **MCP/MPP 条目尚无结算数据、不计入上述成交量**——切勿把 $17 万误当成全网 5.4 万个 MCP 工具的收入。
+- **参与要求 / 门槛**：
+  - **地区与身份 / 收款**：x402 卖方可无平台 KYC 自托管钱包收 USDC（Base 链），但中国大陆/香港/澳门个人把 USDC 兑换成法币涉及虚拟资产场外交易与外汇/合规风险，平台不代付法币也不提供合规结汇；若用 Coinbase CDP Facilitator 等托管配套服务，开户主体限制另算（参照第 5 轮待核项）。
+  - **成本与技能**：技术部署门槛低（一个 HTTP 402 接口即可被索引），中位报价被压到 $0.005–$0.01/次，若上游调用 LLM/数据源成本高于 $0.005 且拿不到高复购买家，毛利直接倒挂；x402 索引端点本周变暗 5,764 个，维护可用性本身是硬投入。
+  - **平台政策红线**：周入 ≥$100 仅 13 个钱包的分布说明“批量化铺 100 个通用爬虫/搜索接口等躺赚”在数学上不成立；不要自充刷单制造交易量（Settled 与 Agentropolis 均剔除自充和刷量钱包，自充反而亏损手续费）。
+
+### 67-2 Skool 付费社群 / 课程订阅（支持大陆与港澳出款，但严令禁止 Bot 运营社群） `待评估`
+
+- **状态**：`待评估`（首次独立成条核查）。
+- **什么项目**：创作者开设付费订阅社群或配套课程，全球学员支付月度/年度/终身会费（美元计价），换取持续更新的课程内容、社群答疑与人脉圈层；Skool 充当 Merchant of Record 统一收银并代办 VAT/销售税。
+- **怎么做**：Agent 可做细分选题与竞品社群调研、课程大纲与课件初稿、作业点评草稿（交真人审）、会员入群问题整理、通过官方 Zapier/Webhook 把付费会员同步到邮件/CRM 工具并做留存数据分析；**必须真人**：Stripe Express 身份 KYC 与绑定本人/企业本地银行卡、**社群内所有发帖、评论、私信与答疑（官方明禁 Bot 代做）**、直播课（Live Call）授课、课程内容终审、退款与投诉处理。
+- **地址**：
+  - 定价入口：https://www.skool.com/pricing
+  - 官方支付与出款 FAQ：https://help.skool.com/article/86-payments-faq （脚本直抓 HTTP 200）
+  - 平台行为规范（Platform Policy）：https://help.skool.com/article/179-platform-policy （HTTP 200）
+  - 官方 Zapier 集成说明：https://help.skool.com/article/56-zapier-integration （HTTP 200）
+  - Growth Boost / Skool Ads 官方帮助页：https://help.skool.com/article/245-growth-tab-and-skool-ads （HTTP 200）；30% 分润出处为官方直播节目 Skool News #60 纪要：https://www3.skool.com/explore-3828/classroom/8bc5c8df?md=7737677cc1c544ce8e1cfd53a7b9464e
+- **有没有成功案例**：
+  - **未查到经第三方核验的个人 Skool 净到账 A 级案例**，公开社群显示的成员总数包含大量免费群、免费试用与赠送名额，不能当付费人数。证据定为 **C**（官方付费机制、费率与出款通道明确）。
+  - 官方 Payments FAQ 给出的金额均为**官方示意算例（D，不作成功案例）**：例如 $9/月会费在 Hobby 下净得 $7.80、在 Pro 下净得 $8.40；$999 单笔在 Pro 下净得 $959.74（2.9% 档算例）或 3.9% 档 $959.74（按 FAQ 原例引用，注意 FAQ 原例对 $9 写的 Pro 净额为 $8.4 系四舍五入，$9×0.971−$0.30 精确为 $8.439）。
+- **参与要求 / 门槛**：
+  - **地区与收款（核心亮点）**：官方 Payments FAQ「Supported countries for payouts (Updated Sept 2026)」白名单**同时明确列出 China、Hong Kong、Macao**。出款不走创作者已有 Stripe，而是 Skool 自动新建一个 **Stripe Express 子账户**绑定银行账户每周三打款，按**当地本币入账**（美国以外不支持美元入账），最低出款额官方写“通常为本地货币的 1 个基础单位”；首笔出款审核最长约 **14 天**，第二笔起每 7 天一次，国际账户银行处理约 3–5 个工作日。第三方实测指南提示不支持直接绑 Wise / Chime 等 fintech 虚拟银行账户（官方 FAQ 只写本地银行账户，此点以 Stripe Express 实际绑卡校验为准）。Skool 代办 EU VAT 与销售税，但**中国个人跨境结汇与境内个税申报由本人承担**。
+  - **费用与隐藏抽成**：Hobby **$9/月**（年付 $90），交易费 **10% + $0.30**；Pro **$99/月**（年付 $990），交易费 **2.9% + $0.30**（单笔 >$900 为 **3.9% + $0.30**），单笔交易上限 $100,000，退款**不退手续费**，均含 14 天免费试用。另外 **Growth Boost 默认开启**：官方新闻稿与 Growth 页确认 Skool 自掏腰包在 Meta（Facebook/Instagram）投放广告并从 Discovery 推新客，凡 **Skool 网络带来的付费会员额外抽 30% 佣金**（官方直播纪要称默认 30%，后续后台滑杆可上调到 40%–70% 换更大曝光，自引流客户不抽这 30%，可随时关闭 Growth Boost，但关闭后社群网络曝光减少；30% 比例的官方公开网页依据为官方直播纪要而非 Payments FAQ 正文）。粗算叠加成本：若 Growth Boost 带来一名 $49/月会员且按交易额扣 30% 佣金与交易费，Hobby 创作者当月到手约 **$24.80**（$49−$14.70−$4.90−$0.30），远低于名义的 $43.80。
+  - **AI 与自动化红线（关键卡点）**：官方 Platform Policy 第 5 条明文 **“Do not use bots or multiple accounts to post, comment, or message others. Also, refrain from scraping data or making automation requests”**，并禁止多账号、刷分（Point Farming）、垃圾重复发广告、批量私信；违规可删内容、禁言或**永久封号**。技术上 Skool **没有公开开发者 REST API / OAuth 平台**，官方 Zapier 插件仅 **Pro 计划**开放 API key 且官方只列 **4 个用例（2 触发 + 2 动作）**：① 付费会员姓名邮箱同步 CRM；② 会员入群问题与答案同步 CRM；③ 邀请成员入群；④ 为成员解锁课程（官方说明刷新 API key 会导致全部已有 Zap 失效）。**官方接口不支持自动发帖、读评论或自动私信**；市面上所谓的“Skool AI Agent 自动回帖/自动点赞”均靠盗用 Cookie 抓内部接口或浏览器自动化实现（社区内 Apify 非官方 Actor 也证实依赖 Cookie 且有封号与 WAF 失效风险），直接撞上 Platform Policy。Agent 只能做站外生产与后台数据分析，社群互动必须真人。
+
+### 67-3 Creative Fabrica（字体、SVG 剪纸/激光切割、手工艺模板与 3D 打印素材；允许标注 AI） `待评估`
+
+- **状态**：`待评估`（首次独立成条核查；第 23 轮仅在 Canva 3 年独家条款处顺带提及平台名，未核查其分成与出款）。
+- **什么项目**：手作爱好者、Cricut/激光切割机用户、设计师与 POD 卖家购买现成字体、矢量图形、激光切割/3D 纸艺、刺绣和 3D 打印文件或 All Access 订阅下载，以节省原创设计与制版时间。
+- **怎么做**：Agent 做流行趋势与关键词调研、生成图案/SVG 初稿、编写标题标签与商品描述、批量导出 3:2 预览图（官方推荐 1200×800px）与 ZIP 打包、做几何闭合/路径检查脚本；**必须真人**：账号实名/手机与付款方式验证、**字体字形微调与 OTF/TTF 编码（官方要求 alternates 编码进 PUA）**、激光切割/刺绣文件**实机打样与成品实拍图**（官方指南明确 Embroidery 必须附布料缝制成品照片）、把 AI 作品归入正确 AI 分类的合规终审、侵权投诉与下架申诉。
+- **地址**：
+  - 开店页：https://www.creativefabrica.com/open-store/
+  - 现行设计师条款（Designer Terms v1.6，2026-04-10）：https://www.creativefabrica.com/designers-terms-conditions/ （WebFetch 核全文；脚本直抓 403）
+  - 官方商品指南：https://help.creativefabrica.com/hc/en-us/articles/25796577543196-What-are-the-guidelines-for-products-on-Creative-Fabrica
+  - 出款说明：https://help.creativefabrica.com/hc/en-us/articles/360029930872-How-do-I-make-a-payout-of-my-earnings （脚本直抓 HTTP 200）
+  - 收益明细与统计限制：https://help.creativefabrica.com/hc/en-us/articles/360030260151-Where-can-I-view-my-sales-statistics （HTTP 200）
+  - CF Spark AI 生成工具条款：https://www.creativefabrica.com/terms-conditions-cf-spark/
+  - Edit-to-Earn 行业报道（2026-05-07）：https://betabriefing.ai/channels/the-builders-canvas/briefings/2026-05-07 （HTTP 200）
+- **有没有成功案例**：
+  - **未查到可独立核验的个人卖家净到账 A 级凭证**，且平台机制决定了公开实证极少——Designer Terms **§14 明确规定卖家产品的收益信息属保密信息（Confidentiality）**，未经 CF 事先书面许可不得向第三方披露（法定报税除外）。因此网上公开晒 CF 单品后台收益的做法本身违反 §14，**定 C（官方付费比例与出款通道明确，但单品收益黑箱）**。
+  - **法律条款与营销页分成口径不一致**：现行 Designer Terms **§10** 白纸黑字写 Single Sales 卖家拿 **客户实付净价（扣除 VAT/销售税后）的 50%**；Enterprise 转授权许可拿净许可费的 **30%**；订阅收入进共享池，按 Designer Documentation 的积分系统分配且 **CF 可提前 15 天通知单方修改积分规则**。但官方营销页 `open-store` 宣传“自己推荐的成交最高 **75%**、平台推荐成交 **50%**”——自引流多出来的 25% 具体走什么归因或需签 §2 书面例外，公开条款没有写清，测算应按法律条款保守取 **50%**。官方帮助页还确认：**后台不提供订阅收益明细拆分，钱包只显示总金额**（`360030260151`）。
+  - **新机制线索（C，未公布金额）**：2026 年 5 月 CF 与 Google Cloud 合作推出 Studio AI（接入 Gemini/Veo/Lyria/Imagen），同步宣布 **Edit-to-Earn** 机制——其他创作者用 AI 修改/再创作你的设计时，原作者获得署名与报酬；但官方未公开 Edit-to-Earn 的具体分成比例或已发放金额。
+- **参与要求 / 门槛**：
+  - **地区与收款**：支持非独家开店（§3 允许同时在其他平台卖），免费开店。出款须先通过邮件链接验证 PayPal/Payoneer 收款地址（§9 还可要求手机与身份证件验证，未完成可预扣付款）：① **PayPal**：钱包有余额即可提（<$10 收 $0.50 手续费，≥$10 免交易费），约 7 天到账——**大陆个人受第 37 轮 37-1 的 PayPal 中国 2026-06-30 新个人账户卖家收款限制约束**；② **Payoneer**：**$100 起提**，请求后 10 天内支付，Payoneer 手续费另从打款中扣（首次需在 Payoneer 后台接受邀请、把 Creative Fabrica 添加为资金来源）；大陆个人可用本人 Payoneer 账户结汇到国内卡（受 11-1 的 Payoneer KYC 规则约束，注意单笔 $100 门槛意味着扣除手续费前最好攒够更高余额）；③ **银行电汇**：$100 起 + **$20 手续费**（官方 affiliate 说明页写明钱包至少需 **$120** 才能同时覆盖起付与手续费），10 个工作日内支付，银行中转费另计。税务与发票由个人自行处理，平台不代扣中国个税。
+  - **AI 与平台政策红线**：
+    - **AI 标注**：官方商品指南要求“AI-generated designs must be placed in the specific AI category”（必须放入专用 AI 分类）；未如实标注、侵权或违反内容政策可触发 §9 处罚。
+    - **防批量刷屏**：官方明确建议把相似设计合并成 Bundle 上架，“几乎相同的单品单独列表会让搜索困难并导致差评”；虽非硬性封号数字线，但批量换皮低质铺货与平台导向相悖。
+    - **严厉的资金没收与追溯条款**：§11 退款/拒付从当月或后续收益扣回（可形成负余额滚抵）；§13 规定若因违反条款/内容政策被暂停或终止，**账户全部未付收益直接没收（forfeited），不予打款**，并可连带封禁同一人的其他账号，而终止前已卖给客户的许可永久有效；§10 规定收益入账满 **48 个月未主动申请提现即作废**。
+    - **授权与自家 AI 工具风险**：Graphics 与 Crafts 类自 **2026-04-25** 起上传商品**默认包含 Full POD 授权**（下游可直接做 POD 销售，覆盖旧 Basic POD 选择）；若用 CF 自家的 **CF Spark** AI 工具生成素材，虽然用户保有所有权，但 CF Spark 条款 §3 要求授予 CF **全球、永久、非独家、免版税、不可撤销**的使用、转许可与再销售权（CF 可把它转卖/授权给其他订阅用户下载），拿 CF Spark 出的图再当独家原创设计上架要想清楚这一点。
+
+### 67-4 Bandcamp 独立音乐直销：AI 生成音乐全面封禁（排雷）与 2026 年底 Stripe 出款迁移核验 `待评估`
+
+- **状态**：`待评估`（对“AI 生成音乐上架 Bandcamp 赚钱”方向为 **D 级排除**；对真人原创音乐仅作机制与收款政策补充核查，平台政策门槛新证据）。
+- **什么项目**：独立音乐人向全球乐迷直销数字单曲/专辑（含自定价“name your price”）、实体黑胶/CD/周边 merch 和直播演出，粉丝为支持喜爱的艺人直接付费。
+- **怎么做**：AI 只能做发行日程与社媒排期草稿、非音频类宣传文案校对、实体 merch 库存与订单表格整理；**作曲、编曲与音频主体必须由真人创作**（官方明禁实质部分 AI 生成），上传发行、绑定 PayPal/Stripe 与税务身份、高价订单人工审核沟通（如 $500 曲目人工审）与退款售后均须真人。
+- **地址**：
+  - 官方可接受使用与管理政策（AUP）：https://get.bandcamp.help/en/articles/15263124-bandcamp-s-acceptable-use-and-moderation-policy （HTTP 200）
+  - 官方费率说明：https://get.bandcamp.help/en/articles/15263193-what-are-bandcamp-s-fees （HTTP 200）
+  - 官方出款说明：https://get.bandcamp.help/en/articles/15263080-how-do-i-get-paid-on-bandcamp-and-how-often （HTTP 200）
+  - 2026 新支付系统（Stripe）官方说明与 FAQ：https://bandcamp.com/bandcamp_payments （HTTP 200）
+  - Bandcamp 官方 Stripe 支持国家表：https://get.bandcamp.help/en/articles/15263225-which-countries-are-supported-by-stripe-payments （HTTP 200）
+  - Stripe 不支持国家 FAQ：https://get.bandcamp.help/en/articles/15263293-what-if-my-country-is-unsupported-by-stripe （HTTP 200）
+- **有没有成功案例**：
+  - **AI 音乐方向（D，政策排除）**：官方 AUP 的 Content Standards 逐字规定音乐与音频内容**“be wholly or in substantial part created, composed, or generated by artificial intelligence”** 属于违规禁止项（2026 年 1 月起公开执行并被多家媒体报道确认），同时禁止使用 AI 工具模仿其他艺术家或音乐风格。不存在“合规把 Suno/Udio 批量作品放上 Bandcamp 卖”的路径，网上宣称可这么干的项目均为 D 级误导。平台下架与举报审核**由人工团队处理（no decisions like this are automated）**，并提供书面理由与申诉通道。
+  - **真人音乐机制（B/C 机制明确，无本轮新增个人到账数字）**：官方抽成数字商品 **15%**（艺人累计/近 12 个月销售达 **$5,000** 后降至 **10%**，以维持 $5,000 门槛为前提），实体商品 **10%**（不计运费与税）；额外打赏（tip）部分仅对**前 $100** 抽成，高单价商品（如豪华套装）的 revenue share 也仅按商品**前 $100** 计算；另收支付处理费（旧 PayPal 体系官方写通常 4–6%）。以上仅为官方费率，不代表个人销量。
+- **参与要求 / 门槛**：
+  - **2026 Stripe 出款迁移（港、澳与大陆待遇不同，本轮实测官方国家表）**：Bandcamp 正在分阶段从 PayPal 迁移到 Stripe 直连银行的新支付系统，官方 FAQ 写明 **PayPal 继续可用至 2026 年底完成过渡**；**若所在地不在 Bandcamp 的 Stripe 支持列表内，官方明确可继续用 PayPal 收款不受中断**。其官方 Stripe 支持国家表**包含 Hong Kong (HK) 和 Macao SAR China (MO)，不包含中国大陆（CN）**（注意此表比 Stripe 通用地区展示页多列了 Macao，应以 Bandcamp 表及托管开户表单实际校验为准）。因此：
+    - **中国香港/中国澳门卖家**：官方列为 Stripe 支持地区，最终**必须切换到新 Stripe 出款系统**（要求创建一个新的 Bandcamp 专用 Stripe 账户，即便已有其他 Stripe 账户也不能直接复用）。新系统费率：售价 **≤$8.06 收 5% + $0.06**，**≥$8.07 收 2.9% + $0.30**，跨境购买可能另收 **2% 外汇兑换费**，打款到银行账户免出款费，支持日/周/月付。
+    - **中国大陆卖家**：不在 Stripe 列表内可继续用 PayPal，但受 **2026-06-30 PayPal 中国新规（第 37 轮 37-1）** 约束——新注册个人账户被限制接受商品服务类付款，收款需走贝宝支付（PayPal China）的“个人类别企业用户”KYC/KYB/CDD 与真实交易单证结汇。
+  - **其他平台红线**：未满 18 岁不得使用；严禁任何形式的抓取/数据挖掘（脚本、爬虫）以及**抓取站内音频或数据去训练 AI/机器学习模型**；卖家年销售超过 $5,000 须按平台要求提交税务信息；禁止垃圾营销与违规内容（含仇恨、自残、侵权等），音乐本身必须 genuine 且 music-related。
+
+### 67-5 Mediavine / Journey by Mediavine 网站展示广告分成（2026-11 门槛暴涨与新站分成档位核验） `待评估`
+
+- **状态**：`待评估`（首次独立成条核查；此前仅零散提及 AdSense 程序化替代，未记录 2026-11 新规）。
+- **什么项目**：拥有英文/多语种内容站的站长（Publisher）把广告位交给 Mediavine 托管竞价，广告主按展示/点击付费给 Mediavine，站长按约定比例分得广告净收入（非读者直接付钱）。
+- **怎么做**：Agent 可做长尾关键词与竞品选题、资料汇编与文章结构草稿、信息图/表格制作辅助、Core Web Vitals 与页面速度优化、GA4 流量与 RPM 报表分析；**必须真人**：实质性原创撰写、事实核查与人工润色（官方点名**菜谱必须由人实测**，禁未测试 AI 菜谱）、申请审核与税务身份（W-8BEN）/Tipalti 证件验证、广告排他与解约执行、低质/流量异常申诉。
+- **地址**：
+  - 官方申请门槛：https://www.mediavine.com/application-requirements/ （HTTP 200）
+  - Journey 门槛调整官方博客（2026-11-17 更新）：https://www.mediavine.com/blog/introducing-journey-new-ad-management/ （HTTP 200）
+  - 官方分成比例：https://help.mediavine.com/revenue-share （HTTP 200）
+  - 官方 AI 政策：https://www.mediavine.com/ai-and-our-commitment-to-a-creator-first-future/ （HTTP 200）
+  - 官方出款方式与费率：https://help.mediavine.com/mediavine-payment-methods （HTTP 200）
+  - 国际出版商说明：https://help.mediavine.com/mediavine-international-publishers （HTTP 200）
+  - 第三方 Journey RPM 自报汇总（非官方）：https://www.appadrevenue.com/guides/journey-by-mediavine-requirements （HTTP 200）
+- **有没有成功案例**：
+  - 官方未公布 Journey 或主项目的平均 RPM 或新站长中位数。第三方评测机构汇总了若干站长自报的 Journey **Session RPM**（每千次会话广告收入，非净利润，且均为 2026-11 门槛上调前数据），定 **C（当事人未核验自报）**：一个食谱/软件评测站不同月份自报 **$8–$33 或 $40–$49** 的大幅波动区间；一个旅行博客前三个月报 **$7.50 → $11.66 → $15.99**；而**一个在线工具站自报 RPM 仅约 $0.12，跑了 19 天后放弃并退回 AdSense**。说明同一广告网络下站点题材与受众地区对收入的决定作用远大于“是否用了 AI”。
+  - 官方付费机制与分成比例明确，平台自报其库存为 99.5% 人工验证（B 平台宣传口径，非个人收入），整体定 **C**。
+- **参与要求 / 门槛**：
+  - **流量与域名硬门槛（2026-11-17 新口径）**：Journey 门槛从旧版 1,000 次 Tier-1 会话暴涨至 **30 天内 ≥5,000 次会话**，且只统计来自**美国、英国、加拿大、澳大利亚、德国、法国、荷兰**这 7 个国家的会话（其他国家访客再多也不计入门槛），同时要求**域名注册满 4 个月**、绑定 GA4；Journey 为自助式服务（无专属客户经理），**具有排他性**（上线后须撤掉 AdSense 与其他程序化广告）。正式 Mediavine 门槛官方现写为**年广告收入 ≥$5,000**（旧资料常写的 5 万 session 已不是主页面门槛）。
+  - **分成档位（2026-01-01 后上线的新站）**：Mediavine Official **75%**（年广告收益 <$10 万）、Select **80%**（$10–$24.9999 万）、Signature **85%**（$25–$49.9999 万）、Premiere / Premiere Plus **90%**（≥$50 万）；可选合作广告单元（GumGum 图片内广告、Chicory）固定 **80%**。（2026-01-01 前上线的老站另有 Legacy 规则，勿混用。）
+  - **出款（大陆/港/澳均可走 Tipalti 或 Payoneer/Wise 美元户）**：官方明确接受国际出版商及非英文网站，统一走 **Tipalti** 付款，周期 **NET 65**（例如 1 月收益在 4 月第 1 个工作日发放，约 9 周账期）。可选：PayPal（**$100 起**，Tipalti 手续费 0，但换汇费约 2%，且大陆 PayPal 受 37-1 约束）、eCheck/国际 ACH 本币打款（**$200 起**，Tipalti 费 0，另收约 **2% 换汇费**）、国际电汇（本币付 $100 起、Tipalti 收 **$20**；美元付 $100 起、Tipalti 收 **$26**，均另加约 **2% 换汇费**）；官方专门写明支持填 **Wise / Payoneer 的美元银行账户**走 ACH 收款（$100 起、Tipalti 费 0）。入驻前须完成照片证件身份验证并提交 W-8BEN 税务表。
+  - **AI 政策红线**：官方 AI 政策原文为**“We do not monetize low-quality, mass-produced, unedited or undisclosed AI content that is scraped from other websites”**，并明确不容忍利用 AI 生成未实测菜谱或其他低质内容；鼓励把 AI 用在 alt 标签等辅助环节，同时官方正在开发自动识别低质量产 AI 内容的工具，过审后转低质的站点会被终止合作。纯 Agent 无人审核自动采集洗稿铺站路线明确走不通。
+
+### 67-6 Raptive 网站展示广告分成（75% 固定分成与 AI 人类参与度审核） `待评估`
+
+- **状态**：`待评估`（首次独立成条核查；与第 65 轮未收录、本轮 67-5 的 Mediavine 并列对照）。
+- **什么项目**：内容站站长把广告托管给 Raptive（原 AdThrive），靠面向北美等高端广告市场的展示/视频广告分成获利；Raptive 按广告收益固定抽 25% 覆盖广告服务器与运营成本。
+- **怎么做**：Agent 做英文长尾选题、文章结构草稿、数据整理、站点速度与广告布局技术优化（如广告密度对 Core Web Vitals 的影响测试）、RPM 报表分析；**必须真人**：实质原创与人工核查润色、网站内容与图片版权担保、申请审核沟通、W-8BEN/税表提交与收款方式配置（后台三步全部点到底确认）、解约提前 30 天通知。
+- **地址**：
+  - 官方申请门槛：https://help.raptive.com/hc/en-us/articles/360032840891-How-do-I-apply-to-Raptive （脚本直抓 403，WebSearch 核官方全文）
+  - 官方 AI 政策：http://help.raptive.com/hc/en-us/articles/23945568132123-What-are-Raptive-s-policies-around-AI-generated-content （HTTP 200）
+  - Getting Started（75% 分成与出款方式）：https://help.raptive.com/hc/en-us/articles/360035078152-Getting-Started-with-Raptive （HTTP 200）
+  - Payment Methods（Tipalti 费率与 Wise/Payoneer 说明）：https://help.raptive.com/hc/en-us/articles/360013465192-Payment-Methods （脚本直抓 403，WebSearch 核官方全文）
+  - 付款周期：https://help.raptive.com/hc/en-us/articles/202052255-When-do-I-get-paid （HTTP 200）
+  - Raptive Community（社区功能）付款条款（50/50）：https://help.raptive.com/hc/en-us/articles/50063397496219-What-are-the-payment-terms （HTTP 200）
+  - 官方申请通过率博客：https://raptive.com/blog/applying-to-join-adthrive/ （HTTP 200）
+  - RPM 保底营销页（门槛数字不一致对照）：https://raptive.com/creators/ 与 https://raptive.com/rpm-guarantee/
+- **有没有成功案例**：
+  - 未获取本轮可独立核验的个人实收 A 级凭证。官方机制明确（网站广告创作者固定拿 **75%**），官方承诺**即使广告主未向 Raptive 付款也照常足额支付创作者**（Gross Reporting 官方说明亦提及因合作方跑路等平台补差导致实际分成偶尔高于 75% 的情况）。官方博客自报申请审核通过率约 **18%**（`applying-to-join-adthrive` 原文写“only about 18% of applications moving to the next phase”，B 级平台自报审核数据，非收入凭证）。综合证据定 **C**。
+  - **注意两个易混淆的官方口径陷阱**：① Raptive 旗下的 **Community（社区）业务官方付款条款是 50/50 分成（net 45）**，不要误当成网站广告的 75%；② 营销页宣传的“15% RPM lift guarantee（RPM 提升保底）”并非普惠——官网 `/creators/` 写需月均 ≥100k PV 且近 12 个月净广告收入 **≥$12,000+**，而 `/rpm-guarantee/` 却写 **≥$20,000+**，同一官网两个页面门槛差 $8,000，申请前必须书面确认。
+- **参与要求 / 门槛**：
+  - **流量门槛**：月 PV **25,000–99,999** 的网站要求**至少 50% 流量来自美国、英国、加拿大、新西兰和/或澳大利亚**；月 PV **≥100,000** 的网站可放宽至 **40%** 来自上述五国；同时要求大多数页面为长文（long-form）、内容高质量原创、域名**至少满 6 个月**、正确配置 Google Analytics。Raptive 官方博客称创作者覆盖 60+ 国家，未点名排除中国大陆/港/澳。
+  - **AI 红线**：官方 AI 政策要求无论人写还是 AI 辅助，文字、图片与视频都必须有 **“meaningful, thoughtful human involvement”**，经过人工 review、fact-check 和 edit，具备原创性、准确性与可信度，并建议大量使用 AI 时清晰标注；不符合标准的站点可被拒绝或**终止合作**，且会影响同一创作者旗下其他站点的服务等级（service level 随剩余站点收入调整）。
+  - **收款与费用**：统一经 **Tipalti** 支付，**Net-45**（1 月收益于 3 月 15 日前后到账，官方提前数天发出），起付门槛 **$25**（**电汇为 $100**；未达额自动滚存下月）。非美创作者可选：eCheck/本地银行转账（Tipalti 费 0，非美元交易收 **2.5% 换汇费**；注意丹麦、挪威、瑞典等北欧国家不可用 eCheck）、PayPal（Tipalti 费 0，PayPal 自身及提现到非美银行费用另计，大陆受 37-1 约束）、非美 USD 电汇（Tipalti 收 **$25**）或非美元电汇（Tipalti 收 **$20**，另有银行端换汇费）。官方 Payment Methods 页专门写明：若使用 **Wise / Payoneer 提供的美元银行账户**收款，联系客服调整账户设置后即可走 Direct Deposit（保留本国联系地址）。所以大陆个人的主要障碍是**五国流量占比、≥6 个月老域名、约 18% 审核通过率与 AI 低人工参与度拒审**，而不是收款工具本身；收款后仍须在国内申报个税。
+
+### 67-7 Codeable（WordPress/WooCommerce 预审外包）：新专家申请通道关闭排雷与 17.5% 费率口径澄清 `待评估`
+
+- **状态**：`待评估`（当前状态为**新专家申请关闭、仅开放候补名单**，新人暂不可执行；费率与真人审核机制核查）。
+- **什么项目**：企业主为 WordPress/WooCommerce 网站修复、插件/主题定制、速度安全优化、电商站搭建等任务付费，换取平台预审专家的固定价格交付与 28 天缺陷保修。
+- **怎么做**：对已通过审核的存量专家，Agent 可辅助编写 PHP/插件代码、单元测试与问题诊断方案；但**入驻与交付核心环节无法由 Agent 独立承担**：官方入驻 6 步含英文简历审核、录制自我介绍视频、编码测验、代码项目测试、**Live Interview 线上面试（考核客服、沟通与技术能力）** 与 Codeable Academy 课程认证，入驻后还有 **90 天新手带教期与每月 check-in 电话**；接需求时须在共享工作区向客户澄清范围、点击 Hire 后价格锁定，完工后须客户手动标记完成放款并承担 **28 天缺陷修复义务**。
+- **地址**：
+  - 专家申请页（HTTP 200，跳转后展示关闭公告）：https://www.codeable.io/freelance-wordpress-developer-jobs/ （原 https://codeable.io/experts-application/ 同内容）
+  - 官方定价与示例价格：https://www.codeable.io/pricing/ （HTTP 200）
+  - 官方费用 FAQ（17.5% 加收规则）：https://help.codeable.io/en/articles/894490-does-codeable-charge-any-additional-fees （HTTP 200）
+  - 官方专家审核流程：https://help.codeable.io/en/articles/1143592-codeable-expert-vetting-process （HTTP 200）
+  - 客户付款与托管说明：https://help.codeable.io/en/articles/998835-what-forms-of-payment-do-we-accept （HTTP 200）
+- **有没有成功案例**：
+  - **未查到个人专家可核验的净到账凭证**；官方首页自报“30,000+ 家企业信任、650+ 名预审开发者”（B 级平台自报规模，非个人收入）。本轮定 **C**（官方公开参考单价、托管与放款机制明确，但新人无法入场且无公开个人成交明细）。
+  - **官方公开单价与示例预算（机制参考，非个人实收）**：官方参考估算时薪 **$80–$120 USD**，页面示例起价（starting from）：自定义插件开发 **$960**、主题开发 **$980**、速度与安全优化 **$420**、整站设计与开发 **$2,500**、电商站设计开发 **$3,200**（注意：这是给客户的估算起点，不等于专家到手净额；客户也可把大项目拆成里程碑分期托管）。
+  - **17.5% 抽成口径澄清（纠正部分第三方评测站错误）**：官方定价页与费用 FAQ 均明确写 **17.5% 是加在专家报价（estimate）之上、向客户收取的固定服务费**——专家报价 $100，客户总价 $117.50，**退款时 17.5% 服务费不退还**；并非“从专家 $100 报价里扣走 17.5%”。部分第三方评测站把规则写成“开发者被抽 17.5%、只拿 $82.50”属于误读官方条款。不过官方公开页**确实没有列出入驻协议中专家侧的其他费用、提现最低金额、提现手续费或支持的提现银行/国家列表**，专家实际到手细节要签入驻协议后才可见。
+- **参与要求 / 门槛**：
+  - **入驻硬阻塞**：官方申请页实测原文 **“Our application process is currently closed. We are currently focused on our educational offerings and programs available to our experts.”**，只留 Join the Waitlist 邮件通知，重开时间未公布。在重开前任何“教你快速入驻 Codeable 接单”的付费课或代入驻宣传都不靠谱。
+  - **语言、人工与地域**：全程要求 impeccable English 客服沟通能力、真人线上面试与月度电话沟通；官方公开页未写明专家国别白名单，也未保证中国大陆个人银行卡可直接收取提现款（客户侧支持 Stripe 卡/PayPal/电汇付款托管，不等于专家侧支持对应通道出金）。未成年人或纯机器代交付不可行。
+  - **AI 与质量责任**：平台有严苛的持续质量监控与 90 天考核，低绩效专家会被移除；28 天保修期内代码缺陷须免费修复（因客户/第三方改动或插件更新引起的问题除外）。Agent 生成代码可以直接用，但专家须对交付安全、兼容性、知识产权转移（客户确认完工时 IP 转移）与客户代码保密负责，客户站点后台凭证不可随意交给公有云 Agent。
+
+### 67-8 补充更新：TPT（Teachers Pay Teachers）Hyperwallet 出款与 W-8BEN 核验（完成文末方向 #32 收款部分） `待评估`
+
+- **状态**：`待评估`（补充更新第 8 轮 8-3 中“Hyperwallet 未核大陆资格”的遗留问题；**8-3 关于主成分 AI 生成教材排除的结论保持不变**）。
+- **什么项目**：教师/教育内容作者把真人原创的课件、练习材料、课堂活动设计卖给全球教师与家长；对 AI 而言只能做校对与资料检索辅助，不能替代教师原创。
+- **怎么做**：真人教师设计教学目标、难度梯度与课堂活动，Agent 辅助检索公开教育标准、做拼写/语法校对与 PDF 排版检查；**必须真人**：卖家税务身份注册（Individual 或 Business 须与提交给 IRS 的信息完全一致）、生成并复制 TPT Key 绑定 Hyperwallet、Hyperwallet 实名与银行账户绑定、向中国本地银行收款时**填写并提交 CNY 打款所需的补充交易数据（SPD）**、版权与 AI 政策违规申诉。
+- **地址**：
+  - TPT 官方出款流程说明（2026-07-21 更新）：https://help.teacherspayteachers.com/hc/en-us/articles/360042580932-How-do-I-get-paid-as-a-Seller （HTTP 200）
+  - TPT 官方非美卖家 W-8BEN FAQ：https://help.teacherspayteachers.com/hc/en-us/articles/8472714118676-I-don-t-live-in-the-US-Do-I-have-to-fill-out-a-W8-BEN-form-when-registering-for-Hyperwallet- （脚本直抓 403，WebSearch 核官方全文）
+  - TPT 2026-11-18 AI 政策（8-3 已录）：https://help.teacherspayteachers.com/hc/en-us/articles/55755257048340-What-is-TPT-s-AI-Policy （HTTP 200）
+  - Hyperwallet 官方 CNY 补充数据（SPD）文档：https://docs.hyperwallet.com/content/transfer-methods/v1/bank-account/cny-supplemental-data （HTTP 200）
+  - Hyperwallet 官方支持币种列表：https://docs.hyperwallet.com/content/references/v1/supported-currencies （HTTP 200）
+- **有没有成功案例与收款补充更新**：
+  - **补充更新（对照 8-3 与文末方向 #32）**：8-3 当时写“Hyperwallet 月结，未核大陆资格”，方向 #32 问“Payoneer/Hyperwallet 出款”。本轮查官方原文后更新如下（官方规则定 **C**；未查到大陆个人卖家 TPT 收益独立到账 A 级凭证）：
+    1. **TPT 只直接通过 Hyperwallet 月结，未承诺直接打给 Payoneer**：官方收款页写明通过第三方 Hyperwallet 付款，可选 direct deposit、PayPal、Venmo、wire transfer 等（“the options you see will depend on your country”），**Payoneer 不在 TPT 官方直接列出清单内**（若要把钱转到 Payoneer，只能在 Hyperwallet 后台看是否提供对应提现选项，TPT 本身不直接对接 Payoneer 打款）。
+    2. **月结时间**：当月收益在**次月发放、通常约 10 日、最迟不超过 21 日**到达 Hyperwallet/收款端，银行入账再需 2–3 个工作日。
+    3. **W-8BEN 不是非美卖家的收款前置条件**：TPT 官方 W-8BEN FAQ 明确回答 **“No, you do not need to complete a W-8BEN form in order to complete your Hyperwallet registration or receive your monthly payouts”**（W-8BEN 为选填；Hyperwallet 账户类型可选 Individual 个人或 Business 企业，税务姓名必须与 IRS 记录完全一致否则验证失败）。注意“不强制填 W-8BEN”不代表收入免税，仅说明 TPT/Hyperwallet 在注册打款上不把它卡住，大陆居民取得特许权使用费/经营所得仍须依法自行申报中国个税。
+    4. **Hyperwallet 官方支持向中国本地银行账户付 CNY，但有 SPD 人工补资料闸门**：Hyperwallet 官方文档确认 CNY 为受支持币种、支持 wire 及本地银行转账，并对**打入中国本地银行账户（local Chinese bank account）**的款项设置合规补充数据（Supplemental Data）机制：付款指令发出后会自动挂起为 **`WAITING_FOR_SUPPLEMENTAL_DATA`** 状态，必须由收款人按中国监管要求提交基础交易参考数据（如付款用途、对应原始交易明细），数据校验通过后才继续处理放款。该 SPD 填写支持 Pay Portal 和 Embedded 直付模式，**不支持 Virtual Account 模式**。至于某个具体 TPT 卖家的 Hyperwallet 后台是否可选“China CNY 本地银行直存”（而非仅美元电汇或 PayPal），TPT 官方写明取决于所在国家与账户实际下拉选项，注册后须以账户内可见项实测为准。
+  - 费率沿用 8-3 已核官方数字（Basic 一次性 $29 费、55% 分成并扣 $0.30/笔；新 Exclusive 年费 $59.95 且要求独家，2026 年底 80%、2027-01-01 起降至 **77.5%**）。
+- **参与要求 / 门槛**：
+  - **根本业务红线（不因收款打通而改变）**：TPT 2026-11-18 AI 政策只允许教师原创加有限 AI 辅助（如调研/校对），主成分由 AI 生成的练习册、涂色页、海报、图片包、未编辑翻译和全 AI 封面均禁上架且追溯新旧商品（8-3 官方链接）。因此这条收款补充**只适合本身有教学经验、由真人原创教学材料的用户**，不能作为“Agent 独立生成教材自动赚钱”项目重启。
+  - **成本与运营**：注册 Hyperwallet 本身不收开户费，但提现方式有各自费率/汇率转换成本（以 Hyperwallet 后台展示为准）；不得上架侵权素材、盗版 worksheet 或抄袭同行课件，否则下架封号；涉及 K-12 学生个人信息的内容还须遵守隐私规范，不可上传真实学生个人信息。
+
+> **本轮给下一轮的新增建议（不改动文末原有 `## 下一轮研究方向` 列表）**：
+> 1. 实测 Skool 中国大陆个人 Stripe Express 子账户在绑国内银行卡时的身份验证字段（是否接受居民身份证、CNY 打款是否实际走跨境结汇）以及关闭 Growth Boost 后对 Discovery 搜索可见度的真实影响。
+> 2. 实测 Creative Fabrica 自引流成交如何拿到 `open-store` 宣传的 75%（是否必须用 Affiliate/Referral 链接购买或存在 §2 书面例外），以及大陆个人 Payoneer 收取首笔 $100 CF 打款时资金来源审核是否顺畅。
+> 3. 持续跟踪 Settled 每周一 15:17 UTC 更新的 W54 报告，观察 x402 周成交额在 $5,774 之后是否继续下滑、单周 ≥$100 的卖方钱包数（本周仅 13 个）是否回升，以及 Taskmarket 是否出现第二个入金钱包。
+> 4. 核查 Raptive 申请邮箱对非美/中国站长的预审回复，确认 W-8BEN 与 Wise/Payoneer USD 账户在实际开户中的要求；Journey 新门槛下 5,000 次 7 国会话的获取成本与 Google SEO 周期测算。
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
