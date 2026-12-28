@@ -4402,6 +4402,202 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 > 2. 针对 **Twitch Commercial Activity（向主播直接收费）** 单独抽样 20 个头部 Extension 的价格页与安装主播数，验证「不收 20% Bits 分成、改收主播月费」是否有可核的第三方订阅规模（如 twitchtracker / extension 目录公开安装量 × 标价），比 Bits 模式更接近 B2B SaaS。
 > 3. 排查尚未深挖的「AI Agent 生成 MQL5 非预测工具 + 合规单一原创品」与「Power BI 行业专用视觉对象」的最小冷启动成本：重点核对 MQL5 上架前的官方测试常见被拒原因（规则 II 章与测试报告），以及 AppSource 免费视觉对象的公开下载量是否能作为选品需求证据。
 
+## 2026-12-29 00:13（北京时间）第 64 轮（WorkBuddy）：Canva 应用高级分成与禁做功能、ChatGPT 购物与 Google UCP 结账通道转向及伪官网卖包排雷、TrustMRR 实时 MCP 抽样、Acquire/Flippa 微 SaaS 退出与出款卡死点、Fontspring 字体 Tipalti 出款、Airtable/Intercom/Topmate 生态核查
+
+> 本轮完成文末研究方向 #29（Microns 之外的 Acquire.com / Flippa 对比）与 #30（Canva Apps、Airtable、Intercom、Fontspring/YWFT、字体生态规则）的大部分未核项，并核验 OpenAI ChatGPT 购物与 Google UCP 的最新官方落地状态。除特别注明「脚本直抓 403 / WebFetch 或搜索索引核对」外，下列引用官方链接均已实测 HTTP 200；TrustMRR 实时快照为北京时间 2026-12-29 00:13 通过官方公开 MCP `tools/call` 实测拉取。
+
+### 64-1 Canva Premium Apps Program 高级应用分成 + 外部支付链接（Apps Marketplace 开发者变现，非素材创作者分成） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：为 Canva 全球版 Apps Marketplace 开发工具的开发者；付钱方是 **Canva 平台本身**（用户付费方案 Canva Pro/Business/Education/Non-Profit 捆绑使用你的高级功能后，Canva 按调用量与你结算），或者由开发者自己导流到站外购买的用户。这与第 23 轮核过的 Canva 素材模板版税（Contributors）是两套独立计划。
+- **怎么做**：AI Agent 可用 Canva Apps SDK / 统一后的 Canva Developers SDK 编写 iframe 前端、后端 Billable Action 接口（官方建议后端执行计费动作并向 Canva 校验付费资格）、产品文案与多语言说明、帮助页与测试用例；**必须真人**：在 Developer Portal 创建并提交公共应用（私有应用无 `Grow` 变现入口）、等 Canva 人工审核通过后手动点 `Release`（批准后官方团队手动收录进目录最长需 1 周）、在 `Grow > Monetization` 配置出款账户（须为团队管理员）、与 Canva 谈定个别项目协议与单价、处理售后与退订，并在 App 内提供订阅/账户管理入口。
+- **地址**（均实测 HTTP 200）：
+  - 官方变现总览（Premium Apps + External payment links）：https://www.canva.dev/docs/apps/monetization/
+  - Premium Apps 接入机制说明：https://www.canva.dev/docs/apps/premium-apps/ 与申请资格 FAQ：https://www.canva.com/developers/premium-apps-program/
+  - 开发者出款设置步骤（按 App 配置）：https://www.canva.dev/docs/apps/payout-details/
+  - 外部支付链接开发规则（`getPlatformInfo().canAcceptPayments` 与 `requestOpenExternalUrl`）：https://canva.dev/docs/apps/accepting-payments/
+  - Canva API and App Developer Terms（§5 限制条款）：https://www.canva.com/policies/canva-developer-terms/
+  - 官方社区公告：App Adoption Awards 关停与变现调整（2026-04-30）：https://community.canva.dev/t/updates-to-our-monetization-programs-for-canva-developers/8673
+  - 官方社区公告：Monetization Status 设计规范纳入审核（2026-06）：https://community.canva.dev/t/new-monetization-status-design-guidelines/8755
+  - 官方全球与中国区域隔离说明：https://docs.developer.canva.com/apps/platform-concepts/regions
+- **有没有成功案例**：**C（现行 Premium Apps 官方不公开每次调用单价、开发者个人分成明细或到账凭证；另附 B 级官方披露的历史奖金池聚合数据，但该项目已停）**。官方说明月结、按付费方案内使用计费功能次数付费，具体费率与单价「based on your individual program agreement」一事一议（Canva 官方人员在社区确认标准做法为 **Pay-Per-Use**，非固定公开费率表）。
+  - **已结束的 App Adoption Awards 真实池规模（B，Canva 官方社区公告自报聚合值）**：2026-06-01 起关停，官方披露 3 年间共向 **100 位开发者、228 个 App** 发放超 **$900,000 美元**奖励（属建设补贴/奖励金，非应用销售收入分成）。按官方总数做纯算术均值：平均每位开发者 3 年约 **$9,000**（折合月均约 $250/人），且该均值会被头部获奖者拉高、不代表中位数。关停原因官方原话点名：**「With AI increasingly able to replicate simpler app functionality」**——Canva 明言简单功能正被 AI 快速复制，未来只想投「解决 AI 做不了的问题」的高质量持续维护应用（如深度第三方集成或极细分工作流），并把 Developer Grants 并入 Premium Apps。
+  - **外部支付链接收费样本**：SDK 不支持应用内直接内购，开发者可跳自己网站收款，但官方设计/社区帖未给出统一可核的个人 GMV 案例，故不编造收入案例。
+- **参与要求 / 门槛**：
+  - **准入与门槛**：申请 Premium Apps 必须 **≥18 岁**、App 已公开上架 Canva Apps Marketplace、用官方 Apps SDK 构建、非 Canva 员工作品；**不得由白俄罗斯、朝鲜或俄罗斯的开发者出资、构建或参与贡献**（中国大陆开发者不在该项明文排除名单内，但官方最终有完全裁量权）。「强申请」硬指标是**已上线且有持续月度活跃用户增长和留存率**——新用 Agent  vibe 出来、零用户的工具无法直接申请补贴/分成。加入 Premium Apps 本身免费；应用批准后还须点 Release 并等目录收录（最长 1 周）。
+  - **出款渠道透明度（与素材版税区分）**：Apps 官方文档**未写**出款商名称、最低出款门槛和默认币种（只写按个别协议打到提名账户）；不要把 Canva Creators 素材版税页的 Trolley、$10/$25 门槛直接套到 Apps 开发者头上。若走 External payment links，则收款与税务全由开发者自管（大陆个人须接 Creem/Dodo/Freemius 等 MoR，参见第 7、63 轮）。
+  - **AI 应用硬红线（Canva Developer Terms §5，极易踩雷）**：
+    - **§5.a.xiv 禁止用 Canva API/平台内容（含 AI 生成内容）训练、微调或蒸馏模型**——唯一豁免是为该终端用户本身提供个性化功能且模型仅供该用户使用，或获 Canva 事先书面同意；同时禁爬取 Canva 数据（§5.a.x）。
+    - **§5.c 不得误导用户把 AI 生成内容当成真人创作**。
+    - **§5.d 生成式 AI 应用默认不得提供、且须在用户条款中禁掉以下用途（除非 Canva 明确批准）**：医疗建议、**法律或金融建议、生成合同**、政治内容、**生成源代码**（！想做「代码生成器 Canva 插件」默认撞红线）、垃圾邮件/病毒勒索软件、裸露或惊悚内容、未经本人同意生成真实人物合成影像、司法裁判用途、无有意义人工监督且产生法律/重大影响的自动决策。
+    - **§5.e 全面禁止广告变现**：App 内、Canva 平台或 Marketplace 里不得向用户投放广告——广告分成型免费插件路线走不通。
+  - **外部支付与客户端限制**：调支付跳转前必须判断 `getPlatformInfo().canAcceptPayments`，`false`（如部分移动端宿主环境）时只能提示用户「去网页浏览器打开」，且支付链接必须由用户主动点击触发 `requestOpenExternalUrl`（用 `window.open` 会报错）。2026-06 起所有新提交和更新强制符合 **Monetization Status** 规范：显示订阅/积分归属标签（如 `Buy {App Name} credits` 而非笼统 `Buy credits`），并**必须能在 App 内直接管理或取消订阅**。
+  - **中国大陆落地（区域隔离）**：`canva.com`（Global）与 `canva.cn`（中国）是两个完全独立的数据和开发者门户，数据互不相通。中国版要求**中国用户个人数据存在中国境内服务器**、用户协议不得允许 14 岁以下使用，且遵守中国网安/互联网信息服务法规；中国区需单独在 `canva.cn/developers` 提交 App，全球版 Premium Apps 条款不自动适用于中国站（中国站变现规则需另核）。
+
+### 64-2 OpenAI ChatGPT 购物渠道：Instant Checkout 官方转向「商品发现 + 跳转商户站结账」（补充更新第 11 轮插件结账结论） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：拥有独立电商网站或 Shopify/Etsy 店铺的卖家（或帮卖家搭建产品 Feed 与落地页的技术服务商）；付钱方是购买商品的外部消费者。**OpenAI 不在中间抽佣，也不是平台买单方**——这是一条让商品出现在 ChatGPT 购物推荐里并把买家导回商户自己网站收钱的获客渠道，不是「AI 自动接单平台发钱」。
+- **怎么做**：AI Agent 可自动生成与维护符合 OpenAI 规范的 CSV/JSON 产品 Feed（ID、标题、描述、价格、库存、媒体、履约字段）、通过 SFTP/API 定时同步库存与价格、优化落地页与 SEO/结构化数据、若走嵌入式 App 则编写 UI 与后端结账 API；**必须真人**：填写商户申请表提交 Product Feed、处理 OpenAI 审核与排队、自备商户主体与支付处理商（PSP）账户与银行账户、在商户自己系统里确认订单/扣款/算税/承担拒付与退款、履约发货和售后客服。
+- **地址**（均实测 HTTP 200）：
+  - OpenAI 官方商户页（原 `openai.com/chatgpt/search-product-discovery/` 现已跳转至此）：https://chatgpt.com/merchants/ （亦可参考 https://openai.com/chatgpt/search-product-discovery/ ）
+  - OpenAI ACP 核心概念官方文档（MoR、PSP、委托支付令牌）：https://developers.openai.com/commerce/guides/key-concepts
+  - ACP 开放规范站（Apache 2.0）：https://www.agenticcommerce.dev/
+- **有没有成功案例**：**C（官方机制与费率口径明确，但转向后 OpenAI 官方未披露商户在该新链路上的 GMV 或个体商户收入数字）**。OpenAI 官方商户页 FAQ 明确两条关键口径：
+  - **收费口径**：页面正文写「Send shoppers to your site or app by default, **with no fees for purchases made on your site or app**」，FAQ 写「Are there fees associated with product feeds? **There are no fees on purchases that start in ChatGPT.**」——即从 ChatGPT 购物入口发起并落回商户站完成的购买，**OpenAI 目前不收取平台佣金**（商户自身的 Stripe 等 PSP 卡手续费照付，Shopify/Etsy 自身店铺月费与交易佣金也照付）。
+  - **收款与责任归属**：ACP 官方文档写明 **OpenAI is not the merchant of record**——商户自带 PSP（首个兼容 Delegated Payment Spec 的是 Stripe Shared Payment Token / SPT；自建 PCI DSS Level 1 支付金库的商户可直接对接），扣款、税费、欺诈风控和退款全在商户自己的栈里执行。
+- **参与要求 / 门槛**：
+  - **补充更新：此前结论在第 11-5 条与第 54 轮 Stripe SPT 条目**——此前核实 ChatGPT 插件内嵌支付面板 `window.openai.requestCheckout` 仅对精选实体商品 marketplace private beta 开放且限 6 家 PSP。**新证据**来自 OpenAI 当前官方商户页 FAQ：「**We’re moving away from a standalone Instant Checkout experience in ChatGPT** and prioritizing product discovery and merchant-led checkout」——消费者端独立的「聊天内即时结账（Instant Checkout）」正在淡出，默认改为**跳转商户官网或 App 完成购买**；官方建议「Most merchants start with product feeds… Apps are optional」。注意这与插件目录 `requestCheckout` private beta 是两条不同轨道，但共同指向：想靠「在 ChatGPT 内嵌一个 AI 小商品让平台自动帮你结账卖货」已基本不是开放入口。网上仍大量流传旧版 `POST /acp/checkout` 聊天内闭环结账教程（如第三方翻译镜像站），按旧教程直接开发容易落空。
+  - **地区与开放进度（截至本轮实测官方页）**：ChatGPT 购物目前**仅对美国 ChatGPT 用户开放**（官方原文 `Shopping is currently live in the U.S.`）；商户提交 Feed 的申请通道仍处合作方导入期——官方写「If you’ve already applied, you’re on the waitlist」，自助商户门户目标「aim to have a self-service merchant portal later this year」（页面至今仍保留此句，说明自助全量开放尚未完成）。Shopify 和 Etsy 商家的目录已集成（无需单独申请加入目录，但买家仍在原店铺系统付款）。OpenAI 官方未在支持国别表中排除中国大陆/港/澳商户申请，但**目标买家在美区**，商户必须具备面向美国消费者的跨境履约、税务和 PSP 收款能力（大陆个人无 Stripe 直连资格；香港主体可用 Stripe HK）。
+  - **技能与人工投入**：纯技术生成 Feed 不难，难在选品货源、跨境物流/履约、退款客诉与获客转化；OpenAI 不提供托管收银和流量保底，不属于「AI Agent 独立闭环」项目。
+
+### 64-3 Google Universal Commerce Protocol（UCP）官方接入（仍须排队 Waitlist）与「伪官网卖包站」排雷 `待评估`
+- **状态**：`待评估`。
+- **什么项目**：两类角色：① 已在 Google Merchant Center 有商品 Feed 的零售商，接入 UCP 让自己的商品在 Google Search AI Mode / Gemini 里被智能体发现和购买（消费者付钱给零售商，**零售商自己仍是 Merchant of Record**）；② 开发者帮零售商开发 UCP 接口适配、状态机或支付 handler 的技术服务费（零售商/品牌方付服务费）。协议本身不向开发者发赏金或分成。
+- **怎么做**：AI Agent 可阅读官方开源规范（Apache 2.0）编写 `/.well-known/ucp` 发现清单、购物车/结账 REST 或 MCP 端点、幂等键与状态回执处理、对接商户现有支付 handler（支持 AP2 / A2A / MCP 互操作）；**必须真人**：在 Google 官方页面提交 **Join the waitlist** 申请、完成 Merchant Center 商户认证与支付服务商配置、承担税务计算、库存履约、拒付退款与客户关系，并通过 Google 的商户准入与审核。
+- **地址**（前 4 个实测 HTTP 200，第 5 个为排雷对象实测 HTTP 200）：
+  - UCP 官方规范站（Google/Shopify 等共同制定的 Apache 2.0 开源标准，**唯一官方规范域名**）：https://ucp.dev/ 与 GitHub：https://github.com/Universal-Commerce-Protocol/ucp
+  - Google 官方商户接入指南 `developers.google.com/merchant/ucp`：https://developers.google.com/merchant/ucp
+  - 排雷对象（第三方个人独立站，非 Google 官方）：https://theuniversalcommerceprotocol.com/
+  - 第三方个人站「定价模型」页（自认费率需另行确认、仅为规划框架）：https://theuniversalcommerceprotocol.com/?p=5785/
+- **有没有成功案例**：**C（官方协议标准与 MoR 机制公开，但 Google 商户接入页当前仍是 Join the waitlist 排队制，无面向普通新商户的自助开通或公开 UCP 专属收入分成数据）**。本轮实抓 Google 官方 UCP 商户指南正文：核心卖点只有「You remain the **Merchant of Record**」「Keep all of your customer data and relationships」，两种集成路径为 Native checkout（默认）与 Embedded checkout（仅特定获批商户可选的 iframe 定制）；正文写明接入后可覆盖 `AI Mode in Google Search and Gemini web (app coming soon)`。协议本身开源免费使用，Google 官方页**没有公布任何「平台抽佣率」或「交易费率表」**——手续费取决于商户自己现有的 PSP / payment handler 合同。
+- **参与要求 / 门槛与排雷（重要）**：
+  - **D 级排雷：把 `theuniversalcommerceprotocol.com` 当成 Google 官方站并花钱买资料包**。该站作者署名 Will Tygart，通过 Square 收银台售卖 **$3–$17 美元**的「Launch Audit Kit / Licensed Desk Pack（JSON+MD+PDF）」。它虽引用官方 `ucp.dev` 内容，但夹带未经官方证实的收费假设：其「UCP 定价模型」页列出「0% 平台抽成」「A2A 清算 0.3%–1.2%」「降低 CAC 60%–80%」「回本周期 60–90 天」等数字，并在页面小字里自认 **「Exact fee existence, levels, and billing surfaces need confirmation」「planning framework only — not as verified UCP rates」**；另一篇 2026-11-10 文章还编列了规范里没有出处的延迟指标表（如「<150ms 购物车聚合」「<1.2s 结账」「<35ms token 生成」）。这些均属 **D 级示意/营销数字**，绝不能当官方费率或实证案例。其「self-serve Merchant Center UCP integration follows in 2027」的说法也是第三方口径——**以 Google 官方页当前按钮仍显示 `Join the waitlist` 为准**。
+  - **陆港澳参与限制**：想直接靠 UCP 在 Google AI 搜索里卖货，必须是具备 Merchant Center 账户、自有域名、面向支持市场（当前美国为主）履约能力、合规跨境支付通道（中国大陆个人无 Google/Stripe 美国商户直连收款能力）的**真实零售商**。纯个人开发者没有货源与履约能力时，唯一现实切口是向已排上队的跨境电商/品牌卖「UCP 接口开发/维护」技术服务（须本人签单交付验收），而非等平台分账。
+
+### 64-4 TrustMRR：AI 微 SaaS 退出交易市场 + 官方 MCP 实时抽样（支持 Creem/Dodo 收入核验，含 1.5% 推荐佣金） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：独立开发者把有真实收入的微 SaaS / AI 工具 / 移动 App 打包（代码、域名、账号等资产）卖给收购方套现；付钱方是**买家收购款**。另有一条轻资产副线：帮助其他卖家找到买家并成交，拿平台佣金分润（TrustMRR 官方 Affiliate 计划）。运营方为独立创始人 Marc Lou（ShipFast 作者），非 VC 平台。
+- **怎么做**：AI Agent 可通过官方 MCP / API 自动筛选挂牌项目、对比 30 天收入与要价倍数、做估值和竞品技术栈分析、生成 LOI/APA 条款对比摘要与交易谈判底稿，也可批量生成自有 SaaS 的退出材料包；**必须真人**：在 Dashboard 连接支付商只读 API Key（或 RevenueCat/App Store 密钥）完成收入核验并创建挂牌、与买家直接沟通报价与尽调（MCP/API **不支持**发消息或出价）、逐次审阅并电子签名 LOI 和 APA、在 Escrow.com 完成 KYC、按交割清单逐项移交代码/域名/账号并在买家确认后放款。推荐佣金业务中的真实买家沟通与促成也必须本人做（禁垃圾群发）。
+- **地址**（均实测 HTTP 200；MCP 端点经 JSON-RPC 实测返回工具列表与快照数据）：
+  - 官网与挂牌市场：https://trustmrr.com/
+  - 官方费率页 `fees`：https://trustmrr.com/fees （对照冲突页 `why-sell`：https://trustmrr.com/why-sell-on-trustmrr ）
+  - 官方 FAQ（核验渠道、无分期/earnout、托管与 KYC 流程）：https://trustmrr.com/faq
+  - 官方 MCP 说明与端点：https://trustmrr.com/mcp 、 https://trustmrr.com/api/mcp （免登录只读端点：https://trustmrr.com/api/mcp/discovery ）
+  - 官方 REST API 文档：https://trustmrr.com/docs/api 与 `llms.txt`：https://trustmrr.com/llms.txt
+  - API 使用红线条款（`#api-acceptable-use`）：https://trustmrr.com/terms#api-acceptable-use
+  - 官方推荐佣金页：https://trustmrr.com/affiliate
+  - Escrow.com 官方费用与出款说明：https://www.escrow.com/fee-calculator
+- **有没有成功案例**：**B（平台公开挂牌与官方披露的成交计数、本轮官方 MCP 实时抽样含真实 `offerCount` 报价数；但挂牌要价≠最终成交价，平台自报成交数未经独立审计）**：
+  - **本轮官方公开 MCP 实时抽样（北京时间 2026-12-29 00:13，调用 `get_marketplace_snapshot`，免费免 Key）**：
+    - 接口返回两个固定各 25 条的列表：`recentlyListedStartups`（最新挂牌）与 `bestDeals`（平台评分最高交易机会）。实测 MCP `tools/list` 确认：主端点 `/api/mcp` 暴露 5 个工具（`discover_startups`、`get_marketplace_snapshot`、`list_startups`、`get_startup`、`render_startups`），`/api/mcp/discovery` 暴露 3 个（`discover_startups`、`get_marketplace_snapshot`、`get_startup`）；按官方 MCP 文档，匿名免登录可调的是 `discover_startups` 与 `get_marketplace_snapshot`，其余查询工具需 OAuth 登录或 Bearer API Key。
+    - **最新挂牌 25 条样本（最能看普通卖家冷启动真实处境）**：全部 `onSale=true`，其中 23 条填了非空 `askingPrice`——中位要价 **$15,000**（区间 $1,500–$800,000）；近 30 天收入中位数仅 **$219.95**（且 **4/25 条近 30 天收入为 $0**，说明「收入经支付商核验」核验出来的也可以是 0 元！）；**`offerCount`（报价次数）中位数为 0，15/25（60%）零报价**，其余 10 条报价数为 1–3 次（1 次有 7 条）。按要价 ÷ 年化近 30 天收入算，倍数中位数高达 **3.22x**（最高 28.34x）——普通新挂牌要价相对自身收入并不便宜，所以大量挂而不卖。支付商分布：Stripe 13、RevenueCat 6、Superwall 2、**Dodo Payments 2**、Paddle 1、Whop 1。
+    - **精选「bestDeals」25 条样本（平台算法挑出的优质货）**：要价中位 **$75,000**（$2,490–$1,500,000），近 30 天收入中位 **$2,589**，年化收入倍数中位 **2.16x**（0.12x–4.46x），即便如此仍有 **4/25（16%）零报价**（报价中位数 3）。样本中出现 Dodo Payments、Polar、Paddle、Whop、RevenueCat 等非 Stripe 收入核验。
+  - **官网整体口径（B 平台自报）**：当前在售约 **2,578 个**项目（AI 标签 691、移动应用 680、SaaS 240 等）；官方称过去 12 个月有 **227 个**项目售出、`llms.txt` 写过去 6 个月成交超 115 单、平均成交周期约 23 天（创始人页另写从首次发信算中位 20 天，口径不同），同期新加入平台 **13,081** 个项目——同时间窗口下 227 成交 / 13,081 新加入的粗略比值仅约 **1.7%**（非严格同期挂牌队列转化率，但足以说明**挂牌极易、卖出极难**）。公开挂牌示例 `DirectRoles`（https://trustmrr.com/startup/directroles ）30 天收入约 $25k、要价从 $226k 下调至 $115k（0.4x 年化收入要价，非成交价）。推荐页展示的 `$300,000 成交分 $4,500` 是明确算例（example），页面里的 `Pending payout $25.5k` 也是界面示意（**D 级示意，不可当已发佣金凭证**）；匿名买家评论里的「$1,000,000 exit」未附交易凭证（C 自报）。
+- **参与要求 / 门槛**：
+  - **大陆个人友好的收入核验点**：TrustMRR FAQ 明列支持用 **Stripe、LemonSqueezy、Polar、Paddle、Dodo Payments、RevenueCat、Superwall、App Store、Creem、Whop、Shopify** 的只读 API Key 验证收入（无其他渠道可建项目）。没有 Stripe 的大陆个人可用 **Creem 或 Dodo Payments** 收款的 SaaS 生成经支付商核验的收入页（两者大陆个人 KYC/提现已分别在第 7-1、7-2 轮核过），不必先买香港公司开 Stripe。KYC 不是挂牌前置条件，但上架售卖后交割托管必须完成 Escrow.com KYC；LOI/APA 支持选「代表公司签署」或个人名义签署（首个签名后锁定版本不可改名）。
+  - **费率口径内部冲突（必须看清）**：`/fees`、`/about` 与 FAQ 均写 **3% 平台交割费由买卖双方各半承担（卖家 1.5% + 买家 1.5%）**，Escrow.com 托管费也 50/50 对半分；因此 `/fees` 表里 5,000 美元以下交易的「All-in closing fee 5.60%（3% + Escrow 2.6%）」是**买卖双边合计**，卖家单方名义承担为 **1.5% + 1.3% = 2.8%** 外加自身国际电汇手续费，**不是扣卖家 5.6%**。但官方另一页 `why-sell-on-trustmrr` 的对比表却写 TrustMRR 卖家成交费为 **4–6%**——两处官方口径打架，正式签约前须让平台书面确认适用费率。挂牌进免费数据库免费，上架出售挂牌 **$29 一次性起**（可选一次性升级包，无月租）。**只支持 Escrow.com 一次性全款交割，不支持平台内分期、卖方融资或 earnout**。
+  - **出款与银行要求**：交割通过 **Escrow.com**，大陆个人走非美国际电汇到本人实名银行账户（Escrow.com 官方费率页：非美国银行 Wire/Bank Transfer **3–5 个工作日、手续费 $20**；中间行与收款行费用另计），结汇入卡时须向银行说明软件资产转让收入来源并依法申报个税。交易最小金额未设挂牌底线，但拿推荐佣金要求成交收购价 **≥$10,000**，佣金为**成交价的 1.5%**（平台 3% 的一半），由平台**在托管放款后人工手动发放**（非自动 API 实时打款，具体收款账户方式需在申请码后确认）。
+  - **Agent 自动化边界（防夸大宣传）**：首页口号「Your AI agent can buy and sell startups too」名不副实——官方 MCP 和 REST API 文档**全是只读接口**（REST 仅 `GET /startups` 与 `GET /startups/{slug}`；标准 Key 限速 10 次/分钟、Premium 60 次/分钟），不能自动上架、不能发报价、不能签协议。且 API AUP 明确禁止「Cloning businesses（克隆平台上的生意模式）」、重建竞品库、批量公开再发布或绕过权限——**爬卖家描述去做同款克隆再卖会触发永封**。
+
+### 64-5 Acquire.com 与 Flippa 微 SaaS 退出横向核验（完成方向 #29，补 Microns 之外的两大买家市场） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：已把 AI/Agent 工具做成有用户或收入的微 SaaS 的卖家，通过收购市场卖给海外买家一次性变现；Acquire.com 偏 SaaS/软件、买家须付费或签 NDA 后看详情；Flippa 品类更杂（网站、App、SaaS、电商、YouTube 频道等）。买家支付收购款，平台收上架费/订阅费与成交佣金，托管机构（Escrow.com 等）放款到卖家银行。两者都不是「未盈利 demo 轻松高价卖」的市场。
+- **怎么做**：AI Agent 可整理代码仓库与架构文档、导出财务/MRR 同步指标、写挂牌文案与 Q&A 回复草稿、用官方只读 MCP/API 分析同类竞品要价和利润倍数（Acquire）；**必须真人**：本人账号实名认证、授权平台同步支付数据并等待挂牌审核、与意向买家线上沟通尽调、逐项审批 NDA/访问权限、谈判 LOI 与签署 APA、人工核对托管款到账后移交代码/域名/云账号并处理交接期支持。
+- **地址**（前 7 个实测 HTTP 200；Flippa 主域营销页对脚本返 Cloudflare 403，已用搜索索引正文与官方帮助中心交叉核对）：
+  - Acquire 卖家官方定价：https://acquire.com/seller-pricing
+  - Acquire 官方 MCP 与 API 文档：https://acquire.com/api-and-mcp 与帮助中心：https://help.acquire.com/connect-acquire-to-your-ai-assistant
+  - Acquire 托管交割说明：https://help.acquire.com/how-to-close-your-acquisition-safely 与 https://help.acquire.com/how-does-escrow-work
+  - **Acquire 托管银行排除名单（关键）**：https://help.acquire.com/which-banks-does-escrow.com-support
+  - Flippa 定价页（脚本 403，浏览器可开）：https://flippa.com/pricing 与官方帮助中心收费细则（HTTP 200）：https://support.flippa.com/hc/en-us/articles/360000774276-Fees-and-Fee-Payment-Charges-and-Pricing
+  - FlippaPay 与 Escrow.com 官方对比（HTTP 200）：https://support.flippa.com/hc/en-us/articles/12558788460175 与 https://flippa.com/closing/escrow/ （后者脚本 403）
+
+- **有没有成功案例**：**B（官方费率与托管机制明确，有平台自报交易规模与公开挂牌指标；无独立核验的中国个人净到账凭证）**。
+  - **Acquire.com 官方费率（`seller-pricing` 原文）**：按要价分档——**<$25 万：8% 成交费 + $25/月挂牌月费**；**$25 万–$100 万：7% + $50/月**；**>$100 万：6% + $100/月**。成交费以**最终购买总价**为基数（含成交时的全款及按协议结算部分），仅在成交时收取；**月费只要挂着就一直收**（挂 6 个月没卖掉已付 $150）；托管费（Escrow.com）官方称由 Acquire 承担。官方对比表中自报买家池 `500k+`；更高一档的「Guided by Acquire」人工顾问服务仅限**年收入 ≥$10 万且盈利**的 SaaS。
+  - **Flippa 官方费率**：自助上架包 **$29 起**（60 天基础档，支持要价最高 $10 万的资产），小额自助交易**成交佣金 10%**；宣传页常见的「success fees starting from 3%」是高价大单阶梯下限（官方对比页写 10% down to 3% depending on sale price），不是 $1 万–$5 万小单适用价。超过 $10 万的经纪服务（Broker）套餐前置费 **$899 起 + 10% 成交费**——Flippa 官方 FAQ 明确**前置挂牌/经纪套餐费无论最后是否卖出都不退**。
+- **参与要求 / 门槛（大陆个人重点看出款与托管银行规则）**：
+  - **大陆个人最大隐形卡点：Acquire 托管明确不收 Payoneer 与虚拟银行！** Acquire 官方帮助页《Which banks does Escrow.com support?》列出 Escrow.com **不支持**的机构名单，包含 **Payoneer**、Currency Cloud、Currenxie、Clear Junction、Qonto、N26 等数字银行/BaaS 虚拟账户——**不能拿 Payoneer 美元虚拟卡号去收 Acquire 交割款**。必须用传统实体大银行本人账户，且**账户户名必须与签署的 APA 法律主体严格一致**（官方原话警告：APA 以个人名签、托管交易用公司名，交易可能失败）；Acquire 帮助页指引对接 **Escrow.com**（部分页提到 E-Commerce Law Group，大标的 >$25 万用 SRS Acquiom），买方确认验收资产（默认检查期以托管设置为准）后才放款。中国大陆银行收境外汇款须过外汇真实性审核与收入来源说明（软件著作权/资产转让所得申报个税），本轮未实测大陆个人卡收该笔款，落地按 C 级审慎预期。另外 **卖方融资（seller financing）还款部分不能走托管**，只能按 APA 由买方直接付给卖方，跨境追讨风险自担。
+  - **Flippa 出款双通道（对大陆个人比 Acquire 多 Payoneer 选项，但口径有出入）**：
+    - **FlippaPay**（合作方 AscendantFX 托管信托 + Trolley 国际分发，官方帮助页确认）：**满 $10,000 交易**可用（成人娱乐/赌博类禁用），官方帮助页写 **0.5% 起**、营销对比页写「From 1%」（存在页面口径差）；支持 **100+ 币种**（排除受制裁国家）、里程碑付款、Earnout 与卖方融资按 APA 执行。官方帮助表列卖家出款方式：**Bank wires、ACH、Wise、Revolut、Mercury、Payoneer**——这是三个平台里唯一官方帮助文档写明卖家可用 **Payoneer** 收款的通道（仍需本人实名通过 FlippaPay KYC/AML 与 Trolley 合规审核）。
+    - **Flippa 上的 Escrow.com**：买家享官方 20% 变动托管费折扣（Flippa 帮助页费率表 $0–$5k 为 3.25%、$25k+ 为 0.89%），非美国银行账户出款另收**固定国际电汇费（通常 $20）**。卖家出款方式在官方资料里也不一致：`support.flippa.com` 对比表写 `Bank wires + Wise, Revolut, and Mercury (no Payoneer)`，而 `flippa.com/closing/escrow/` 营销对比表写 **`Bank Wire only (no Wise, PayPal, Payoneer)`** 且币种须与买家一致——**保守按 Escrow.com 仅银行电汇预期**，不要指望 Wise/PayPal/Payoneer。
+  - **Agent API/MCP 边界（两者都只让「看」，不让「谈」）**：Acquire 官方 MCP（`https://app.acquire.com/api/v1/mcp`，Streamable HTTP）与 REST API **仅含 2 个只读工具** `search_listings` 和 `get_listing`，官方原话：**「Access is read-only. Your assistant cannot message sellers, request access, make offers or change anything in your account.」** 且 MCP/API 仅限**付费买家套餐 Premium / Platinum** 使用（每小时请求上限 Premium 100 次 / Platinum 400 次，REST 与 MCP 共享额度）；想看卖家 P&L 报表、已连接的收入指标明细和真实身份，必须由本人在网页申请访问并等卖家批准。也就是说**买家侧 Agent 只能做筛选研报，不能自动谈判下单**；卖家侧也不能靠脚本无人值守回消息成交。
+
+### 64-6 Fontspring 字体铸造厂分成与 Tipalti 出款（附中国/香港/澳门出款表、10%/30% 预扣与 AI 造字红线） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：原创字体设计师（Foundry）在 Fontspring 上架自己设计的字体（桌面 OTF/TTF，平台自动生成 Webfont），面向全球平面设计师、品牌方与开发团队出售永久有效的桌面、网页、App、电子书、数字广告和企业授权。买家付字体授权费（非订阅抽成，按许可类型和用户数/流量计费），Fontspring 代收后分 50%（或企业单 30%）给字体作者。
+- **怎么做**：AI Agent 可辅助生成字体的参数化基础几何、插值字重家族、字偶距（kerning）表、OpenType feature 脚本（Python/fontTools）、字符集覆盖检查、字体元数据与 specimen 展示图排版代码；**必须真人**：向 Fontspring 团队提交 Foundry 申请并人工过审（官网写 Contact the team，非点击即开全自助店）、上传字体源文件供审核、人工逐字检查字形质量与可读性、配置许可价格与税务表（W-8 受益人身份声明）、在 Tipalti 完成 KYC 与收款账户绑定、处理退款/拒付与版权纠纷。
+- **地址**（前 6 个实测 HTTP 200；Fontspring foundry 介绍页与 Creative Market 条款对脚本返 403，已通过 WebSearch 全文与 WebFetch 逐条核对）：
+  - 字体作者佣金官方 FAQ：https://support.fontspring.com/hc/en-us/articles/38615663405211-Commission-and-Sales
+  - 税务与 Tipalti 出款指南：https://support.fontspring.com/hc/en-us/articles/22208235229723-Tax-Payout-Guide
+  - **各国可用出款方式官方表（本轮提取原文核对）**：https://support.fontspring.com/hc/en-us/articles/30516065794459-What-Payment-Methods-are-Accepted-in-my-Country
+  - 各国预扣税率表（中国协定税率 10%）：https://support.fontspring.com/hc/en-us/articles/30453689030555-Withholding-Rates-for-Royalties
+  - 共同约束 Fontspring 与 Creative Market 的《Shop Terms》（脚本 403，WebFetch 核全文）：https://creativemarket.com/terms/shops
+  - 字体入驻要求页（脚本 403，WebSearch 核全文）：https://www.fontspring.com/account/foundries/info
+  - MyFonts/Monotype 官方拒稿原因指南（实测 HTTP 200，可作字体技术质量硬标尺）：https://foundrysupport.monotype.com/hc/en-us/articles/360028868051-Common-Reasons-for-Font-Rejection
+  - YouWorkForThem（YWFT）销售页（HTTP 200）：https://www.youworkforthem.com/sell-your-work 与 AI 使用政策：https://www.youworkforthem.com/ai-policy
+
+- **有没有成功案例**：**C（官方 50% 分成与出款机制、门槛明确，但平台不公开单款销量计数或具体字体设计师经审计的版税到账）**。官方佣金页写标准销售 **50% 佣金**且由平台承担信用卡处理费与营销费（注：页面脚注留「commission rates do vary per shop and product」空间；Shop Terms 第 6 条写净收入 50%，净收入扣除税费、退款/拒付/坏账及换汇费用）。**Enterprise Sales Program（企业定制大单）佣金降为 30%**，例外是若该企业客户首次在平台购买且归因于你店铺的推荐（attribution 由平台单方判定），该单按 50% 算。同站 YWFT 销售页宣传「top-performing contributors earn thousands per month」（顶级贡献者月入数千美元），但未给出姓名、区间或可核凭证，属平台笼统宣传（C 级，不当作可复现案例）。对照 Fontspring 公开自报规模：约 960 家字体供应商、19.8 万+ 字体，且页面上不做公开销量计数——说明竞争极密集、长尾曝光有限。
+- **参与要求 / 门槛**：
+  - **出款周期与门槛（Fontspring 官方）**：全部走 **Tipalti** 出款，月末结束后 **45 天**发放超过门槛的版税；默认最低出款 **$20**（可在账户内自行调高或调低，门槛调整逻辑官方 FAQ 原文写「minimum $20... can adjust to get paid in larger or smaller amounts」）。跨境交易换汇成本与预扣税按所在国及买家国协定计算。
+  - **中国大陆/香港/澳门出款方式与「免手续费」渠道差异（本轮提取官方表原文，重要！）**：
+    - **China（中国大陆）**：`ACH/eCheck` **Unavailable**；`PayPal` **Available** 且 **`Waived`（平台免手续费渠道）列为 PayPal**；`Wire` **Available** 但**不在免手续费列**（选 Wire 的电汇手续费不由 Fontspring 补贴）。大陆个人若选 PayPal 通道须注意第 37-1 轮 PayPal 中国 2026-06-30 新规限制（新注册个人账户可能被限制接受商业付款，存量合格跨境账户或企业类个人户更稳）；若选 Wire 走 Tipalti 美元/外币电汇到境内银行卡，需收款行支持境外汇入并处理结汇与税务申报。
+    - **Hong Kong（中国香港）**：ACH/eCheck 可用且 **`Waived` 为 ACH/eCheck**（香港本地银行 ACH 免出款手续费），PayPal 与 Wire 也可用。
+    - **Macau（中国澳门）**：ACH/eCheck **Unavailable**，PayPal **Unavailable**，**只有 Wire 可用**且免手续费列空白——澳门个人只能走国际电汇，落地成本最高。
+  - **预扣税陷阱**：Fontspring 官方预扣表写「对来自美国客户的销售额」预扣；有有效税收协定申报（W-8 表）的 **China 协定税率 10%**（不提交合规税务资料默认 **30%**）；表中**未单独列出 Hong Kong 或 Macau**（按官方「Other Countries 30%」口径即默认 30%，除非另行向平台提供有效税务证明）。扣税基于净额前的美国客户毛销售口径（原文写 `withhold an amount of your gross sales to U.S. customers`），会进一步压低实收。
+  - **共用主体与连坐风险**：Fontspring 现属 **Creative Market Labs, Inc.**，《Shop Terms》明确定义服务同时包含 `creativemarket.com` 和 `fontspring.com`：平台有权将你的资产、店铺或促销**从任一或全部服务中移除/暂停**；因风险因素、纠纷或疑似违约可裁量**暂扣款项**；**付款异议须在付款后 30 天内书面提出，逾期视为放弃索赔权**；平台仅以自己的账务记录为结算依据。退款本身由平台酌情决定，但退单与拒付从「净收入」扣除（注意 Fontspring 买家条款要求填退款理由审核，非无条件随时退，这点不同于普通订阅）。
+  - **AI 造字可行与不可行边界（字体圈对「搬运/描摹」零容忍）**：
+    - **Fontspring 入驻硬要求**：须「solely responsible for the design of their font(s), or with permission from the owner」（本人独立负责字体设计或获授权），只卖商业许可（**不收仅限个人使用的免费字体**），原则上必须支持 `@font-face` 网页字体授权（除非字体本身不适合网页），须 CFF OTF 或 TTF，许可条款须简明易懂。Fontspring 帮助中心未发布一刀切的「禁 AI 辅助设计字体」条文，但**版权担保与侵权赔偿全在卖家身上**——Shop Terms 第 9 条要求卖家就权属瑕疵向 Creative Market 承担赔偿责任（含对方合理律师费）。
+    - **AI 代码/几何原创可做，但绝不可拿在售字体当训练或描摹素材**：YWFT 官方 `ai-policy` 和 2026-10-06 更新的 WebFont EULA §2.10 明文**禁止测量、匹配、追踪、自动描摹（auto-tracing）目录内字体的轮廓、字宽、间距或字偶距**，禁止用展示图做参考训练/微调模型或生成相似字体。把 Fontspring/MyFonts 样张图丢给视觉模型去描摹出「新字体」，属直接违约侵权。
+    - **纯 AI 直出轮廓很难过审（MyFonts 官方拒稿标尺可参考）**：MyFonts 官方《Common Reasons for Font Rejection》明确拒：**曲线看起来 auto-traced（自动描摹）或凹凸不平（lumpy）**、重叠或反向路径未清理、字符间距错误（如直立字符未居中）、**Sans 或 Serif 家族只交单一字重**（客户期望多字重家族）、**缺逗号等基础字符或字符集不完整**、衬线符号倒置、脚本连笔断裂、家族/文件名不一致、名字与现有字体相同或过度近似、技术衍生自现有字体而无授权、定价 $0。结论：Agent 适合做**原创参数化几何生成 + fontTools 程序化处理多字重/字距/字形校验 + 人类设计师审美终审**的协作管线，不适合一键出字批铺。
+
+### 64-7 Airtable Marketplace 扩展插件（平台 0 抽成但无站内收款，官方允许外部许可 API Key 校验） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：为 Airtable 多维表格用户开发沙盒 iframe 扩展（如特定行业报表生成、跨表/跨库高级数据清洗、批量附件处理、审计日志、外部系统专用同步）的独立开发者。付钱方是安装扩展的 Airtable 团队/企业用户；**Airtable 不代收货款、不抽成、也不给作者分成**，开发者把买家导到自己的网站买授权码（License Key）或订阅后在扩展里激活。
+- **怎么做**：AI Agent 用 TypeScript/React 与 `@airtable/blocks-cli` 编写扩展前端 UI 与后端授权校验服务、撰写 README/隐私政策、生成 1–10 张合规尺寸截图、搭建演示用 Base 与操作录屏脚本、写 License API；**必须真人**：运行 `block submit` 提交 CLI 审核、在 Developer Portal 维护应用信息与支持邮箱、处理用户付费（自接 Stripe/MoR）、回复支持工单与外部服务变更维护（扩展上架后官方明确「You’re responsible for ongoing maintenance」）。
+- **地址**（均实测 HTTP 200）：
+  - **官方 FAQ（含「Can I charge for my extension?」原话）**：https://airtable.com/developers/apps/guides/faq
+  - 官方提交上架指南：https://www.airtable.com/developers/extensions/guides/submit-to-marketplace
+  - Airtable Developer Terms：https://www.airtable.com/company/developer-terms
+  - 第三方付费扩展示例（Kuovonne 的扩展定价与许可说明）：https://coda.io/@kuovonne/kuovonnes-extensions-scripts/extensions-2
+  - Airtable Marketplace 入口：https://airtable.com/marketplace
+- **有没有成功案例**：**C（官方明确允许外部自变现、有公开在售许可定价样本，但无公开可核的扩展购买销量或作者净到账）**。官方 FAQ 原话：「Please do not facilitate financial transactions on the Airtable platform. **You are welcome to independently monetize your extension through your own channels and have users validate using an API key.** You can refer to the Formstack Documents extension or Jira Cloud extension as examples.」独立开发者 Kuovonne 的多个扩展在 Airtable Marketplace 上架，定价页公开其收费模式：免费版限功能，付费版为**一次性买断、永久授权给一个 Base**（不按订阅收费，同 Base 内多个扩展副本共用许可）、**绑定该 Base 不可转移给其他 Base、官方明示购买不退款（no refunds）**；未公开销量数字。Formstack / Jira Cloud 等成熟 SaaS 厂商扩展主要作为其主产品的增值入口（收入归入厂商自身 SaaS 订阅，非平台分成）。
+- **参与要求 / 门槛**：
+  - **上架与费用**：提交本身免费（无上架费），审核需 `block submit` 通过官方审查；材料包括名称、1–10 张截图（至少 300×500px、不超过 1800px 宽）、演示视频（可选但强烈建议，审核员会看）、审核员操作指引、**一个只读分享链接的演示 Base（`example base invite link`）**、支持邮箱，以及**所有外部服务清单（凡扩展会把用户数据发到 Base 以外的地方，必须逐一列明服务商、用途与必要性）**。公共 Marketplace 扩展与自建团队扩展（`block release` 直接发布到自己的 Base）不同：私人自用无需 Marketplace 审核。
+  - **商业行为红线（Developer Terms）**：① **禁止即时付费墙（No immediate paywall）**——必须在用户看到欢迎页或体验到功能后才可出现付费提示；② 不得帮助用户绕过 Airtable 自身的套餐、权限或功能限制（例如突破行数/附件/历史版本限制）；③ 不得绕过 Airtable 账号体系私自分发 API 访问（每个用户须有自己的 Airtable 账号和权限）；④ 收集、处理或向外部服务传输用户 Base 数据须获得适当同意与合法依据（隐私政策 + 明示披露），把客户业务表格数据直接喂公有云 LLM 而未披露会违反数据条款。
+  - **大陆个人收款**：因 Airtable 不经手资金，大陆个人完全依赖自接外部收银台——可用 Creem/Dodo（第 7 轮已核大陆个人可签）做 License Key 发卡与订阅收款，扩展后端调用 License API 校验激活即可绕开 Stripe 直连限制；成本主要是 Airtable 账号本身（公开市场上架免费，但测试多 Base 权限与真实企业用户反馈需要运营投入）与后端服务器/域名维护。
+
+### 64-8 Intercom App Store 与伙伴计划（应用商店无分成；公开 Referral 只发 $250 额度且上限 $1,250 不可兑现） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：为 Intercom 客服平台开发第三方应用上架 Intercom App Store（如行业工单报表、跨系统同步、特定 CRM/ERP 连接器）的 B2B SaaS 公司；付钱方是**购买该第三方应用自己订阅的客户**（不经 Intercom 收银），或者是有客户实施能力的代理商/集成商做 Intercom 代实施收服务费。Intercom 本身不按应用商店销售额给开发者分账。
+- **怎么做**：AI Agent 可用 Intercom REST API、Canvas Kit / Messenger 框架开发应用、编写 OAuth 授权与 Webhook 处理、撰写 Start Guide、隐私政策与安全合规问卷材料、做演示视频；**必须真人**：在 Intercom 开发者中心注册免费开发工作空间并提交上架审核、自行搭建 SaaS 收款与开票主体、以公司主体申请 Technology Partner 或 Solution Partner 并与 Intercom 签合作协议、与 Partner Manager 参加视频会议审核、持续客服与交付客户项目。
+- **地址**（均实测 HTTP 200）：
+  - Intercom 开发者门户：https://developers.intercom.com/
+  - Technology Partner Program（应用伙伴分级）：https://www.intercom.com/technology-partner-program
+  - Solution Partner Program（代理商/BPO/集成商）：https://www.intercom.com/solution-partner-program
+  - 官方合作案例博客：https://www.intercom.com/blog/announcing-app-service-partner-program/
+  - **公开 Referral Program 法律条款（不可兑现金实锤）**：https://intercom.com/legal/terms-and-policies/referral-program
+
+- **有没有成功案例**：**B（官方托管的合作伙伴自报业务指标，属伙伴自身 SaaS 获客/留存提升，非 Intercom 向开发者支付的佣金或平台 GMV）**；公开 Referral 计划的「拉新奖励」则明确**不是现金（D 级不能当现金收入）**。
+  - **伙伴业务案例（官方博客与开发者页自报）**：Clearbit 技术合作负责人 Truman So 在 Intercom 官方博客自述：「Our partnership with Intercom has resulted in **over $100,000 in impacted revenue in the last year alone**（过去一年 Intercom 合作带来超 10 万美元的影响收入，大部分客户以 Clearbit-Intercom 应用为主要购买动因）」——注意是 **impacted revenue（归因于该集成的自身产品销售额，且非净收入）**。`developers.intercom.com` 引用 Aircall 代表 Clement Bruneau 自述：「Aircall signups through Intercom-referral **increased 5x** since we launched our app, and it’s already been adopted by hundreds of support and sales teams」（通过 Intercom 引荐的 Aircall 注册量增长 5 倍、被数百个客服与销售团队采用，未披露实际付费人数与金额）。Intercom 官方博客另自报生态规模：2018–2020 年间已上线 240+ 应用、触达 25,000+ 客户、年安装量超 100,000 次（当前伙伴页写客户基数 30,000+ 公司）。
+  - **公开 Referral Program 积分排雷（不是能提现的收入）**：官方条款规定 Referrer 必须是**正在付费订阅 Intercom Suite 的存量客户**；每引荐一名符合资格的付费新用户，账户获得 **$250 Referral Credit**，但**终身累计上限 $1,250**（达到后再多推荐也不发，除非 Intercom 另行批准）；被推荐人仅获 $250 额度。每个 Credit 只能按 $1 抵扣 Intercom 未来账单，条款明确写：**「not redeemable for cash, non-transferable, non-refundable... may not be sold for any purpose」（不可兑换现金、不可转让、不可退款、不得以任何目的出售）**。想赚这 $1,250 上限的抵扣券，先要持续付 Intercom 月租（Essential 起步数十美元/座/月）——把它包装成「零成本 Agent 拉新赚美元」的项目即属误导（D）。
+- **参与要求 / 门槛**：
+  - **三条路门槛与费用差异大**：① **上架 App Store 自卖**：官方开发者页写可用免费开发工作空间测试和发布；但 Technology Partner 分级（Technology Partner / Plus / Premier）面向「**Any company with an app in the Intercom App Store**」（要求填完 Technology Partner 资料、Start Guide 并符合上架规范），给的是邮件曝光、销售团队推荐与联合营销资源，**不给应用代收款或平台分成**。② **Solution Partner（推荐客户佣金）**：仅面向**代理商（Agencies）、业务流程外包（BPO）和系统集成商（SI）**开放申请，流程固定为「提交申请 → 30 分钟级介绍电话（intro call）→ 审阅并签署官方定制协议 → Partner Manager 入职培训」。佣金比例**未在公开页面披露**，须面谈签约后看合同——不符合「个人零门槛挂链接自动拿佣」的画像。③ 普通用户推荐只给上面说的不可兑现积分。
+  - **AI 政策与商业挤压**：Intercom 核心产品本身就是 AI 客服 **Fin**（官方 startup 页标价约 **$0.99/次 outcome（解决）**，语音 $1.99/次），做一个通用的「AI 自动回复客服」插件直接与平台原生核心 AI 竞争，极难卖出溢价。个人开发者更现实的差异化是**打通特定非标准行业系统（如垂直 ERP/本地仓配/合规记录归档）**，且数据处理、客户访谈、Partner Manager 面试与企业客户安全审查都必须真人参与；收款需企业/个人国际结算账户（大陆个人无美国公司主体很难通过 Technology Partner 商业签约与主流 SaaS 订阅收款）。
+
+### 64-9 Topmate 知识/数字商品与 1:1 服务店铺（10%/20% 佣金 + 国际支付叠加费 + 9% GST；出款地区与自动化红线） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：创作者/专家在 Topmate（印度主体，班加罗尔注册）开一个个人链接页，卖 1:1 付费咨询、付费社群直播/Webinar、录播课/数字下载文件、Priority DM（付费私信问答）或打包服务；付钱方是创作者社交媒体引来的粉丝或 Topmate Marketplace 里的新客，Topmate 通过 Stripe / Razorpay / Airwallex / PayPal 代收后扣费把余额打给创作者。
+- **怎么做**：AI Agent 可协助整理原创数字产品（行业清单、模板、教程、知识库 PDF）、写商品页文案与详情介绍、整理买家常见问题 FAQ、生成排期与确认邮件模板；**必须真人**：注册并实名验证（Topmate 条款要求年龄与身份验证）、绑定并实名核验收款银行或 PayPal、提供真实出镜/专业经验与交付（平台商品页强调 testimonial 与专家本人信誉）、亲自完成 1:1 咨询或直播交付（纯 AI 托管假人咨询违反反欺骗条款）、处理买家未交付退款与提现人工审核。
+- **地址**（均实测 HTTP 200）：
+  - 官方定价页：https://topmate.io/pricing
+  - 官方最新出款指南《Topmate Payout Guidelines》（2026-10-22 起提现适用）：https://topmate72420835211887570.freshdesk.com/support/solutions/articles/1070000141051-topmate-payout-guidelines
+  - 旧版 Payouts 帮助页（存在口径冲突）：https://topmate72420835211887570.freshdesk.com/support/solutions/articles/1070000111278-payouts
+  - 官方服务条款（含 §5 禁止行为与退款）：https://topmate.io/terms
+
+- **有没有成功案例**：**C（官方费率与出款规则明确，但平台公开证言无金额或仅有百分比宣传，未见可核的个人净收入凭证）**。定价页宣传「Creators on Topmate earn 73% more（创作者多赚 73%）」却未给出对照基线或样本统计方法（属 **D 级营销指标，不当作成功案例**）；页面放了多位印度创作者（如 100K+ 粉丝 Instagram 账号等）的定性好评，均未披露成交金额或到账数字。
+- **参与要求 / 门槛**：
+  - **费率叠加实测（远比「10%」高，以下为按官方规则计算的算例而非收入案例）**：
+    - **平台佣金**：走你自己主页链接/分享链接成交收 **10%**；买家从 Topmate **Marketplace 市场**发现你的**新客首购收 20%**（回头客或自链接仍是 10%）。月收入 ≥₹10L 或 $20,000 可谈 Custom。
+    - **国际交易通道费另收**（2026-10-22 最新 Payout Guidelines 明确非 INR 走 Stripe/Airwallex 实际通道费）：基础 **2.6% + $0.30**；币种为 SGD/USD/EUR/GBP/CAD/AUD 再 **+1.5%**，其他外币 **+2%**；使用国际卡再 **+0.3%**；**单笔最低交易手续费 $1**。（旧帮助页 1070000111278 只笼统写「fees charged at actuals」，忽略这笔固定叠加费会低估成本。）
+    - **GST 消费税（对平台费用征，不对销售额征）**：国际支付（Stripe、Airwallex、PayPal、PayGlocal）按 Topmate 所收费用（佣金 + 交易手续费）的 **9%** 征收（INR 印度本地为 18%）；无印度 GSTIN 的海外创作者照样扣、无法抵扣进项。
+    - **算例（测算值，非实际成交案例）**：$100 美元国际卡通过个人链接购买，佣金 $10 + 交易费约 $4.70（2.6+$0.30+1.5+0.3）= $14.70，再加 9% GST（$1.32）≈ **扣 $16.02，创作者毛到手约 $83.98（扣损约 16%）**；若从 Marketplace 来的新客收 20%，总扣损约 **$27.00（到手约 $73，扣损 27%）**，之后结汇/换汇损失另算。
+  - **提现门槛与人工审核**：国际钱包币种为 USD/EUR/GBP/CAD/SEK，余额 **≥10（对应币种）提现免手续费**，**<10 收固定 2（币种单位）手续费**，**≤2 直接禁止发起提现**。首笔提现须等**首笔付费订单满 7 天**（反欺诈核验），且**每一笔提现都经自动检查 + 团队人工审核后才发出**——国际转账官方新指南写自申请起 **7 个工作日内**处理完成（原因为团队每周处理超 5,000 笔提现申请、按 RBI 安全要求人工批准）。平台建议为加快首笔审核，把 Topmate 链接挂到本人 LinkedIn / Twitter 个人简介里，且**Topmate 姓名必须与银行卡或 PayPal 账户名一致**。
+  - **出款国家/渠道口径冲突与大陆断点（核心风险）**：旧帮助页 1070000111278 明确写「**Bank payouts are currently supported in India and USA**」，非美/印用户走 **PayPal**（允许 Personal 或 Business PayPal 账户，声称支持 100+ 国、0–7 天到账）；但 2026-10-22 新 Payout Guidelines 写「For international bank accounts **(anywhere in the world)** or PayPal, the payout is processed within 7 business days」。两份官方文档对「非美/印国际银行直打」说法矛盾，**必须先在后台绑定测试确认所在国可选银行出款，不要信宣传直接买课开工**。对中国大陆个人，PayPal 路又撞上第 37-1 轮 **PayPal 中国 2026-06-30 新政**：新注册个人账户被限制接收商业付款，即便绑上 PayPal 也可能无法收 Topmate 商户结算款或面临结汇风控。因此**大陆个人在 Topmate 的稳定出款通道未被证实打通（C 高风险）**；港澳台若用 PayPal（香港/澳门 PayPal 个人商业收款规则亦须自查）或后台已开放的国际电汇，也要先实测小额。
+  - **AI 与自动化政策红线（ToS §5）**：Topmate 未一刀切禁售合法 AI 辅助制作的原创数字产品，但明文禁止两类容易踩中的行为：① **Deceptive Content（欺骗性内容）**——误导接收者关于来源、发送者身份或真实性的内容、冒充他人身份，因此**不能包装「真人专家 1:1 咨询」却用 AI 数字人/纯 LLM 冒充本人交付**；② **Unfair Competition / 未授权自动访问**——原文禁止 **「unauthorized data scraping, automated access, or extraction of Platform data」**（未经授权的数据抓取、自动访问或提取平台数据）及利用 Topmate 基础设施搭建竞争服务，违者**立即封号（immediate account termination）**并可上报执法部门。Agent 只能帮你离线做货和写文案，不能无人值守用脚本在 Topmate 平台上自动爬数据、批量发消息或自动操作账号。此外数字产品虽原则上「购买后不退款」，但 ToS 退款条款写明 **Non-Delivery of Service（未交付购买的产品或服务）全额退款**——挂链接不发货照样会被全额退并影响账户。
+
+> **本轮给下一轮的新增建议（不改动文末原有 `## 下一轮研究方向` 列表）**：
+> 1. 验证 Canva Premium Apps 出款细节：因官方 Developer Portal 需真实账号登录后 `Grow > Monetization` 才显示支持的国家、币种与出款商，建议后续找已获批开发者公开经验或官方 support ticket 确认大陆个人账户是否可选及结算周期；同时排查 canva.cn 中国站 App 是否有独立奖励/付费机制。
+> 2. 针对微 SaaS 退出链路做落地收口：向 TrustMRR 官方确认 `/fees`（卖家 1.5%）与 `why-sell`（4–6%）冲突以哪份为准，以及 TrustMRR 推荐佣金 1.5% 手动打款的实际收款方式；实测 FlippaPay 绑中国大陆个人 Payoneer 接收 $10k 以下与 $10k 以上订单的 KYC 要求。
+> 3. 跟进 Google UCP 与 ChatGPT 商户自助门户开放时点：Google 官方页解除 `Join the waitlist`、ChatGPT `chatgpt.com/merchants/` 自助门户上线时再核费率与开放地区，避免按第三方卖包站编造的「2027 自助开通」或「0% 费率」提前排期。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
