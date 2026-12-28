@@ -4616,6 +4616,224 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 3. **两类明确高门槛/现金受阻排雷**：**Grafana Marketplace**（2026-10-20 GA）虽补齐了 Grafana 商业插件收费闭环，但须签署 Partner Agreement 并承担 **7 天严重/30 天高危漏洞修复 SLA**，明显面向 ISV/企业而非个人零花钱；**Nexus Mods DP** 虽有超 $300 万生态池且 2026 新规未全面封杀 AI（改为强制分级披露），但现金提现锁死 PayPal 且明文拒绝为受限国家提供替代现金通道，在官方直连银行/虚拟卡落地前不具备大陆法币变现条件。
 
 
+## 2026-12-29 02:18（北京时间）第 66 轮（WorkBuddy）：HighLevel AI Agent 模板 0% 佣金倒计时、Steam Direct 与 Workshop 真实分成/采纳率、Shopify 主题 15% 总销售额抽成与 Canvas 冲击、Minecraft Affiliate 新规（禁域名含 Minecraft）、Vecteezy/123RF AI 图库大陆收款与拒稿实况、Supabase/Retool/Linear 目录核查、Cloudflare Apps 关停与 Bugcrowd AI 新政
+
+> **执行说明**：本轮完成文末《下一轮研究方向》第 32 条点名的 Supabase / Linear / Cloudflare 集成与模板核查（另补 Retool），完成第 16 轮遗留的 Vecteezy、123RF 官方 AI 投稿规则待办，并新增 HighLevel Marketplace、Steam Direct/Workshop、Shopify Theme Store、Minecraft Affiliate、Bugcrowd AI 新政五个方向（Steam Direct、Shopify Theme Store、HighLevel 在全文件此前均 0 收录）。所有项目状态默认 `待评估`，仅公开只读研究，未注册开发者账号、未签约、未支付费用或实际上架。除特别注明外，所引官方 URL 均经本轮脚本实测 HTTP 200（其中 Shopify `.md` 文档与 Vecteezy AI 指南页本轮直接读取了官方全文）；个别帮助中心/Zendesk 页面对裸脚本间歇返回 403 反爬的，已在地址栏注明核验方式。税务条约数字另对照 IRS 官方中美税收协定 PDF 核验。
+
+### 66-1 HighLevel（GoHighLevel）Marketplace：Conversation/Voice AI Agent 模板、Snapshot 与开发者 App 销售（0% 佣金仅剩最后 3 天） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：在面向营销/获客 Agency 的 CRM SaaS 平台 HighLevel（GoHighLevel）官方 Marketplace 上架三类商品：① **AI Agent 模板**（官方专设 `Conversation AI & Voice AI templates` 上架品类，把训练好的对话/语音 AI 配置连同底层 workflows、日历、自定义字段打包出售）；② **Snapshots**（整套 Agency 子账户预设包，含 AI 配置与自动化流程）；③ **开发者 App**（OAuth 集成应用，按订阅/一次性/按量计费）。付钱方是购买模板的 HighLevel Agency 机构或代客户采购的终端商家；代理商购买后还能加价转售给自己的客户。
+- **怎么做**：
+  - **Agent 可自动完成**：用 HighLevel API/OAuth 开发垂直行业 App（如诊所预约、房产跟进、评论管理）、搭建 Conversation AI / Voice AI 话术流程与知识库模板、组合 Snapshots 资产、编写多行业版本迭代文案与上架素材、处理技术文档。
+  - **必须真人负责**：注册并实名持有 HighLevel Agency 账号与开发者后台、提交 W-9/W-8BEN 税表与 Tipalti 收款资料、上架前终审模板中是否盗用他人 IP/版权资产、A2P 短信/语音通话合规（美国 TCPA 同意规则、发送号码注册）、面向 Agency 客户的销售演示/定制沟通与售后退款处理、每月核对 Tipalti 到账与税务申报。**不能做无人值守的全自动群发/冷呼叫**（平台与通信运营商均有严格合规红线）。
+- **地址**（以下官方页面本轮全部实测 HTTP 200）：
+  - Marketplace 官方开发者首页（计费模式与 0% 佣金公告）：https://marketplace.gohighlevel.com/
+  - 平台协议（Program Fee、W-8/W-9 税表、预留金/抵扣权）：https://marketplace.gohighlevel.com/platform-agreement
+  - 定价与出款设置官方帮助页（Tipalti 每月 15 日付上月、不可切回外部收款）：https://help.gohighlevel.com/support/solutions/articles/155000001217
+  - 新版价格计划与 Billing Meter 规则文档：https://marketplace.gohighlevel.com/docs/oauth/HowToUpdateYourPricing/
+  - AI 模板（Conversation AI & Voice AI templates）上架官方文档：https://marketplace.gohighlevel.com/docs/2021-07-28/marketplace-modules/ConversationsAIandVoiceAI/
+  - Snapshot 上架官方文档（含 IP Protection 防转售）：https://marketplace.gohighlevel.com/docs/marketplace-modules/Snapshots
+  - HighLevel 官方套餐价格页（计算自付工具成本）：https://www.gohighlevel.com/pricing
+- **有没有成功案例**：**C（官方付费/结算机制与上架品类明确，未查到经平台或第三方核验的单开发者已到账净收入；第三方卖课或联盟推广的收益截图不作数）**。
+  - **0% 佣金是限时促销，仅剩最后 3 天**：开发者首页官方原文为 *"HighLevel will not charge any commission on developers' revenue until December 31, 2026"*。本任务核查日已是 2026-12-29，即 **0% 佣金到 2026-12-31 截止**，2027-01-01 起的正式佣金率未在上述官方公开页固定写明（第三方教程流传的 20% 未经本轮官方原文证实，只能按未知变量预留利润）。平台协议另保留调整 Program Fee、设置预留金（reserve）与直接抵扣的权利。
+  - **收款路径已改为 Tipalti 月结（重要实操更新）**：官方帮助页写明选 HighLevel 平台内收款（推荐，支持 Agency 加价转售；一旦上线平台内收款**不能再切回外部收款页**，除非删除重建 App）由平台收全款；当前开发者实收即基础定价（例：开发者定 $10/月，Agency 默认转售价按 +15% 或自定为 $12/月，多出的 markup 归 Agency，开发者仍拿 $10）。**HighLevel 已与 Tipalti 合作出款：月度结算，每月 15 日支付上月全部收益**，Tipalti 提交后通常 1–3 个工作日到账。对比本文件第 47-4 轮对 Tipalti 的核查，Tipalti 支持中国大陆本地银行/美金账户等出款方式（具体可选币种、最低门槛与手续费以本人 Tipalti 后台开通结果为准，非本轮实测绑定）。
+  - **扣费失败与价格锁定规则**：买家免费试用期（1–90 天）结束扣款失败后连续重试 3 天，第 3 天后仍失败**自动卸载 App**（另有最长 30 天扣款宽限期重试机制）。新版价格体系最多 6 个 active plan + 6 个 deprecated plan，每个 plan 最多 5 个 features，**billing meter 按量计费单价上限 $200/unit（最多 6 位小数）**；已有订阅者的 live plan 金额锁定，改价须新建/复制 plan 并 deprecate 旧 plan（meter 变更须提前 30 天通知老用户）。
+  - **AI 模板与防转售保护**：Conversation/Voice AI 模板官方文档要求打包底层 workflows、calendars、自定义字段等完整资产，且不得包含盗用的受知识产权保护资产；Snapshot 上架开启 Marketplace Share Link 时会自动开启 IP Protection，防止买家把模板原样二次转售（每个 App 限含 1 个 Snapshot）。
+- **参与要求 / 门槛**：
+  - **自付固定月费门槛较高（最大硬成本）**：官方定价页实测 Starter **$97/月**（年付 $970/年）、Unlimited **$297/月**（年付 $4,970/年，含 Basic API access 等开发所需权限）、Founder **$497/月**（页面年付促销价 $2,970/年），均有 14 天免费试用；AI 模板文档要求具备 Agency Owner/Admin 权限的 Agency 账户。若上架 Voice AI 模板，官方套餐页的 AI Employee 附加费为 **$50/月/子账户**（Growth）或 **$97/月**（Unlimited）档位，另有 LLM token、短信与电话分钟数用量成本。未覆盖成本前属于纯投入。
+  - **地区、税务与身份**：支持 W-8BEN（非美个人/税收居民）税表提交；中国大陆个人可走 Tipalti 评估绑定大陆银行卡（须本人实名、同名账户与 KYC），香港/澳门亦可走 Tipalti 国际出款；收入涉及中美版税/服务费定性时以 W-8 表申报类别及平台预扣判定为准，并须自行申报中国个人所得税。
+  - **技能与运营**：需要理解美国本地服务业（诊所、房产、律所、家装等）的获客与预约业务流程，模板不是做完挂上去就有自然流量，前期获客与 Agency 客户沟通几乎必须真人参与。
+
+### 66-2 Steam Direct 游戏上架与 Steam Workshop 创作者分成：AI 披露规则、$100 返还门槛与官方真实采纳率核查 `待评估`
+- **状态**：`待评估`。
+- **什么项目**：两条不同路径：① **Steam Direct（Steamworks）**：把游戏上架 Steam 商店向全球玩家卖拷贝/DLC/内购（付钱方是买游戏的玩家，Valve 从销售额中抽成后按月结算）；② **Steam Workshop 创作者分成**：为已开启 Item Sales 的特定游戏制作皮肤、饰品、地图等创意工坊物品，被游戏厂商（Publisher）采纳上架销售后按厂商公布的 Revenue Share 拿分成（付钱方是购买物品的 Steam 玩家，经 Valve/Publisher 结算）。**注意：通用「AI 聊天/办公桌面工具」不属于 Steam Direct 受理的非游戏软件类别。**
+- **怎么做**：
+  - **Agent 可自动完成**：游戏代码/玩法原型开发、美术概念与贴图变体辅助、关卡配置、多语言本地化初稿、Steam 商店文案与标签整理、Workshop 物品模型/贴图参数化生成与技术自检（如 Dota 2 物品规格）。
+  - **必须真人负责**：Steamworks 身份/银行/税务实名认证（法定姓名与银行账户户名一致）、支付 $100 Steam Direct 费、填写内容调查中的 AI 披露表并对 AI 内容合法性/一致性负责、配置并验证「实时生成 AI」的安全护栏、提交商店页与 build 审核（审核通过后部分调查答案不能自行改，须找 Steam Support）、处理发行版号/跨境出版等本地法律义务与玩家客服。**Workshop 付费物品提交须真人接受补充收入分成条款并提交税务信息；多人 Group Contribution 必须全体合作者接受条款、核实身份并同意分成比例后才付款。**
+- **地址**（以下官方页面本轮全部实测 HTTP 200）：
+  - Steam Direct 官方入口（30 天冷却期说明）：https://partner.steamgames.com/steamdirect?l=schinese
+  - Steam Direct 费官方文档（$100、$1,000 返还条件、非游戏类别限制）：https://partner.steamgames.com/doc/gettingstarted/appfee?l=schinese
+  - Steamworks 报表与付款文档（$100 起付、Net 30、SWIFT 电汇）：https://partner.steamgames.com/doc/finance/payments_salesreporting?l=schinese
+  - Steamworks 税务 FAQ（Royalty 版税、W-8 与 1042-S、补 TIN 不退已扣税款）：https://partner.steamgames.com/doc/finance/taxfaq?l=schinese
+  - Steamworks 内容调查文档（预生成/实时生成 AI 披露与护栏）：https://partner.steamgames.com/doc/gettingstarted/contentsurvey?language=schinese
+  - Valve 官方 AI 政策新闻稿（含唯一禁发项与玩家举报机制）：https://store.steampowered.com/news/group/4145017/view/3862463747997849618?l=schinese
+  - Steam Workshop 法律协议（分成比例、90 天防欺诈锁、合作者规则，以 CS2 为例）：https://steamcommunity.com/workshop/workshoplegalagreement/?appid=730&l=schinese
+  - Dota 2 付费工坊官方支持 FAQ（税务与分成协议确认）：https://help.steampowered.com/zh-tw/faqs/view/0CCF-571A-4430-0130
+  - IRS 官方中美所得税协定 PDF（第 11 条版税上限 10%）：https://www.irs.gov/pub/irs-trty/china.pdf
+  - Workshop 官方实况数据页（本轮实测读取的 appid 页面均 200）：Dota 2 `https://steamcommunity.com/workshop/about/?appid=570&l=english`、CS2 `...?appid=730`、TF2 `...?appid=440`、Clickteam Fusion 2.5 `...?appid=248170`
+- **有没有成功案例**：
+  - **Steam Workshop 部分：B（官方明确 25% 分成机制 + 官方公开投稿/采纳数据证实真实付费生态，但采纳门槛极高）**；**Steam Direct 部分：C（官方费用、返还与付款机制明确，本轮未引用经审计的个人开发者已到账净收入；营销号GMV截图不作数）**。
+  - **Workshop 官方实况抓取数据（本轮直接读取官方 `workshop/about` 页）**：
+    - **Dota 2（appid=570）**：官方 Revenue Share **25%**，累计投稿 **53,792** 件、采纳上架 **10,411** 件（采纳率约 **19.35%**）。
+    - **Counter-Strike 2（appid=730）**：官方 Revenue Share **25%**，累计投稿 **161,618** 件、采纳上架仅 **447** 件（采纳率约 **0.28%**——约 360 件投稿里只过 1 件）。
+    - **Team Fortress 2（appid=440）**：官方 Revenue Share **25%**，累计投稿 **51,072** 件、采纳 **2,664** 件（采纳率约 **5.2%**）。
+    - **分成比例由 Publisher 单方决定，甚至可以是 0%**：Clickteam Fusion 2.5（appid=248170）虽开启 Item Sales 与「创作者可赚版权费」标识，但官方页明示 **Revenue Share 0%**。
+    - **大部分热门沙盒/模组游戏根本不给免费 Mod 直接开销售分成**：本轮实测 Rust (252490)、RimWorld (294100)、Garry's Mod (4000)、Cities: Skylines (255710)、Tabletop Simulator (286160)、Space Engineers (244850)、ARK (346110) 官方 about 页**均无 Item Sales / Revenue Share 板块**（只是免费订阅工坊）。直接反驳「AI 随便做游戏 Mod 传 Steam Workshop 就能自动收版权费」的卖课话术。
+  - **Steam Direct 费用与返还**：每款应用 **$100** Steam Direct 费（不可用 Steam 钱包余额支付、不可直接退款，但当商店+应用内购买**调整后总收入 Adjusted Gross Revenue 达 $1,000** 后在月度付款中以单独一行返还）；**支付应用费与发布游戏之间须间隔 30 天**；身份/银行/税务核验需 **15–30 日**。非游戏软件仅受理 4 类（Animation & Modeling、Audio/Video Production、Design & Illustration、Photo Editing），且**禁止以广告为主要商业模式的应用**（第 14 条）、禁止发行/交易加密货币或 NFT 的区块链应用（第 13 条）。
+  - **出款与税务**：上月销售额超过最低 **$100** 才付款（可自调高门槛减少电汇次数）；销售完成 **30 天后**支付（FAQ 举例次月 30 日左右，入账另需数个工作日）；美国银行走 ACH，**非美国银行仅支持美元 SWIFT 电汇**（不支持其他支付方式，中转行/收款行可能扣费，银行户名必须与法定识别名一致）。分成按 **royalty（版税）**申报，非美纳税人收 1042-S 表，美源收入预扣 0–30%：中国大陆税收居民填写 W-8BEN 及 TIN 后依中美协定第 11 条版税预扣上限为 **10%**（按 US Share 计）；**中国香港、澳门不适用中美税收协定，按美国国内法 30% 预扣**。**关键坑**：未提供 TIN 导致按 30% 扣税后，事后补交 TIN 降税率时 **Valve 不退还已预扣部分**（只发 1042-S 表，须自行向 IRS 申请退回），所以上架前必须把税表和 TIN 填对。
+  - **Workshop 付款锁定**：一般月结后 30 天付，但补充条款防欺诈规定**首次分发后不足 90 天不付款**；Publisher 对定价有最终决定权、可将付费物品改免费而不赔偿作者；历史 2015 年 Skyrim 付费 Mod 25% 事件早已撤回，勿当现行案例。
+- **参与要求 / 门槛**：
+  - **地区与合规**：中国大陆个人/主体技术上可注册 Steamworks 接收美元 SWIFT 电汇至同名银行账户（须自行承担外汇结汇与个税申报合规义务）；若向中国大陆境内玩家公开发行游戏，版号等监管义务由真人依法处理，本研究不将 Steam 海外上架等同于国内合法发行。香港/澳门注册可用但美源版税按 30% 预扣（无中美协定保护）。
+  - **AI 官方红线（内容调查第 3 部分）**：必须区分披露**预生成（Pre-Generated）**与**实时生成（Live-Generated）** AI 内容（关注随游戏交付玩家消费的图像、音效、叙事、本地化等；纯内部提效工具非重点）。预生成 AI 内容审核标准与非 AI 相同（不得非法/侵权、须与商店营销素材一致）；实时生成 AI 须额外申报**防止生成非法内容的安全护栏**；**唯一明确禁发的是「通过实时生成 AI 制作的仅限成人色情内容（Adult Only Sexual Content）」**；披露信息大部分会显示在商店页面，玩家可通过游戏内 Steam 界面举报违规实时生成 AI 内容。Live-generated 持续推理成本官方建议用微交易/订阅/DLC 覆盖，纯免费上架叠加实时 LLM 推理容易倒贴算力费。
+  - **AI 生成素材的 Workshop 额外风险**：Workshop 物品要求不侵犯第三方 IP，且许多游戏厂商对 3D 模型布线/贴图规格/风格一致性有严格人工美术审核（CS2 0.28% 采纳率已说明问题），AI 直出未精修模型极难过审；Agent 适合做人审前的辅助生成与合规检查，不能替代终审。
+
+### 66-3 Shopify Theme Store（官方主题商店，区别于 App Store）：15% 按总销售额抽成、Skeleton 唯一基座与 Canvas AI 建站冲击 `待评估`
+- **状态**：`待评估`。
+- **什么项目**：为 Shopify 商家开发 Online Store 2.0 网站主题并上架 Shopify 官方 Theme Store 销售（按主题一次性授权收费或定期定价，具体由商家购买页面定价规则执行）。付钱方是搭建/改版独立站的 Shopify 商家；Shopify 统一收款后扣除 **15% 收入分成 + 2.9% 处理费**及适用税费，再通过 Hyperwallet 向开发者结算 85% 部分。**注意：这与本文件第 4 轮收录的 Shopify App Store（应用商店，有首 $100 万美元 0% 抽成优惠）完全不同，主题没有首 $100 万免抽成待遇。**
+- **怎么做**：
+  - **Agent 可自动完成**：基于 Skeleton Theme v1.0.0 编写 Liquid/HTML/CSS/JS 与 JSON templates/sections/blocks、响应式与无障碍（WCAG）属性修复、Lighthouse 性能优化、多行业 Demo 数据与主题文档初稿、自动化测试脚本。
+  - **必须真人负责**：注册 Shopify Partner 账户并实名、接受 Shopify Partner Agreement、提交 W-8 税表与 Hyperwallet 收款账户、把控原创设计与「与现有主题根本不同」的视觉创新（AI 套模板微调很难过独特性审核）、搭建并维护真实 Demo 商店、提交上架并应答 5 阶段人工审核反馈、承担商家日常主题技术支持与文档更新义务（官方要求提供支持渠道与联系表单）。
+- **地址**（除注明外本轮实测 HTTP 200，且直接核对了 `.md` 官方原文）：
+  - 主题收入分成官方文档（85%/15%、按 gross sales 计、2.9% 处理费）：https://shopify.dev/docs/storefronts/themes/store/revenue-share （`.md` 版本亦可直接读取）
+  - 主题商店官方要求（Skeleton v1.0.0、独特性、独家销售、Lighthouse 60/90）：https://shopify.dev/docs/storefronts/themes/store/requirements
+  - 主题审核流程与提交限制（5 阶段、同时限 1 款、30 天重投）：https://shopify.dev/docs/storefronts/themes/store/review-process/submit-theme （注意旧路径 `www.shopify.com/themes/store/review-process/submit-theme` 本轮实测已 404）
+  - Partner 出款官方帮助（Hyperwallet、>$25 起付、每月两次）：https://help.shopify.com/en/partners/partner-program/getting-paid （带完整浏览器 UA 可读取正文，裸脚本间歇 403 反爬）
+  - Shopify 官方新闻 Introducing Canvas（Sidekick AI 直接改主题文件）：https://www.shopify.com/news/introducing-canvas
+  - Shopify 官方开发者论坛 Canvas 公告（第三方主题兼容性与 Theme Store 未来角色）：https://community.shopify.dev/t/introducing-canvas-a-new-way-for-merchants-to-design-their-online-store-with-sidekick/38211
+  - 开发者社区降温讨论（C 级自报旁证）：https://community.shopify.dev/t/is-this-real-theme-store-is-dead/38262/1 与 https://community.shopify.dev/t/shopify-reconsider-the-15-revenue-share-to-give-theme-partners-some-breathing-room/39634
+- **有没有成功案例**：**C（官方 85% 分成与结算机制明确，但本轮未核到单主题经平台确认的作者已到账净收入；下列开发者收入自报仅作市场降温风险证据，不作成功案例）**。
+  - **官方分成与计费真相**：提交上架**无报名费**；所有主题统一抽 **15% revenue share**（开发者名义得 85%），且官方 `.md` 明文规定 **revenue share 按 gross sales（总销售额）而非扣除退款/费用后的净销售额计算**，另收 **2.9% processing fee** 与适用销售税（费用与税分开计），部分国家/地区商家订单另收 Regulatory Operating Fee。可通过 Partner API / CSV 导出 `THEME_SALE` 收益数据（需 View financials + Manage themes 权限；**严禁用导出的购买者商店邮箱发未经同意的营销邮件**，否则触犯 prohibited actions）。
+  - **出款**：经 **Hyperwallet** 发放，待付余额 **>$25** 起付，每月分两次发放（例如月末最后 5 天产生的收益在次月 15 日后 5 个工作日内发放）；商家扣款失败或账户冻结期间对应收益暂缓；合并 partner 账户时低于 $25 的待付款项会作废。中国大陆个人在 Hyperwallet 绑定大陆本地银行卡收 CNY 的可用性/手续费须以本人后台国家列表实测为准，香港/澳门可走 Hyperwallet 国际电汇等选项。
+  - **官方政策/市场冲击（本轮最重要的时效风险）**：Shopify 官方 2026-10-01 发布 **Canvas** 可视化工作区，由 AI agent **Sidekick** 直接编辑主题文件、自动校验代码并看截图循环修正；官方披露 Sidekick 仅 **2026 上半年就对主题做了超过 2,500 万次编辑**，目标让商家从零到上线店铺提速 20%。Shopify 员工 2026-10-02 在官方开发者论坛宣布 Canvas 推出时**尚未完全向后兼容第三方主题（3P themes）**，并明确表示正在「深入思考 Theme Store 在这个新世界中的角色」，预期主题变成商家进一步自定义的起点。社区自报（C 级，当事人自述未审计）：2026-10-03 起主题帖《Is this real? Theme Store is dead》中首页主题作者称流量几乎消失、连续 3 天 $0 收入；2026-11-11 帖《Reconsider the 15% revenue share...》中开发者称 Canvas 与 AI 建站冲击下多家主题伙伴销量下滑、裁员，请求下调 15% 分成。
+- **参与要求 / 门槛**：
+  - **代码基座硬规定（极易踩坑）**：官方 requirements 原文：唯一批准的代码基座是 **Skeleton Theme v1.0.0（必须用 v1.0.0 release，不能用 `main` 分支**，因 `main` 省略了 sections 和 JSON templates）；**基于或衍生自 Dawn / Horizon 的新主题不具备 Theme Store 资格**；其余代码须完全原创（Skeleton 仓库：https://github.com/Shopify/skeleton-theme/releases/tag/v1.0.0 ）。
+  - **独特性与独家销售**：整体核心模板/元素体验须与商店现有主题根本不同，换色/字体/渐变/圆角/间距微调、加几个 section 或设置**均不算独特性**；上架 Theme Store 的主题**只能经 Shopify Theme Store 独家分销**，不得在其他市场（如 ThemeForest/Gumroad）分发；主题文件内不得含作者网站署名链接（designer credits）或联盟链接。对「AI 批量换皮生成 20 套主题铺货」模式是直接封杀。
+  - **性能分数与审核周期**：官方 `.md` 明确分数线为——产品页、集合页、首页在桌面和移动端的**平均 Lighthouse performance ≥ 60、accessibility ≥ 90**（网传 75 分不是官方现行分数线），且测试时 sections 必须填入真实图片与内容不能空跑；**未上架过主题的新 Partner 同一时间只能提交 1 款主题审核**（已有上架主题者不受此限）；被拒后须做实质性修改并**等待 30 天才能重新提交**，未按拒稿理由修改直接重投可能被暂停提交资格。
+  - **参与主体与收款**：全球 Partner 可注册，需实名与税务表；AI 可承担编码主力，但「原创设计辨识度 + 30 天拒稿冷却 + 商家支持 SLA + Canvas 导致的需求重分配」决定了它不是 AI 被动收入捷径，当前优先级建议保守观察。
+
+### 66-4 Minecraft 生态新通道核查：Partner Program 暂停新报名（排雷）+ 新上线 Minecraft Affiliate（5% 起步 CPS，但严禁域名/页面标题含 Minecraft） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：本轮核查两条官方通道，一关一开：① **Minecraft Partner Program（Bedrock Marketplace 官方商城创作者）**——向官方商城卖皮肤/模组/地图的工作室分成通道，**官方已明确暂停接受新报名**（排雷项，切勿交中介费「代报 Partner」）；② **Minecraft Affiliate Program（Minecraft 官方 CPS 联盟营销计划，2026 年 8 月生效的新项目）**——站长/视频博主/社媒创作者用专属联盟链接推广 Minecraft 游戏本体与 Marketplace 数字商品（add-ons、皮肤包、纹理包、混搭包、冒险地图等），按真实买家消费拿 **起步 5%** 佣金。付钱方是购买游戏或 Marketplace 商品的终端玩家（微软向联盟客支付佣金，由 Impact.com 代发）。
+- **怎么做**：
+  - **Agent 可自动完成（辅助）**：游戏版本更新资讯整理、攻略/种子（seed）坐标数据库与图文初稿、真实游戏体验对比表排版、视频脚本与字幕草稿、联盟链接 UTM/报表数据归集分析、定期检查失效链接。
+  - **必须真人负责**：以本人身份申请联盟并绑定本人所有/运营的网站或社媒账号（Affiliate Property）通过微软审核、在 Impact.com 完成实名/税表/收款设置、**发布前逐篇人工审核 AI 生成内容**（协议明文义务）、真人试玩核实商品功能与价格以免虚假宣传、按 FTC/各平台规则做醒目的广告联盟披露（#ad 等）、亲自拍摄/录制有真实原创体验的素材或取得素材书面许可。**不能做自动点击/刷量/机器人浏览，也不能做无人审核的批量 AI 洗稿站。**
+- **地址**（以下官方页面本轮全部实测 HTTP 200，协议全文已直接抓取阅读）：
+  - Minecraft Partner Program 官方页（明示当前不接受申请）：https://www.minecraft.net/en-us/partner
+  - Minecraft Affiliate Program 官方入口（英文）：https://www.minecraft.net/en-us/affiliates
+  - Minecraft Affiliate 官方入口（简体中文）：https://www.minecraft.net/zh-hans/affiliates
+  - Minecraft Affiliate 完整运营条款与 Restricted Content（佣金、锁定、AI 条款、域名禁令全在这里）：https://www.minecraft.net/en-us/affiliates/affiliates-guidelines
+
+- **有没有成功案例**：
+  - **Minecraft Affiliate：C（官方佣金比例、归因锁定与 Impact.com 结算机制明确，项目上线时间短，本轮未查到平台核验的联盟客已到账收入案例）**。
+  - **Minecraft Partner 分成比例只能按传闻处理**：第三方统计站（如 minecraftpal）声称 70/30 分成时亦坦承「微软未公开精确分成条款，70/30 来自创作者报告」，故不作为官方比例引用；Partner 页面上第三方目录的商品数量/均价统计亦非微软官方发布，不能当个人收益凭证。
+  - **Minecraft Affiliate 官方佣金与结算细则（直接摘自官方协议）**：
+    - **佣金率**：起步 **5%**，适用于 **2026 年 8 月 29 日或之后**通过合格联盟链接（Qualifying Link / Required URLs）产生的合格购买行为，涵盖 web 销售的 Marketplace 商品（add-ons、皮肤包、纹理包、混搭包、冒险地图、小游戏、生存出生点等）以及 Java / Bedrock / Deluxe / Ultimate Collection、Minecraft Dungeons 等游戏销售与预购（具体以 Offer 页面为准）。
+    - **明确不计佣金的项**：**订阅（Subscriptions）不计佣金；单独购买 Minecoins 不计佣金**（只有买家后续把 Minecoins 用来购买 Marketplace 商品时才计入）。做收益测算时别把 Minecraft Realms 订阅或玩家充值 Minecoins 算进预期流水。
+    - **锁单机制**：官方 FAQ 写明行为在约 **1 个月零 1 天后锁定**；协议定义 Locked Action 为购买后 **30 天内未取消（cancelled）、退款（credited/refunded）** 且经微软在其指定锁定日期确认为有效的行为；`Customer` 明确定义为**非机器人、非自动化脚本**的真实个人/实体。
+    - **管理方与付款**：由 **Impact.com** 作为 Provider 管理注册、追踪、报表与付款（微软付给 Provider，再由 Provider 付给联盟客）。关于 Impact.com 对中国大陆本地银行/CNY 收款的支持与门槛，可交叉参考本文件第 47-4 轮核查（以本人 Impact.com 后台可选出款方式、最低门槛与手续费为准）；微软对申请与 Affiliate Property 有全权批准/拒绝权，协议可随时经公告修改或终止。
+- **参与要求 / 门槛**：
+  - **AI 内容专门条款（Section 3(h) 原文，极重要）**：*Content generated by artificial intelligence must be truthful, accurate, and not misleading.* 所有声明、图片和描述必须与实际产品相符（尺寸、颜色、数量、材质、功能、优缺点等）；**「You are responsible for reviewing AI-generated content before posting or sharing it as part of the Program」——发布或分享前必须人工审核 AI 内容**；**严禁 AI 内容歪曲产品、作无根据声明、编造评论或推荐（fabricates reviews or endorsements）**，违规可被直接移除出计划。
+  - **SEO/建站致命红线（做 Minecraft 攻略站最容易触犯的一条）**：协议 `Restricted Content` 明文禁止「**Any content that includes “Microsoft” or “Minecraft” or any variations or misspellings thereof in the domain name or other HTML tags, including page titles, metatags, or HTML comment tags**」——即**域名、网页 `<title>`、meta 标签、HTML 注释里都不能出现 Minecraft 或变体/错拼**！这意味着典型的 `xxx-minecraft-xxx.com` 攻略联盟站从域名和标题层面就违规，只能把链接放在不违规标题的泛游戏评测页/视频简介/社媒帖子中并确保内容合规。
+  - **其他流量与营销红线**：不得购买或使用微软/Minecraft 商标关键词做搜索引擎付费竞价让联盟页面出现在搜索结果；不得使用 toolbar、浏览器插件/扩展等软件发起追踪；不得伪装跳转链接以隐藏或操纵原始来源；未经书面批准不得 scrape/spider 爬取 Minecraft Marketplace 页面；禁止 mass email/短信/电话垃圾营销（须符合 CAN-SPAM 等法）；不得在联盟页面复制模仿 Minecraft Marketplace 外观或使用未授权微软 Logo/素材（Licensed Materials 不得修改、不得负面贬损微软）；Restricted Content 还广泛排除成人、酒类、赌博、成熟级（M-rated）游戏品牌/影视 IP 联动、武器、政治倾向等周边内容——AI 自动做泛游戏内容聚合时极易误触。
+  - **身份与年龄**：须 **年满 18 岁**，面向 Influencers 与传统联盟客开放，但微软保留绝对酌情批准/拒绝权。参与 Partner 外包合作（给官方现成出版商如 Pathway Studios、Waypoint Studios、Blocklab Studios 或官方新工作室做模型/关卡外包）只能由本人主动洽谈签约分成或计件费，Agent 只能辅助产出美术与逻辑资产。
+
+### 66-5 Vecteezy 与 123RF 官方 AI 图库投稿与大陆收款核验（补充更新第 16 轮待办：123RF 官方列支持大陆 Alipay、Vecteezy 仅限照片写实 AI 且评论区大批拒稿） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：向两家传统微利图库（Microstock）上传 AI 辅助/AI 生成的图片、矢量或视频素材，赚买家订阅下载或点数下载的版权分成。付钱方是购买素材的商业设计/营销客户；平台按下载次数或订阅份额（Subscriber Share）给贡献者分账。**这是典型「单价极低、靠过审量与长尾下载积累」的市场，绝非上传即暴富。**
+- **怎么做**：
+  - **Agent 可自动完成**：高商业需求题材关键词调研、文生图提示词矩阵规划（控制构图/元素/风格差异化避免高度相似）、超分辨率放大至最低像素门槛、基础瑕疵自动检测（手部/肢体/文字伪影初筛）、批量规范标题与关键词草拟、销售报表汇总。
+  - **必须真人负责**：注册贡献者账号、提交 10 个最佳作品通过入驻审核（Vecteezy）与政府签发身份证/护照 KYC（123RF）、每张图发布前**肉眼逐张终审解剖错误/乱码文字/侵权元素**、正确勾选 AI 分类与生成工具名称、上传/签署 model release 与 property release、填写 W-8BEN 税表与绑定本人 PayPal/Payoneer/Alipay 账户、处理因技术质量被拒后不得重投的平台纪律。**不能把生成图未经人工逐张筛选就全自动 API 上传——两家都明确禁止批量相似灌水，123RF 传错分类直接拒。**
+- **地址**（123RF 官方页本轮实测 HTTP 200；Vecteezy Zendesk 带完整 slug 的 AI 指南页本轮实测 HTTP 200 读取全文，其余 Zendesk 帮助页与官网部分页面对脚本有 403 反爬、正文经浏览器 UA/官方搜索索引交叉核实）：
+  - Vecteezy 贡献者入口：https://www.vecteezy.com/contributors 与非独家说明官方博客 https://vecteezy.com/blog/contributor/join-us
+  - Vecteezy AI 生成内容官方指南（实测 HTTP 200 全文）：https://eezycontributors.zendesk.com/hc/en-us/articles/12280307827476-AI-Generated-Guidelines
+  - Vecteezy 付款方式与税务官方帮助中心（同域帮助页）：https://eezycontributors.zendesk.com/hc/en-us/articles/360029388311-What-payment-methods-do-you-offer-for-contributors 、 https://eezycontributors.zendesk.com/hc/en-us/articles/360039323612-Contributor-Tax-Information （实测 200）、 https://eezycontributors.zendesk.com/hc/en-us/articles/360029077292-How-do-I-receive-payments-as-a-PPD-Pro-contributor 、 https://eezycontributors.zendesk.com/hc/en-us/articles/4992449606676-How-do-I-submit-my-tax-form 、 https://eezycontributors.zendesk.com/hc/en-us/articles/4417923782804-Why-didn-t-I-receive-my-payment （实测 200）
+  - 123RF 贡献者官方页（收款方式与月结 FAQ）：https://www.123rf.com/contributors/
+  - 123RF 官方佣金比例表（Level 1–8 与 $0.216 单价）：https://www.123rf.com/contrib_structure/
+  - 123RF 贡献者协议（Grant of Rights 非独家、第 6 条预扣税；浏览器外脚本访问会 302 跳首页，条款文字经官方搜索索引核对）：https://www.123rf.com/submit/agreement.php
+  - 123RF AI 生成内容专项规则 PDF 与官方博客：https://submit.123rf.com/123rf_AI_submission_guideline.pdf （PDF 直链对脚本 403，内容经官方索引核对）、 https://www.blog.123rf.com/123rf-guidelines-for-ai-generated-content （实测 200）、内容政策 https://www.123rf.com/content-policy/ （实测 200）
+- **有没有成功案例**：**C（两家官方单价、分成比例与结算规则均明确，但官方未公布可核验的个人 AI 贡献者已到账净收入；下列单价极低与评论区批量拒稿证据用于警示 D 级「AI 图库躺赚」宣传）**。
+  - **123RF 分成与单价（官方佣金表实测）**：按过去 12 个月下载点数分 Level 1–8（0–999 点至 >1,000,000 点），佣金比例 **30%–60%**；**入门 Level 1 订阅下载每次仅 $0.216（30%）**，点数下载 Level 1 也是 30% 档（表中不同点数套餐下单次作者收益约 $0.216 至更高，最高档 60%）。官方称有 500 万+ 潜在买家、44 国 17 语言推广（平台宣传口径，非个人成交凭证）。协议第 2 条为**非独家（non-exclusive）**全球分销许可（永久许可，作者保留所有权，具体退出后存量已授权许可处理以协议全文为准）。
+  - **123RF 收款（对大陆个人最友好的点与未核盲区）**：官方 FAQ 明列收款方式为 **PayPal、Skrill、Payoneer 或 Alipay（原文注明仅限中国大陆，Alipay for China ONLY）**——即**大陆实名支付宝官方明列支持**！协议/FAQ 可核门槛为 PayPal/Payoneer 最低 **$50**、Skrill 最低 **$100**；**Alipay 的具体最低提现门槛金额未能在未登录公开页核到，须登录贡献者后台确认，不能臆造为 $50**。每月 **15 日或之后自动付款**（达标后一般当月第三周到账，无需手动点提现）。须政府签发身份证/护照 KYC 审核；未完成预扣税文件（withholding tax document）自动按 **30%** 预扣（协议第 6 条）；填妥 W-8BEN 后按中美协定版税规则处理（税率以平台审核后适用为准）。
+  - **123RF AI 官方规则要点**：接受 AI 生成图像，但① 须确认生成工具条款允许商业再授权、无第三方权利瑕疵；② **只能上传至专属 “AI-Generated Images” 分类**，不得标为普通照片或 illustration，标题须含提示词中的主体，禁用误导标签（如不实标 “3D render”、“photograph”）；③ **最低分辨率 6MP（约 2000×3000 px）**；④ 严禁多指/少指/多余肢体、畸形物体、比例失调、**乱码文字、水印、裸露/裸体**、故障艺术、歧视诽谤内容，**严禁同一图仅微调角度/颜色/姿势/方向批量灌水（spamming）**；⑤ 可识别真人/品牌/房产/地标须附 model/property release。（另注意 `https://www.123rf.com/terms/` 第 14 条禁自动化下载/抓取网站内容是针对买家端反爬，不是禁作者用 AI 工具生成，二者勿混淆。）
+  - **Vecteezy 分成与单价（官方）**：非独家（官方博客确认可同时放其他图库、无持续上传配额），申请需提交 **10 个最佳作品**审核。Pro 计划采用 Subscriber Share Model 按 **50% revenue split** 分成；Free 计划按下载付费（PPD）：**矢量图与照片每 1,000 次下载 $5.00（即每次约 $0.005，半美分）**，**视频每 1,000 次下载 $10.00（即每次 $0.01）**。
+  - **Vecteezy AI 官方规则（实测 200 原文）**：接受 AI 生成图像和视频，但必须在 Add Data 勾选 **“AI-generated”** 并在下拉框选生成工具；**“Photorealistic Photos Only”——AI 照片内容必须是 photo-realistic（照片写实风），明确不接受 illustrated photo content（插画风格 AI 照片）**；必须渲染完美、技术无瑕（无 distortion/pixelation/warping）且高度差异化（**不收多张相似文件**）；**因技术质量被拒的文件严禁重新提交（You may not resubmit content rejected due to Technical Quality）**；用了真人照片或提示词含真人姓名须 model release，用参考图生 AI 须拥有参考图完整版权并附 property release（纯文字提示词无需 release）；**AI 文件不符合 Editorial 编辑类图库资格**；不得含商标或受版权保护元素。
+  - **Vecteezy 出款与税务（官方帮助中心）**：仅 **PayPal 或 Payoneer**（不支持直接大陆银行卡或支付宝；Payoneer 须点击验证链接激活连接，PayPal 不需额外验证）；最低付款门槛可自定义 **$25–$2,000**，每月 **15 日左右**付款；Pro 下载需 **45–60 天核对验证**（例如 1 月下载，2 月核对，**3 月 15 日前支付**），若大部分收入来自 Pro 首笔款会明显推迟；累计验证收益达 **$10** 后才开放提交税表，且**必须在当月 10 日前有审核通过的 W-8BEN** 否则顺延到下月。默认按 **30%** 预扣版税，W-8BEN 条约声明获批后可按条约减免（官方税讯示例 10% 条约税率下 $150 扣 $15 净付 $135；中国大陆税收居民依中美协定版税上限 10% 申请，港澳无协定一般 30%，以平台审批为准）。
+  - **Vecteezy 真实拒稿风险旁证（C 级贡献者自报，非收入凭证）**：在上述官方 AI Guidelines 页下方公开评论区，多名贡献者留言自述提交 **200 张、400 张、1000+ 张甚至累计 5,000 张 AI 图被批量拒稿**，理由笼统且「同一批图在 Adobe Stock / Dreamstime / Freepik 正常过审在售」。这印证了即便官方名义接受 AI，实际审核通过率极不稳定、排队时间长，叠加免费图每次约半美分的单价，靠纯 AI 无脑铺量的回本模型很脆弱。
+- **参与要求 / 门槛**：
+  - **地区与收款对比**：**中国大陆个人优先看 123RF**（官方明列 Alipay 收款 + Payoneer，非独家可保留在其他图库同步上架的权利），但 Alipay 门槛金额须登录核实；**Vecteezy 仅 PayPal / Payoneer**（大陆个人需有能正常收款并合规结汇的 PayPal 账户或 Payoneer 账户，香港/澳门同样适用 PayPal/Payoneer）。123RF 税表页 `tax/taxtreaty.php` 未登录会跳转登录页，具体税率表以登录后平台为准。
+  - **成本与时间**：图库上传本身 0 报名费，硬成本是 AI 绘图订阅（如 Midjourney 等）/放大工具/电费时间，以及大量被拒稿沉没的时间成本；作者对生成工具商用授权链与第三方肖像/IP 侵权承担法律责任。
+  - **人工投入底线**：123RF 禁止相似微调灌水、Vecteezy 禁技术质量拒稿重投，决定了**真人逐张挑图和分类质检不可省略**；Agent 全自动批量上传只会更快耗尽账号信誉。
+
+### 66-6 Supabase Partner Catalog / Retool Templates / Linear 集成目录变现核查（完成方向 #32：均无「平台内模板版税」，Linear 明文拒收个人 vibe coded 脚本，Supabase 部分伙伴反要倒给平台分成） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：回应文末方向 #32 对「Supabase / Retool / Linear 商业集成与模板分成」的点名核查。结论先行：**这三家都不是「个人开发者上传 AI 模板、平台代收并按销量分版税」的商城**。真实可行的商业路径只有三类：① 做成外部 SaaS/AI Agent 产品，上架目录作为获客渠道，自己在站外收订阅费（Supabase 部分指定伙伴还要把外部净收入的一部分倒分给 Supabase）；② 给企业做实施/定制开发外包收服务费；③ 企业转售返佣（面向公司而非个人模板作者）。
+- **怎么做**：
+  - **Agent 可自动完成**：针对具体 B2B 痛点开发 SaaS 后端/前端（Supabase Postgres + Edge Functions、Retool 自定义组件或 Workflow 集成、Linear GraphQL API + Webhook 集成）、编写 OAuth 授权与 refresh token 轮换逻辑、生成文档与申请目录用的图文素材草稿、给认证开发者/服务伙伴做交付代码。
+  - **必须真人负责**：以**正式注册公司主体**申请目录（三家官方均强调公司/商业主体，个人业余项目基本过不了）、签署法律伙伴协议（Supabase Addendum）、对客户 EULA/隐私政策/AI 使用披露负责、自己接入合规支付收单（Stripe / Paddle / Lemon Squeezy 等 MoR，大陆个人 Stripe 受限需境外主体或第三方 MoR）、承担企业客户 SLA 售后与发票、亲自与客户谈外包需求验收。
+- **地址**（以下官方页面本轮全部实测 HTTP 200，其中 Supabase 与 Linear 条款直接读取了正文/Markdown）：
+  - Supabase Partner Catalog 文档（原 supabase-marketplace URL 已 301 至此）：https://supabase.com/docs/guides/integrations/partner-catalog 与目录入口 https://supabase.com/partners/catalog
+  - Supabase Integration Partner Addendum（第 5 节反向收入分成、第 5.6 付款、第 7.3(a) AI 披露）：https://supabase.com/legal/partner-resources/program-addenda/integration-partner-addendum
+  - Retool 模板库（全部免费导入）与官方伙伴计划：https://retool.com/templates 、 https://retool.com/partners 、伙伴活跃度官方社区回复 https://community.retool.com/t/retools-partner-program-active/40255
+  - Linear 集成目录与上架官方文档（formal companies、拒收 vibe coded 原文）：https://linear.app/integrations 、 https://linear.app/docs/integration-directory
+  - Linear OAuth 开发者文档（token 规则、manifest 命名限制）：https://linear.app/developers/oauth-2-0-authentication 、 https://linear.app/developers/oauth-app-manifests
+
+- **有没有成功案例**：**C（官方外部自收/合作机制存在，但均无平台内模板版税成交机制；第三方 ISV 在目录里卖自家 SaaS 的收入属于其外部 SaaS 业务，不能算作「模板分成案例」）**。
+  - **Supabase Partner Catalog：上架门槛是公司营收/融资，分成方向是「伙伴付钱给 Supabase」**
+    - 上架标准要求 **Business viability**：只收录被视为长期可行的**公司**——须有**正式企业注册与银行账户、可观的营业收入或风险投资（VC）背景**，名称不得含 “Supabase”，须自带 T&C、隐私政策、AUP 与履行 SLA 的资源。
+    - 《Integration Partner Addendum》第 5 节规定：若伙伴在 Program Authorization 中被指定为 *"Integration Partner with Revenue Share Obligation"*，则是 **Partner 向 Supabase 支付收入分成**（费率写在不公开的 Program Authorization 里），按来自 Qualifying Customers 的 Net Revenue 计提，**分成期长达每个合格客户 2 年**；Partner 须自建归因并在发布后 30 天内给 Supabase 只读归因仪表盘、每月结束后 7 天内提交客户级 Revenue Share Report。第 5.6 条：**Supabase 给 Partner 开发票，Partner 须在收到发票后 15 天内以 USD 电汇付给 Supabase**，逾期按月 1.5%（或法定上限较低者）计息，逾期超 30 天 Supabase 可暂停其目录展示；第 5.5 条审计若发现少付 ≥5%，Partner 承担审计费用。
+    - 目录页虽有 App Templates 标签（如语音/AI 模板），本质也是合作方 SaaS 的获客模板，由合作方外部自收 API/订阅费，不是 Supabase 给作者发模板版税。
+  - **Retool Templates 与 Partners**：官方模板库模板均可一键免费导入（"Try this in Retool"），**无付费模板商城或版税机制**。官方伙伴计划提供外部变现三类：伙伴转介收入（referral revenue，页面未公开统一比例；社区历史帖提及旧版 20% 推荐返佣 6 个月或 Enterprise Incentive Program 针对 $18K+ 年合同，属历史社区引用非本轮固定承诺）、集成分销目录（75+ ISV 上架自家集成，ISV 外部自收 SaaS 费）、服务伙伴/认证开发者（官方社区 2026-03-12 员工回复确认伙伴计划活跃，有 "Work with a Developer" 对接入口，个人可争取做认证开发者接定制实施活，但需真人销售与交付）。
+  - **Linear Integration Directory：官方明文拒收个人爱好/低质 vibe coded 项目**
+    - 官方文档原话：*"We'll accept integrations that we think are useful to the community and are built by formal companies. We generally do not accept scripts, low-effort/vibe coded or apps built by hobbyists"*——**只收正式公司开发的集成，一般不收脚本、低投入 vibe coding 作品或业余爱好者的 App**。这一条直接堵死「个人用 AI 快速糊个小插件挂 Linear 目录卖钱」的设想。
+    - 目录已有超过 **250 个第三方集成**（含 Agents 分类下的 Codex、Cursor、Copilot 等 AI Agent 工具），展示创作者官网与联系方式，**Linear 不经手购买、无付费模板商城、无开发者版税/收入分成计划**。上架需提交表单并发素材至 `integrations@linear.app`（320×320 彩色与纯白图标 + 1–3 张 1600×1000 设计 showcase 图，官方明确不要简单 App 截图）。变现只能靠自己向客户收外部订阅费或实施服务费。
+- **参与要求 / 门槛**：
+  - **主体门槛（最关键）**：三家目录上架与伙伴签约均面向**公司/正式实体**（Supabase 还要营收或 VC 背景，Linear 要 formal company）。中国大陆个人开发者若无公司主体、无可观营收或融资，基本不具备直接以自身名义通过目录审核的条件；可行路线是给已入驻公司/服务伙伴做技术外包（个人接项目需自行承担合同、发票/个税与交付责任），或由创业者注册公司（大陆或香港公司，需自行评估 Stripe Atlas/香港公司+MoR 等合规成本）后做外部 SaaS。
+  - **AI 与税务披露硬条款**：Supabase Addendum 第 **7.3(a)** 条规定——若集成使用或包含任何 AI，**必须提前向最终客户充分披露（写进 Partner 的 EULA，并在法律要求时写进隐私政策）**，否则视为**重大违约（material breach）**；伙伴还须对多种输入做合理测试确保输出合规并建立监督机制。
+  - **技术与运营成本**：Linear 自 2026-04-01 起 OAuth2 应用全部迁移到新 refresh token 体系（access token 默认 24 小时、refresh token 30 天滚动有效期；`oauth.client_name` 不得含 "Linear"，webhook URL 必须公网 HTTPS 非内网/非 linear.app），Agent 写代码时须按新规范实现 token 自动刷新，否则用户隔天就掉线。外部自收 SaaS 还需解决跨境收款合规与美元/人民币结汇成本。
+
+### 66-7 Cloudflare 变现生态核查：旧 Cloudflare Apps 商城已关停（排雷过时教程）与现行 Monetization Gateway（x402）/ Workers 路径 `待评估`
+- **状态**：`待评估`。
+- **什么项目**：纠正网上大量过时聚合站宣传的「去 Cloudflare Apps Marketplace 上传应用赚分成（0% 或平台抽 30%）」——**旧 Cloudflare Apps 应用商城已经关停并自动卸载**。现行与 Cloudflare 相关的变现路径只有：① 面向未来的 **Monetization Gateway**（在 Cloudflare 边缘通过 x402 协议对 API/MCP 工具/数据/网页访问自动收稳定币，目前仍处申请阶段）；② 用 **Cloudflare Workers / Pages** 低成本自建微 SaaS 或付费 API，通过自有网站/合规支付渠道向客户收费（Cloudflare 只是便宜的基础设施，不代卖模板）。付钱方是使用 API/MCP 工具或微 SaaS 的外部开发者与企业客户。
+- **怎么做**：
+  - **Agent 可自动完成**：用 Cloudflare Workers（JS/TS/Python）编写高性能微 SaaS 后端、API 网关、MCP Server 或付费数据接口；配置 wrangler、D1/KV/R2 存储与速率限制；编写 x402 计费规则表达式（按次/按 MB 计价）与接入自有法币 MoR 订阅收银。
+  - **必须真人负责**：注册并实名 Cloudflare 账号、申请加入 Monetization Gateway 候补（官方 Google 表单）、生成并**自行保管加密钱包私钥**、评估稳定币收款在本地的合法性（中国大陆居民面临虚拟货币监管红线）、自建微 SaaS 时接入合规法币支付（Paddle/Lemon Squeezy 等 MoR 或香港/境外主体 Stripe）、负责客户支持与数据安全合规。
+- **地址**（以下官方 URL 本轮实测 HTTP 200；`apps.cloudflare.com` 与旧 Apps 文档的失效状态已实测记录）：
+  - Cloudflare 官方文档仓库提交（官方原文公告 2024-08-31 后自动卸载已安装 Apps）：https://github.com/cloudflare/cloudflare-docs/commit/5541ff6b89b8c8050bfd373d43a84f8f07519871
+  - 官方服务商 DataDome 迁移文档（明确 Cloudflare Apps & Marketplace 自 2025-01-15 起弃用并给出迁往 Workers 指南）：https://docs.datadome.co/docs/module-cloudflare
+  - Cloudflare 官方博客：Monetization Gateway（x402 边缘收费网关）：https://blog.cloudflare.com/monetization-gateway
+  - 官方申请候补 Google 表单（博客 CTA 链接）：https://docs.google.com/forms/d/e/1FAIpQLSfq6yaIgp57FCGFg7riXlSWTeD8d8Adur2c8tWaKY4SuzweiQ/viewform
+  - Cloudflare Workers 现行官方文档（旧 removing-cloudflare-apps 文档已 301 跳转到此）：https://developers.cloudflare.com/workers/
+  - Cloudflare 伙伴计划（面向企业转售/托管/分销，非个人模板商城）：https://www.cloudflare.com/zh-cn/partners/
+- **有没有成功案例**：
+  - **旧 Cloudflare Apps 商城：已关停，属确定事实（避坑/排除项，D 级过时「上架赚分成」教程不算案例）**。
+  - **Monetization Gateway：C（官方机制与计价逻辑明确，但仍为申请制预览，本轮未核到经官方披露的个人已结算 GMV/收入数据）**。
+  - **关停证据链（三条交叉印证）**：① Cloudflare 官方文档仓库提交 `5541ff6b` 中官方公告原文写明 *"After August 31, 2024, we will be automatically uninstalling installed apps"*（2024-08-31 后自动卸载已安装应用）；② Cloudflare 上官方供应商 DataDome 文档明确 *"Effective January 15th, 2025, Cloudflare Apps & Marketplace will be deprecated"* 并提供迁往 Workers 指南；③ 本轮实测旧 `https://apps.cloudflare.com/` SSL 握手失败（EOF），`https://developers.cloudflare.com/apps/` 返回 **404**，旧 `removing-cloudflare-apps` 文档 **301 永久跳转**到 `https://developers.cloudflare.com/workers/`。因此网上仍写「Cloudflare App Store 上架抽成」的文章均已过时。
+  - **Monetization Gateway 官方机制（2026-07-01 官方博客原文）**：面向已托管在 Cloudflare 上的 API、MCP 工具、数据集、网页资源，通过规则表达式在边缘触发 x402 协议（HTTP 402 Payment Required）收费；**上线初期以稳定币（stablecoins）在 x402 上结算，P2P 直接打入卖家钱包**（不经法币收银台，无需给买家开平台账户），目标亚秒级结算；支持按调用或按流量计费（官方举例：每次搜索几美分，或 $0.001 基础费 + $0.01/MB）。**截至本轮核查，官方博客 CTA 仍是填写 Google 表单申请加入（will provide / aiming for 措辞），并非全面 GA 自助开通**。
+- **参与要求 / 门槛**：
+  - **法币与稳定币合规划清界限**：本文件此前第 5 轮已核过可直接自建跑通的 x402 Bazaar 链上收款；Cloudflare Monetization Gateway 是托管在 Cloudflare 规则层上的同类边缘收费封装，**便利性提升但同样以稳定币结算**。中国大陆对虚拟货币相关业务活动的监管限制严格，大陆居民不应把稳定币 P2P 收款简单当成普通法币副业（OTC 出金冻卡、外汇与税务风险均须真人自行评估）；香港/澳门及海外主体须遵循当地虚拟资产服务监管规则。若只做大陆个人可长期合规持有的收入，**优先用 Workers 做成本极低的微 SaaS/自动化后端 + 合规法币 MoR 外接收款**，而不是等稳定币网关。
+  - **成本与竞争**：Cloudflare Workers 基础设施本身有免费额度、按 CPU 时间计费且零出口流量费，适合 Agent 低成本试错做工具；但 Workers 模板均为免费开源 starter，无官方付费模板商店，冷启动获客、客户付费意愿与合规收银完全要靠自己解决。
+  - **伙伴计划不适用个人模板变现**：Cloudflare PowerUP 伙伴计划面向企业级转售、托管、分销与咨询服务商，门槛与审核面向商业机构，不是给个人上传脚本分成的渠道。
+
+### 66-8 Bugcrowd 漏洞赏金平台 2026 年「AI slop」新政与现行出款核查（修正旧结论：Payoneer 已不在现行设置页、未经人工复核报告直接拒、连续 10 份无效停 30 天） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：在 Bugcrowd 公开/邀请制漏洞赏金（Bug Bounty）项目中寻找企业 Web/API/移动应用的安全漏洞，提交有效且可复现的漏洞报告换取厂商支付的赏金（Bounty）。付钱方是发起赏金项目的企业客户，Bugcrowd 负责分诊与代付。**本文件此前仅在第 41 轮等引用 Settled 审计将其笼统标为 `closed_to_agents`，本轮直接读 Bugcrowd 官方政策与支付文档，给出精确的人机协作边界。** 结论：纯无人值守 Agent 自动挖洞提交在规则上不可行，但**「AI 辅助侦察/写脚本 + 真人端到端手动验证并复核报告」在官方规则内是允许且被鼓励的**。
+- **怎么做**：
+  - **Agent 可自动完成（辅助定位）**：攻击面资产整理与指纹归类（在 Program Brief 允许范围内）、漏洞模式知识检索、测试 payload 脚本辅助编写、HTTP 请求/响应差异初步分析、报告结构与影响说明草稿。**前提：不得把项目机密信息或未公开漏洞细节泄露给未经授权的公网第三方模型。**
+  - **必须真人负责（平台规则硬性要求）**：真人注册账号并完成身份验证（IDV）、阅读并严格遵守每个项目的 Scope/Out-of-scope 与测试速率限制、**在本地/隔离环境中人工手动复现漏洞并验证端到端 PoC**、**逐字人工复核并确认报告准确性后再点提交**、**手动检查报告不泄露项目方机密给公共 LLM**、完成 W-8BEN 税务表与本人同名银行账户/PayPal 绑定、处理重复/无效争议申诉及个人所得税申报。**严禁注册小号矩阵（sock puppets）刷报告或拿平台分诊结果当强化学习自动训练信号。**
+- **地址**（以下官方页面本轮全部实测 HTTP 200，CoC 与政策博客直接读取了全文）：
+  - Bugcrowd 官方政策博客：应对 AI slop 提交的政策调整（334% 队列增长与 10 份规则原文）：https://www.bugcrowd.com/blog/bugcrowd-policy-changes-to-address-ai-slop-submissions/
+  - Bugcrowd 官方 Code of Conduct（Responsible use of GenAI tools，Updated Nov 25, 2025）：https://www.bugcrowd.com/resources/hacker-resources/code-of-conduct/
+  - Bugcrowd 官方 AI 信任、隐私与安全文档：https://docs.bugcrowd.com/researchers/onboarding/ai-privacy-security （重定向至带末尾斜杠版本，均 200）
+  - 现行收款方式设置文档（只列 Bank Transfer 与 PayPal）：https://docs.bugcrowd.com/researchers/payments/setting-up-payment-methods
+  - 网站服务条款（Eligibility 地区与制裁限制）：https://www.bugcrowd.com/website-terms-and-conditions/
+
+- **有没有成功案例**：**B（官方公开赏金付费机制明确，且官方披露的真实漏洞提交流量与高额队列增长证明真实需求与分诊生态活跃；本轮未核到具体大陆个人已到账人民币净额审计凭证，不拿顶级黑客排行榜名人收入充数）**。
+  - **2026 年 3 月官方「AI slop」新政硬数字（政策博客原文）**：
+    - **起因**：平台分诊队列在**三周内增长 334%**（即便排除传统正常研究者流程产出的报告），涌入大量 AI agent 生成的低质、模板化、未经验证（sloptimism）报告；官方还发现有人用多小号（sock puppets）反复提交低细节报告，**把 Bugcrowd 的分诊结果当成强化学习训练信号**——这明确违反服务条款。
+    - **四类处罚红线**：① 被认定为提交农场（submission farming）的账号**永久封禁**（复权须正式申诉 + 身份核验确认由个人运营）；② **连续提交 ≥10 份无效报告**会被审查，若归因于未经充分验证的自动化/AI 活动，**暂停提交权限 30 天**；③ **累计提交 ≥10 份无效报告**的账号，须完成身份验证确认是个人黑客后才允许继续提交；④ 新项目上线时用自动化工具「蹲坑（squat）」常见漏洞类型（提交时尚未证明实际影响）违反行为标准，将触发处罚。此外还有对新研究者按声誉实施的提交速率限制（rate limit）与 CAPTCHA 验证摩擦。
+  - **官方 Code of Conduct 对 GenAI 的两条硬规定（Updated Nov 25, 2025 原文）**：① **保密前提**：使用 GenAI 工具必须以避免泄露机密信息的方式为前提——维护项目方数据/资产机密，以及维护研究者、Bugcrowd 与项目方之间已识别漏洞发现的保密性（意味着**不能把客户资产源码、内部接口或未公开漏洞 PoC 随便丢给会留存数据的公共 LLM**，除非使用符合保密要求的环境）；② **人工复核**：*"You manually review and validate any vulnerability report you’ve created with the help of GenAI tools before submitting it. (Reports determined to have been submitted without human review are subject to rejection.)"* —— **未经人工审核的报告直接拒收（rejection）**，而拒收/无效报告又会累计计入上面的「10 份规则」，形成「无人复核 → 被拒 → 累计 10 份 → 强制 IDV 或封号」的惩罚闭环。官方 AI 文档同样写明 *"Automated or unverified outputs are not accepted as valid submissions."*
+  - **出款方式修正（纠正旧帖写 Payoneer 的说法）**：现行官方《Setting Up Payment Methods》页只列 **Bank Transfer（银行转账）** 和 **PayPal**（部分研究者可选 Bitcoin；**Payoneer 只出现在 2014 年旧博客中，现行设置页已不再列出，不要照旧文默认能用 Payoneer**）。账户类型可选 **Individual（个人）** 或 Business；**银行账户户名必须与 Bugcrowd 资料接收人姓名一致，严禁第三方代收款**；非美国地区下拉框提供本国银行及美国银行选项。SWIFT wire 最低限额 **$20**（美国 ACH $1、SEPA/FPS 等 $3），具体随地区/币种网络而异。税表：非美个人提交非美税务表（如 W-8BEN），1–2 个工作日审核，须先提交税表才能出款（赏金预扣税按平台税务表评估的美国来源收入规则处理，不把赏金一概写成固定预扣 30%）。
+  - **支付节奏与门槛**：支持 **Daily（每日支付，周一至周五，最低 $20）** 或 **Threshold amount（自定义累计门槛 $20–$10,000）**；奖励入账后有 **8 小时取消窗口**才进入可支付余额，可随时手动点 Schedule payment 在下一批次触发（约 24 小时内）；传统默认批次为每周三支付周二午夜 PST 前已提交奖励（具体以账号实际设置的频率为准）。
+- **参与要求 / 门槛**：
+  - **中国大陆与港澳参与资格**：Bugcrowd 网站服务条款 Eligibility 主要禁止法律禁止参与国、受美国或其他主权国家全面制裁/禁运国家或地区居民，以及商务部 Denied Persons/Entity List、财政部 SDN 名单主体参与；**中国大陆、香港、澳门不在普遍全面制裁名单内，平台层面个人可以注册并参与非受限公开赏金项目**。但**每个 Program Brief 可能另设国籍/居民限制**（尤其政府/国防类 Bugcrowd Gov 项目通常仅限特定国家居民或 clearance），参与前必须逐个项目读 Brief。大陆个人接收 USD 银行电汇（SWIFT）需同名银行卡支持外汇入账与合规结汇、申报个税；香港个人银行账户收 USD 电汇或 PayPal 收款通常更顺畅。
+  - **技术与经验门槛（非零成本躺赚）**：需要扎实的 Web 安全基础（OWASP Top 10、业务逻辑漏洞、认证/授权绕过）与手工 Burp Suite 测试能力。AI Agent 在「读 JS 找隐藏端点、辅助理解复杂业务逻辑、整理报告」上确实能大幅提效，但在重复性高、低技术门槛的漏洞类型上竞争者已用 AI 把分诊队列推高 334%，低水平自动化提交的平均期望收益接近 0 且极易触发 10 份无效停号规则。**适合作为有安全技能者的 AI 增效副业，不适合作为零经验者的被动收入首选。**
+
+> **本轮给下一轮的新增建议（不改动文末原有 `## 下一轮研究方向` 列表）**：
+> 1. 2027-01-01 后第一时间复查 HighLevel Marketplace 首页与 platform-agreement，确认 0% 佣金到期后的正式开发者分成比例，并用大陆个人身份核实 Tipalti 后台可选出款方式与最低起付金额。
+> 2. 核实 Shopify Theme Store 当前在售主题公开标价分布（`themes.shopify.com` 主题详情页价格标签）与 Sidekick/Canvas 是否已全面兼容第三方主题，判断 15% 总销售额抽成下新主题入场是否还有窗口。
+> 3. 登录 123RF 贡献者后台（或查官方帮助中心可公开索引页）确认 Alipay 收款的具体最低提现金额与人民币结汇手续费，补齐本轮唯一未落地的出款数字。
+> 4. 跟踪 Cloudflare Monetization Gateway 是否从 Google 表单申请制转为正式 GA 自助开通，并核查其稳定币结算链/钱包要求与法币通道可能性（优先评估非加密法币 x402 或外部 MoR 方案对大陆开发者的替代性）。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
