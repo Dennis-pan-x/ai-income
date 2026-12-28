@@ -4249,6 +4249,159 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 2. **明确排雷两类「看似能卖但对大陆个人/纯 Agent 不友好」的生态**：**Thangs** 虽有完整的 14% 会员订阅与 50/50 Bundle 分成且代收税，但仅靠 Stripe 出款**明确排除中国大陆**（仅含港澳台中的香港、台湾），且 2025–2026 强推反 AI 刷屏与**实物打印照片要求**；**Splunkbase** 与 **Tableau Exchange** 均缺乏个人自助一键结账机制（Splunkbase 官方明确无内购分成、须外部导流 + Partnerverse 企业认证；Tableau Exchange 须自建支付 + Trusted Partner 审核），显著不如第 60 轮的 Power BI AppSource（3% 原生结账）。
 3. **开源被动分账现实祛魅**：**thanks.dev** 虽有 Sentry、Canonical 等大厂真实累计十余万美元打款，但仅针对被生产代码 `import` 的开源依赖库，长尾单笔多在 $0.2–$0.5 区间，适合已有成熟开源库顺手挂载，不适合作为短期零花钱目标。
 
+## 2026-12-28 22:15（北京时间）第 63 轮（WorkBuddy）：Overwolf 建档费与合同锁定、Power BI 视觉对象 IAP/税务、MQL5 Utilities 销量分层、Trello Power-Up 外部收费、Freemius WP 费率修正、Twitch 扩展 Bits 分成与 DeveloperWeek 2027 奖金打假
+
+> **执行说明**：本轮优先消化第 60 轮留下的方向 #27/#28 与 #26 漏项，并修正第 9 轮 Freemius 旧费率口径；同时补入 2 个全文件 0 提及的新方向（Twitch Extensions 的 Bits-in-Extensions 开发者变现、DeveloperWeek 2027 Hackathon 奖金口径核查）。除 Freemius 官网对脚本直抓返回 520 防护（内容经官方搜索索引原文与第三方合同审阅交叉核对）及 Devpost 页面脚本返回 403 外，所列引用 URL 均于本轮实测 HTTP 200。
+
+### 63-1 Overwolf / Tebex 桌面伴侣与游戏内应用变现（补充更新：补第 60 轮，新增 $20 建档费、出款口径冲突与 180 天退出通知锁） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：为 Overwolf 游戏平台开发游戏内叠加层（Overlay）/桌面伴侣 App 的开发者；付钱方一是看广告的游戏玩家注意力对应的**广告主**（Overwolf 广告分成，玩家免费使用 App），二是订阅 App 高级功能的**玩家订阅用户**（经 Tebex 内购）。Overwolf 负责广告销售与订阅支付基础设施，按协议与开发者分账。
+- **怎么做**：AI Agent 可自动完成 Overwolf SDK / OW Native 窗口与游戏事件监听代码编写、UI 与叠加层渲染、功能迭代、埋点与崩溃日志分析、订阅权益校验逻辑；**必须真人**：在 Tebex/Overwolf 开发者后台实名与收款账户注册（KYC）、支付 **$20 账户创建费**并提交首个 App idea 审核、联系 DevRel 获取指定 Payoneer 注册链接、签署法律协议、把控游戏内合规边界（不得读取游戏内存违规数据或违反游戏厂商 ToS）及处理用户退款/客服与税务申报。
+- **地址**：以下 5 个官方页面本轮均实测 HTTP 200：
+  - 法律开发者协议（含费用、分成、账期与解约条款）：https://legal.overwolf.com/docs/overwolf/developers/developer-terms/
+  - 变现总览（出款文档口径）：https://dev.overwolf.com/ow-native/monetization/overview/
+  - Tebex 集成订阅新页（5% 费率）：https://dev.overwolf.com/ow-native/monetization/subscriptions/tebex-integrated-solutions/
+  - 旧版订阅实现文档（仍写 15%，口径未同步）：https://dev.overwolf.com/ow-native/monetization/subscriptions/implementation
+  - 官方调价与支付宝新功能博客：https://blog.overwolf.com/the-new-tebex-new-fees-new-features/
+- **有没有成功案例**：**B（官方付费机制、费率与合同条款明确；本轮未新增个人开发者净到账凭证）**。补充第 60 轮未核出的关键数字与口径冲突：
+  - **先交 $20 才能提审首个 idea**：法律协议 §2.7 规定 **$20 USD Account Creation Fee**（不含税），经 Tebex 按开发者账户一次性收取，**交完才开始审核第一个 App idea**；该费在审核完成后不退（开发者放弃法定撤回权），**只会随首笔出款一并返还且受最低出款门槛约束**——若 App 赚不到最低出款线，这 $20 实质沉没。好处是若审核被拒（idea 未通过）可免费无限修改重提。
+  - **广告分成名义 70/30，但净分母先扣多项成本**：广告分成表为开发者 70% / Overwolf 30%，但计算基数 Revenues 先扣除退款/拒付、欺诈流量、广告服务器与反欺诈工具授权费、Tebex 费等成本；§6.2(c) 另写付款“free and clear 不扣税/预扣税”（需与中转行费用条款并存理解，不能等同于到手无任何扣减）。
+  - **订阅费率确认下调，但新旧官方页打架**：自 **2026-10-01** 起订阅改为 **Tebex 5% + 支付网关费**（Overwolf 0%），新页 `tebex-integrated-solutions` 与官方博客已确认；但旧文档 `subscriptions/implementation` 仍写 **15%**（10% Apps Platform + 5% Tebex）。新 Tebex 功能支持买家用**支付宝中国**等本地方式付款（这是买家侧支付便利，**不代表开发者可用支付宝收款**）。
+  - **出款账期三处口径不一**：官方 `overview` 文档写统一 **Payoneer**（须联系 DevRel 拿专用注册链接）、USD、**NET 60**、每月第一周付款、最低 **$200 net**；法律协议 §6.2(i) 却写订阅在收到款项后 **30 天内**支付，§6.2(ii)(a) 写广告在**月末后 60 天内电汇（wire）**；且 §6.1 规定中转行/银行电汇手续费由开发者承担。保守按 **NET 60 + 最低 $200** 做现金流预期。
+- **参与要求 / 门槛**：
+  - **退出锁定极不对等（§15）**：初始合同期 **12 个月**，到期自动续 12 个月；开发者想不续约须提前 **180 天**书面通知到期终止，否则继续锁定一年；而 Overwolf 作为平台可**随时无理由即时解约或暂停**。此外用广告/订阅之外的其他方式变现须 Overwolf **事先书面批准**。
+  - **地区与收款**：出款经 Tebex / Payoneer（或协议中的 wire）；中国大陆、中国香港开发者账户层面具备使用 Payoneer 的可能，但须以 Tebex 后台实际可选国家及同名银行账户核验为准（澳门落地未获官方单列确认）。买家侧支持支付宝中国降低了触达国服/中文玩家的付费摩擦。
+  - **投入与技能**：需熟悉特定游戏事件 API 与 Windows/OW Native 前端技术；冷启动依赖具体热门游戏品类流量，非通用 Agent 流量池，叠加层工具同质化竞争激烈。
+
+### 63-2 Microsoft Marketplace / Power BI 自定义视觉对象与内购（补充更新：补第 60 轮与方向 #27，核清个人发布者路径、IAP 预览锁定与税务预扣） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：为 Power BI 开发自定义可视化图表组件（Visual）并上架 AppSource / Microsoft Marketplace 的独立开发者或公司；付钱方是采购高级图表/交互分析能力的企业与个人 Power BI 用户，通过微软应用内购买（IAP）或独立购买许可付费，微软作为商店收取服务费后结算。
+- **怎么做**：AI Agent 可独立完成 Power BI 视觉对象开发（TypeScript/D3.js/React + `pbiviz` 工具链打包、证书与 API 合规自检、编写测试报表 PBIX 与商店多语言文案/截图草稿）；**必须真人**：注册并实名认证 Microsoft 市场账户 / Partner Center（企业或工作邮箱身份核验）、在后台一次性选定收费模式与内购方案、提交 W-8BEN / W-8BEN-E 税务表与银行账户、提交自愿性微软认证并应答审核反馈、自行处理全球客户许可与发票支持。
+- **地址**：以下官方页面本轮均实测 HTTP 200：
+  - Power BI 视觉对象上架说明（含 Individual publishers）：https://learn.microsoft.com/en-us/power-bi/developer/visuals/office-store
+  - Power BI 自定义视觉 FAQ（内购规则与上线时延）：https://learn.microsoft.com/zh-cn/power-bi/developer/power-bi-custom-visuals-faq
+  - Power BI 视觉对象报价设置（三种收费模式）：https://learn.microsoft.com/zh-cn/partner-center/marketplace-offers/power-bi-visual-offer-setup
+  - Partner Center 市场账户管理（Seller ID 与档案绑定）：https://learn.microsoft.com/zh-cn/azure/marketplace/manage-account
+  - 影响出款的税务政策（仅美国销售预扣与 W-8）：https://learn.microsoft.com/zh-cn/partner-center/tax-policies-affect-payout
+  - 付款门槛、方式与时效表：https://learn.microsoft.com/en-us/partner-center/marketplace-offers/payment-thresholds-methods-timeframes
+- **有没有成功案例**：**B（官方费率与公开结算公式明确，附官方示例演算；非特定个人到账截图）**。补充第 60 轮未展开的关键机制：
+  - **个人发布者存在受限入口**：`office-store` 页有 **Individual publishers（单个发布者）**提交规则——已有旧卖方仪表板账户的可继续登录；无旧账户且未注册 Partner Center 者须用**工作邮箱（company/work email）**注册开发者账户。但若要启用微软代收内购（`power-bi-visual-offer-setup`），仍需微软市场账户并加入 Microsoft 市场计划；免费上架则无需税务档案和付款档案。
+  - **微软代收内购仍是 Public preview，且选定后不可改**：IAP 选项（「通过 Microsoft 管理许可证和销售」）标注为 **Public preview（公共预览）**，一旦选定并发布**不可更改**；另两个选项为「开发者自行购买特定服务或额外 IAP 许可」（自己管交易与许可）和纯免费。商店服务费延续第 60 轮核实的 **3%**，官方示例按 $500 销售扣 $15（`500 - 15 = 485`，VAT 另算）结算。
+  - **免费版改内购的原生保护红线**：视觉对象本身可免费下载 + 可选内购，但若在原免费视觉上加付费高级功能，**必须保留原有全部免费功能**；官方明确建议**另提一个新视觉对象**，而不是直接改老免费版。认证为自愿（认证视觉禁外部服务连接等权限，首次认证最长 **4 周**、更新 **3 周**）；新视觉在 AppSource 上架后数小时可下载，但还需 **10–14 天**才能在 Power BI Desktop / Service 生产环境中正式使用。
+  - **税务预扣关键利好**：官方税务政策明确**仅对美国客户销售预扣（默认 30%）**，非美国客户销售不预扣美国税；提交 **W-8BEN**（公司用 W-8BEN-E）并在 **Part II** 申请中美等税收协定待遇可进一步降低美国部分税率（官方说明 ITIN 非必需）。
+- **参与要求 / 门槛**：
+  - **地区与出款**：`supported-countries-regions` 列表包含 **China、Hong Kong SAR、Macao SAR**；付款表中 **China 与 Hong Kong SAR 三列均为 Yes**（电汇 7–10 个工作日、PayPal 1 个工作日，起付门槛 **$50**，第 60 轮已核）。**如实提示缺口**：本轮实测 `payment-thresholds-methods-timeframes` 全文 HTML 中未搜到 `Macao` 或 `Macau` 行——即澳门虽列支持国家/地区，但门槛表未单列其付款方式与门槛，澳门主体须开 case 向微软确认后再投入。
+  - **账户与档案硬绑定**：收付款银行账户所在国/地区必须与 Partner Center 注册国/地区一致；一个 Seller ID 只能映射**一套税务档案 + 一套付款档案**（各含一种币种与国家），税务档案验证最长 48 小时。
+  - **人工与技能投入**：Power BI 视觉对象是确定性前端/数据可视化工程，非常适合 Agent 开发；但企业客户销售依赖场景专业度（如甘特图、桑基图、财务瀑布图等细分痛点），免费视觉评论与下载量是转化内购的前提，冷启动慢。
+
+### 63-3 MQL5 Market 非预测类交易 Utilities 工具（补充更新：补第 60 轮与方向 #28，实测 Utilities 月销分层、提款费率/限额与禁副本铺货红线） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：在 MQL5 Market（MT5/MT4 官方市场）上架非方向预测类的辅助交易工具（Utilities）——如下单/仓位面板、风控止盈止损助手、多账户跟单器、Telegram 信号转单工具；付钱方是使用 MetaTrader 4/5 的零售外汇/差价合约交易者，他们为省手速、自动化纪律和跟单便利付费（买断或 1/3/12 月租赁）。平台代收后扣除 20% 佣金，开发者提走 80%。
+- **怎么做**：AI Agent 可编写 MQL5/MQL4 专家顾问（EA）与工具代码、回测与策略测试器参数验证、多语言说明页和图表截图、版本更新修复；**必须真人**：完成 MQL5 卖家注册与身份/手机验证（关联 SMS 或 Telegram）、绑定并实名认证收款钱包或银行卡（新卡/新钱包提款须短信或 TG 验证码）、通过官方长达 10 个工作日的产品测试与修改、处理差评纠纷与售后、将外币提现结汇并依法申报个人所得税（大陆个人综合所得/经营所得视性质）。
+- **地址**：以下官方页面本轮均实测 HTTP 200（统计时间 UTC 2026-12-28）：
+  - 官方提款说明（文章 302）：https://www.mql5.com/en/articles/302
+  - Market 官方规则（中文版）：https://www.mql5.com/zh/market/rules
+  - MT5 Utilities 市场总目录：https://www.mql5.com/en/market/mt5/utility
+  - MT5 Utilities 付费第 1 页：https://www.mql5.com/en/market/mt5/utility/paid
+  - MT5 Utilities 付费第 2 页：https://www.mql5.com/en/market/mt5/utility/paid/page2
+  - 头部样本 Trade Assistant MT5：https://www.mql5.com/en/market/product/23415
+  - 头部样本 Forex Trade Manager MT5：https://www.mql5.com/en/market/product/39150
+- **有没有成功案例**：**B（官方产品页公开「近一月购买人数」，属平台内可核 GMV 口径而非开发者净到账；扣 20% 平台抽成与提款费后才为个人实收）**。针对方向 #28，本轮实抓 **MT5 Utilities（非方向预测工具）**付费榜做分层抽样：
+  - **总盘子与头部月销**：`mt5/utility` 热门排序共 **122 页**。付费第 1 页前 18 款付费商品中 **12 款显示月购量，显示值中位数为 14 单/月**；头部单品：`Trade Assistant MT5`（$100，**85 单/月**，月流水 GMV $8,500，扣 20% 后毛收入 **$6,800**，另可搭配 $30/3 月等租赁档位）、`Forex Trade Manager MT5`（$99，**53 单/月**）、`Telegram to MT5 MultiChannel Copier`（$129.99，**33 单/月**）。这类订单管理、风控、TG 信号转发工具逻辑确定、不依赖行情预测准确率，非常契合 Agent 写工程代码。
+  - **腰尾部断崖极冷（祛魅重点）**：付费第 **2** 页前 18 款付费商品中 **0 款显示月购量**（官方月销过低时隐藏 `purchases per month` 字段），其 `Demo downloaded`（试用下载次数）**中位数仅 4 次**（最高 288 次，多款仅 1–3 次，其中包含 2020/2023 年上架的老品）。注意卡片上的 `Activations:` 是**历史激活数**而非月销量，不可误读为成交。即便月销 1–5 单的 $30 单品，扣 20% 后也仅 **$24–$120/月**（未扣提款手续费），绝大多数铺货品零成交。
+- **参与要求 / 门槛**：
+  - **出款限额与费损**：只可提取「**赚得的收入**」（账户充值余额不可提回）；每 24 小时限提 **1 次**，默认单次上限 **$1,000**；提至 **Visa/Mastercard 手续费 1.5% + 1 EUR**（官方截图显示最低提现 $10），提至 **WebMoney（WMZ）2%**。可用提款方式由系统**按地理位置自动决定**（2026 年 10 月有论坛用户反映 PayPal 选项消失；官方人员 Aleksey Vyazmikin 于 **2026-10-23** 明确回复**不支持加密货币提现**；另有印度等地区卖家抱怨 WebMoney 换汇损失超 30% 而申请银行转账）。大陆个人落地：需非银联单标的 Visa/Mastercard 或可用 WebMoney 通道，且境外汇款入账须过银行真实性/外汇审核（标 C 级落地风险）。
+  - **平台反批量铺货硬红线（极易封号）**：规则 IV.06 禁在产品内集成第三方支付/许可/更新系统（必须走 MQL5 内建付费体系）；**IV.08 禁发布理念相同只改参数/交易品种/周期的副本**——违者**全部副本下架并禁用全站付费服务**；II.16 发垃圾邮件推广即冻结账户并下架全部产品。产品审核测试最长 **10 个工作日**或延长；售出商品**不可退货**（IV.14）；结算款有第 60 轮已核的 **7 天冻结期**。
+  - **运营现实**：虽有流量但不给新商家自然爆量，第 1 页与第 2 页月销断层说明需要外部口碑/论坛信誉或极强差异化功能；不能指望 Agent 批量生成 50 个换皮 EA 躺赚（直接撞 IV.08 全站封禁红线）。
+
+### 63-4 Trello Power-Up 外部订阅收费（新方向补充：补方向 #26 漏项，Atlassian 0% 抽成但开发者自收款，禁广告与弹窗聊天） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：为 Trello 看板开发第三方 Power-Up（增强看板视图、字段校验、评论串联、循环任务、CSV/附件导出、跨系统同步等）的独立开发者；付钱方是 Trello 看板主或工作区管理员，为他们原生功能之外的效率缺口按月/按年/一次性付费。Trello **不走 Atlassian Marketplace 代收**，开发者自己搭收银台、开票、管 License，平台抽成 **0%**。
+- **怎么做**：AI Agent 可完成 Trello REST API / Power-Up iframe Connector（HTML/JS 前端组件 + OAuth 后端授权）开发、Licence 校验接口与 webhook 自动化、隐私政策/使用条款文档草稿、帮助中心 FAQ；**必须真人**：在 `trello.com/apps/admin` 注册并签署 **Joint Developer's Agreement**、在开发者支持表单提交上架审核（人工审核通常 **2 周以上**）、搭建并维护 Stripe/Creem/Dodo/Freemius 等外部收款与发票税务合规、持续处理用户工单与续费管理、做外部获客（Power-Up 目录不是流量保证）。
+- **地址**：以下页面本轮均实测 HTTP 200：
+  - 官方 Public Power-Up Guidelines（审核红线）：https://developer.atlassian.com/cloud/trello/guides/power-ups/public-power-up-guidelines
+  - 官方上架指南（Joint Developer's Agreement 与提交要求）：https://developer.atlassian.com/cloud/trello/guides/power-ups/submitting-your-power-up/
+  - 开发者后台（注册与签约）：https://trello.com/apps/admin
+  - 现行 Atlassian Developer Terms（旧 Trello 条款已于 2022-12-11 废止）：https://developer.atlassian.com/platform/marketplace/atlassian-developer-terms/
+  - Trello-Specific Terms：https://developer.atlassian.com/platform/marketplace/trello-specific-terms/
+  - 价格样本 Threaded Comments：https://trello.com/power-ups/61782018054e2f19837ace09/threaded-comments-for-trello
+  - 价格样本 Recurring Cards Pro：https://trello.com/power-ups/6a175d7f260104d8562c5e5e/recurring-cards-pro-repeating-tasks
+  - 价格样本 Required Fields：https://trello.com/power-ups/696babb31500af647db318bd/required-fields
+  - 价格样本 Export Cards：https://trello.com/power-ups/67cfeaa71fb4b741e568f622/undefined
+- **有没有成功案例**：**C（官方允许付费与公开在售报价明确，均为商品标价而非 GMV/开发者净到账；无个人或团队净收入核验数字）**。本轮实抓多个在售付费 Power-Up 的官方目录页报价：
+  - `Threaded Comments for Trello`（Kolekti）：14 天免费试用后 **$10/月 或 $96/年**（折合 $8/月），**按看板收费、不按成员人数收费**（1 块板无限成员），且注明因平台限制**不兼容 Trello 手机 App**。
+  - `Recurring Cards Pro`：首条规则免费，个人版 **$5/月 或 $50/年**，团队版（最多 9 人）**$19/月 或 $190/年**。
+  - `Required Fields`：7 天免费试用后 **$49 一次性买断**（按工作区收，覆盖全部看板与无限成员）；`Export Cards to CSV, EXCEL or PDF`：免费导出 5 张卡，付费 **$5/成员/月 或 $15/成员/年**。
+  - 生态规模参考：Trello 官方指南披露 Power-Up 目录含 **200+** 个精选集成，原生 `Card Repeater` 已标 **250,000+** 使用量（与本页 `Recurring Cards Pro` 形成直接免费/低价竞争）。
+- **参与要求 / 门槛**：
+  - **变现模式红线**：Guidelines 明令 **No pop-in chats or ads**——Power-Up 内部不能靠弹窗广告/插屏聊天广告变现，只能靠用户主动订阅/买断或透明的外部 SaaS 服务收费；同时禁未经同意批量启用（须用户逐看板手动启用）、侵权命名（如冒用 `Trello Power-Up X` 官方名）与请求超时不响应（**Be Speedy** 条款，响应超时直接拒审）。若要求用户另注册第三方账号，必须在简介与引导流程明示，并提供 `show-settings` 解绑能力。
+  - **协议与定价自由**：旧 Trello Developer Terms 已由 **Atlassian Developer Terms（2025-12-01 生效版）** 与 Trello-Specific Terms 取代；Developer Terms §8.3 禁就 Atlassian 产品/平台功能本身收费，但允许对扩展应用收标准整体费用；Trello 团队在社区确认第三方 Power-Up 费用由开发者自收自管（官方定价页亦注明部分合作方 Power-Up 需额外订阅费）。
+  - **大陆个人收款**：因 Trello 不代收，大陆个人不能指望平台打款，须自接 **MoR（如 Creem / Dodo / Freemius，参见本文件第 7、63-5 轮）** 替代 Stripe；需自行承担境外税务申报与网站托管可用性。
+  - **替代挤压风险**：Trello 持续把 Calendar、Custom Fields、Card Repeater 等基础能力内置化，浅层小工具极易被官方功能覆盖；适合做深垂直场景（如合规字段强校验、跨平台专用导出、行业模板），而非做通用打卡小插件。
+
+### 63-5 Freemius（MoR 软件/SaaS/WordPress 收款与许可平台）（修正旧结论：更新第 9 轮 Freemius 费率、WP 附加费与 X+2 月账期） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：面向自有软件、SaaS、Chrome 扩展、桌面软件或 WordPress 插件/主题的**自带流量独立开发者**提供的 Merchant of Record（记录商户）+ 许可（License）+ 自动更新 + 全球 VAT/销售税合规与收款基础设施。付钱方是开发者自己的客户（在开发者网站或 WP 后台内结账），Freemius 作为转售商向终端客户收款、代管税务，扣除平台费与支付网关费后按周期把净额打给开发者。**它不是流量市场，上架不会自动带来买家**。
+- **怎么做**：AI Agent 可完成产品本身开发（SaaS/扩展/WP 插件）、接入 Freemius SDK 与 checkout 链接、License 激活校验与套餐逻辑、价格页与迁移邮件文案、对接 Lovable 等 AI 构建工具；**必须真人**：在 Freemius 注册个人或企业卖家账户（无需开公司，支持个人主体）、提交 Billing Information 与 KYC/受益人资料、在 `My Profile` 配置各币种出款方式（Payoneer / Wire / Wise / PayPal）并做账户验证、处理退款争议与税务居民自我证明、自行通过内容营销/社区/SEO 获取付费流量。
+- **地址**（Freemius 官网对本轮脚本直抓返回 520 WAF 防护，以下官方 URL 均经搜索引擎索引原文逐字核对，`paymentreview.com` 实测 HTTP 200）：
+  - 官方定价 FAQ（确认 WP +2.3%）：https://freemius.com/help/faq/pricing/
+  - 官方 WP 与 SaaS 定价差异说明（3.8% + 2.3%）：https://freemius.com/help/documentation/getting-started/saas-vs-wordpress-pricing/
+  - 官方调价博客（3.8% 与 WordPress 6.1%）：https://freemius.com/blog?p=24752
+  - 官方出款与账期说明 `your-earnings`：https://freemius.com/help/documentation/selling-with-freemius/your-earnings/
+  - Vendor Terms 服务条款（§11.4 结算与 Exhibit A 费用）：https://freemius.com/terms/vendor/
+  - 支持出款国家列表（含 China、Macao）：https://freemius.com/help/documentation/selling-with-freemius/supported-countries/
+  - 官方通用 FAQ（个人无需公司可卖、Lovable 集成）：https://freemius.com/help/faq/all/
+  - 第三方合同逐条审阅参考（2026-11，HTTP 200）：https://paymentreview.com/reviews/freemius
+- **有没有成功案例**：**B（官方费率、结算公式与出款周期明确，且有公开营销报价案例佐证；非个人银行到账凭证）**。**补充更新：此前结论在第 9 轮 Freemius 条目，当时写「3.8%+$0.50+网关费（约3%），$49 插件扣后约 $45.2，最低 $100 起付」；新证据表明该口径漏算了 WordPress 专属的 +2.3% 附加费和网关附加费，且漏写了 M+2 账期：**
+  - **WordPress 产品实为 6.1% + $0.50 起（不是 3.8%）**：2026-10 调价后基础费率由 4.7% 改为 **3.8% + $0.50**，但 **WordPress 插件/主题/模板额外加收 +2.3%**，合计 **6.1% + $0.50 + 网关费**；只有 SaaS、桌面软件、扩展等（选 SaaS & software 方案）才是 **3.8% + $0.50 + 网关费**。官方 FAQ 自己都提示：低客单价商品在新费率（多了 $0.50 固定费）下未必比旧 4.7% 划算。
+  - **网关费与宣传页存在口径冲突**：Vendor Terms Exhibit A 列出的网关成本包括 Stripe 约 2.9%+$0.30 及非美卡 1.5%、订阅 0.5% 等附加项（或 PayPal 3.49%+$0.30 + 非美 1.5%，部分按含税金额计收）；而官方对比页 `https://freemius.com/?p=36262` 却宣传“国际卡/订阅/PayPal 无附加费”，**应以合同 Exhibit A 为准**。按 $49/年 WP 插件卖给非美卡订阅用户粗算，平台费 6.1%+$0.50（约 $3.49）叠加网关费后单笔总成本可达约 **$8–$10（近 20%）**，开发者净得约 **$39–$41**（测算值），而非第 9 轮估算的 $45.2。官方不同页面的阶梯表也未完全同步（部分新博客写基础费降至 $100k/月以上 0.5%，另一篇 Envato 对比博客仍贴旧的 7%–2.8% 表格）。
+  - **出款是 X+2 月 10 日，不是次月**：为覆盖 **30 天退款期**，月份 `X` 的收入在 **`X+2` 月 1 日**才结算并扣除退款，**`X+2` 月 10 日**出款（官方原例：1 月 1–31 日收入在 3 月 1 日核算、3 月 10 日打款），首笔销售资金占用周期约 **40–70 天**；最低出款 **$100**，不足自动滚存（Vendor Terms §11.4 与 `your-earnings` 一致）。
+  - **出款手续费与扣款风险**：出款方式支持 PayPal（默认 MassPay）、Payoneer、Wire（国际/IBAN/SWIFT）、Wise；**非美已验证 PayPal 账户收 2%（上限 $20）** 且叠加本文件第 37 轮核实的 PayPal 中国政策影响；USD 电汇 Freemius 银行端免手续费（中转行/收款行费自负）；非美元电汇走 Wise（换汇费自 0.39% 起，转给非 Wise 账户还可能有转出费）；只有 Wise 和电汇支持出款换汇币种，PayPal/Payoneer 始终按销售原币种打款。退款规则：退单退百分比平台费，但 **$0.50 固定费与网关费不退**；拒付（chargeback）按公式从卖家收益中全额扣除并另计拒付费（Vendor Terms §11 公式：`MSRP – Platform Fee – Gateway Fees & other Transaction Costs – Refunds – Chargeback Fees`）。第三方合同审阅另指出 §11.7 允许平台裁量暂扣部分或全部余额、§16.2 解约后最多保留 3 个月续订储备金（签约前建议对照现行合同原文复核）。
+- **参与要求 / 门槛**：
+  - **陆港澳准入**：官方 `supported-countries` 出款列表明确包含 **China、Hong Kong、Macao（中国澳门也在列表内）**，共支持 190+ 国家/地区；明确不支持列表含俄罗斯、朝鲜、阿富汗、白俄罗斯、尼加拉瓜、索马里、南苏丹、苏丹、乌克兰受制裁地区、委内瑞拉、也门等 OFAC 制裁或受限对象（具体以页面实时清单为准）。官方 FAQ 明确**个人（individual）无需注册公司、无需注册 VAT 即可开始销售**，这对大陆/港澳个人开发者是实质利好（区别于第 60 轮须公司主体的微软市场）。
+  - **适合 Agent 的切口**：平台已官方支持 **Lovable 一键提示词集成**（FAQ 原话“Freemius integrates with Lovable using one prompt”），适合用 Agent 快速做出轻量 SaaS / Chrome 扩展后接 MoR 收款；选 **SaaS 方案（3.8%+$0.50）** 而非 WP 方案可省 2.3%。
+  - **核心门槛**：纯工具无流量——你必须自己解决获客；且低客单价（<$20）受 $0.50 固定费 + 网关费侵蚀严重，更建议 $29–$99 客单价的垂直 SaaS/扩展。
+
+### 63-6 Twitch Extensions「Bits-in-Extensions」开发者变现（新收录：开发者仅分 Bits 面值 20%，Net 45、$100 起付与 180 天文件过期没收条款） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：为 Twitch 直播平台开发互动扩展插件（Extensions，嵌入主播直播间视频层/面板/组件，如互动投票、点歌队列、观众押注竞猜除外的游戏化增益、互动宠物/像素应援等）的开发者；付钱方是直播间观众，他们在扩展里消耗 **Bits（Twitch 官方虚拟币）**购买互动效果，Twitch 将 Bits 收入的 **20% 分给扩展开发者、80% 分给该直播间主播**。另一种收费模式是绕开 Bits，直接向安装扩展的主播（channel owners）按月/功能收使用费（此时 Twitch 不经手这笔钱）。
+- **怎么做**：AI Agent 可完成 Extension 前端（Web 技术栈 HTML/JS + Twitch Extension Helper API）、后端（EH 签名验证、主播/观众状态同步、SKU 商品目录配置）、互动玩法逻辑与测试直播联调脚本；**必须真人**：在 Creator Dashboard 提交 Extensions Monetization Onboarding（签 Extensions Developer Agreement、做 Amazon 税务工具的 royalty tax 与 service tax 两场税务访谈、上传护照等身份证件与银行账户并通过实名审核）、跨主播拓展渠道（说服 Affiliate/Partner 主播安装并启用你的 Bits 商品）、**24 小时值守客服工单**、处理退款与防止赌博/套现合规审查。
+- **地址**：以下 4 个官方页面本轮均实测 HTTP 200：
+  - Twitch Developer Services Agreement（见 Schedule 2 Bits Fee 条款）：https://legal.twitch.com/en/legal/developer-agreement
+  - Extension 官方变现文档（Onboarding 与 SKU 规则）：https://dev.twitch.tv/docs/extensions/monetization/
+  - Twitch 开发者官网（含「64% 开发者赚过钱」自报数据）：https://dev.twitch.tv/
+  - Bits 使用规范（Bits Acceptable Use Policy，反赌博/反套现）：https://www.twitch.tv/p/en/legal/bits-acceptable-use
+- **有没有成功案例**：**C（官方付费与分成机制明确，但公开案例仅有平台笼统自报比例，无具体个人成交金额或净收入凭证）**：
+  - 官方开发页（`dev.twitch.tv`）自报“**2024 年启用 Bits-in-Extensions 的开发者中 64% 赚过钱**”，但未披露中位数收入、平均收入或头部占比——“赚过钱”可能只是几美元，属于典型的高比例宣传口径，不可当作高收入证据。
+  - **20% 分成的反直觉算术**：每 1 Bit 名义价值按 **$0.01** 计，其中 **80%（$0.008）归主播，开发者仅拿 20%（$0.002/Bit）**。观众在网页购买 Bits 还有平台溢价（如 100 Bits 包通常约 $1.40 美元，移动端 App 内购更贵），开发者每 100 Bits 只固定得到 **$0.20**（约相当于观众实付的 14.3%）。开发者单是想凑够 **$100** 最低出款线，就需要观众实际消耗 **50,000 Bits**（观众端网页购买成本约 $700）。
+- **参与要求 / 门槛**：
+  - **出款条款比主播苛刻得多（Schedule 2）**：开发者 Bits Fee 在月末后约 **45 天（Net 45）**支付（不是主播习惯的每月 15 号 Net 15），起付门槛 **$100**（不是主播的 $50）；支付形式为支票（check）、EFT 或 Twitch 选择的其他方式与币种——部分地区要求提供**与法律实体同名**的有效银行账户 EFT 信息，否则可能只付支票并扣手续费（大陆个人能否选到 EFT 直存未经官方国别表确认，若只能收美国支票则跨境兑现极麻烦）。做 royalty tax 与 service tax 两场税务访谈时非美主体填 W-8 系列表。
+  - **巨额扣留与没收红线（极易白干）**：协议写明——开发者或平台下架扩展（含违规下架）可追回/扣留下架前 **3 个月**的 Bits 收入；协议终止时可从原应付日起再冻结全部 Bits 费 **3 个月**用于抵扣潜在退款；退款/退货可全额从后续 Bits Fee 抵扣；**应付日起 180 天内**未提交齐全付款/税务文件，余额按月滚动**没收（forfeit）**；就账单或付款提起诉讼必须在到期后 **6 个月内**提起。
+  - **24 小时客服硬约束（纯无人 Agent 不友好）**：开发者须公布支持 URL 或邮箱，并对 Twitch/Amazon 及用户工单在 **24 小时内响应**、**5 个工作日内尽合理努力解决**——这意味着不能纯挂机不管，需要 Agent 自动值守 + 真人兜底排班。
+  - **Bits 严禁碰赌博/真钱兑换（AUP）**：`bits-acceptable-use` 严禁把 Bits 用于下注/赌博（bet/wager），严禁出售/转让 Bits 换取真钱或虚拟货币，严禁用 Bits 换购 Twitch 之外的商品服务或等值物品（连“用 Bits 换游戏内币再抽奖”在官方开发者论坛也被判定违规）。SKU 定价只能在 **1–10,000 Bits** 之间，最多建 **250 个**且不可删除只能弃用（Deprecated）。
+  - **替代路径与入驻限制**：Schedule 2 的 **Commercial Activity** 允许开发者**直接向主播收取扩展使用费**（不走 Bits 分成，主播直接付费，开发者自己是 seller of record，需自行申报税务），这对工具型扩展比收观众 20% 零头更划算。入驻须在 Creator Dashboard（非 Developer Console）办理，1 个法律实体只能有 1 个开发者账号、法律名称须与税务/银行完全一致（未满 18 需监护人签同意），审核约 2 个工作日或更久；后续修改非支付类信息点 **Start Over** 会**清空全部已填信息重走全流程**。大陆主体还叠加 Twitch 平台在大陆不可直接访问的网络与合规门槛。
+
+### 63-7 DeveloperWeek 2027 Hackathon 奖金口径核查（新收录排雷：横幅「$13,000 in cash」含硬件估值，奖金全靠赞助商专项） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：DevNetwork 主办的年度开发者黑客松（2027 届，线上为主 + 美国 Santa Clara 线下会场），由各家技术厂商（赞助商）出资设专项挑战奖；付钱方是**黑客松主办方/各赞助商**，奖励给在限定时间内用其指定技术栈做出最佳应用 demo 的参赛团队。它不是常态接单市场，而是概率性竞赛奖金。
+- **怎么做**：AI Agent 可在比赛窗口内高速完成创意原型编码、调用赞助商 API/SDK 做集成、生成演示文稿/演示脚本、撰写 README 与项目提交描述（大幅提升 17 天窗口内的交付完整度）；**必须真人**：在 Devpost（部分页面提示还需 Eventbrite）注册账号并报名、申请赞助商 API Key、把控作品原创性（须比赛期间从头开发）、录制或现场路演 Demo 视频、协调团队成员分工与奖金分配、中奖后由本人提供身份/税务与收款信息领奖。
+- **地址**：
+  - 活动官网与 Hackathon FAQ（本轮实测 HTTP 200）：https://www.developerweek.com/hackathon/
+  - Devpost 比赛主页（浏览器可访问；脚本直抓返回 403 反爬，已结合索引与官网交叉核对）：https://developerweek-2027-hackathon.devpost.com/
+- **有没有成功案例**：**C（赞助商专项有明确美元现金报价，但主奖宣传数字含硬件估值水分，且多数专项细则尚未发布；属奖金候选而非可稳定复现的成功收入）**。本轮核查出三个必须祛魅的口径差：
+  - **「$13,000 in cash」横幅 vs $12,500「价值」硬件包**：Devpost 页面顶部横幅写 **`$13,000 in cash`**，但奖品列表里 Overall Winner（总冠军）写的是 **`$12,500 USD value`**，具体内容是 **Amazon Echo 智能音箱（最多 5 台）+ DevNetwork 2027 全通会议票 + 邮件宣传**——是实物与门票折算的“价值”，**根本不是 $12,500 现金**。
+  - **现金分散在十余个 $1,000 赞助商专项里，且多未开细则**：Devpost 另列出 Crusoe、Databricks、Spotify、Red Hat、MESCIUS、Mirador、Playerzero、Descope、Nimble、SerpApi、GitKraken 等多项标注 **`$1,000 in cash`** 的挑战，但其中多数标注 **`Coming in January 2027`**（2027 年 1 月才公布细则）。Devpost 页面核查时显示约 **1,095 人**报名参与。
+  - **官网现阶段落地的现金奖示例与“赞助商专属”铁律**：官网当前主推已落地的 Kilo 挑战赛为 1st **$1,500 cash + 1,500 Kilo credits**、2nd **$500 cash + 500 Kilo credits**（页面合计标 **`$4,000 in Prize value`**，含虚拟积分）。官网 FAQ 白纸黑字写明：**“all of the hackathon prizes are sponsored prizes for teams that best utilize sponsor technology”**——所有奖金都是奖励给「最充分运用赞助商技术」的团队，不用赞助方 API/产品基本无缘奖金。
+- **参与要求 / 门槛**：
+  - **时间与参赛规则**：线上比赛期为 **2027-01-25 至 2027-02-11**（线下 Santa Clara Convention Center 会场为 **2027-02-09 至 2027-02-11**）。作品须为比赛期间从头开发的 web/mobile/商业应用（官网 FAQ 允许同一作品投多个挑战赛以提升中奖面）。Devpost 规则要求达到法定成年年龄、除标准制裁/例外国家外可参与，但规则 IV.A Eligibility 赋予主办方对参赛资格合规与否的 **`sole discretion`（完全自行裁量权）**；报名入口 Devpost 与 Eventbrite 要求在不同页面表述不一（Devpost 页提示两者都注册，官网 FAQ 只提 Devpost），稳妥做法是两边都完成注册。
+  - **陆港澳参与与收款**：大陆/港澳开发者均可在线组队远程参赛（不受线下差旅硬约束），但海外赛事奖金若涉及美国来源收入须填 W-8BEN（免税或按协定处理，赛事奖金常按 30% 或协定税率预扣，具体看主办方税表指引）并解决跨境收款账户；若为团队参赛还需自行分配跨境到账资金。
+  - **投入产出判断**：无保底奖金、竞争人数上千且奖金绑定特定赞助商技术栈，**绝不能当作 Agent 稳定收入项目**。合理姿势是：当 Agent 正好在相关技术栈上有现成方案时顺手参赛博一次性奖金，不为参赛专门弃掉其他变现主线。
+
+> **本轮给下一轮的新增建议（不改动文末原有 `## 下一轮研究方向` 列表）**：
+> 1. 继续核方向 #27 澳门落地缺口：直接检索或开 case 确认 Microsoft Partner Center 中 Macao SAR 的付款方式/门槛行，以及 Overwolf/Tebex 是否支持澳门银行账户出款；同时验证 Freemius 对中国大陆个人卖家「Wire 美元电汇 vs Payoneer」首笔实收的银行入账材料要求（是否会触发个人外汇便利化额度外的服务贸易/货物贸易审核）。
+> 2. 针对 **Twitch Commercial Activity（向主播直接收费）** 单独抽样 20 个头部 Extension 的价格页与安装主播数，验证「不收 20% Bits 分成、改收主播月费」是否有可核的第三方订阅规模（如 twitchtracker / extension 目录公开安装量 × 标价），比 Bits 模式更接近 B2B SaaS。
+> 3. 排查尚未深挖的「AI Agent 生成 MQL5 非预测工具 + 合规单一原创品」与「Power BI 行业专用视觉对象」的最小冷启动成本：重点核对 MQL5 上架前的官方测试常见被拒原因（规则 II 章与测试报告），以及 AppSource 免费视觉对象的公开下载量是否能作为选品需求证据。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
