@@ -4102,6 +4102,136 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 2. **交易类与游戏模组类实证与排雷**：**MQL5 Market** 具备极高的公开成交透明度（产品页直接显示月购买量，20% 抽成、7 天解冻），但中国大陆面临涉金融软件合规边界与外汇提现审核双重风险（若未来尝试，仅限非预测类纯复盘/数据工程工具）；**Modrinth** 虽支持全球 Polygon USDC 提现（1%+Gas）与 75% 广告分成，但 **2026-08-13 新增 AI 禁令**严打主要由 AI 生成的项目且允许用户一键屏蔽 AI 标签，彻底堵死了纯 Agent 批量铺模组路线。
 3. **云基础设施市场不适合个人冷启动**：**Vercel Marketplace** 公开协议仅允许免费集成，收费原生集成须 Pro 团队版 + 官方特批 Approved Provider + Standard 级 SLA 客服，属于成熟 B2B SaaS 渠道。
 
+## 2026-12-28 20:08（北京时间）第 61 轮（WorkBuddy）：AI 爬虫付费墙（Cloudflare Pay Per Crawl 与 TollBit）、番茄 2026-10 新全勤与 AI 重罚、micro1 官方排除陆港澳、Gitee Reward 托管失效实证、DoraHacks 新 ToS 与加密现金赛核查
+
+### 61-1 Cloudflare Pay Per Crawl（AI 爬虫按次抓取收费） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：已接入 Cloudflare 且拥有被 AI 主动抓取的原创内容的网站站长，按每次成功抓取（返回 HTTP 200）向 AI 爬虫运营方收费；付钱方是接入 Cloudflare 付费爬虫协议的 AI 爬虫/实验室，Cloudflare 作为记录商户（Merchant of Record）收款后按月与站长结算。注意：它是**已有流量内容站**的收费工具，不是零资产冷启动接单平台。
+- **怎么做**：AI Agent 可辅助分析爬虫访问日志、按路径/爬虫类型制定动态价格（dynamic pricing）、核对 `crawler-price` / `crawler-charged` 响应头日志、排查防火墙误拦截规则；**必须真人**：拥有 Cloudflare 账号 Administrator / Super Administrator 权限的人连接 Stripe 完成开户 KYC（提交业务信息、税表与银行账户）、提交 beta 加入申请（官方页提供 Pay per crawl signup 入口或联系 Enterprise 客户经理）、对收费内容的版权合法性负责并自行申报税务。Stripe 连接须人工在 Dashboard 操作。
+- **地址**：平台入口 https://www.cloudflare.com/ 与 AI Crawl Control 文档首页 https://developers.cloudflare.com/ai-crawl-control/ ；以下官方文档均实测 HTTP 200：
+  - 状态与机制：https://developers.cloudflare.com/ai-crawl-control/features/pay-per-crawl/what-is-pay-per-crawl/
+  - 设置价格（含最低价）：https://developers.cloudflare.com/ai-crawl-control/features/pay-per-crawl/use-pay-per-crawl-as-site-owner/set-a-pay-per-crawl-price/
+  - 出款管理：https://developers.cloudflare.com/ai-crawl-control/features/pay-per-crawl/use-pay-per-crawl-as-site-owner/manage-payouts/
+  - AI 爬虫侧接入示例：https://developers.cloudflare.com/ai-audit/features/pay-per-crawl/use-pay-per-crawl-as-ai-owner/crawl-pages
+- **有没有成功案例**：**C（官方明确计费与 Stripe 出款机制，但仍处 closed beta，官方未披露任何站长实收金额或成交均价）**。本轮核对官方原文补充关键参数：
+  - 最低定价官方原文为 **`$0.001 USD` per crawl（0.1 美分/次）**，不是部分二手文写的 $0.01；按最低价 100 万篇文章被完整抓取一轮的毛流水也只有 $1,000，且 Cloudflare 抽成比例未在公开文档披露。
+  - 出款页 Limitations 原文：`Payouts are subject to settlement periods and minimum payout thresholds`（具体门槛数值与结算天数未公布），且明文 **`Your accrued balance is not currently visible in the dashboard. You can request balance updates from your Cloudflare team.`**（后台目前连累计余额都不显示，需找 Cloudflare 团队查账）。
+  - 现实需求短板：第三方行业观察（https://blankspace.so/blog/what-should-publishers-charge-ai-crawlers-per-crawl ）指出 GPTBot、ClaudeBot、PerplexityBot、Googlebot 当前并不会带着钱包来请求，要求付款的实际结果往往是爬虫放弃访问（变成拦截）而非产生收入。
+- **参与要求 / 门槛**：
+  - **地区与收款**：出款必须连接 **Stripe** 收款账户——中国大陆个人与中国澳门主体无法直接开通 Stripe 收款（参见本文件 11-1、37-1 等已核结论），仅中国香港主体在获批 beta 后可走通 Stripe；Cloudflare 账号本身注册无地区费，但加入功能处于 closed beta 审批制。
+  - **平台规则红线（极易误配）**：官方明文 **`If you block an AI crawler from a zone via either of Cloudflare's WAF or Bot Management products, those products' rulesets will override pay per crawl's "charge" feature`**——若你自己开了 WAF 或 Bot Management 拦截，拦截优先级高于收费，付费意愿的爬虫也直接进不来；只对 HTTP 200 成功交付计费，爬虫收到 402 后可转向别处。
+  - **成本与法律边界**：Cloudflare 付费套餐非强制，但需自有域名与 DNS 托管接入；按次付费仅购买单次内容检索，留存副本、模型训练或全文展示权利须另行授权，不能默认买家买了永久训练权。
+
+### 61-2 TollBit（Bot Paywall 与 Agent Site 内容授权变现） `待评估`
+- **状态**：`待评估`。
+- **什么项目**：拥有公开内容网站的出版商/站长，在 TollBit 设置内容许可费率并把 AI 爬虫/Agent 引导至 TollBit 子域名（Bot Paywall 或 Agent Site），向实际调用内容做摘要或展示的 AI 开发商/Agent 收取单次使用许可费；付钱方是 AI 买家（开发商或 Agent），TollBit 提供计费、台账与交付通道，**不是 TollBit 自己出钱买内容**。
+- **怎么做**：AI Agent 可辅助分析 AI bot 访问日志、按目录/bot/关键词配置分层价格（优先级 `bot -> page -> subdirectory`）、管理面向 Agent 的 Agent Site（2026-12-10 公告支持 MCP / WebMCP / A2A 与 Terminal）、监控台账与漏单；**必须真人**：注册 Organization、验证域名并配置 CDN/源站重定向规则、**手动点击 Activate 激活费率（官方 Pro Tip 明确：新入驻费率默认不激活，买家抓不到也付不了钱）**、由 Admin 在 Dashboard 绑定 Stripe 收款账户（仅 Admin 可见可改，每个 org 只能绑 1 个收款方式）、对内容版权与第三方图片/素材授权承担法律责任。
+- **地址**：
+  - 平台入口：https://tollbit.com/ 、出版商方案页 https://tollbit.com/solutions 、Bot Paywall https://tollbit.com/bot-paywall/ （均实测 HTTP 200）
+  - 官方文档（实测 HTTP 200）：费率与许可 https://docs.tollbit.com/docs/setting-rates 、组织与出款 https://docs.tollbit.com/docs/admin （旧链接 https://docs.tollbit.com/publisher-org/ 亦 200 跳转至此）
+  - 官方出版商协议（2025-10-29 版，实测 HTTP 200）：https://tollbit.com/legal/publisher-platform-agreement/
+  - 媒体证据 Digiday（2026-04-09，实测 HTTP 200）：https://digiday.com/media/the-washington-posts-arc-xp-adds-tollbit-to-help-publishers-make-money-from-ai-bot-traffic/
+  - 上市媒体集团案例新闻稿 PRNewswire（2025-12-22）：https://www.prnewswire.com/news-releases/tnl-mediagene-announces-early-success-in-ai-content-licensing-revenue-model-via-tollbit-marketplace-integration-and-strategic-partnership-302647966.html
+  - Agent Site 2026-12-10 升级报道：https://www.unite.ai/zh-cn/tollbit-lets-ai-agents-complete-tasks-on-10-000-plus-agent-sites
+- **有没有成功案例**：**B（含媒体采访 CEO 自报的站点收入分布——注明为自报；另有上市媒体集团官方新闻稿确认产生实际交易但未披露具体金额）**。
+  - Digiday 2026-04-09 报道原文引用 TollBit CEO Toshit Panigrahi：接入 Bot Paywall 的近 **7,000** 个出版商站点中，**近 20%（不足五分之一）曾赚到过钱**，收入区间为每月**几百美元到数万美元（hundreds of dollars to tens of thousands a month）**，未披露中位数（换言之**超过 80% 的站点未产生收益**）。报道同时确认 TollBit 与 Arc XP 不向出版商客户收取这些工具的费用。
+  - 纳斯达克上市媒体集团 **TNL Mediagene** 2025-12-22 官方新闻稿：旗下 15 个媒体品牌接入 TollBit 后已开始从 AI 买家获得许可收入并记录到实际交易，但官方明确写 **`transaction volumes remain modest in these early stages`**（早期交易量规模仍不大），未给出具体金额或到账凭证，属确认交易存在但未量化收入的 B/C 佐证。
+  - 2026-12-10 新闻稿称 TollBit Agent Site 已覆盖 10,000+ 网站、高级 Agent 流量九周内增长 5.5 倍（平台自报流量增长指标，非收入凭证）。
+  - 计费机制：官方文档写 **`TollBit doesn't take a percentage of your rates or revenue share. We simply charge AI customers a small transaction fee on top of the rates you set.`**——对出版商 0% 抽成，向 AI 客户额外收一笔金额未公开的交易手续费；出版商设价如 `$0.001` 则拿满 `$0.001`。标准许可两类：Summarization（摘要/引用 grounding 单次许可）与 Full Display（单次全文展示），**两者均不含模型训练权**，另支持 Custom License 上传已有私下合同的费率。
+- **参与要求 / 门槛**：
+  - **地区与收款硬卡点**：官方 Admin 文档写明底层用 **Stripe（Connected Accounts）** 出款，付款时间为**次月最初几天**结算上一自然月（UTC 首日起至末日 23:59:59.999）全部交易，可绑 1 个银行账户或借记卡；因 Stripe 不开放中国大陆个人与澳门商户收款，**大陆与澳门个人无法直接收 TollBit 款，仅中国香港主体可行**；最低提现金额官方公开文档与协议均未写数值。
+  - **协议风险不对等（本轮核协议原文）**：① TollBit 明确 **`TollBit is not a party to any Content License Agreement`**，内容许可合同是站长与 AI 开发商直接签的，TollBit **不担保**开发商真的会付款（`does not guarantee that Developers will actually pay amounts owed`）；② 责任上限为 `THE GREATER OF (I) ONE-HUNDRED DOLLARS ($100) OR (II) THE FEES PAID BY YOU TO TOLLBIT`（免费出版商账户的索赔上限即 **$100**），而出版商却须就内容权利瑕疵或违反协议对 TollBit 承担 Indemnification（赔偿兜底），版权责任单边压在站长身上；③ 出款币种为美元/Stripe 支持币种，不含 CNY 直结，税务（含预扣税）由出版商自行承担。
+  - **门槛现实**：最适合本身已有较大 AI 爬虫访问量和版权清晰原创内容的媒体站；个人若从零做内容站，先要熬过 SEO/内容冷启动，Agent 自动发低质 AI 文再做授权没有流量基础。
+
+### 61-3 番茄小说（2026-10 新版全勤/完本福利与 AI 批量重罚） `待评估`
+- **状态**：`待评估`（仅适合真人原创主导；纯 AI 批量产文直接排除）。
+- **什么项目**：网文作者将原创长篇小说独家首发番茄并签约，靠 App 阅读/听书广告与会员分成、全勤奖/星火计划/完本奖励等现金福利及短剧/有声等版权授权获得人民币稿费；付钱方是番茄小说平台（北京/海南番茄系主体）及版权合作方。
+- **怎么做**：AI Agent 在**真人主导创作**前提下可辅助做大纲逻辑冲突排查、人物设定与时间线一致性检查、错别字与标点清洗、读者评论情绪统计；**必须真人**：实名认证（身份证+人脸核验）与电子签（2万/5万/8万字各有 1 次签约申请机会，共 3 次，3 次全败不支持签约）、创作核心情节与正文（避免被判 AI 粗制滥造）、在作家后台/作家助手 App 发布章节与维护签到/打卡日历（打卡日历与签到日历是两套系统，请假补签互不通用）、连续断更管理（签约后连续断更超 15 天标记断更并停发全部福利）、本人银行卡提现与个税汇算、违规整改申诉。
+- **地址**：
+  - 作家专区入口：https://fanqienovel.com/writer/zone/
+  - 官方《2026年番茄小说福利焕新》（2026-10-01 起新版规则，实测 HTTP 200）：https://fanqienovel.com/writer/zone/article/7681617764179509273
+  - 官方治理公告（实测 HTTP 200）：年度治理概况 https://fanqienovel.com/writer/zone/article/7723174132459765784 、5月治理 https://fanqienovel.com/writer/zone/article/7642544663915675672 、10月治理 https://fanqienovel.com/writer/zone/article/7709405659476803608
+  - 官方帮助与提现/扣税页（实测 HTTP 200）：福利帮助 https://fanqienovel.com/writer/zone/help/article 、稿费发放与提现 `https://fanqienovel.com/writer/zone/help/article?rank1=10235&rank2=10237&rank3=0` 、扣税规则 `https://fanqienovel.com/writer/zone/help/article?rank1=10235&rank2=10238&rank3=0`
+  - 官方签约全流程（实测 HTTP 200）：https://fanqienovel.com/writer/zone/article/7198471813561581605
+- **有没有成功案例**：**B（官方明确人民币奖励单价与计算规则、大规模月度结算机制；无公开新作者中位数）**。
+  - **补充更新/纠正网文圈旧全勤口径**：此前流传及官方旧帮助页仍显示的「满 10 万字次月起 + 每日 4,000 字 + 听读阅读收益 ≥500 元」是旧版门槛；官方《2026年番茄小说福利焕新》写明 **自 2026-10-01 起全勤奖、星火计划按新标准核算发放**（9月新旧并行取高者，10月1日旧版下线）：连载签约普通全勤（月有效更新 15 万字及以上档）为 **600 元 + 作品月听读收入×5%（上限 1,500 元/月）**，进阶全勤（月有效更新 20 万字及以上档）为 **800 元 + 月听读收入×5%（上限 2,000 元/月）**；自签约第 3 个自然月起的优质全勤还要求当月番茄 App 听读分成收益 ≥1,500 元，达标给 **1,500 元 + 作品月听读收入×12%（上限 8,000 元/月）**。须满足自然月每日都有更新（每书每月可在后台打卡日历申请请假 1 天），同一自然月每位作家仅 1 部签约作品可享全勤（取档位更高者）。（因官方网页表格合并单元格在抓取时跨行错位，第 1/2 个月普通档是否附加 500 元听读门槛以作家后台全勤页实时显示为准。）
+  - 完本模式另有「起笔扬帆奖」：按完本字数段+读完率月末7日均值+累计听读收益门槛发放，如 15–30万字档须 10万字读完率均值 ≥18% 且累计听读收益 ≥1,500 元给 **800 元/部**，最高 150万字以上档满足条件给 **6,000 元/部**（具体各档门槛见上方福利公告）。
+  - **重大时点红线**：公告原文写 **`番茄小说2026年福利焕新有效期自2026年9月起至2026年12月31日24点止`**——本文件收录时距到期仅剩约 3 天，2027 年是否延续此全勤标准须等官方新公告，不可把该全勤表当长期固定保底。
+  - 提现与扣税：稿费在**每月第二个周四 24 点前**发放（首个周四遇节假日顺延一周），随当月稿费一起发放全勤/星火；发放后次日 9:00–23:59 可提现（每日可提），可提金额 **≥100 元**起提且每次提走全部可提余额，申请后预计 2 天到账、一般不超过 7 个工作日；稿酬类个税常见预扣公式为 `≤4,000 时 (x-800)×0.7×20%` 或 `>4,000 时 (x-x×20%)×0.7×20%`（版权改编按特许权使用费、非写作活动按劳务所得另算；官方扣税页示例表部分行与正文分类存在劳务税率混写，实际以平台代扣账单为准）。
+- **参与要求 / 门槛**：
+  - **身份与收款**：仅限可完成大陆居民身份证实名认证、人脸核验（电子牵）与同名手机号/本人名下银行卡绑定的作者——签约人必须是账号实名认证人，合同手机号归属人、银行卡归属人须与实名信息一致；提现**仅支持绑定本人银行卡（不支持支付宝/PayPal）**，银行卡限额不足会导致打款失败。非大陆身份证件持有者无法直接走通该签约提现链路。
+  - **AI 与低质治理红线（官方实数，绝非口号）**：官方明令禁止「AI 粗制滥造」（定义为滥用 AI 工具批量生成、严重缺乏原创性）以及梗概式写文、模板化拼接、空洞流水账、异常分章排版：
+    - 年度治理公告：累计处置违规账号 **2.1 万个**；典型案例中单日更新量上百本、名下粗制滥造书籍上百本的账号已被**永久封禁**；分钟级批量刷稿并连续发题材/格式高度相似短篇水文的账号同样被**永久封禁**。
+    - 月度拒签/处置量：5月拒绝签约低质书 **112,706 本**、处置 **40,275 本**；8月拒签 **16.3 万本**、处置 **6.1 万本**；10月拒签 **11 万本**、处置 **1.5 万本**。
+    - 处罚梯度：拒绝签约、减少分发、限制更新、下架整改 7 天/30 天/永久；活动作品若处停推或下架状态不发全勤；恶意刷听读收益骗全勤将扣福利并取消作者此后各项福利资格；短期内高频建书、高频发章节或发布超长篇幅触发异常发文判定也会取消活动资格。
+  - **启动成本与人工**：无报名费，但真人高强度写作量极大（月有效更新 15–20 万字，即日均约 5,000–6,700 有效过审字），纯靠 Agent 生成极易撞「AI 粗制滥造+高频异常发文」双红线，投入产出风险极高。
+
+### 61-4 micro1（专家训练数据平台官方 FAQ 明确排除中国大陆、香港、澳门） `待评估`
+- **状态**：`待评估`（中国大陆、中国香港、中国澳门居民均被官方直接拒聘；对本项目目标用户属准入排除）。
+- **什么项目**：各行业专家（软件工程、数学、物理、法律、金融、医疗、多语言等）以独立承包商身份给 AI 前沿实验室编写高难度题目、评审 Rubric 与领域训练数据；付钱方是 micro1（由下游 AI 实验室客户预算支持，micro1 与专家签 Deel 独立承包合同）。
+- **怎么做**：AI Agent **不能替代本人做 Zara AI 面试或代答交付评测题**（平台明确定位 human experts 且多层质检），只能辅助候选人做个人知识准备；真人流程：投递岗位或做技能认证 → 参加 Zara AI 面试（面试录音录像结果归 micro1 所有）→ 上传实体护照/驾照/身份证+自拍活体核验 → 签 Deel 合同并通过 Deel KYC 与 KarmaCheck 背景调查 → 开通 Slack/Hubstaff 做项目（工时类任务用 Hubstaff 计时，任务类按验收合格任务计酬，报酬须通过同行评审+运营团队+客户质检）。
+- **地址**：
+  - 官方专家页与 FAQ（实测 HTTP 200，含禁聘国家原文）：https://www.micro1.ai/experts
+  - 易误导的中文岗位页（实测 HTTP 200）：https://jobs.micro1.ai/post/be050a0c-e196-4d8e-82fb-21bbdafd624e
+  - 第三方深度核查报告（2026-09，含禁聘名单、Deel 发薪日与 Hubstaff 机制整理）：https://www.secondtalent.com/resources/is-micro1-legit/
+  - 关联前序条目：本文件「补录 #17 AI 代码评测与模型训练数据平台」已收录 Mercor（官方排除 China/Hong Kong/Macao）、Outlier 与 DataAnnotation 等，micro1 此前未单独建档。
+- **有没有成功案例**：**C（官方未公布普通专家实际收入中位数；第三方汇总报价/自报时薪不作到账凭证）**。第三方整理 micro1 职位板报价多在 $20–$200/小时（通用标注/转录约 $20–$35/h、专家岗约 $50–$180/h），micro1 联创对 TechCrunch 自报许多专家时薪“接近 $100”（当事人自报口径）；官方 FAQ 也明确 **“Certification … does not guarantee immediate placement on a project”**（通过认证只代表有资格被考虑，不保证分到项目，项目随客户预算结束而结束）。对中国大陆/港/澳居民而言，因官方拒聘政策不存在可合规提现的成功案例。
+- **参与要求 / 门槛**：
+  - **地区限制铁证（官方 FAQ 原文）**：`https://www.micro1.ai/experts` FAQ「Do you hire globally?」回答列出 21 个无法雇佣居住地，其中明确包含 **`China (CN)`、`Hong Kong (HK)`、`Macao (MO)`**（其余含阿富汗、白俄罗斯、古巴、刚果金、伊朗、伊拉克、利比亚、缅甸、朝鲜、俄罗斯、索马里、南苏丹、苏丹、叙利亚、委内瑞拉、乌克兰、也门、埃塞俄比亚等）——**大陆、香港、澳门三地的居民均被官方排除**（判断依据为居住地 reside，非仅国籍）。
+  - **中文岗位误导排雷**：micro1 官方职位站仍挂着 `Bilingual Mandarin Generalists`（普通话双语通才）等岗位且标 `Location: Remote`，极易让国内求职者以为会中文即可远程接单；但受上述居住地禁聘 FAQ 约束，住在陆/港/澳的中文使用者无法通过后续签约与 Deel KYC。
+  - **收款与合同成本**：走 Deel 独立承包签约（官方合作 Deel 发薪，第三方整理为美元半月结，约每月 5 日和 20 日到账，遇周末/美节假日顺延），须完成 Deel KYC 与 KarmaCheck 背景调查；任一方终止合同提前 5 个工作日通知即可，争议走绑定仲裁；工具需自备电脑并安装 Hubstaff 监控工时。
+
+### 61-5 Gitee Reward 排雷：平台认领绑定故障（官方 API 时间戳实证），活跃悬赏转为线下私付 `待评估`
+- **状态**：`待评估`（作为“平台托管自动结算的代码赏金渠道”当前不可用，建议直接避开平台托管预期；线下私付风险自担）。
+- **什么项目**：理论上支持者在 Gitee 开源仓库 Issue 上预付人民币赏金托管，开发者提交 PR 验收后由平台结算赏金；但本轮通过 Gitee 官方 OpenAPI 评论数据核实，2026 年贡献者点击认领按钮已因 OSChina 绑定不可用而失败，实际有维护者悬赏的项目已退化为维护者私下微信/支付宝转账。
+- **怎么做**：不能设计任何依赖“点击 Gitee Reward Join Now / 我要参与 → 提交 PR → 平台托管验收放款”的 Agent 自动化闭环——入口按钮在认领端即报错，无法进入平台资金托管与自动放款流程。若参与开源 Issue 悬赏，只能人工与仓库维护者**事先明确线下结算单价、验收标准和支付方式**，Agent 仅辅助编写补丁代码与本地测试，PR 合并与付款全靠维护者个人信用。
+- **地址**：
+  - Gitee 官网：https://gitee.com/ （实测 HTTP 200）
+  - 故障与线下付款实证 Issue（2026 年评论活跃）：https://gitee.com/MulanRevive/mulan-rework/issues/IA97YY
+  - **Gitee 官方 OpenAPI 评论接口（返回精确 ISO 时间戳的原始 JSON，实测 HTTP 200）**：https://gitee.com/api/v5/repos/MulanRevive/mulan-rework/issues/IA97YY/comments?per_page=100
+  - 官方社区仓库 README 指引的旧悬赏广场地址（实测 HTTP 200，但已变成个人用户主页）：https://gitee.com/gitee_reward 及官方仓库 https://gitee.com/gitee-community/reward
+  - 官方历史规则来源：https://blog.gitee.com/2021/04/28/gitee-reward （本机直连出现 SSL 握手超时）与更新日志 https://help.gitee.com/change-log/gitee-update-2021 （实测 HTTP 200）
+- **有没有成功案例**：**D（针对平台内托管赏金闭环：认领通道报错失效，无平台托管成交成功案例；仅确认维护者绕过平台的线下私人转账个案）**。官方 API 原始 JSON 关键记录（精确时间均为 UTC+8）：
+  - `2026-05-11T22:31:49+08:00`（用户 ppxu_e091）：尝试点击 Gitee Reward 的 Join Now 时，页面提示 **“OSChina binding is currently unavailable, so this action cannot continue right now.”**，因此无法通过按钮认领悬赏；
+  - `2026-05-14T13:12:34+08:00`（fcw528）与 `2026-05-14T18:38:34+08:00`（stitchv）：提交 PR 后点击“我要参与”均提示 **“当前未开放 OSChina 绑定，暂时无法参与该操作”**；
+  - 维护者 zhishi 于 `2026-05-12T22:25:39+08:00` 回复“请给个支付方式…以便支付悬赏”，贡献者回复“可以使用微信或支付宝收款…麻烦通过 Gitee 私信或邮箱联系我”，维护者于 `2026-05-28T10:54:51+08:00` 评论 **“已微信支付，谢谢。”** 完成结算——说明真实发生的款项完全在平台外私下支付，金额不在公开评论中披露。
+- **参与要求 / 门槛**：
+  - **官方入口与文档断代实测**：① 官方社区仓库 `gitee-community/reward` README 中给出的悬赏广场地址 `http://gitee.com/gitee_reward`，2026-12-28 实测 HTTP 200 打开的却是普通个人账号 **`ouyang (@gitee_reward)`** 的个人主页（最近一年贡献 0 次），`gitee.com/reward` 与 `/rewards` 也分别是无关个人账号与空壳组织（0 仓库），公开悬赏广场已无法从这些官方旧链接进入；② 在 `help.gitee.com` 检索「悬赏 / Reward」仅返回 **2021 年更新日志**条目，现行正式帮助文档已无 Gitee Reward 指引页。
+  - **历史费率与规则仅作背景（当前已无法按此执行）**：2021 年官方博客写的规则为 Gitee 收 **10% 平台服务费**、若项目开启捐赠再扣 10% 捐给项目（即贡献者拿 80%，博客截图示例 ¥100 悬赏完成者仅得 ¥80）、支付宝支付托管、提交代码后发布者 7–14 天未处理自动付款；但因当前 Join Now 绑定报错，这套托管流程对新任务已走不通。
+  - **成本与风险**：私下接单无平台仲裁与托管担保，贡献者面临“PR 合并后不给钱”或验收扯皮风险；公开 Issue 中留言交换收款信息易暴露微信/支付宝隐私。**结论：不要把 Gitee Reward 列入 Agent 可独立接单变现渠道；任何宣称“上 Gitee 悬赏广场领赏金自动提现”的旧教程均已失效。**
+
+### 61-6 DoraHacks 新 ToS（2026-12-17 关闭 Bounty 等新参与）与 Stellar / VisionPsy 加密现金赛核查 `待评估`
+- **状态**：`待评估`。
+- **什么项目**：开发者或团队参加企业/基金会赞助的限时黑客松，在指定赛期内做出可运行的指定技术栈原型（AI Agent、本地视觉模型应用、链上支付/工具等），按评委打分排名赢取主办方提供的奖金（XLM、USDT 等加密资产或美元计价非现金权益）；付钱方是每场黑客松的主办方（Organizer/Sponsor），不是 DoraHacks 平台出钱。平台本身的独立 Bounty/Grants 任务模式已停止接受新参与。
+- **怎么做**：AI Agent 可承担原型代码编写与重构、模型推理/LoRA 微调实验、接口联调、测试脚本与 README 初稿、演示视频分镜；**必须真人**：注册与保管账号（平台禁止自动化建号与账号买卖）、组队分工与原创合规审查（不能用赛期前旧项目原样充数）、整理公开 GitHub/GitLab/Bitbucket 仓库、录制真实演示视频（VisionPsy 要求含 ≤2 分钟公开 demo、代码与测试指标）、在 DoraHacks 提交 BUIDL（平台强制为唯一提交入口）、获奖后本人完成 Didit 或主办方要求的活体人脸 KYC、税务表（W-8BEN）与钱包地址确认。
+- **地址**：
+  - 平台入口：https://dorahacks.io/
+  - 官方服务条款（2026-12-17 更新，实测 HTTP 200）：https://dorahacks.io/legal/terms
+  - Stellar Full Orbit 主页与官方规则（均实测 HTTP 200）：https://dorahacks.io/hackathon/stellar-hacks-full-orbit 、https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules 、详情 https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail
+  - VisionPsy 主页（实测 HTTP 200）：https://dorahacks.io/hackathon/visionpsy
+  - 非现金奖励示例 CoinMarketCap API Hackathon（实测 HTTP 200）：https://dorahacks.io/hackathon/coinmarketcap-api-202611/detail
+- **有没有成功案例**：**C（官方奖金池、规则与发放流程明确，但本轮未核验到具体参赛者的链上最终收款交易哈希，不能标 A；另有大量“美元标价非现金奖”须打 D 避坑）**。
+  - **平台政策重大变化（官方 ToS 2026-12-17 更新版原文核实）**：① Legacy Features 条款明文写 Bounties、Grant DAOs、Grants、BUILD Collections、Prize Distribution、BUIDL AI 4.0 & 5.0 与 BUIDL Agent features **`are no longer available for new participation`**（只对功能移除前已参与的用户保留旧版条款，旧 URL 仅作数月过渡期 Hidden Links 且公司可随时终止访问）——网上流传的“上 DoraHacks 领代码 Bounty 赏金”路线已不再接受新任务；② ToS 明确黑客松 Organizer 负责规则制定、出资、评审与 Prize Pool 分配，DoraHacks 不隶属也不背书具体黑客松（Stellar 规则 §1 也写 DoraHacks 不是 Sponsor，SDF 才是出资方）；③ 新版 `Exclusivity of Submissions on Platform` 约束的是**主办方**——必须让 DoraHacks 成为唯一提交入口，禁止要求参赛者去外部表单或第三方平台重复提交作品（违者 DoraHacks 可终止活动并索赔奖池 10% 或预期损失较低者）。
+  - **在报赛 ①：Stellar Hacks: Full Orbit（SDF 赞助，$10,000 奖池，马上截止）**
+    - 奖金与币种：$10,000 **美元价值、按发放日市价折算成 XLM 发放**（第1名 $3,000、第2名 $2,000、第3名 $1,250、第4名 $1,000、第5名 $750、第6–10名各 $400，合计 $10,000）；按项目发放（非按人数），一个项目只能中一个奖，若符合要求的合格提交不足 10 个，剩余奖项不发放。
+    - 截止时间：页面时钟明确标 **UTC**，提交窗口 2026-12-14 16:00 UTC 至 **2026-12-29 20:00 UTC（= 北京时间 2026-12-30 04:00）**——距本轮核查仅约 1 天余，只适合已有 Stellar 储备的团队，不建议临时裸冲。
+    - 交付与打款条件：须有公开源码、在 Stellar 测试网或主网实际运行（给合约 ID 或交易哈希）与 How to run 说明；评委克隆实跑打分（Working product 30 + Innovation 25 + Market fit 25 + Code quality 20）。获奖后须在 **14 天内**完成 Didit 政府证件+活体人脸+制裁/PEP 名单筛查及税务文件（非美人士 W-8BEN），否则没收奖金顺延；通过后通常几天内、一般 30 天内打入获奖者控制的 Stellar 地址（先发小额测试款，地址填错不补发）。
+  - **在报赛 ②：VisionPsy Hackathon: Build Agents That See（QVAC VisionPsy2 视觉 Agent 赛）**
+    - 奖金与窗口：Builder 奖池 **2,750 USDT**（第1名 1,250 USDT、第2名 750 USDT、第3名 500 USDT、Community Reach 奖 250 USDT；三个赛道共用前三名奖位）。提交窗口 **2027-01-11 12:00 UTC 至 2027-01-17 16:00 UTC（= 北京时间 2027-01-11 20:00 至 2027-01-18 00:00）**。
+    - 赛题红线与要求：三个方向为 Everyday apps、Computer use、Fine-tuning for games（LoRA 微调）；Computer use 赛道明确要求用 VisionPsy2 本地读屏完成任务，且明文规定 **`Work from screenshots using fictional data. Avoid fixed coordinates, hidden page data, live accounts and real transactions.`**（禁止接真实账号和真实交易，只能用虚构数据截图测试）；赛期外可提前组队写原型，但评分只计赛期内新做或有实质改进的部分；提交须公开代码仓库+≤2 分钟公开 demo+测试结果（含错误点击、漏停等指标）。
+    - 未明确项：其 `/rules` 链接实测仅渲染普通详情页头、未见独立完整规则文本，页面对 Builder 的 USDT 具体发放链（如 TON/TRC20/ERC20）、矿工费承担与 KYC 细节未单列（只对线下 community organiser 报销明确写了 KYC），决定投入前应向官方社区核实。
+  - **非现金“美元奖池”打假（D 级，绝不当成功案例）**：CoinMarketCap API Hackathon 正文写 **`$10K USD worth of Prizes`**，但细读奖品全是 CMC API 年/月套餐、官方毛绒玩偶（Plushie）与键盘（Top 30），卡片标签也是 `Pro-API: 12-Month Grant (Top 3)`——**零现金、零 USDT**，只因 API 套餐标价凑出了“$10K”宣传数字。
+- **参与要求 / 门槛**：
+  - **地区与 KYC**：DoraHacks 整体 ToS 排除受联合国/美/欧/英/新加坡全面制裁的国家/地区居民及制裁名单主体，**未点名排除中国大陆、中国香港或中国澳门**。Stellar 规则 §3 另排除古巴、伊朗、朝鲜、叙利亚、俄控乌地区及 SDN 名单人员，年龄须 ≥18 岁；但其 §3 第 4 款专门要求 **`You do not live where receiving or holding cryptocurrency is illegal, or requires a license you don't have`**（居住地接收/持有加密货币须合法且无需未持有的牌照），且所有队员须符合资格、收款人须过 Didit 证件+人脸+设备/位置检查与制裁筛查。
+  - **中国大陆加密变现合规风险**：两场现金类奖励均以 XLM 或 USDT 发放，**不是人民币银行打款**；大陆个人接收境外加密资产并换成人民币面临外汇管理、银行卡涉币风控及现行虚拟货币监管政策约束，获奖后变现链路存在重大不确定性（USDC/XLM 相关链上赏金合规风险亦参见本文件 5-3、16-4 等条目）。中国香港/澳门个人若有合规钱包与法币兑换通道相对可控，但仍须逐场核对 Sponsor 名单与税务。
+  - **成本与平台红线**：报名费 $0；但需自备开发算力（VisionPsy 本地 850M 模型推理/LoRA 微调建议有 GPU 或自付云 GPU 费用）、少量链上测试 Gas（Stellar 测试网免费、主网需少量 XLM）及高强度人工审核。ToS 严禁自动化批量建号、bots/数据挖掘抓取平台数据、虚假身份、操纵评审或多账号刷奖，违者封号并取消奖金。
+
+**下一轮方向建议（本轮新增建议，不改动文末原有列表）**
+1. 2026-12-31 后跟进番茄小说是否发布 2027 年福利焕新公告，确认新版“月更15万字/20万字”全勤与起笔扬帆奖是否延续，避免引用到期旧福利表。
+2. DoraHacks 关闭 Bounties/Prize Distribution 新参与后，改查已结束黑客松主办方是否公示获奖名单并附带可核链上打款交易（如 USDT/XLM tx hash），若有真实链上凭证可从 C 升为 A 级个案；同时跟进 VisionPsy 开赛后的官方 KYC/链网络补充说明。
+3. 对 Cloudflare Pay Per Crawl 的 closed beta 准入与 Stripe 门槛保持观察（重点看官方是否取消“后台不显示余额”限制及公布具体最低出款金额）；TollBit 若公布最低提现门槛或付费 AI 客户名单再补核验。
+4. 排查其他以“中文岗位/Remote”标题在国内社区传播、但官方居住国条款排除中国大陆的 AI 数据/评测平台（如 Aligned Labs、Terac、Hashlist 等），先核官方 FAQ 再决定是否写排除条目，避免重复收录 Mercor/Outlier/micro1。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
