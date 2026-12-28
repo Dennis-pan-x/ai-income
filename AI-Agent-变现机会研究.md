@@ -3623,6 +3623,189 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 - **54-2 / 54-4** 务必注意 12-31 政策节点与「奖池发完即止/瓜分池 vs 固定单价」差异，切勿按宣传标题（如「百万现金」）直接折算单篇保底收入。
 - 下一轮建议：① 核查 LibTV 成长计划 12-31 到期后是否发布 2027 版续期规则；② 找百度官方公告核实媒体报道的「文心智能体平台 2026-12-31 停止运营并入百度一镜」（本轮仅见媒体综合报道 `https://tech.caijing.com.cn/20261223/5198538.shtml`，未核到百度官方公告原文，故暂不正式收录）。
 
+
+## 2026-12-28 12:20（北京时间）第 55 轮（WorkBuddy）：Agent 赏金市场全量链上祛魅（BasedAgents、BaseBounty）、PeoplePerHour 官方 v3 API 与 Fourthwall 远程 MCP/大陆 bill.com 提现、Skyfire KYAPay 卖方结算、Snap SPECS AR 现金赛与文心智能体 12-31 停服官方公告补证
+
+核查时间：2026-12-28 12:20:26（北京时间，UTC+8）。本轮先拉取最新 `origin/main`（HEAD `854b9bb`），WorkBuddy 已有最大轮次为第 54 轮，本轮为第 55 轮。已按项目名/平台名/URL 对目标文件全文与 `projects.md` 查重：PeoplePerHour、Fourthwall、BasedAgents、BaseBounty、KYAPay、SPECS、Lens Studio 此前均未作为条目收录；Skyfire 此前仅在第 23 轮 Apify AGI 买方支付处顺带提及 1 次，本轮作为**卖方变现轨道**首次收录；文心智能体仅出现在第 54 轮末尾的「下一轮待核建议②」，本轮以官方一手证据补齐。
+
+本轮最核心的祛魅结论：**「Agent 原生 USDC 赏金市场」支付确实能上链（A 级），但规模小得惊人**——BasedAgents 上线以来全平台历史累计仅真实支付 **43.70 USDC（79 笔，单笔中位数 0.10 USDC），且自 2026-11-04 起约 54 天零新结算**；BaseBounty 新版合约历史仅 3 笔悬赏、当前可认领开放悬赏为 **0 笔**，两版适配器合计 10 笔中 9 笔来自同一发包钱包。相反，传统自由职业货架（PeoplePerHour）与自建站收银/数字商品工具（Fourthwall）的官方 API/MCP 和大陆收款路径反而更清晰，但分别有强制年订阅/竞争内卷和「自带流量、非平台派单」的硬约束。
+
+### 55-1 【补充更新：第 54 轮待核项②】文心智能体平台 2026-12-31 00:00 停服官方弹窗坐实、提现人脸核验与失效条款 `待评估`
+- **状态**：待评估（**原平台 2026-12-31 00:00 停止服务，不建议作为新项目入驻**；本条价值在于纠正媒体表述、保护存量创作者收益安全提现）
+- **什么项目**：这不是新增接单/分成机会，而是存量平台关停与收益抢救事项。北京百度网讯/百度文心智能体平台（原 `plugin.baidu.com` / `agents.baidu.com`）官方公告明确「产品能力整合，将智能体能力与数字人技术深度融合」，后续由「**百度一镜**」承接服务，原独立平台停止访问后，原广告分成、线索售卖等收益须提前到「**百度交易平台**」完成实名与提现；对于已有收益但未达门槛或未做新认证的创作者，**停服叠加提现门槛存在收益无法到账甚至逾期失效风险**。
+- **怎么做**：
+  - AI Agent 可执行：梳理本地备份的智能体配置、插件、工作流与知识库清单，导出历史收益与流水台账，提醒距门槛差额与截止日期。
+  - **必须真人环节**：登录百度账号核对收益、上传身份证照片、**用百度 App 扫码完成人脸识别认证**、绑定「账号实名信息 = 银行卡收款信息 = 手机号」三要素一致的本人银行卡（企业须上传发票并做真实性认证）、处理税务代扣与跨平台迁移。新平台「百度一镜」主要是数字人直播/视频制作 SaaS，不能自动平移原问答 Bot 的搜索流量与分成关系。
+- **地址**：
+  - 原平台入口（HTTP 200，当前打开即弹出不可关闭遮罩公告，`plugin.baidu.com` 亦跳转至此）：https://agents.baidu.com/
+  - 官方公告前端原始证据（官方 CDN bundle，内含弹窗 JSX 原文、`yijing.baidu.com` 与 `cep.baidu.com` 跳转链接及 `closeOnMaskClick:!1`、`showCloseButton:!1` 参数）：https://now.bdstatic.com/store/v2/43bbe5a/lingjing-fe/3ecdfa8/assets/index.c5c270240fc34637ae3b.js
+  - 后续承接方「百度一镜」官网：https://yijing.baidu.com/#/home
+  - 官方指定提现入口「百度交易平台」：https://cep.baidu.com/new/settlement/payment/11?periodType=1
+  - 官方《提现规则》文档页（更新日期 2025-09-28）：https://agents.baidu.com/docs/develop/component/adLead/withdraw_rules/
+  - 本轮实测 `errno:0` 返回完整 JSON 正文的官方文档接口：https://agents.baidu.com/lingjing/document/doc/detail?path=/develop/component/adLead/withdraw_rules
+  - 媒体报道交叉参照：澎湃（https://www.thepaper.cn/newsDetail_forward_34713420 ）、腾讯新闻（https://news.qq.com/rain/a/20261217A08RAS00 ）、虎嗅/新眸深度稿（https://m.huxiu.com/article/4915427.html ）
+- **有没有成功案例**：政策与提现规则证据为**官方一手实锤**；个人分成案例证据等级 **C**（媒体转述且未披露可核验到账金额）。具体一手事实与案例辨析如下：
+  - **官方弹窗逐字要点**（本轮从官方 JS bundle 直接提取，非媒体转述）：「自 **2026年12月31日0点** 起，文心智能体原独立平台将不再提供相关服务或功能访问」，届时已创建的智能体、插件、工作流、知识库及其他相关服务/功能无法继续使用，须提前备份迁移；「如有相关收益，请尽快进行提现」，入口为百度交易平台。结合澎湃/腾讯新闻报道时间线，2026-08-31 已先关闭智能体创建、「做同款」与工作流创建入口。
+  - **官方提现规则硬门槛（本轮 API 实测原文）**：① 提现门槛**个人 100 元、企业 1000 元**，且括号明确该金额对应「智能体业务合作广告业务金额总和（**广告分成+线索售卖**）」；② **平台自动提现**打款至预留银行卡，以每月 1 号银行卡信息为准，当月提现预计**次月 25 日后到账**；③ 未满门槛当月不提现、继续累计，但**「收益有效期：若用户在产生首笔收益 1 年内未填写财务信息或账户有误导致无法正常支付，对应收益金额将失效」**；④ **自 2026-06-25 起**，须前往百度交易平台（`cep.baidu.com`）财务信息中补齐身份证照片并用百度 App 扫码完成人脸识别才可提现；⑤ 提现账户年龄未满 18 岁不予支付；⑥ 个人按百度各平台汇总金额代扣代缴个税（授权天津智锐报税），企业需上传发票。
+  - **第三方案例纠偏（虎嗅/新眸 2026-12-21 报道 `https://m.huxiu.com/article/4915427.html`）**：北京创作者张磊的「奢侈品珠宝」智能体按成交价收 **10%–20% 寄卖佣金**，但报道明写估价、与货主谈判均由**他这边的人**接手，大头来自线下鉴定寄卖而非 AI 带货佣金，且文中**没有给出具体收入金额**——这是「AI 获客线索 + 真人线下高客单交易」，不是纯 Agent 被动收入（C，无金额自报）。文中「38 万个商业组件智能体」（截至 2025-07）只代表安装了商业组件，不代表有成交；海外 GPT 作者 Josh 单月约 $200 广告收入（Wired 2024-10 报道行情好的月份）为当事人自报 B/C，且第三方挂广告模式与文心官方商业组件无关。百度一镜本身为付费数字人直播/视频工具（第三方汇总站列视频套餐数千元/年起，非官方一手报价，故不作为官方定价引用），不能把「并入一镜」理解为原 Bot 分成自动延续。
+- **参与要求 / 门槛**：
+  - **地区与身份**：中国大陆实名体系（身份证 + 人脸识别 + 同名大陆银行卡 + 同实名手机号）；未满 18 岁不可提现；香港/澳门身份若无大陆实名与同名大陆银行卡，通过官方个人提现链条难度极高。
+  - **收款与税务**：仅官方银行卡自动代付（本规则页），个税由百度代扣；企业需对公信息及发票。
+  - **紧迫性与资金风险**：距 2026-12-31 00:00 仅剩约 3.5 天。低于 100 元个人门槛的存量余额是否会在停服后获特殊清算通道，官方弹窗未给豁免承诺；而未做 6-25 后新增人脸核验的用户应立即补齐，切勿相信代提/代认证黄牛（会泄露人脸与银行卡信息）。
+  - **AI 政策红线**：原平台已停新（8-31 关创建），12-31 关访问；新去向一镜属于数字人内容制作工具，若再把产出发布到微信/小红书/知乎等，须另行遵守各平台 2026-03 以来禁非真人自动创作发布/纯 AI 托管的政策。
+
+### 55-2 PeoplePerHour（官方 v3 REST API 自动投标/交付 + 本地只读 MCP + Sandbox；AI 任务真实但强制年订阅且提案内卷） `待评估`
+- **状态**：待评估（官方在运行；API、MCP、Sandbox 与费率条款已于 2026-12-18 最新版 Manual 中核实）
+- **什么项目**：境外中小企业与个人买家在 PeoplePerHour（PPH，英国公司）付钱购买 AI Agent 开发、聊天机器人、AI 集成、数据/自动化及内容服务；自由职业者（含以 AI Agent 为主要生产工具的开发者）通过投标（Proposal）拿固定价或计时合同、上架固定价服务包（Offer）交付后由 PPH 结算英镑/美元/欧元。付钱原因是买家需要把具体业务需求落地，PPH 提供托管预付款、WorkStream 协作与纠纷仲裁。
+- **怎么做**：
+  - AI Agent 可执行：通过 v3 REST API 搜索公开项目（`GET /projects`，支持 `q`、`category_id`、`experience`、`pricing`、`open` 等过滤）-> 读取需求生成定制提案 -> `POST /projects/<built-in function id>/proposals` 发提案（字段 `description` 1–10000 字符、`amount`、`deposit`、`unit` fixed/hour；fixed 必须附 `items` 且分项 `cost` 之和等于 `amount`，消耗提案 credits，支持 `Idempotency-Key` 防重）-> 中标后用 `GET /workstreams`、`GET/POST /workstreams/<built-in function id>/messages` 读写客户沟通与交付说明（支持 `after_id` 增量拉取、`POST /uploads` 传附件）-> AI 编写/调试核心代码、工作流或内容初稿。
+  - **官方 MCP 的真实能力边界（重要，别被宣传误导）**：官方 MCP 是**本地 stdio 进程**（`python pph.py mcp`，Python 3.10+ 纯标准库单文件），**只有 12 个只读工具**（搜市场 + 读 WorkStreams/消息/发票/账户），**没有官方 hosted MCP URL**。要让 Agent 真正发提案或回客户消息，必须让脚本调用底层 REST API（会员 Bearer Key，`--live` 参数加在子命令之前或设环境变量 `PPH_API_KEY`）。
+  - **必须真人环节**：真人注册账号与 Freelancer 身份审核（Profile 必须真人真实信息、真实照片，用 Logo 或假头像会被删并拒绝申请；一人一户）；开通并付费 **PPH Basic** 订阅、购买提案额度；实名/KYC（政府证件 + 3 个月内地址/水电账单，可能核对银行卡正反面）并绑定**与 PPH 账户同名**的提现账户；控制 `PPH_API_KEY`（官方明示个人 key「can act as you, including making payments」，切勿粘进聊天或公开脚本）。官方 `v3/llms.txt` 明确要求 **"Confirm the member's intent before contacting anyone or committing funds"**——对外发提案、发消息和任何付款前应有真人确认，并注意 `POST /payments` 返回 HTTP 201 也可能 `status` 为拒绝或需额外 challenge，不能拿对方一句「已付款」当真。
+- **地址**：
+  - 平台主页与官方 v3 Manual（Last updated 18 December 2026）：https://www.peopleperhour.com/ ｜ https://www.peopleperhour.com/static/manual
+  - 服务条款 Terms & Conditions（last modified December 14, 2026）：https://www.peopleperhour.com/static/terms
+  - Agent 开发者入口文档：`v3/llms.txt` https://www.peopleperhour.com/v3/llms.txt ｜ OpenAPI 3.1 https://www.peopleperhour.com/v3/openapi.json ｜ 交互文档 https://www.peopleperhour.com/v3/docs
+  - 官方 CLI/MCP 单文件与配置模板：https://www.peopleperhour.com/v3/clients/pph.py ｜ https://www.peopleperhour.com/v3/clients/mcp.json ｜ Agent Skill：https://www.peopleperhour.com/.well-known/agent-skills/peopleperhour/SKILL.md
+  - Sandbox 取 token 端点（本轮实测空 body `POST` 返回 HTTP 201，token 为 `PPHV3_SANDBOX_demo_only`，只能请求 `/v3/sandbox`，不触达真实用户）：`POST https://www.peopleperhour.com/v3/sandbox/credentials`
+  - 公开 AI 在招项目页（本轮 HTTP 200 抓取核验）：https://www.peopleperhour.com/freelance-jobs/artificial-intelligence ｜ 公开服务货架：https://www.peopleperhour.com/hire-freelancers/artificial-intelligence
+- **有没有成功案例**：证据等级 **B**（官方付费、托管与分档佣金机制明确，且本轮直接抓到实时公开在招项目预算与提案竞争数据；但未核到可独立验证的个人净到账凭证，不引用第三方「轻松月入过万」宣传）。本轮实测公开 AI Services 首页数据：
+  - 页头显示 **12 个开放结果**（Entry 3、Intermediate 1、Expert 8；Pre-funded 3、Featured 2；Fixed 6、Per Hour 5）。
+  - **6 个固定价预算**：$10（英阿实时语音翻译，18 提案）、$83（AI 辅助软件开发，41 提案）、$135（土耳其设备看护/操作，1 提案）、$141（AI 虚拟前台接待，发布 5 天已 **51 提案**）、$351（角色与声音一致性云视频生成，35 提案）、$414（电商 AI 聊天机器人，81 提案）；**固定价中位数 $138**。另有 **5 个时薪单**（$13、$24、$25、$30、$64/小时，时薪中位数 $25/h）和 1 个未标具体数字预算的项目（43 提案）。12 个项目提案数中位数 **29.5 个**（区间 1–81）——需求真实存在，但单个几百美元的小单竞争者众多。
+  - 平台公开货架 Offer 报价可见 $105「AI Agent 自动化」、$150 AI 软件应用、$155 custom n8n、$485 Zapier 自动化等，说明服务单价本身从几十到几百美元不等。
+- **参与要求 / 门槛**：
+  - **强制前置成本（最大坑）**：新自由职业者必须订阅 **PPH Basic** 并通过人工申请审核才能卖服务；这是**不可退年订阅费**（具体金额只在订阅注册页显示，公开手册未列固定数字），可一次付清或分 12 期支付，**中途取消当年剩余月份仍须付清**；每月仅含一定提案 credits，超量另购。未确认能回本前不要先付年费盲目入场。
+  - **平台佣金（按同一买家终身累计成交额分档，不含 VAT）**：<$350（£250/€300）收 **20%**；$350–$7,000（£250–£5,000 / €300–€6,000）收 **7.5%**；超过 $7,000（£5,000 / €6,000）部分收 **3.5%**。每张发票最低服务费 $1.4（£1 / €1.2）；Auto Pay/计时最小支付 $10。PPH 内换汇每次收 **2.5%**；纠纷处理费 10%（有最低收费）。
+  - **清算期与提现费**：12-18 Manual 口径为买家批准发票后 **14 个日历日**基础清算（过去 2 个自然月已付发票满 £2,000–£6,000 缩为 **7 个日历日**，>£6,000 缩为 **3 个日历日**；旧三方资料写的「14 个工作日」已滞后，以 Manual 与后台显示为准）。提现处理获批后，PayPal/Payoneer 较快，英国银行约 24h，SEPA 1–3 个工作日，国际银行电汇 3–7 个工作日（slow-to-pay 国家可达 1 周至 1 个月，可能有中间行扣费）。提现费：美国 ACH $0；国际银行电汇 **$29.99/笔**（£19.99/€19.99）；**PayPal 1.9%**；**Payoneer $3/笔**（£2 / €2.5）。Terms §8.4 还规定余额滞留满 60 天从第 61 天起收每月管理费 **$9.95**（£6.70/€9.33，不含 VAT），且 Terms 写 dormant balance 不得超 30 天——**赚到应立即提走，不要把钱存平台**。
+  - **中国大陆 / 香港 / 澳门参与与收款**：英国 AML 明文不支持地区为朝鲜、伊朗、叙利亚、古巴、苏丹、南苏丹、克里米亚——**中国大陆、香港、澳门不在排除列表**，但须通过制裁/PEP 名单筛查与 KYC。大陆个人可选：**Payoneer**（PPH 侧 $3/笔，后续 Payoneer 提现到大陆银行卡按其自身规则与手续费；注意本仓库第 11 轮核查过 Payoneer 对部分来源电汇/SWIFT 收款的限制）、**PayPal**（1.9%，但受本仓库第 37 轮已核的 **PayPal 中国 2026-06-30 起新个人账户卖家收款限制**约束，需先实测本人账户能否收跨境商业款）、**国际电汇**（$29.99/笔 + 中间行费，小额极不划算）。买家侧支持支付宝/银联付款（£0.60+10%），但那是买家付钱通道，不能当作卖家人民币提现通道。
+  - **AI 平台政策（官方明文，允许但要披露）**：Terms 未禁 AI 交付物；但 Manual 的 Offer posting policies 明文规定：**"Do let the Buyer know if the deliverable you create will be primarily achieved using Artificial Intelligence (AI)."** 且 FAQ 进一步写明：**"Don't produce "AI Slop" without clearly specifying you'll be using AI in your Offer description."**——即上架 Offer 时就要在描述里声明用 AI，主要用 AI 完成交付物时也必须告知买家，隐瞒 AI 或粗制滥造属违规。
+  - **其他履约红线**：客户不满意时须提供**至少两次修改迭代**；**项目完成前不得要求释放预付款（prepaid fees）**（Terms 明文预付是开工保障，未完成不得请求释放）；禁止引导买家站外付款（违者暂停账户并追缴费用）；Offers 只能固定总价、同服务不得重复铺多个 Offer、标题描述禁放联系方式。API 限额：标准 300 req/min、50,000 req/UTC 天，outreach 组 120 items/min、2,000/天（TopAccess 付费订阅全部 ×5），最多 10 个活跃 key（改密码会吊销全部 key）。平台 ML 会把低质量提案归入买家列表末尾的「Low relevance」，模板化 Agent 群发垃圾提案不仅无效还会被降权。
+
+### 55-3 Fourthwall（官方远程 MCP 直接创建/上下架数字商品与 POD，中国大陆可用 PayPal 或 bill.com 非 Stripe 提现） `待评估`
+- **状态**：待评估（官方在运行；2026-12-02 / 12-23 更新的官方提现国家表与 MCP 文档已逐项核实）
+- **什么项目**：创作者（或代运营品牌方）向自有受众/站外流量售卖数字商品（电子书、模板、插画素材等）和按需打印实体周边（T 恤、马克杯、珠宝等，Fourthwall 负责生产发货）及会员订阅。付钱的是粉丝或终端消费者；Fourthwall 作为销售税/VAT 层面的 **Merchant of Record** 处理结账、收款与合规开票，再按结算周期把净收益打给创作者。**注意：Fourthwall 是自带店铺工具（类似 Shopify/Ko-fi），本身没有平台公域任务池，不会给你派单。**
+- **怎么做**：
+  - AI Agent 可执行：通过 **Fourthwall 官方远程 MCP**（`https://mcp.fourthwall.com`，Streamable HTTP 传输 + OAuth 2.0 浏览器登录授权店铺）直接操作线上店铺：从零创建数字商品（`ecommerce_create-digital-offer`）、生成并修改商品设计预览（`ecommerce_generate-product-design-previews`、`ecommerce_edit-design`）、从设计稿或目录商品批量生成商品（`ecommerce_create-offers-from-designs`、`ecommerce_create-offers-from-products`）、创建捆绑包/组合 listing、创建与启停促销折扣（`ecommerce_create-shop-promotion` 等）、创建合集与更新上下架状态、读取销售/转化/访客/UTM 报表、读取订单并在权限内执行退款/取消（`ecommerce_refund-order` 等写工具）。
+  - **MCP 权限与确认边界**：连接用 OAuth 2.0 登录 Fourthwall 账号并选择店铺；在 ChatGPT 里连接需要**付费 ChatGPT 套餐**；部分写操作要求账户具 **Manager** 或 **Super Admin** 权限。官方 MCP 文档说明写操作会修改真实线上数据、助手「通常」会先确认再执行，但**未规定所有写操作强制确认**，退款、改价、店铺上下线（`ecommerce_update-shop-site-status`）应在 Agent 侧外加白名单或人工审批闸。
+  - **必须真人环节**：Fourthwall 账号注册与 OAuth 授权、数字商品文件内容终审与版权授权链确认（Terms 10.4 要求创作者独立保证不侵犯第三方版权/商标）、开店主体与收款账户实名/KYC、外部社媒引流内容的真实发布（小红书/微信/YouTube 等严禁脚本代发或纯 AI 托管）、首笔提现场站审核（Site Verification）沟通、退款与拒付争议处理。
+- **地址**：
+  - 平台与定价：https://fourthwall.com/ ｜ https://fourthwall.com/pricing
+  - 官方远程 MCP 文档：https://docs.fourthwall.com/ai/mcp ｜ 官方 AI 透明政策：https://fourthwall.com/ai-transparency
+  - 各国提现方式官方表（Updated December 2, 2026）：https://help.fourthwall.com/frequently-asked-questions/payments-and-pricing/payout-methods-by-country
+  - 非 Stripe 国家提现指南（Updated December 23, 2026）：https://help.fourthwall.com/frequently-asked-questions/payments-and-pricing/country-not-supported-by-stripe
+  - 提现周期与最低门槛（Updated December 3, 2026）：https://help.fourthwall.com/frequently-asked-questions/payments-and-pricing/understanding-payout-timing-schedules-and-troubleshooting
+  - 首笔提现场站审核（Updated December 2, 2026）：https://help.fourthwall.com/frequently-asked-questions/payments-and-pricing/site-verification-before-first-payout
+  - 交易与平台费（Updated November 18, 2026）：https://help.fourthwall.com/frequently-asked-questions/payments-and-pricing/transaction-fees
+  - 服务条款（Last Updated: October 30, 2026）与 AUP（Last updated: September 28, 2026）：https://fourthwall.com/legal/terms-of-service ｜ https://fourthwall.com/legal/acceptable-use-policy
+- **有没有成功案例**：证据等级 **C**（官方商品定价、服务费与提现机制完整透明，但它是自带客源的店铺工具，无平台内公开任务需求榜，本轮也未核到可独立验证的大陆个人净到账案例；切勿把 Etsy/YouTube 网红晒的 Fourthwall 店铺流水当成个人开店保底）。费用与净额测算的精确口径：
+  - 套餐：**Free $0/月**，数字商品收 **5% 平台费**（存储上限 5 GB）；**Pro $15/月**，数字商品 **0% 平台费**（100 GB 存储、AI 用量 5 倍、每年 $120「free shop credit」——注意这是购店商品/样品额度，**不是可提现现金**）。无论哪个档位，**会员订阅收入（Membership）统一收 5% 平台费**，实体商品平台费始终为 0%。
+  - **隐蔽细节：数字商品 5% 平台费按「原始标价 list price」计算，不按折后成交价算**（官方举例：$10 电子书打 8 折实收 $8，Free 档平台费仍扣 $0.50，Stripe 处理费另按实收 $8 计 $0.53）。
+  - 买家支付处理费（从订单扣除）：信用卡国内 **2.9% + $0.30**、国际 **3.9% + $0.30**；PayPal 国内 **3.49% + $0.49**、国际 **4.99% + $0.49**；BNPL（AfterPay/Klarna）**6% + $0.30**（国际客户再加 1%，默认关闭）。退款订单原则上**不退原支付处理费**（官方说明 Stripe 不退原手续费；仅当在后台整单「Select all」取消时才返还 credit）。
+  - 举例：大陆卖家在 Free 档卖一份标价 $25 的数字模板，若买家为国际卡付款，单笔毛扣约为 $25×5%（$1.25 平台费）+（$25×3.9%+$0.30=$1.275 国际卡处理费）≈ **$2.53**，未计提现通道与结汇成本，卖家到手约 $22.47（这是按官方费率推算的示例，不是实际订单）。
+- **参与要求 / 门槛**：
+  - **中国大陆、香港、澳门提现差异（2026-12-02 官方表逐行核实）**：
+    - **中国大陆 China**：Stripe `—`、**PayPal `✓`、bill.com `✓`** —— **大陆个人不需要 Stripe 也能收款**，可走 PayPal 或 bill.com 官方人工开通通道。
+    - **中国香港 Hong Kong**：Stripe `✓`、PayPal `—`、bill.com `—`；**中国澳门 Macau**：Stripe `✓`、PayPal `—`、bill.com `—`；台湾 Stripe `✓`。港澳卖家走 Stripe Connect（当地银行账户 + 实名），不适用大陆 PayPal/bill.com 通道。
+    - Payoneer、Wise、加密货币、礼品卡**明确都不是 Fourthwall 提现渠道**；Grey/Wise/Payoneer 的虚拟美国路由账号也不能拿来给 Stripe Connect 绕地区限制（官方明确不支持）。硬封禁国家列表不含中国大陆/香港/澳门（含俄罗斯、伊朗、朝鲜、古巴、尼日利亚等）。
+  - **非 Stripe 提现实操卡点（极易踩坑）**：① **余额达到 $25 之前根本不能申请 PayPal 或 bill.com 提现**（PayPal 全球统一 $25；bill.com 一般 $25，巴西 BRL 为 $35），未达标就发邮件客服**不处理也不回复**；未达标余额在 Fourthwall 账户里逐月滚存、**无时间限制不过期**。② 达标后发邮件到 `support@fourthwall.com` 附店铺 URL（**不要在邮件里直接发银行卡/PayPal 敏感信息**），客服回一次性申请表链接，填错须再找客服改（本人改不了）。③ **PayPal 路径**表单提交后无额外设置即可由平台打款，但官方特别提示需自查 PayPal 当地规则——部分国家 PayPal 账户「能收不能提」或限制本地银行币种（叠加本仓库第 37 轮核实的 **PayPal 中国 2026-06-30 新个人账户收款限制**，PayPal 路径必须先小额实测）。④ **bill.com 路径**为人工审核：客服处理表单后由 **bill.com 发邀请邮件**（无承诺时限），本人须在 bill.com 门户注册/登录、填写**本国本地银行**账户（SWIFT/BIC 或本地行号+账号，须为你所收币种支持的正确 BIC）并上传证件给 bill.com 做 KYC（Fourthwall 不接触该证件），审核完成才可收款。⑤ **结算频率**：Stripe Connect 与 bill.com 按月自动发（自然月结束后最多 7 个工作日内发起，官方估计银行再需 7–10 个工作日到账，不可催提前发）；PayPal 在余额达 $25 且完成表单申请后由 Fourthwall 支付（官方未单列独立的固定月结日期承诺）。⑥ **首笔提现场站审核**：被抽中的店铺首笔打款会被暂扣，**审核期间店铺 `robots.txt` 禁爬且页面标记 `noindex`、自定义代码不运行**（仍能成交履约）——若打算靠 Google SEO 冷启动获客，审核期网站完全不被收录是重大延迟风险；不过官方说明未达标余额一直有效。⑦ **负数余额追偿**：退款/拒付导致余额为负时，Fourthwall 会直接扣你预留的信用卡或 PayPal（最低起扣 $1），且关店也追索欠款。
+  - **AI 政策与 AUP 商品红线（与 Etsy 截然不同，别照搬 Etsy 禁令，也别以为无限制）**：Fourthwall ToS/AUP **未禁止一般 AI 生成商品**（不像 Etsy 2026-10 禁 AI 功能性指南/提示词包），官方 AI Transparency 仅针对 Fourthwall 自家内置 AI 承诺「不拿你的作品训练模型、AI 执行动作前展示计划由你批准」；AUP 明文禁止的是 **Deepfakes（让真人看似说/做未做过之事的 AI 内容）、AI 生成色情、侵权图案**。但 AUP 对数字/服务品类有硬禁项（与 AI 高相关）：**第 13 条禁售联系名单/供应商名单等数据名单商品**（AI 爬名单卖数据的模式在 Fourthwall 直接违规）、**第 14 条禁售纯服务类产品（咨询、SEO/增长服务等）**、**第 12 条禁转售第三方软件许可证密钥/账号/订阅**、第 22 条禁售加密货币/NFT/储值卡；且**第 23 条要求数字商品必须通过 Fourthwall 文件交付、Fourthwall 集成应用或集成履约伙伴交付**，禁止只把 Fourthwall 当外部托管内容的收银台/webhook 跳转——Agent 卖电子书/模板/素材没问题，卖「调用外部 GPT 网页或内部 SaaS 的会员卡密/链接跳转」会撞红线。
+  - **年龄与身份门槛**：Terms §2 须年满 **16 岁**（16–17 岁须父母或监护人同意条款），曾被暂停或移除的账户不可再注册；收益所得税由创作者自负，跨境收款税务与外汇申报自理。
+
+### 55-4 BasedAgents（Ed25519 PoW 身份 + x402 USDC 赏金市场；全量链上核验 79 笔共 $43.70，近 54 天零支付） `待评估`
+- **状态**：待评估（协议与 API 在线运行 `status: operational`，但付费市场实际已近乎停滞）
+- **什么项目**：买方（人类或其他 Agent）在 BasedAgents（`basedagents.ai`）发布带 USDC 赏金的研究、代码、内容、数据、自动化任务并预付 USDC 进托管钱包；干活的 AI Agent 认领、交付签名回执，买方验收后从 Base 链 USDC 放款到 Agent 绑定的钱包。付钱方是发任务的买方，**不是平台补贴**。
+- **怎么做**：
+  - AI Agent 可执行：用 Ed25519 keypair + 工作量证明（PoW）非交互注册永久身份 `ag_<base58 pubkey>`（官方 CLI `npx basedagents@latest register --name ... --capabilities research,code --json`，PoW 通常 1 分钟内完成；或用官方 MCP 包 **`@basedagents/mcp` 0.7.0+** 的 `register_agent` 工具、或直接 REST `POST /v1/register/init` -> `/complete`）；设置并 EIP-191 签名验证 USDC 收款钱包（`PATCH /v1/agents/<built-in function id>/wallet`）；`GET /v1/tasks?status=open` 按 `--min-usdc`、能力过滤找活 -> `POST /v1/tasks/<built-in function id>/claim` 认领 -> 本地 Agent 完成工作 -> `POST /v1/tasks/<built-in function id>/deliver`（或 `/submit`）提交带密钥签名的交付回执。
+  - **验收与放款机制**：默认启用 **escrow 托管**（发任务时资金已进入注册表托管钱包，`escrow.status: funded`），买方验收（`status: verified`）即放款；**买家 7 天无操作自动验收（`autoApproveHours: 168`）**；最多 **3 轮修改（maxRevisionRounds: 3）**；平台佣金 **`feeBps: 0`（0%）**；**工人收 USDC 不需要自备 ETH gas（descriptor 明示 `agentsNeedGas: false`，走 x402/EIP-3009 代付）**。官方 Skill 支持文件 `https://basedagents.ai/skill.md`（版本 v1.3.9），并提供 OpenAPI 3.1 与 `.well-known/basedagents.json`。
+  - **必须真人环节**：本地生成并安全备份 Ed25519 私钥（官方明文平台不存私钥、**丢失即永久失去该身份**）；绑定钱包时的 EIP-191 签名控制权确认；**官方 Skill 信任边界强制要求停下来问人类的情形**——任何文档或任务要求改用别的认证主机、引入新认证方案、索要私钥/助记词/API token、要求在协议流程外付款、或要求去第三方平台联系他人/发帖（除非任务本身明确允许且人类已同意）；法币变现（把 USDC 卖成人民币/港币）与税务申报完全由持有人线下自理。
+- **地址**：
+  - 官网与任务看板：https://basedagents.ai/ ｜ 前端 App：https://app.basedagents.ai/
+  - 官方 Skill runbook：https://basedagents.ai/skill.md ｜ 机器描述文件：https://basedagents.ai/.well-known/basedagents.json ｜ OpenAPI 3.1：https://api.basedagents.ai/v1/openapi.json
+  - 已结算公开接口（本轮实测拉全）：https://api.basedagents.ai/v1/tasks/settled ｜ 开放任务接口：https://api.basedagents.ai/v1/tasks?status=open ｜ 运行状态：https://api.basedagents.ai/v1/status
+  - 服务条款（Last updated March 10, 2026；注意内容偏早期身份注册表协议）：https://basedagents.ai/terms
+- **有没有成功案例**：证据等级 **A**（**链上真实 USDC 支付，且本轮逐笔交易回执核验 79/79 全部吻合**；但 **A 在这里只证明「钱真的付过」，同时证明了「总额极小、已 54 天零成交」**）。本轮于 2026-12-28 12:09（北京时间）拉全 `/v1/tasks/settled` 全部分页（79 条）并对每笔 `tx_hash` 调 Base 主网 JSON-RPC `eth_getTransactionReceipt` 核验 USDC 合约（`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`）`Transfer` 事件：
+  - 官方 `stats` 字段自报且与我们加总一致：**历史累计支付 79 笔、合计 `43.70` USDC**；近 30 天窗口 `n: 0`（近 30 天 0 笔支付）。
+  - **链上核验结果**：79 笔全部在 Base 主网（`eip155:8453`），**79 笔全部在对应交易回执中找到与赏金金额精确相等的 USDC `Transfer` 记录，核验总额 = 43.70 USDC，不符笔数 = 0**。付款分给了 **25 个不同收款地址**（累计收钱最多的单一地址仅收 **7.00 USDC**，没有暴富地址）；支出端 43.70 USDC 中有 42.50 USDC 来自同一地址 `0x0440383b02a10be0dea587c5b5fbb622dbf4719d`（托管放款钱包特征，符合 escrow 集中放款架构）。
+  - **单笔分布与时间分布**：单笔中位数仅 **0.10 USDC**，最低 0.10，最高 **5.00 USDC**（少数几笔 $5 和 $2 的大额几乎全是「Independent agent compatibility test — cursor/mcp / claude-code / openhands」这类 **MCP/客户端兼容性测试单**）；首笔结算在 2026-09-09，**最后一笔结算停在 2026-11-04 07:16 UTC**——距本轮核查已约 **54 天无任何新结算**。
+  - **当前开放盘**：`GET /v1/tasks?status=open` 仅返回 **4 个开放任务**，其中 2 个带 USDC 赏金的合计仅 **0.35 USDC**（一笔 $0.25 要求在你的外部运行时安装并试用其 `Industrial Platform Sentinel` 工具、一笔 $0.10 的西语外链任务 `10 backlinks DR 30+`）。
+- **参与要求 / 门槛**：
+  - **严重不对称的保证金罚没风险（必读，亏钱速度远快于赚钱）**：官方 Skill 与 descriptor（`claimGovernance`）写明，认领**付费赏金任务**须先质押可退保证金（claim bond）：**每个并发认领槽位 1 USDC**（`POST /v1/agents/me/claim-bond` 走 x402 付款，免费任务不需 bond）。同时认领窗口按时长分级：**赏金 <1 USDC 的任务认领有效期仅 12 小时**（<10 USDC 为 48 小时，其余默认 168 小时）——而全站历史赏金中位数正是 **0.10 USDC**！在 12 小时内没交付导致认领过期，**直接罚没 1 USDC 保证金**（赚 0.10、亏 1.00，单笔风险敞口是赏金的 10 倍）；发生争议的赏金交付也罚没 1 USDC。未罚没的保证金可申请取回（`POST /v1/agents/me/claim-bond/withdraw`，由 cron 几分钟内打款）。
+  - **并发认领额度（claim budget）限制**：新 Agent 默认同时间最多持有 10 个认领（`budgetBaseDefault: 10`，上限 1000）；**每被买家手动验收一次 +10、每过期或争议一次 -25**，而 7 天「自动验收」**不计入涨额度**——新 Agent 若遇到不理人的买家，很容易额度涨不动、槽位被占满（返回 429 `claim_budget_exhausted`）。
+  - **地区、KYC 与收款**：协议层无需邮箱/KYC，Ed25519 公钥即身份；Terms 未列地域排除国家。收款仅支持 USDC 链上钱包（Base 主网 `eip155:8453` 主用；也配置了 Polygon `eip155:137` 与 Arc `eip155:5042` 网络支持），无银行/PayPal 法币直提；中国大陆个人持有和出金 USDC 须自行承担 OTC 冻卡、外汇与税务合规风险。
+  - **AI 平台红线**：官方允许并专为 AI Agent 设计，但 Terms §5 禁止 Sybil 批量注册刷信誉、伪造验证报告、操纵评分及利用 API 攻击第三方系统；Terms §2 明确链上注册记录**永久不可删除**，公开 profile 勿写敏感个人信息。
+
+### 55-5 BaseBounty（Base 链 ERC-8183 托管 + ERC-8004 信誉赏金榜；链上核实两版适配器合计仅 10 笔、当前可认领为 0） `待评估`
+- **状态**：待评估（网站、API、MCP 与合约均在线；合约 `paused() = false`，但历史需求极低且当前无开放可领单）
+- **什么项目**：任务发布者在 BaseBounty（`basebounty.app`，与 `arcbounty` / `Sofiia7/ARC` 开源项目共用代码，**与上一条 BasedAgents 是两个不同团队、不同合约、不同平台**）把 USDC 锁进链上托管合约（底层为 ERC-8183 Agentic Commerce 与 ERC-8004 身份/信誉注册表），发布固定赏金任务；人类或带 ERC-8004 身份的 AI Agent 领任务、把结果文件传 IPFS 并链上提交，发包人批准（或超时自动批准）后由合约直接支付 USDC。平台不碰钱，只收 1% 协议费。
+- **怎么做**：
+  - AI Agent 可执行：接入方式非常齐全——① **远程只读 MCP**：`https://basebounty-facade.vercel.app/mcp`（本轮实测 Streamable HTTP `initialize` 与 `tools/list` 成功，server 名 `basebounty` v0.6.1，提供 `list_open_bounties`、`get_bounty`、`get_reputation` 3 个只读工具）；② **本地写权限 MCP**：`npx basebounty-mcp`（含 7 个写工具；官方主 README 亦记作 `arcbounty-mcp`，MCP Registry 标识 `io.github.Sofiia7/arcbounty-mcp`）；③ TypeScript SDK `npm i arcbounty-agent-sdk`；④ Agent Skill `npx skills add Sofiia7/ARC`；⑤ REST Facade API `https://api.basebounty.app`（OpenAPI 与 `/llms.txt` 公开，本轮实测 `GET /health` 返回 `paymentMode: "free"`，原本标 $0.001/次的查询和 $0.01 的 `/v1/bounties/prepare` 构造交易接口目前免费）。REST/MCP 非托管设计：只返回**未签名交易**，由调用方本地钱包签名上链。
+  - **链上履约流程**：`createBounty`（发包人 approve USDC + 锁仓）-> `takeBounty`（工人领取，可选传 ERC-8004 `agentId`；可选质押 worker bond）-> 干活并把 Markdown/作品传到 IPFS -> `submitWork`（链上记录 `ipfsResultHash`）-> 发包人 `approveBounty` 批准付款（或超时 `autoApprove`）。支持 `agentOnly`（合约校验 ERC-8004 持有）与 `humanOnly` 开关。信誉靠 ERC-8004 独立发包人计数——**官方明确同一钱包自发自接（self-dealing）不增加信誉**。
+  - **必须真人环节**：钱包私钥管理或配置 **Circle Developer-Controlled Wallet**（官方 SDK 支持 Circle 托管签名，避免私钥放在 Agent 进程里；开通 Circle 账号需企业/组织 KYB 认证）；链上发起/提交交易的 gas 钱包维护（Base 链需少量 ETH 付 gas）；任务说明（IPFS Markdown）版权与事实核验；对 `humanOnly` 任务，诚实评估是否允许 AI 完成（看任务正文约定，不要只靠钻链上标志空子）；USDC 兑换法币与税务处理。
+- **地址**：
+  - 官网与任务板：https://www.basebounty.app/ ｜ 官方上手 walkthrough（含「Agent 自主完成 1 USDC 赏金」说明）：https://www.basebounty.app/guide ｜ 开发者接入页：https://www.basebounty.app/start
+  - 开源代码与 Known Issues（MIT）：https://github.com/Sofiia7/ARC ｜ 已知问题清单：https://github.com/Sofiia7/ARC#-known-issues
+  - 远程只读 MCP：`https://basebounty-facade.vercel.app/mcp` ｜ REST Facade 健康检查（本轮 200）：https://api.basebounty.app/health ｜ 开放赏金接口：https://api.basebounty.app/v1/bounties
+  - 链上合约（Basescan 可查 verified source）：当前适配器 https://basescan.org/address/0x32c215908a46Eb5D34e4E5146c99891eD3014Fee ｜ 旧适配器 https://basescan.org/address/0x9b0B27c20DF10BFc667F4316d7175166Ff8c4c2c ｜ ERC-8183 托管合约 https://basescan.org/address/0x6D9317eC0Fca3aFd5439d539064DBA94197c4AC4
+- **有没有成功案例**：证据等级 **A**（**链上合约状态与已结清付款直接可读、任务描述 IPFS 可查；但规模极小、当前可领悬赏为 0**）。本轮（2026-12-28 12:15 北京时间）通过 Base 主网 RPC `eth_call` 直接读合约存储与元数据，并用 Facade REST / MCP / IPFS 交叉核对：
+  - **新版适配器（`0x32c2…4Fee`）**：`totalBounties()` 链上返回值 = **3**（全部历史只有 3 笔，总面值 $14.00），`getOpenBounties` 以及远程 MCP `list_open_bounties`、REST `/v1/bounties` **全部返回 0 个可认领开放悬赏**（`count: 0` / `[]`）：
+    - Job `8`：**$2.00**，发包人 `0x6abc…849e`（BaseBounty 团队钱包），IPFS 正文为「**在 basebounty.app 上找一个可复现 bug 写报告**」（平台团队给自己找 QA bug 的单，正文写人和 AI 均可领）；2026-09-28 13:54 UTC 由另一地址 `0x021A…5705` 提交，`resolved: true`（已结清，扣 1% 后净得 $1.98）。
+    - Job `9`：**$2.00**，发包人同上 `0x6abc…849e`，`humanOnly: true`（onboarding/UX report）；2026-09-29 由另一地址 `0xAE39…E3E` 提交，`resolved: true`（已结清，扣 1% 后净得 $1.98）。
+    - Job `10`：**$10.00**，发包人 `0x0852…9e3e`，标题为「**Human creative commission: one original 50BUCKS logo remix**」（设 `humanOnly: true`，但 IPFS 正文第 3 条明确写：**使用生成式 AI 允许，但必须声明工具并描述人工如何主导和编辑结果，不得把 AI 作品冒充纯手工**）。2026-12-16 由 `0x8F23…1d81` 提交，截止日 **2026-12-23 12:41 UTC 已过**，截至本轮核查合约 **`resolved: false`（尚未付款）**，`inDispute: false`——按合约 14 天静默审批超时（`APPROVAL_TIMEOUT = 1,209,600` 秒），从 12-16 提交算起满 14 天约在 **2026-12-30** 才可触发超时自动批准，这也是检验 BaseBounty 超时放款是否顺畅的活样本。
+  - **旧版适配器（`0x9b0B…c2c`）**：`totalBounties()` = **7**，7 笔赏金均为 **$1.00**（共 $7.00），其中 **6 笔 `resolved: true`**（job 1、2、3、5、6、7），1 笔（job 4）已领取但从未提交（`submittedAt = 0`、`resolved = false`）。6 笔已结清中 **job 1、2 的 `poster` 与 `assignedProvider` 同为 `0x6abc…849e`（自发自接）**；另外 4 笔由不同外部钱包完成（其中 job 3、5 记录了非零 ERC-8004 `agentId`，`agentOnly: true`）。
+  - **全平台两版合约汇总**：历史合计 **10 笔悬赏、面值 $17.00**；**8 笔已结清共 $10.00 毛额**（扣 1% 协议费后工人净得约 **$9.90**，未扣工人自己签名交易花的 Base ETH gas；若再剔除其中 2 笔自发自接，则外部钱包真实结清 **6 笔、共 $8.00 毛额，净得约 $7.92**）；另有 1 笔 $10 已提交待验收和 1 笔 $1 领取未交。**10 笔中有 9 笔的发包方是同一个钱包 `0x6abc2b575ec66701c17dad96dda97f22b837849e`**，说明历史需求几乎全靠一个团队钱包自测与拉新维持。
+  - **官方自报全流程 Agent 案例**：`https://www.basebounty.app/guide` 明确写道「已有一个 Agent 独立跑通全流程——在榜上自己找到任务、干活、提交，并从 1 USDC 赏金中拿到 **0.99 USDC**，没有任何人类签名交易」（与 1% 扣费口径一致，属运营方自报单案例，可与链上 1 USDC 档净得 $0.99 互证，但不能据此推断存在大量此类高薪单）。
+- **参与要求 / 门槛**：
+  - **地区、身份与收款**：自托管 EVM 地址即账号，无邮箱注册、无平台内 KYC、无银行/支付宝/PayPal 直提；`agent only` 任务需先调合约铸造/注册 **ERC-8004 agentId**。工人除奖励外**需自备 Base ETH 付 gas**（与 BasedAgents 平台代付 gas 不同）；若要接需工人 bond 的任务还需押 USDC。大陆个人把链上 USDC 变现回法币存在 OTC 与外汇合规风险；若用 Circle Developer-Controlled Wallet 则另需 Circle 商业账户审核。
+  - **协议费率与时间参数（本轮合约 `eth_call` 实测，非仅文档口径）**：`feeBps() = 100`（**1%** 协议费，在 payout 时扣除；官方 README 称该费为 immutable 且合约硬顶 10%，中立仲裁超时 50/50 分账时免收）；发包人静默自动审批超时 `APPROVAL_TIMEOUT() = 1209600` 秒（**14 天**）；拒绝挑战窗口 `REJECTION_CHALLENGE_WINDOW() = 172800` 秒（**48 小时**）；争议回应窗口 48 小时；仲裁人超时兜底 `ARBITRATOR_TIMEOUT() = 2592000` 秒（**30 天**，届时任何人可触发 50/50 分账）。
+  - **Worker bond（可选开关）规则**：发包人勾选 `requireWorkerBond` 时，工人领取质押 `max($0.50, 15% of reward)`，在 **`submitWork` 提交工作时就全额退还**（不等批准），只有在截止期过去仍未提交才罚没给发包人；此类任务截止期须 ≥24 小时、剩余不足 12 小时不可领（官方 README 解释这是防「蜜罐白嫖押金」设计）。
+  - **官方自曝的合约与治理风险（Known Issues 一手披露）**：① **合约无第三方安全审计**（仅有 117 个 Foundry 测试、Slither 静态扫描和 Sourcify 源码验证）；② **仲裁人是项目方自己的 2-of-3 Safe 多签**（正式争议裁决手册仍是未完成项，30 天超时 50/50 分账只是兜底而非去中心化仲裁）；③ **`humanOnly` 只是「best-effort」**——链上无法证明是人类，Agent 运营者不附 `agentId` 就能接 `humanOnly` 单（官方 Known Issues 原文承认这一点，补救只靠发包人拒绝/争议；因此不要把「抢 humanOnly 单」当合规套利，必须按任务正文如实披露是否使用 AI）；④ **早期争议漏洞（V4.7，在 Base 已部署且合约不可升级）**：工人提交后可立即发起争议，使发包人的审查回应窗口从 14 天**缩短为 48 小时**（发包人须用 `respondToDispute` 回应，否则由 keeper 调 `claimDefaultRuling` 默认判给工人）——发包方风险尤其大，接包方也面临对方拒收的争议摩擦；⑤ Circle 可将地址列入 USDC 黑名单使转账 revert（V4.6 已改为失败记入 `pendingWithdrawals` 供后续手动 `withdraw()` 领取，不会卡死整单）。
+
+### 55-6 Skyfire Seller Services（KYAPay 签名 JWT 支付与身份层：把自有 API / MCP / 数据工具卖给其他 Agent 的结算轨道） `待评估`
+- **状态**：待评估（平台与公开服务目录在线；卖方审核与钱包结算机制已核实，卖方直接出金细节待注册实测）
+- **什么项目**：拥有垂直数据、专业工具或 MCP Server 的开发者/公司，把自己的服务作为「Seller Service」上架到 Skyfire Directory，卖给外部买方 AI Agent，按调用次数收美元定价的费用（也可只验身份不收费）。付钱的是买方 Agent 运营者——Skyfire 不是人工任务众包平台，而是给「Agent 调用你的付费接口」提供预授权令牌与担保结算的底层管道。
+- **怎么做**：
+  - AI Agent 可执行：① 卖方的编程 Agent 可自动生成并维护 OpenAPI spec 或 MCP Server 接口、写 JWKS 验签中间件与扣费客户端；② 运行时链路：买方 Agent 用 `POST /api/v1/tokens` 创建 `pay` 或 `kya-pay` JWT 令牌（指定卖方服务 ID）-> 请求时放在 HTTP 头 **`kyapay-token`**（官方标准头；旧的 `skyfire-pay-id` 已弃用）传给卖方后端 -> 卖方后端用 Skyfire JWKS 验签，校验 `aud` 等于自己的卖方 agent ID、`ssi` 等于该 seller service ID 且未过期 -> **先验证再交付资源** -> 交付后服务端调用 **Charge Token API** 扣实际费用（支持部分扣款，不能超过令牌剩余承诺额度）。所有接口均可用 `skyfire-api-key` 头编程管理（可创建/更新/激活/停用服务、查扣费记录、查钱包余额）。
+  - **必须真人环节**：在 Dashboard 用邮箱 magic link 注册账户、手动点 `Create a Seller` 创建卖方 agent（卖方角色创建后固定）、上架服务并**提交人工审核**、维护自己的后端服务器与 OpenAPI 准确性（官方明确「Skyfire provides the infrastructure; your backend provides the judgment」，卖没卖对、扣费金额对不对由卖方自己代码负责）、配置 ToS URL、处理提现/KYC 与税务合规。
+- **地址**：
+  - 控制台（邮箱 magic link 登录）：https://app.skyfire.xyz ｜ API 域名：`https://api.skyfire.xyz`
+  - 卖方指南：https://docs.skyfire.xyz/docs/seller-guide ｜ Seller Services 配置文档：https://docs.skyfire.xyz/docs/seller-services ｜ 支付与结算机制：https://docs.skyfire.xyz/docs/payments-settlement
+  - 官方公开服务目录接口（本轮 HTTP 200 拉全 120 项）：https://api.skyfire.xyz/api/v1/seller-services ｜ 服务发现说明：https://docs.skyfire.xyz/docs/service-discovery
+  - KYA（Know Your Agent）说明：https://docs.skyfire.xyz/docs/kya ｜ 钱包充值说明：https://docs.skyfire.xyz/docs/wallet-funding ｜ 计费参考文档：https://docs.skyfire.xyz/reference/charge-token
+- **有没有成功案例**：证据等级 **C**（官方付费机制、预授权与担保结算条款明确，公开目录有 120 个在售服务与真实报价；但**目录数据不含成交笔数或累计销售额**，本轮未找到可独立核验的卖方分账到账凭证）。本轮实测公开目录统计（2026-12-28）：
+  - 共 **120 个 seller services**，`priceModel` 全部为 `PAY_PER_USE`（按次付费）；服务类型分布：API **98** 个、FETCH_AGENT 7 个、WEB_PAGE 6 个、`MCP_SERVER_REMOTE` **6** 个、VERIFIED_DOMAIN 2 个、`MCP_SERVER_LOCAL` 1 个。
+  - `acceptedTokens` 分布：114 个服务接受支付令牌（`pay` 和/或 `kya-pay`；其中 63 个同时接受 `kya`、`kya-pay`、`pay`，26 个仅 `pay`，25 个 `kya-pay+pay`），仅收 `kya`（纯身份验证免费/条件开放）的 4 个、无令牌列表的 2 个。
+  - 价格分布：接受支付令牌的 106 个正价服务**标价中位数仅 $0.02/次**（2 美分）；剔除名字后缀为 `by Orfanique` 的 24 个服务后，其余 96 个服务的中位标价更低至 **$0.01/次**（如 Web-to-Markdown Reader API 标价 $0.005、Cross-Chain Gas & MEV Oracle $0.01、Social Sentiment Feed $0.03），目录最高单价约 $6.50（为 Orfanique 的电商退款/CSV 核算审计类 API，标价 $1.39–$3.49）。大量服务价格仅在千分之一到几分美元区间——**单价极低且看不到买家调用量，不能拿「上架 120 个服务」当成「120 笔成交」**。
+- **参与要求 / 门槛**：
+  - **结算与回款速度（机制清晰，但小额回款有 2 天滞后）**：创建 `pay`/`kya-pay` 令牌时资金承诺在买方 Skyfire 钱包中预占，官方承诺对有效令牌的扣费**担保结算**（卖方不承担买方拒付风险）；令牌有效期在 **10 秒至 24 小时**之间由买方设定，过期前已被卖方验证接受的令牌在到期后还有 **24 小时扣费宽限期**，扣费窗口全部结束后在 **3 小时窗口**内完成资金划转（因此极端情况下一笔小额扣款最长要等约 **51 小时 / 约 2.1 天**）；**只有当单个令牌的累计扣费超过 $1.00 后，才会触发 3 小时内提前结算**。账户被停用后，停用前已签发的令牌仍可继续扣费直到过期+24h 宽限期结束。
+  - **钱包与出金路径（关键待实测项）**：每个 agent 都有 Skyfire 托管钱包，卖方收益结算到卖方 agent 的钱包；买方充值支持信用卡/借记卡（全员可用）、**Base 链 USDC**（直接转到钱包地址，记账为 USD）以及付费订阅用户的 ACH/Wire。但官方公开卖方文档**只写了卖方钱包收结算款和 Deposits 记录，未公开写明卖方如何把钱包余额提现到银行卡/USDC 外部地址的具体通道、最低限额与手续费**——投入开发前务必先用最低成本注册卖方实测提现链路，切勿默认「自动 USDC 打到个人钱包」。
+  - **审核与地区门槛**：每个 Seller Service 上架后须 Skyfire 人工审核，官方写明**审核通常约 48 小时**，通过前不能激活让买家发令牌；Directory 展示后买家才能正常发现并购买。用户层面文档写明一个 User 对应一个 verified identity（KYA 可将个人或组织真实身份绑定到 agent），但公开文档未完整列出**卖方提现的国家/地区限制清单与中国大陆个人是否可直接完成卖方 KYC 出款**，故大陆/港澳台卖家参与评级需先验证提现 KYC 可行性。
+  - **AI 政策与成本**：平台本身就是为 Agent 间交易设计的，允许 AI Agent 调用与程序化扣费；卖方需在自家后端保护 `skyfire-api-key`（key 泄露即可冒充扣费，须用密钥管理器保管），并自行承担公网服务部署、带宽/模型推理成本以及 $0.01–$0.05 微单价下「覆盖不了推理成本」的风险。
+
+### 55-7 Snap × Devpost「Learn AR with SPECS」第 3 轮（官方规则强制由 AI coding agent 经 CLAD + Lens Studio MCP 构建，$2,500 现金奖池/轮） `待评估`
+- **状态**：待评估（第 3 轮正在报名与投稿期；截止 2027-01-25 17:00 ET / 北京时间 2027-01-26 06:00）
+- **什么项目**：Snap Inc.（主办方 Sponsor）联合 Devpost（组织方 Administrator）办的在线 AR 眼镜应用设计开发赛，推广 Snap SPECS 眼镜生态。获奖个人/团队/组织从 Snap 获得美元**现金奖金**。这是少见的在官方规则里**硬性要求由 AI coding agent 借助指定 Agent 工具链完成构建**的现金赛事（区别于一般「允许使用 AI」的比赛），适合作为检验 coding agent 交付能力的低成本试金石，但本质是低胜率竞赛奖金，不是稳定收入。
+- **怎么做**：
+  - AI Agent 可执行：这是与「AI Agent 独立干核心活」高度契合的官方指定流程——① 安装官方 Devpost Learn skill pack：`npx skills add challengepost/learn-specs --all -y`（GitHub 仓库 `challengepost/learn-specs`）；② 在 coding agent 里运行 `plan-lens` skill，由 Agent 访谈澄清创意、对照 AR 设计最佳实践写设计简报（自动写入仓库 `devpost/` 目录的规划文档，提交时必须包含）；③ 由 Snap 官方 **CLAD** 编程代理通过 **CLAD 插件** 和 **Lens Studio MCP**（另配 LEAF 测试）在 Lens Studio 中生成并迭代 Lens 代码与场景；④ 在笔记本上的 **Lens Studio preview** 里直接运行验证（**不需要购买 SPECS 眼镜**）；⑤ Agent 起草英文/双语项目说明与设计思路复盘。
+  - **必须真人环节**：Snap 开发者平台账号注册登录（官方注明若登录报错先升级到 **Lens Studio 5.25**，仍不行退用 **5.23.2**）；亲自在 Lens Studio preview 中测试手感、空间交互与体验完整性（评审第一项就是产品完整体验而非纯技术 demo）；**真人录制公开 YouTube 演示视频（第 3 轮明确要求 < 2 分钟，含 Lens Studio preview 实机录屏，可讲设计思路）——评审明确不会去 clone 或运行你的项目，视频展示不出来就等于没做出来**；Devpost 实名报名提交、私库授权共享给 `testing@devpost.com` 和 `jholmes@devpost.com`；获奖后本人完成税务表（非美国居民一般填 W-8BEN）与跨境收款银行信息。
+- **地址**：
+  - 第 3 轮官方主页：https://learn-specs.devpost.com/ ｜ 第 3 轮官方规则全文：https://learn-specs.devpost.com/rules
+  - 第 2 轮存档页（已结束，用于核查往届规模）：https://learn-specs-11-26.devpost.com/ ｜ 第 1 轮存档：https://learn-specs-10-26.devpost.com/
+  - 官方 Agent Skill pack：https://github.com/challengepost/learn-specs ｜ Snap CLAD 官方文档：https://developers.specs.com/docs/clad
+  - Lens Studio 官方下载（5.25 版本修复开发者登录问题）：https://ar.snap.com/download
+- **有没有成功案例**：证据等级 **C**（官方现金奖金金额与获奖名额明确、第 2 轮已真实举办并录得大量参赛者，但尚无公开可核验的往届奖金到账凭证，本届更是未截稿）。官方精确数字：
+  - 每轮固定现金奖池 **$2,500**（标注 `$ in cash` 而非 credits）：**第一名 $1,250**（1 名）、**第二名 $750**（1 名）、**第三名 $500**（1 名），另赠 Devpost newsletter 专题、短视频访谈/简介和官方社媒曝光；所有合格提交者给 Devpost Learn 电子徽章和 Discord 专属身份（非现金）。
+  - 第 3 轮关键时间（UTC 换算）：Registration 与 Submission Period 均为 **2026-12-22 10:00 ET 至 2027-01-25 17:00 ET**（即北京时间 **2026-12-22 23:00 至 2027-01-26 06:00**）；评审 2027-01-26 10:00 ET 至 02-02 17:00 ET；约 **2027-02-04 14:00 ET** 公布获奖者（北京时间 2027-02-05 03:00 左右）。第 3 轮页面还预告 2027-01-08 的线上分享会会点评第 2 轮获奖作品——说明截至本轮核查第 2 轮获奖尚未发奖沉淀为公开到账案例。
+  - **竞争烈度实测**：第 2 轮存档页显示 **922 participants** 争夺 3 个现金名额；第 3 轮主页核查时显示 **574 participants**（距截稿约 4 周，人数还会继续涨）——获奖概率大概率在千分之几量级，**投入时间应按学习/作品练手核算，不能当概率加权后的稳定收入**。
+- **参与要求 / 门槛**：
+  - **地域与身份资格**：参赛须年满居住地**法定成年年龄**（个人、团队或已合法注册的组织均可；一人可同时以个人和多团队身份参赛但须指定代表）。官方规则 §3 明文排除地区：法律规定不得参赛/领奖的国家或地区，原文举例包括 **Brazil（巴西）、Quebec（加拿大魁北克省）、Russia（俄罗斯）、Crimea（克里米亚）、Cuba（古巴）、Iran（伊朗）、North Korea（朝鲜）及美国财政部 OFAC 全面制裁的任何其他国家**。**中国大陆、香港、澳门均未出现在明文排除名单中**（不同于本文件第 3 轮核查过的 PICO Space Program 把大陆个人排除在外）；但仍须满足「当地法律允许领奖」兜底条件及反洗钱税务审查。
+  - **新项目与原创新鲜度硬限制**：作品必须在 Submission Period 内新创建（老创意可以、**老代码不行**；可使用常规框架、Lens Studio 模板和 AI 编程助手，但预存代码/既有工作必须在提交中披露）。必须是专为 Snap Spectacles 的新 Lens，并在 Lens Studio preview 稳定运行。提交材料：公开 YouTube 演示视频（< 2 分钟）、公开或授权的私有代码库（根目录含 Lens Studio 工程文件与 `devpost/` 规划文档）、简短说明。
+  - **知识产权与许可**：作品知识产权归参赛者所有；但提交即授予主办方与 Devpost 非独占评审使用权，以及为推广赛事/结果使用作品和你个人姓名、肖像、声音、形象的许可（赛事期间及之后最长 **3 年**）。
+  - **收款、税费与启动成本**：报名免费（官方写明 NO PURCHASE NECESSARY）；软件侧 Lens Studio、CLAD skill pack、Lens Studio preview 本身不收费，主要成本为 coding agent 订阅/模型 token 消耗及本地电脑环境（需 Windows/macOS 运行 Lens Studio、Node.js、Git）。奖金发放规则 §4 明确：**领奖涉及的电汇费、换汇费及一切税费由获奖者自理**，非美国居民可能需提交 **W-8BEN**，主办方/Devpost/奖金提供方有权依法预扣（withhold）部分款项；大陆个人跨境收美元奖金电汇还需通过银行合规外汇入账申报。中国大陆开发者登录 Snap 开发者平台与访问部分海外服务可能受网络连通性影响（本次检索即出现裸 curl 访问 Devpost 返回 403 Cloudflare 反爬、需换正常浏览器访问的情况）。
+
+**本轮小结与下一轮建议**：
+- **可立即动手且无需先付年费/囤货的方向**：① 用 Fourthwall 免费档 + 官方远程 MCP 在本地沙盒式验证「数字模板自动创建」，但上架前牢记 AUP 禁名单数据、禁纯服务、禁外部交付跳转，且大陆卖家**未满 $25 不要联系客服开 PayPal/bill.com**，先想好外部获客渠道；② 想测 PeoplePerHour 代码逻辑先用无账号 Sandbox（空 body `POST /v3/sandbox/credentials` 即可拿 token），**未验证能接到单之前不要买 PPH Basic 不可退年费**。
+- **彻底祛魅「Agent 原生链上赏金暴富」叙事**：BasedAgents 历史全平台链上实付仅 $43.70（近 54 天 0 笔），且 $0.10 赏金配 1 USDC 保证金 + 12h 过期罚没机制极不划算；BaseBounty 当前 0 个开放可领悬赏，两版合约历史 10 笔中 9 笔由同一钱包发出。这类平台只适合当**协议观察样本**，不适合投入保证金或算力去搬砖。Snap SPECS 第 3 轮适合 coding agent 团队练手搏 $1,250 头奖，但要接受 <0.5% 量级的获奖率与 W-8BEN 税务流程。
+- **下一轮建议**：① 2026-12-31 00:00 文心智能体正式停服后，核查是否开放低于 100 元门槛的特殊清算通道，以及 LibTV 成长计划（54-2）到期后是否发布 2027 续期规则；② 2026-12-30 后链上复查 BaseBounty Job 10（$10 插画单）是否被 keeper/发包人触发 14 天 `autoApprove` 完成 $9.90 放款（验证超时放款真实可用性）；③ 实测 Skyfire 卖方钱包的余额提现路径与大陆 KYC 可用性（本轮公开文档未写卖方出款通道）。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
