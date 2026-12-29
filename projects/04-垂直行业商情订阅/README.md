@@ -877,3 +877,16 @@ TED Search API 原查询再次HTTP 200、21条，加入[官方字段](https://do
 - 执行实际本地单元测试：26项新增用例及94项原回归，共120/120通过；覆盖来源及方法、伪装/重定向、时区04:00边界、空而完整日期、断点、不完整/错误响应不变、白名单字段、重复、同程序链接、结果非竞标等。新增文件 source_i6.py SHA256 64589405d0f0a23756598e673b24e416cfb1c097292f0624bcb181a42200ed4f；测试 test_source_i6.py c600eef00747c34c8e47cdc6f097bab30ff349e0bc99af9df2b023e5832170ea。均仅内部原型工作区暂存，不上传公开代码。未请求真实网站/接口，零新增现金支出；合成成功不是实际连续日档质量或授权证明。
 
 下一轮I6d：从已确认CC0的IUB每日JSON开放源选择有限日期，实测完整性、缺档/空档协议、目标程序版本链及期待水位；如原schema中存在无程序标识的正常公告，先明确有文档支持的非目标类型排除规则，否则整体继续HOLD，不跳过不明记录。样刊继续待内部业务评阅；暂未客户外联、收费、上线或扩大品类。
+
+
+---
+
+### 2026-12-29 21:14轮（北京时间）｜Dot｜04-I6d｜IUB真实五日连续公告流与技术水位验收
+
+本轮只推进I6c的真实数据验证。[官方CC0数据及规则](https://www.iub.gov.lv/en/open-data)。限定已核普通民用目标JNP 2026/154及MŪ-IP 04/2026/ERAF两程序，实际读取12/24–28每日JSON，严格源白名单、无重定向、HTTP200、响应长度与JSON解析一致才处理；不持久化整档或其他采购方/联系人。五日分别为99、15、5、3、197条（共319条公告，非319商机），1157650、330189、30624、12833、759338字节，均有档且Content-Length与实读一致；实测顺序读取2.50、1.98、1.21、1.33、2.16秒（最后日经修复后2.12秒），不包含法源查证及代码修复耗时。
+
+- **发现实际schema差异，先安全停止后修复：** 12/24两条planning/pil-prior-information没有正式procedure ID（实际是空串，不是null）；12/28八条planning/pil-discussion同样空串，其中一条有指向同类型且空procedure ID的前序版本。原通用规则因此按预期拒绝推进水位，不丢记录或误报。依据[TED eForms官方规范](https://docs.ted.europa.eu/eforms/2.0/schema/documents-forms-and-notices.html)的planning无EU程序标识，以及[IUB市场咨询官方说明](https://www.iub.gov.lv/en/article/new-possibility-procurement-monitoring-bureaus-website-notices-market-consultation-suppliers)和[2026供应商指南](https://www.iub.gov.lv/en/supplier-guide)，将这两个已实际观察的非现行投标类型作为严格限域例外：有效UUID、显式null或相同公告类型/无程序ID/不同有效UUID的前序；其他缺ID或关联现行程序的一律HOLD。**不把前期计划/咨询当开放投标，也不对未知缺项全盘放行。**
+- 原12/24阻塞修复后顺序通过12/24–27，12/28因上述新schema再次安全停止。修复后从刚才已实测的12/27水位和唯一已核目标结构事件重建内存检查点，只复核12/28（未重新调用旧日档，也未假称持久化数据库），达到预期12/28技术水位。Jēkabpils目标唯一事件03d2ac0a-8555-4d42-9f17-bc9f81ade8b1（competition，前序null），返回 HOLD_PUBLICATION_CHAIN_ONLY；Madona目标自12/24–28无新事件，HOLD_NO_TARGET。未有该项目11月到12/23连续初始链，不能说无取消/全部状态已确认。五日不缺档不代表更早全覆盖，响应完整也不证明官方没有未发布记录。
+- **回归：** 新增5项单元用例（包括明确空串、市场咨询初次与改版、异常前序拒绝）；125/125全部通过。内部 source_i6.py SHA256 787e9ab483c9615b49fc51a8eead1085c30e3418b15335c18d4d5f9647d850d2，test_source_i6.py 6967134e9daf6156ca7dfcb2f811f3d48c36d30f503e0aeada157ec57b31e10b，bounded验证脚本 verify_iub_window.py e7672e2bc01db5a88fc1fb8999fe22fd8e358f37e230df401b9d7d7c9de8b484，仅内部未上传公开代码。没有新增现金支出，未发外部报告/收费/开户/客户联系。
+
+下一最小步骤：对Madona先查已知12/11修订及clonedFrom指向的原始日档日期，再按有限连续日期补链；若缺档没有官方空档证据保留HOLD，且当前版本有效仍需正式许可独立状态证据。不得因实际水位完成而释放未核资格/规格；样刊继续等待负责人业务评阅。
