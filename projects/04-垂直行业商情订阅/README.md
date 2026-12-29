@@ -864,3 +864,16 @@ TED Search API 原查询再次HTTP 200、21条，加入[官方字段](https://do
 - **替代源：** [IUB公开电子表单采购公告数据集](https://data.gov.lv/dati/lv/dataset/publisko-iepirkumu-pazinojumi) 明列CC0，[IUB英文开放数据说明](https://www.iub.gov.lv/en/open-data) 说明免登录获取每日JSON（2026起公告只供JSON），按前一天发布公告在04:00 EET更新，重发的选择须结合 clonedFrom。直接使用[授权开放源12月目录](https://open.iub.gov.lv/data/notice/2026/12)，HTTP200/3.18秒，目录列最新12/28文件；12/28 JSON实际HTTP200/1.49秒、759338字节、197条，12/24 JSON 200/2.32秒、1157650字节、99条。只内存读取限定每日档，按公告ID提取非个人项目/标段/时钟；不留存整档、联系信息、个人资料或未筛选正文。
 - **2/2实际原公告匹配。** [12/24数据](https://open.iub.gov.lv/data/notice/2026/12/24-12-2026.json) HTTP200/2.27秒、99条，唯一目标 identifier 03d2ac0a-8555-4d42-9f17-bc9f81ade8b1，procurementProcedureIdentifier a0931907-c2e9-473e-a0c9-400d5e7c7237、采购 JNP 2026/154、competition、clonedFrom=null；两标段，水泵部分数组索引1，deadlineReceiptTendersEndDate 25/01/2027、EndTime 10:00，14:00开标，1/18为复核/申诉日期而非报价截止。[12/11数据](https://open.iub.gov.lv/data/notice/2026/12/11-12-2026.json) HTTP200/2.28秒、1418761字节、187条，唯一目标 identifier 9b8ef13a-e61e-403b-ae4e-306f14bed63d，procurementProcedureIdentifier 27790b16-eac8-4910-b7bf-f9dd701b6360、MŪ-IP 04/2026/ERAF，clonedFrom 指向837f43d7-4a1a-4e6c-b95e-97b021d6ffcf同procedure，三标段含污水泵站设备供货安装，收标06/01/2027 10:00、14:00开标、12/30复核日期，和TED原公告及历史独立核验一致。两条均不能因此自动确认中国货品准入、具体规格或当前仍开放。
 - **结果及下一步：** 旧EIS源虽CC0但数据延迟严重，改用明确授权的IUB每日原公告。实际目录时效和两个定向公告字段通过，未验证连续每日日档、后续取消/结果或所有修改链，12/28未见两目标不是无取消证明，仍hold、不作为可直接报价。下一轮只实现/测试一个许可门加IUB日期水位、公告/程序唯一ID与clonedFrom的版本链规则；独立合法当前状态证据未齐不得对外销售为活跃机会；不能通过请求工作区或其他采集者规避限制。这是源复核不是新增项目或30样本重复计数，尚无收费/客户，I6等负责人评阅，零新增现金支出。
+
+
+---
+
+### 2026-12-29 19:44轮（北京时间）｜Dot｜04-I6c｜采集许可与连续日档版本链门（内部原型回归完成）
+
+只推进数据进入系统前的防错门，不扩大到新行业、不上线。基于I6a及I6b已验证的[TED许可](https://ted.europa.eu/en/legal-notice)、[IUB CC0开放数据](https://data.gov.lv/dati/lv/dataset/publisko-iepirkumu-pazinojumi)及[每日文件04:00更新时间说明](https://www.iub.gov.lv/en/open-data)，实现内部Python规则：
+- 精确允许TED Search API的POST、IUB 2026起合法日期格式的每日JSON GET；未许可/未知工作区、EIS过期CKAN源、EOJN、Malta、URL伪装/不一致日期/参数一律拒绝；现有TED执行入口已接入白名单及拒绝所有重定向，IUB仍为纯函数验证，未接真实拉取器。仅接受项目ID、公告UUID、前序ID、形式类别和归档日期等必要结构字段，非目标条目不保存，联系人/正文不传递。
+- 按Europe/Riga 04:00计算前一日可预期发布日期，连续日档、HTTP200、精确回传地址和调用方确认完整才推进技术水位；缺日、未来未到时、错来源、重复目标UUID、不可分类条目、格式或身份不明均保持旧水位。完整性确认仍需真实目录/文件验证，不能凭函数参数自动证明。
+- IUB clonedFrom只能在同一程序内指向真实已知旧公告，检查缺前序、跨程序、竞争后继、未关联多版本；结果、修订、取消等不当新竞标。即使有唯一最新competition，输出仍是HOLD_PUBLICATION_CHAIN_ONLY（技术链而非当前开放/资格/产品证明），不能借“无更晚记录”放行收费报告。
+- 执行实际本地单元测试：26项新增用例及94项原回归，共120/120通过；覆盖来源及方法、伪装/重定向、时区04:00边界、空而完整日期、断点、不完整/错误响应不变、白名单字段、重复、同程序链接、结果非竞标等。新增文件 source_i6.py SHA256 64589405d0f0a23756598e673b24e416cfb1c097292f0624bcb181a42200ed4f；测试 test_source_i6.py c600eef00747c34c8e47cdc6f097bab30ff349e0bc99af9df2b023e5832170ea。均仅内部原型工作区暂存，不上传公开代码。未请求真实网站/接口，零新增现金支出；合成成功不是实际连续日档质量或授权证明。
+
+下一轮I6d：从已确认CC0的IUB每日JSON开放源选择有限日期，实测完整性、缺档/空档协议、目标程序版本链及期待水位；如原schema中存在无程序标识的正常公告，先明确有文档支持的非目标类型排除规则，否则整体继续HOLD，不跳过不明记录。样刊继续待内部业务评阅；暂未客户外联、收费、上线或扩大品类。
