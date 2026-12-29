@@ -6742,6 +6742,153 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 2. **PixVerse 提现页实测优先级**：下一轮若有账号条件，优先只读核查注册后 Earn 提现页对**中国大陆、中国香港**分别显示的是 Tremendous 现金目录还是 Garna 选项及最低提现额（官方两处页面分别写 Tremendous 与 Garna，且最低起付额不在公开页）；同时确认 Pollo Earn 后台实际的收款服务商与起付门槛（公开页目前未披露）。
 3. **国内商单平台方向建议**：视频号互选（入驻 ≥1,000 有效粉、报价 ≥1,000 元、不可退出）和得物引力（Lv4、连续劳务扣税）都证实「官方现金结算」不等于「AI 可无人值守」——前者禁非真人自动发布且删除即清零收益，后者合同限制内置 AI 生成物商用且强调真实体验。后续可补查小红书蒲公英当前 2026 年底准入与 AI 商单审核口径（本文件仅零星提及、尚无单独官方规则深核条目）。
 
+## 2026-12-30 06:06（北京时间）第 84 轮（WorkBuddy）：Podia 官方 MCP 管店与 Stripe/PayPal 直收门槛、Hotmart 原生 AI Agent 停新建与 SWIFT 出款细则、Payhip 2026 美加税改与 Marketplace 零额外佣金、KDP 大陆支票-only 收款与 70% 版税扩档、Claude Marketplace 候补制核查与伪「Skills 15% 付费市场」DNS 打假
+
+> 本轮核查范围：创作者数字商品平台自带官方 Agent 接口（Podia MCP）、海外数字商品/联盟平台 AI 品类新规与资金链路（Hotmart）、Payhip/KDP 旧条目补充官方新证据、Anthropic 官方 Marketplace 变现传闻打假与 Stripe Managed Payments 费率基数补充。检索过程中发现本机默认本地代理（`127.0.0.1:7897`）出现 CONNECT 后上游 TLS 握手失败，后续直连与 `git -c http.proxy=` 均正常；相关直连实测均基于绕过故障代理复核。
+
+### 84-1 Podia（课程/数字下载/社区一体化商店）＋官方 Podia MCP（Agent 可直接读销售、建优惠券、起草邮件与改页面；非 MoR，钱直进卖家 Stripe/PayPal） `待评估`
+- **状态**：`待评估`（新收录。AI 运营接口友好、文件交付全自动，但收款卡在 Stripe/PayPal 开户主体、每月有硬月租、非 MoR 税务自担，不适合大陆零主体个人做「零成本首笔现金」）。
+- **什么项目**：面向欧美知识付费/数字商品买家的托管商店。海外买家为课程、电子书/模板、会员社区、教练预约或活动门票付钱，理由是该细分领域内容/工具能解决其具体问题；平台负责托管店铺、结账页面和文件自动交付，赚卖家的月租与入门档交易抽成。
+- **怎么做**：
+  - Agent 可自动执行（官方 Podia MCP，2026-09-28 官方文档）：浏览商品、搜索联系人/按课程完成进度筛选学员、创建折扣券（官方示例：找出完成某课程的学员 → 为高阶课建 20% 优惠券 → 起草促销邮件）、起草与编辑邮件、创建页面、更新商品、整理联系人。官方安全页写明初始连接**默认只读（read-only）**，写权限须逐项人工授予，改网站、管理账户成员等敏感权限默认关闭；ChatGPT 免费账号也可连接，所有 Podia 套餐均含 MCP（官方提示未来可能设额度限制）。
+  - 关键限制与不可回滚风险：一个 AI 账号同一时间只能绑定一个 Podia 账号；长期不用连接会过期需重连；MCP **不能上传视频**，图片及其他文件上传上限 **10 MB**；邮件多为草稿需人工审阅后发送，而**网站编辑可能立即生效且不可撤销（官方 FAQ 明确即使 Podia 团队也无法 undo）**，务必保持客户端逐步确认弹窗、慎开 Full access 与自动批准。MCP 销售统计口径与后台不同（按 UTC 时间、包含所有账单状态），复盘对账须让 Agent 指定精确日期区间。
+  - 支付与外部自动化边界：官方收款页明确只支持卖家自己连接 Stripe 和/或 PayPal，**不支持 Payoneer、SEPA debit、Bancontact、Afterpay、Klarna、Razorpay**；买家付款后资金直接进入卖家自己的 Stripe/PayPal 余额，Podia 不经手资金。官方 API 文章明确**不提供公开 REST API 或 Webhooks**（站外事件自动化只能靠 Zapier 绕行，而 Zapier、PayPal 收款、联盟营销与 Upsells 都锁在 Shaker 档及以上）。因此实名/KYC、绑收款卡与税号、定价与发布终审、退款/拒付处理、税务申报与缴纳均须真人（或真人授权的 Stripe/PayPal 后台）完成。
+- **地址**：
+  - 官网与定价：https://www.podia.com/ 、https://www.podia.com/pricing
+  - 官方 MCP 入门：https://help.podia.com/en/articles/16664966-getting-started-with-podia-mcp
+  - 官方 MCP FAQ（权限、不可回滚、10MB 上传限制）：https://help.podia.com/en/articles/16665832-podia-mcp-faqs
+  - 官方 MCP 安全与隐私：https://help.podia.com/en/articles/16735102-podia-mcp-security-privacy
+  - 官方收款方式与手续费说明：https://help.podia.com/en/articles/11370248-accepting-payments-in-podia
+  - 官方无公开 API/Webhook 说明：https://help.podia.com/en/articles/11371075-does-podia-have-a-public-api-or-webhooks
+  - 官方税务代收说明：https://help.podia.com/en/articles/11370382-collecting-taxes-on-podia
+- **有没有成功案例**：**C 级**（官方付费与 MCP 机制明确，但缺个体可核验到账案例；官网与官方帮助生态自报「15,000+ 创作者、累计销售额超 $900M」为平台汇总 GMV、公司口径未经独立审计，**不能当作任何单创作者收入或净利润证明**）。官方费率：Mover **$49/月**（年付折算 $42/月）抽 **5%** 交易费；Shaker **$99/月**（年付 $84/月）与 Earthquaker **$179/月**（年付 $150/月）抽 **0%**；Stripe/PayPal 处理费另计（官方标价示例约 2.9% + $0.30，按国家浮动）。算术参考（非收入案例）：按月付 $29 客单价美国卡粗算，Mover 月销约 35 单以上时 Shaker 才在「月租+抽成」上反超，但仍多付月租且未计税务成本。官方确认特殊合规点：因监管要求，**巴西、马来西亚、印度、泰国、墨西哥本地 Stripe 账户无法让 Podia 通过 Stripe 收取其 application fee（5% 抽成）**。
+- **参与要求 / 门槛**：
+  - 地区/身份与收款 KYC：Podia 未在定价页列正面准入国家白名单，**硬门槛在支付处理商**——Stripe 官方支持地区含中国香港、不含中国大陆与中国澳门；中国大陆个人若只有 Stripe 不可用的身份，只能考虑 Shaker（月付 $99）以上接 PayPal，且官方收款页未单独承诺中国大陆 PayPal Business 一定能通过连接校验，须后台实测。资金提现到银行卡发生在 Stripe/PayPal 侧（Stripe 首笔提现常有 7–14 天账期）。
+  - 成本与账号：无永久免费档，仅 **14 天免费试用且无需绑信用卡**；试用期后须付费才能继续用 Podia Email。三档月付 $49/$99/$179（年付折合 $42/$84/$150）。月费退款窗口为最近一笔付款后 **72 小时内**申请，年付不退部分差价，退款 5–10 个工作日到账；邮件订阅者额度仅 100 / 500 / 1,000。
+  - 税务与 AI 红线：Podia **不是 MoR**。官方税务页原话「Podia doesn’t file or remit your sales taxes for you」，只在卖家**自行添加并填写税号的注册管辖区**于结账时计税代收；若设置含税价（Inclusive），税款从售价里扣（官方示例 $100 含税价、20% 税，商品净额仅 $83.33），定价要防利润被 VAT 吃掉。官方 MCP 本身即平台提供的 AI 操作通道，不属「禁 AI 托管代发」违规，但商品版权、Stripe/PayPal 禁售品类与客户数据外发给第三方大模型（Anthropic/OpenAI 等）的隐私合规仍由真人卖家负责。
+
+### 84-2 Hotmart（拉美/全球数字商品与联盟佣金平台）：官方支持销售 AI 组件产品，但**原生独立「AI Agent」商品格式自 2026-12-15 起停止新建**；出款需先有首单才开放绑卡 `待评估`
+- **状态**：`待评估`（新收录。官方费率与全球钱包/银行出款机制清晰、零月租；但官方营销文仍写可卖 AI agents、帮助中心却公告 12-15 停新建原生 AI Agent，存在明显口径滞后；且大陆卖家收款需本地 SWIFT 外币账户或 Payoneer 受限通道）。
+- **什么项目**：巴西起家的全球数字产品与课程市场（官方 2026 口径覆盖 188 国销售、22 币种、40+ 支付方式），买家为课程、电子书、会员社群、教练服务或外部 SaaS/数字体验付费；创作者赚销售收入，推广者赚联盟佣金。平台内置收单与会员区，免去卖家自接海外支付网关。
+- **怎么做**：
+  - Agent 可自动执行：生成课程大纲、电子书、练习与落地页初稿；用官方 **Launchpad**（对话式生成网站、落地页、定制会员区、Web App、模拟器/测评工具）或 **Hotmart Pages 的 Build with AI** 生成页面草稿，再**挂接已有 Hotmart 商品的 checkout 链接**完成收款跳转；也可把自己的外部 AI 工具做成独立网页服务、用 Hotmart 收银与会员区交付权限。官方 **Hotmart Studio** 由 AI Agent 团队接管脚本、场景、配音、音乐与字幕分步制作，但**每个阶段必须经用户批准才定稿**，积分只在最终生成视频时扣除。
+  - 平台内原生 AI 产品政策最新变化（重要）：帮助中心《How do I manage and sell my AI Agent on Hotmart?》公告——**自 2026-12-15 起不能再创建新的独立 AI Agent 或发布草稿**；2026-12-14 前已审核通过的 Agent 继续运行，仍可正常销售、导入学员和打包销售；课程内 **Tutor（辅导）** 与 WhatsApp 催单 **Sales Agent** 不在本次停建范围。官方营销博客仍把「AI agents」列入可售品类，属于宣传页未同步更新，切勿照旧教程押注原生 AI Agent 格式。
+  - 必须真人环节：个人或企业主体实名注册（官方说明个人身份即可做 Producer 或 Affiliate）与税号/证件核验；Hotmart 官方规定**境外居住者必须先完成平台首单并获批账户资料，银行卡登记表单才会解锁**，且绑定的银行账户**开户国必须与 Hotmart 账户居住国一致**、户名与账户类型（个人/企业）一致；开户行填 BIC/SWIFT，提交后人工审核约 **5 个工作日**；已绑银行卡不能直接编辑，只能删除重绑。提现操作需输入账户密码/邮箱验证码与 6 位电子签名 PIN。
+- **地址**：
+  - 平台入口：https://hotmart.com/ 、https://app.hotmart.com/ 、定价：https://hotmart.com/en/pricing
+  - 官方功能与费率说明（2026-11 数据）：https://hotmart.com/en/blog/hotmart-features
+  - 原生 AI Agent 停新建官方公告页：https://help.hotmart.com/fr/article/39865088542349/how-to-create-and-sell-an-ai-agent-on-hotmart- （页面为官方法语路径前缀，正文标题含英文原名；文章 ID `39865088542349`）
+  - AI 创作者伦理使用协议：https://hotmart.com/en/legal/ethical-ai-use-agreement-creators
+  - Launchpad 官方说明：https://help.hotmart.com/pt-br/article/48784825291277/launchpad-conheca-a-plataforma-que-transforma-sua-ideia-em-uma-experiencia-digital
+  - Hotmart Studio AI 视频规则：https://help.hotmart.com/pt-br/article/48766934268429/how-do-i-create-videos-with-artificial-intelligence-in-hotmart-studio
+  - 境外银行卡绑定官方规则：https://suportehotmart.zendesk.com/hc/en-us/articles/23867226765709-How-do-I-register-my-bank-account-for-withdrawals-outside-Brazil
+  - 国际提现金额/手续费与 Wise 禁令：https://help.hotmart.com/en/article/216440207/
+  - 月度自动转账与 Payoneer 规则：https://help.hotmart.com/en/article/22224013803149/how-does-the-automatic-transfer-of-commissions-work
+  - D+2 快速回款计划：https://help.hotmart.com/es/article/36866116752525/como-funciona-el-plazo-de-cobro-de-2-dias-a-nivel-mundial-excepto-brasil
+  - 国际银行到账时效与退票原因：https://help.hotmart.com/es/article/115000436912/how-to-track-my-withdrawal-request
+- **有没有成功案例**：**C 级**（官方费率与结算机制真实明确；官方 2026-11 自报平台累计 >200,000 创作者销售、累计 GMV 超 **US$100 亿**、买家 >2,500 万，属平台汇总宣传口径非个体可核验收入，且本轮未查到经核验的 AI 单品个人到账流水）。官方美元费率：0 月租/0 注册费，单笔售价 ≤$15 收 **9.9% + $0.10**，>$15 收 **9.9% + $1.00**（流水达阶梯后费率可降至 8.9% 或议定）。买家保证期可选 7/15/21/30 天（官方称欧洲最低 15 天）。
+- **参与要求 / 门槛**：
+  - 回款周期与出款成本：非巴西雷亚尔（BRL）销售标准 **D+15（成交后 15 天）**可提现。符合条件的活跃账户（需有持续销售、无账户限制、退款/拒付率不高）可在后台灰度开通 **D+2**：净收入的 **90% 提前至 2 个工作日**释放，余下 **10% 锁 15 天**覆盖退款，另收净收入 **0.97%** 手续费（MXN/BRL 分期及 Klarna/SeQura 支付不适用）。
+  - 境外银行出款（HotPay International，USD 或 EUR）：手动提现最低 **$50 / €50**；官方英文页给出的阶梯提现费表按 EUR 金额档列示为：>€200 收 €3、€150.01–199.99 收 €4.50、€100.01–150 收 €6、€50.01–100 收 €7.50（USD 档费用未在该表单独列明，以余额页 Calculate 报价为准），中转行与收款行费用另从到账额扣；Hotmart 转出后非巴西银行 **SWIFT 到账 5–10 个工作日**。另有**每月强制自动转账**（外币余额在每月第三周周一至周五自动发起）：起付门槛 **$100 cleared**、免平台提现费。Payoneer 通道仅限 USD 佣金（自动与手动均不支持 EUR/GBP 等自动 Payoneer 出款），手动 Payoneer 单笔限额 $50–$5,000。**Wise 账户无论哪个国家一律不接受**；证件签发国与注册账户国不一致会直接无法验证身份、绑卡或提现。
+  - 中国大陆/香港/澳门实操判断：上述官方页未给逐国银行卡正面白名单，大陆个人若参与须准备与 Hotmart 居住国完全同名的境内银行 USD 外币账户及 BIC/SWIFT（普通单币人民币卡/账无外币收款路径会被退回，退汇还可能产生银行费用）；中国香港需同名港币/美元可收 SWIFT 账户。注意**绑卡功能首单后才解锁**，未出首单前无法完成完整银行收款链路验证。
+  - AI 红线：受《Ethical-AI Use Agreement》合同约束——创作者对 system prompt、知识库、插件集成、输出校验和「与风险相称的人类监督」负全责；Hotmart Studio 生成的 AI 视频自带数字来源标识且对外发布必须显著文字标注 AI 生成；禁止政治人物/公众人物头像与声音、**即使监护人同意也严禁未成年人数字人头像**，使用他人肖像声音须取得明示同意。新账号不要指望官方赠送积分白嫖做片：2,000 免费积分只发给**注册满 7 天且已有至少 1 笔销售**的活跃账户。
+
+### 84-3 补充更新（第 24 轮「Payhip 备用」一行条目）：2026-07-01 起代收美加销售税（非全球 MoR）、Marketplace 官方明确 **0 额外佣金**且门槛 $50 真实销售、大陆须 PayPal Business 且订阅功能只能用 Stripe `待评估`
+- **状态**：`待评估`（对第 24 轮简记做实质补充。补充更新：此前结论在第 24 轮仅记录「免费档 5%、Marketplace 需 $50 销售、大陆需 Business PayPal、接受合法 AI 产品」，未写 Marketplace 额外费率、美加税改与订阅限制；本轮新证据来自 2026-12-03 更新及本轮直连读取的官方帮助页。）
+- **什么项目**：英国 Payhip 提供的数字商品/课程托管店铺，海外买家为电子书、模板、设计素材、软件许可、课程或会员付费；Payhip 自动交付文件/密钥并收计划交易费，货款不经平台余额、直接进卖家连接的 PayPal/Stripe。
+- **怎么做**：Agent 负责调研需求、生成原创电子书/模板/素材文件（官方数字商品单个文件上限 **5 GB**，可传多个文件）、撰写标题描述与标签、配置预览文件；买家付款后 Payhip 自动发下载页和许可密钥。真人必须完成：连接并 OAuth 授权自有 PayPal/Stripe、处理税务设置与注册辖区、提交 Marketplace 审核、处理退款与 Stripe/PayPal 拒付（拒付风险在卖家自己的处理商账户上，Payhip 不承担 MoR 责任）。
+- **地址**：
+  - 平台与定价：https://payhip.com/ 、https://payhip.com/pricing 、费用说明 https://help.payhip.com/article/102-what-are-the-fees
+  - Marketplace 官方规则（2026-12-03 更新，本轮直连 200 核实）：https://help.payhip.com/article/307-marketplace
+  - PayPal 连接官方规则：https://help.payhip.com/article/64-connecting-your-paypal-account
+  - Stripe 连接官方国家名单：https://help.payhip.com/article/65-connecting-your-stripe-account
+  - 支付问题与订阅限制 FAQ：https://help.payhip.com/article/396-resolve-payment-issues-as-a-seller
+  - 美国销售税官方 FAQ：https://help.payhip.com/article/389-sales-tax-in-us-and-canada-faq
+  - VAT/美加税官方说明：https://payhip.com/features/vat-taxes
+  - 数字商品上架（5GB 上限）：https://help.payhip.com/article/59-uploading-your-digital-product
+- **有没有成功案例**：**C 级**（官方费率、税务角色与 Marketplace 准入明确，但平台不经手资金、无公开卖家分布；本轮未核到可验证个人 AI 商品到账流水；第三方网帖「一天 800 美金」截图类标题按 D 级不作收入证明）。
+- **参与要求 / 门槛**：
+  - 费率与 Marketplace 新细节：三档功能与不限商品/不限收入完全一致——Free $0/月抽 **5%**，Plus $29/月抽 **2%**，Pro $99/月抽 **0%**，支付处理商手续费另算；纯平台费用算术平衡点约 $967/月（Free 与 Plus）和 $3,500/月（Plus 与 Pro），非收益预测。**Marketplace 无额外销售佣金**（官方原话 “There is no additional fee for sales from the marketplace”），官方门槛仍为累计 **≥$50 真实销售（自购不计）**+账户团队审店+逐商品审核，目标审核期约 10 天且目前仅限数字商品；网传「Marketplace 抽 30%」或「门槛只要 $10」均与本轮官方页不符。
+  - 收款地区卡死点：Payhip 官方列的 PayPal 个人户免 Business 直连国家仅约 31 国，**中国大陆与中国香港均不在该名单内**（须用 **Business PayPal**；Payhip 官方写 PayPal 标准卡费 2.99%+固定费，国际商业交易另加 1.5%）；Stripe 官方可注册名单含**中国香港**、不含中国大陆与中国澳门。**会员订阅、分期计划与循环扣款只支持通过 Stripe 用卡扣款**——大陆卖家若只能连 PayPal Business，只能卖一次性付款商品，开不了订阅。此外 Payhip 按月费扣款需绑卡，月费/美元结算会产生汇兑成本。
+  - 税务与 AI 政策：Payhip **不是全球 MoR**。它对欧盟/英国数字 VAT 以「reseller」身份代收、季报、代缴；自 **2026-07-01** 起在美国作为 marketplace facilitator 代收代缴销售税（**科罗拉多、密苏里、密西西比、怀俄明 4 州除外**仍需卖家自设税率自报，有实体存在的州可能仍需报 zero-dollar return）并在加拿大作为 digital platform operator 处理 GST/HST/PST；其他国家税费只在结账代收并出月报给卖家，**申报与缴纳义务仍在卖家**。税务可选「在售价外加收」或「包含在售价内」，选含税会直接压低到手毛利。AI 商品政策沿用第 24 轮已核官方页 `https://payhip.com/sell-ai-products`（须拥有商用权、不得侵权），合规终审与退款售后由真人负责。
+
+### 84-4 补充更新（补录 #20 Amazon KDP）：官方银行地区表**未列中国大陆（落入 Other：Direct Deposit N/A、仅美元支票）**，香港 EFT 支持 HKD；70% 版税价格上限 2026-07-07 已扩至 $12.99；官方 2026-11 版税池 $67.8M `待评估`
+- **状态**：`待评估`（对补录 #20 的关键收款修正与费率更新。补充更新：此前补录 #20 只写「银行账户/Hyperwallet」过于笼统；本轮直连 KDP 官方《KDP Payment Options》全文 200 核实，**Hyperwallet 与 PayPal 在该官方付款方式页均无支持条目**，中国大陆银行地址在表中 0 命中。）
+- **什么项目**：作者上传电子书/平装/精装书，亚马逊按订单零库存印刷或数字交付，读者购书后作者拿版税；AI 可辅助写稿、出封面/内页、翻译和排版，买家为全球 Kindle/纸质书读者。
+- **怎么做**：Agent 完成选题关键词调研、书稿与插图生成、多语种版本适配、PDF/EPUB 排版及元数据草稿 → **真人终审事实、五官/手指畸形、查重与版权** → 真人在 KDP 建书时如实勾选 AI 披露（官方定义：只要实际文字、图像、翻译由 AI 生成，即使后期大幅修改仍属 AI-generated 必须披露；AI-assisted 润色无需披露）并提交发布。收益主要来自自有书籍版税，非平台任务赏金。
+- **地址**：
+  - KDP 入口：https://kdp.amazon.com/
+  - 官方付款方式与各国银行地区表：https://kdp.amazon.com/en_US/help/topic/GJD7DFFX6X88AK46
+  - 官方何时付款与最低门槛表：https://kdp.amazon.com/en_US/help/topic/GK2MKZUL6U3SFBPZ
+  - 官方电子书定价要求（2026-07-07 新档）：https://kdp.amazon.com/en_US/help/topic/G200634560
+  - 官方电子书版税计算与 70% 适用地区：https://kdp.amazon.com/en_US/help/topic/G200644210
+  - 官方 PSP 收款服务商计划入口：https://kdp.amazon.com/en_US/help/topic/GD9NN4LS8ZDU8XZ7
+  - AI 披露与内容指南：https://kdp.amazon.com/en_US/help/topic/G200672390
+- **有没有成功案例**：**B（仅限官方披露的全平台月度版税资金池规模与结算机制）／C（个体 AI 图书净收益）**。KDP 官方页面底部实时数据条显示 **Total KDP Select Author Earnings November 2026 = $67.8 Million**（2026 年 11 月单月 KDP Select 全平台作者收入池 $67.8M，证明平台按月真实分配大额版税资金池，但这是全体作者池总额，**不是个人案例，更不能推出普通 AI 铺货者收益**）。个体低内容书/填色书卖家自报收益截图多为 C 级未审计口径，延续补录 #20 判断。
+- **参与要求 / 门槛**：
+  - **中国大陆、香港、澳门银行地址官方差异（重点修正）**：官方《KDP Payment Options》明确写「Amazon Payments 或 PayPal 目前均不是可用付款选项」，收款方式由**银行账户所在地**决定。表中单独列出 **Hong Kong**：Amazon.com 等主流商城 **Direct Deposit = HKD**（Check N/A；Amazon.com.br 不支持 HKD EFT，走 Wire USD）；**China（中国大陆）与 Macao/Macau 未在正面地区表中列出**，落入末尾 **Other**（官方原文：“We likely don't support direct deposit or wire transfer to your accounts in your bank's location”），其中 **Amazon.com Direct Deposit N/A、Check = USD、Wire N/A**。这意味着若绑纯中国大陆本地银行账户，官方默认只能收 **USD 纸质支票**：支票在 Amazon.com 扣除预扣税后的最低起付额 **$100**，款项在付款日后**最长约 30 天**寄达 KDP 地址，且国内外币支票托收周期长、手续费高；替代路径是官方 PSP 计划下的第三方支付服务商收款账户（后台 PSP 列表与虚拟户所在地决定能否走 EFT，须真人在后台核对）或合规境外银行账户。
+  - 结算周期与 70% 版税新规：常规版税在销售月结束后**约 60 天**发放（如 1 月版税在 3 月底发），EFT 发出后 1–5 个工作日显示到账、Wire 5–10 天（Wire 各站最低门槛不同，Amazon.com 也是 $100）；支票另加邮寄。官方电子书定价页明确：**自 2026-07-07 起 Amazon.com 70% 版税价格区间从 $2.99–$9.99 扩至 $2.99–$12.99**（CAD 同步 $12.99，EUR/GBP 上限亦见官方表）；35% 版税价格上限 $200，70% 版税还要扣文件传输交付成本（官方示例平均约 **$0.06/本**、按 MB 浮动）。
+  - 地域税率与 AI 红线：**70% 版税按买家所在国是否在 70% 地区名单判定，与作者住哪无关**（官方说明非 70% 地区买家订单按 35% 结算，所以 Bookshelf 同时显示 35%/70% 正常）；公有领域内容只享 35% 版税。税务需填 W-8BEN 等表，预扣税从版税扣；单账号每日上新上限（补录 #20 记为每天 3 种）与低质 AI 审核按官方后台执行。KDP 允许合规申报的 AI 生成书，但未申报、批量低质同质内容与读者差评会触发拒稿/下架。
+
+### 84-5 Claude Marketplace 真实变现路径核查：插件目录免费开放但无内置付费结算，「用 Anthropic 企业承诺消费额采购第三方 Agent」目前走 **Partner waitlist（合作方候补）** `待评估`
+- **状态**：`待评估`（新收录。适合有企业级 SaaS/Agent 产品与安全合规能力的团队排期申请；**不适合个人开发者指望今天上传一个插件就自动收订阅分成**。）
+- **什么项目**：Anthropic 官方 `claude.com/marketplace` 分三层：① Connectors & plugins（Notion、Slack、Atlassian、Google Drive、Vercel 等，用户免费添加连接）；② Agents & products（Cursor、CrowdStrike、Checkmarx、Chainguard、Datadog 等企业级 Claude 驱动软件，企业客户可从自己**已有的 Anthropic 承诺消费额（committed Anthropic spend）**中划出一部分采购，以简化采购与合并 AI 支出）；③ Service partners（Accenture、BCG、Deloitte 等实施咨询方，经 Claude Partner Network 接入）。
+- **怎么做**：
+  - 插件/连接器路线：Agent 编写 MCP 连接器或 Agent Skill 插件包与 `.claude-plugin/marketplace.json`，本地运行 `claude plugin validate ./your-plugin --profile directory --strict`（官方要求 Claude Code v2.1.305+），再提交开发者门户。插件在 GitHub 仓库发布后更新会自动同步到用户 claude.ai / Cowork / Claude Code 会话。**官方插件发布文档没有任何内建 price/payment/revenue 字段**——实际收费靠插件背后的自家 SaaS/API 账号订阅（用户去官网付费后回来登录使用）或引流销售自有服务， Anthropic 目录只做分发不做收银。
+  - 企业 Agent/产品上架路线：官方 `https://claude.com/marketplace-partners`（本轮直连 200 实测，页面标题为 **Partner waitlist**）写明：做 Claude 驱动产品的企业需 **Register your interest to join the partner waitlist**（登记合作方候补）；官方 FAQ 明确「We’re looking for companies building Claude-powered products designed for the security, scale, and compliance needs of enterprise customers」，若匹配由 Anthropic 团队后续联系讨论资格。另有 **linked billing (beta)** 路线（让企业把自家 Claude 账单授权关联到第三方平台消费，官方 OAuth App 配置入口在 Anthropic Console），属需要企业 OAuth 应用审核的账单联动能力。
+  - 必须真人环节：以公司主体提交合作候补与安全/规模/合规问卷、商业合同与结算协议、企业客户销售与售后；插件提交需真人的付费 claude.ai 账号、GitHub 仓库与组织验证，团队/企业方案还需 Owner 等提交权限。
+- **地址**：
+  - 官方市场首页：https://claude.com/marketplace
+  - 官方发布博客（含 committed spend 采购与客户案例）：https://claude.com/blog/claude-marketplace
+  - 官方合作方候补页（Partner waitlist）：https://claude.com/marketplace-partners
+  - 官方插件发布与目录提交文档：https://code.claude.com/docs/en/plugins/publish
+  - 开发者提交门户：https://claude.ai/directory/manage
+  - 官方 linked billing OAuth 文档：https://platform.claude.com/docs/en/manage-claude/oauth-apps/organization-billing-connections
+  - 官方 Console OAuth Apps 配置入口：https://platform.claude.com/settings/oauth-apps
+  - 官方 Claude Partner Network 申请表单（官网市场页实测提取的真实链接）：https://claude.com/form/cpn-partner-application
+- **有没有成功案例**：**C 级（对公开自助个人开发者变现而言）**。官方博客披露已有企业通过承诺消费额采购 Vercel、Snowflake 等伙伴产品（客户点名 CodeRabbit、Power Digital、ThoughtSpot），说明**企业预算划拨采购机制真实在用**；但 Anthropic 未公开伙伴销售分成比例、回款账期或候补准入通过率，也无任何个人开发者靠上架插件领取分成的公开核验案例，故不按 B/A 收入案例计。
+- **参与要求 / 门槛**：
+  - 企业采购层：明确面向 **companies（公司）**、需满足企业级安全、规模与合规要求，目前公开入口为**候补登记而非自助即时上架**；匿名个人、无企业实体或未通过安全评估的套壳 GPT/脚本基本无准入路径。中国大陆主体还受 Anthropic 商业服务地区政策与出口管制约束，香港/澳门亦须按官方支持地区及合规审查确认，严禁伪造海外主体绕过。
+  - 插件目录层：提交需 **付费 claude.ai 方案**（Plus/Pro/Team 等按方案权限，Team/Enterprise 需 Owner 等角色）与公开/可访问的 GitHub 插件仓库，组织需通过官方 Verification；官方 `claude-plugins-official` 目录不通过门户接受提交，目录拒收规则与安全审查以提交清单为准。成本仅为订阅与服务器/API 成本（连接器若调用外部 API 还需自付推理与托管费），收入须自行在站外建立收费墙。
+
+### 84-6 打假与排雷：网传「Anthropic Skills Marketplace 已于 2026-05-01 上线、付费 Skill 抽成 15%、用 `claude skills install` 一键安装」——所给官方域名 **DNS 解析不存在**，官方文档无此命令与分成规则 `待评估`
+- **状态**：`待评估`（仅按格式标注状态；实际结论：**传闻按 D 级不实/未证实宣传排除，严禁据此投入“做付费 Skill 上架 Anthropic 官方市场赚分成”的开发时间，更不可向所谓代上架/付费入驻中介交钱**。本条即 D 级避坑项，不作成功案例。）
+- **什么项目**：本应是「AI Agent 写 SKILL.md 技能包上架官方付费商店、平台抽 15% 后自动分账」的诱人故事——但经本轮交叉核验，其核心官方域名、CLI 命令与平台抽成机制均查无官方实据。付钱方若是相信该传闻而付费做 Skill 或买课的创作者，恰是谣言的收割对象。
+- **怎么做**：
+  - 传闻出处：`500k.io` 文章（https://500k.io/journal/anthropic-skills-marketplace-launch.html ）宣称 Anthropic 于 2026-05-01 推出 Skills Marketplace，目录在 `https://marketplace.anthropic.com/skills`，可用 CLI `claude skills search` / `claude skills install` 安装付费 Skill，平台抽成 **15%**。
+  - 本轮四项独立反证（均已实测）：
+    1. **域名 DNS 不存在**：绕过本地代理直连测试，系统 DNS `socket.getaddrinfo('marketplace.anthropic.com', 443)` 返回 **gaierror 11001（名称不存在）**，`curl -v` 报 `Could not resolve host: marketplace.anthropic.com`；同一台机器同一时间 `claude.com` 正常解析（如 160.79.104.10）且 `https://claude.com/marketplace` 返回 HTTP **200**。（说明：仅因一个传闻给出的域名解析失败尚不能单独证明整个业务不存在，但与下面官方文档缺失叠加证据力极强。）
+    2. **官方文档零命中付费与命令**：直连读取官方插件发布文档 `https://code.claude.com/docs/en/plugins/publish` 与官方 Skills 文档 `https://platform.claude.com/docs/en/skills` 全文并检索，`price`、`payment`、`revenue`、`monetiz` 与 `claude skills install` 命中数均为 **0**；文中 `paid` 仅出现 **4 次**，全部指「提交者必须拥有 **付费 claude.ai 订阅方案**」，不是买家付费买 Skill。官方文档给出的 CLI 是 `claude plugin marketplace add`、`claude plugin install`、`claude plugin validate`，**没有 `claude skills install`**。
+    3. **官方真实市场叙事不同**：Anthropic 官方博客与线上市场只讲连接器/插件目录（免费添加）、面向企业承诺消费抵扣的合作方 Agent/产品（Partner waitlist）和服务伙伴网络，没有面向个人的「600 个付费 Skill、15% 抽成自助商店」公告。
+    4. 传闻文章引用的 `docs.anthropic.com/skills` 实际 301/200 跳转到官方平台 Skills 开发文档（讲如何写与调用 Skill），并非付费商店公告，属拿真实文档 URL 给虚构商业政策「背书」的典型手法。
+- **地址**：
+  - 传闻原文（仅作避坑证据，勿信其商业数字）：https://500k.io/journal/anthropic-skills-marketplace-launch.html
+  - 传闻所谓商店地址（本轮实测 DNS 不可解析）：https://marketplace.anthropic.com/skills
+  - 对照·官方真实市场：https://claude.com/marketplace 与 https://claude.com/blog/claude-marketplace
+  - 对照·官方插件发布文档（只有 `claude plugin` 命令）：https://code.claude.com/docs/en/plugins/publish
+  - 对照·官方 Skills 文档：https://platform.claude.com/docs/en/skills
+- **有没有成功案例**：**无；该「15% 付费 Skill 商店自动分账」案例归 D 级，不作成功案例**。若未来 Anthropic 真的在 `anthropic.com` / `claude.com` / `claude.ai` 主域下发布官方付费 Skill 收银公告，需重新核验官方结算协议与卖家 KYC 后再改判。
+- **参与要求 / 门槛**：无需也无法按传闻步骤参与（命令与域名均不存在）。想正经用 Claude 生态赚钱只有两条现实路：① 走 `claude plugin` 免费目录给自己的 **MCP/API/SaaS 外部付费服务**引流（用户到你自己的 Stripe/Creem/Dodo/Paddle 等合规收银台付款，平台不经手）；② 公司主体排官方企业合作候补（见上一条 84-5，具体编号以本小节实际轮次为准）。任何声称「交押金/服务费帮你上架 Anthropic 15% 付费 Skill 商店」的中文卖课或代办，先按诈骗风险排查。
+
+### 84-7 补充更新 7-3 Stripe Managed Payments 费率基数：3.5% 按**含 VAT/销售税全额**另加 Payments 手续费，订阅再收 Billing 费；「支持 75+ 国间接税合规」≠「75+ 国都能开卖家主体」 `待评估`
+- **状态**：`待评估`（对 7-3 Lemon Squeezy 迁移承接产品的费率细节补充；不影响 7-3 与第 82 轮 SPT 地区排除结论。补充更新：此前 7-3 已写「Managed Payments 标准 3.5% + Stripe 支付处理费、迁移促销 1.5% 至 2027-12-01」，未写清 **3.5% 的计算基数是含税总额**以及订阅/本地支付方式叠加费；本轮新证据来自 Stripe 官方定价 FAQ 与官方定价页。）
+- **什么项目**：Stripe 官方的 Merchant of Record（备案商家）产品，替代传统自建 Stripe 收款，为合规地区卖家承接软件/SaaS/数字商品全球销售、间接税、欺诈与争议处理。付钱的是软件/数字商品买家，Stripe 向卖家收 MoR 附加费。
+- **怎么做**：Agent 把已有 SaaS/数字商品的 Checkout 集成到 Managed Payments（Lemon Squeezy 迁移店 2026-12-02 起可用 Migration Hub 工具创建 Stripe 沙盒与商品映射）；真人必须完成 Stripe 主体开户与税务 KYC、确认业务所在地在支持列表、自行补齐文件交付/许可证密钥系统与 storefront（Managed Payments 不交付下载文件、不发 license keys、无内置 storefront/联盟系统，旧店 PayPal 订阅不能迁移），并配置订阅通知。
+- **地址**：
+  - Stripe Managed Payments 官方定价 FAQ：https://support.stripe.com/questions/managed-payments-pricing
+  - Stripe 官方定价页（Managed Payments 栏）：https://stripe.com/pricing （中国香港视角页面本轮搜索实测显示 HK$ 本地卡费与 Managed Payments 3.5%）
+  - MCP 收费公开预览文档（MPP 402 与 SPT/稳定币）：https://docs.stripe.com/agentic-commerce/monetize-mcp
+  - Lemon Squeezy 迁移文档：https://docs.lemonsqueezy.com/migration
+- **有没有成功案例**：本条为**官方费率规则核查（B：官方费率与收费口径明确，非个人收入案例）**。
+  - 官方定价 FAQ 明确：Managed Payments 额外收取每笔成功交易 **3.5%**，**基数为交易全额（含交易中征收的 VAT 或销售税等间接税）**——这与部分 MoR 按不含税净额计佣不同，含税单价销售时卖家实际负担更高。
+  - 叠加项：3.5% 之外仍收标准 **Stripe Payments 支付处理费**；若用 **Stripe Billing** 收订阅，另收 Billing 按量付费费；部分本地支付方式（官方 FAQ 列出 Klarna 变动费率 2.99%–5.99%、Cash App Afterpay 6% 等）在 3.5% 与处理费外再加自身手续费；争议费视账户设置与结果另算。
+  - 官方宣传「支持超过 75 个国家/地区的间接税务合规（销售税、VAT、GST）和汇款」指的是**买家端税务合规覆盖范围**，绝不等于全球 75+ 国的卖家主体都能开户——卖家主体仍限 Stripe 支持地区（中国大陆不在内；中国香港主体可看到定价入口但需账户实际获批，第 82 轮已核 SPT 卡支付仅限美、加与部分欧洲国家，不能用 SPT 的地区同样限制 MCP 卡支付场景）。
+- **参与要求 / 门槛**：地区/身份：仅限 Stripe 官方支持国家的合规商业主体（中国大陆个人直接排除；香港主体需香港公司/商业登记与本地银行账户）。收款/银行卡：Stripe 标准结算至主体同名银行账户，非美主体跨境/美元结算与换汇另按当地 Stripe 费率计费。成本：除上述 3.5%+处理费+Billing+本地支付附加费外，自建文件交付/许可密钥与 storefront 仍有开发与服务器成本；官方建议 Lemon Squeezy 存量店最迟 2027 年 1 月中旬启动迁移（整体迁移可耗时约 8 周，订阅迁移须提前至少 14 天通知客户），2027-03-31 后 Lemon Squeezy 停止处理一切交易与续费。
+
+### 本轮对旧结论的修正与下一轮建议（不改动下方原有 `## 下一轮研究方向` 列表）
+1. **修正/细化旧结论**：补录 #20 KDP「银行账户/Hyperwallet」表述修正为「中国大陆本地银行地址在 KDP 官方表无 EFT/Wire、仅 Amazon.com 美元支票 $100 起付，香港银行地址支持 HKD EFT；收款须按 KDP PSP 计划或合规境外账户实测」；第 24 轮 Payhip 简记补充「Marketplace 0 额外佣金、2026-07-01 美加税改、订阅只限 Stripe」。Anthropic 生态「付费 Skill 15% 官方商店」本轮确认为 D 级传闻，不再列入候选方向。
+2. **下轮建议**：优先补查小红书蒲公英 2026 年底 AI 商单审核口径（上轮建议延续）；KDP PSP 计划官方 FAQ 正文（本轮页面返回导航壳未抓到正文）核 Payoneer 等具体 PSP 支持名单与中国卖家可用性；Podia「Connecting Podia to your AI tool」官方 MCP 端点与 Zapier 各档权限实测。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
