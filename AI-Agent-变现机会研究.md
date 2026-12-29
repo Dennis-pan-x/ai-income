@@ -6109,6 +6109,117 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 - 核查米画师与 B站工房的真实提现页协议原文（尤其 B站工房「0 服务费」与第三方所述见证宝通道之间是否存在支付通道手续费），并用 1 个真实原创手绘样品测试 B站工房「技能服务」类目的准入范围（是否允许非美术类的 AI 工作流/编程服务）。
 - 继续跟踪 Dify Marketplace Agreement 第 4.2 条何时解除「仅免费插件」限制，以及 Flowise 遗产代码是否出现可信社区维护分支（核对社区分支的许可证与安全修复承诺后再评估二次开发）。
 
+## 2026-12-29 20:20（北京时间）第 79 轮（WorkBuddy）：Chroma Awards × MiniMax $2,250 专项现金赛（免费额度包实测 NOT AVAILABLE）、Higgsfield Earn 播放表现结算与 Garna 出款拆解、Hailuo 官方 10%–30% Impact 联盟、MuleRun 创作者市场入口 404 转型排雷、ElevenLabs $22M 里程碑与港陆名单核查
+
+本轮轮换切入此前 0 收录的 AI 视频/创作赛事与工具联盟通道（Chroma Awards、Higgsfield Earn、Hailuo Affiliate），核查老牌 Agent 交易市场 MuleRun 的当前真实存续形态，并对已收录的 ElevenLabs 声音库（32-7）做官方里程碑与支持国家英文/中文版本差异复核。全部为一手只读核验（官网 HTML 抓取、Discourse 官方 JSON API、官方文档原文），未注册账号、未报名、未发布内容、未支付任何费用。
+
+### 79-1 Chroma Awards（ElevenLabs 孵化的 AI 创作赛事）× MiniMax Awards $2,250 现金专项及全站 $45 万+ 奖池（2027-01-07 截稿；免费试用权益包实测已下架） `待评估`
+- **状态**：`待评估`（本文件此前未收录 Chroma Awards；属「AI 承担大部分视听生成、排名获奖才有现金」的限时锦标赛，非按件计酬，更不是保底收入）。
+- **什么项目**：赛事主办方（Chroma Awards，官网标注 Incubated by ElevenLabs，联合 ElevenLabs、CapCut、Kling、OpenArt、MiniMax、Alibaba Cloud、Cantina 等赞助方）向使用指定 AI 工具创作短片、广告、音乐视频、游戏或创意工作流的创作者发放现金奖金、工具积分与产业机会。付钱方是各奖项的赞助品牌/工具厂商与主办方。MiniMax Awards 是本轮专项核查对象：官方页明确总现金 **$2,250**（第 1 名 **$1,000 现金**＋1 个 CPP 职位名额若可用、第 2 名 **$750 现金**、第 3 名 **$500 现金**），由 MiniMax 按自身标准评选「最善于使用其工具的作品或最能代表公司形象的创作者」，评委名单标注「尚未公布」，由赞助方裁量决定。
+- **怎么做**：
+  - AI Agent 可承担：① 解读各 Division（Film & TV、Ad、Music Video、Game、Behind-The-Scenes、Creative Tools、Student）与赞助工具奖项规则，建立「作品 × 可叠加奖项」矩阵；② 剧本大纲、分镜脚本、提示词批量变体与镜头运动参数生成；③ 调用 MiniMax（H3 视频、M3 文本、Speech 2.8 语音、Music 3.0 音乐及 MiniMax Design/Code 等）生成素材、筛选废片、自动粗剪拼接与字幕对齐；④ 整理作品创作说明（AI Craft / Tools Used 标注）与合规自查清单（肖像、字体、音乐、IP 授权来源核对表）。
+  - **必须真人**：① 注册提交账号、填写真实个人资料与税务/收款信息，确认年龄 ≥18 与国籍资格；② 购买/充值 MiniMax 等生成额度并承担成本（**切勿假定官方免费额度包还能领，本轮实测已显示 NOT AVAILABLE**）；③ 若按合作推广要求在外部社媒发布并 @ 品牌、带话题标签、回传链接或向社区分享成片，发布与互动必须本人账号真人执行（严禁脚本批量发推/刷互动）；④ 作品终审、原创性与音乐/肖像/IP 授权确认、获奖后合同签署与领奖 KYC。
+- **地址**：
+  - 赛事官网 https://chromaawards.com/ ；官方奖项总表与分类金额 https://chromaawards.com/prizes ；官方提交门户 https://submit.chromaawards.com/
+  - MiniMax Awards 官方规则页 https://chromaawards.com/prizes/creative-tools-minimax-awards ；MiniMax 合作伙伴试用权益页（**本轮实测标为 `NOT AVAILABLE`**）https://submit.chromaawards.com/pack/minimax ；其他赞助工具权益入口示例 https://submit.chromaawards.com/pack/elevenlabs
+  - 对照样例：OpenArt Film of the Year 官方规则页（总奖池 $3,000，标注所用工具可自动获额外现金奖资格）https://chromaawards.com/prizes/film-tv-openart-film-of-the-year-award
+  - MiniMax 官方社媒中文宣传稿的新浪转载（2026-12 发布，称 MiniMax 额外现金 $2,250、截止 2027-01-07、X 带 `#MiniMaxH3` 参与）：https://www.sina.cn/news/detail/5359779190931944.html
+- **有没有成功案例**：**B（官方明确列出各奖项具体现金金额与跨赛季获奖/提交规模、当前赛季正在征集；但获奖者历史到账银行凭证未公开，跨赛季累计发放金额为官方自报口径）**。
+  - **当前官方明码现金（USD，2027-01-07 截稿，截稿日期来自官网首页/奖项总页原文「Submissions are open until January 7th, 2027」）**：MiniMax Awards 池 **$2,250**（$1,000 / $750 / $500，共 3 名现金获奖者）；官网标注 **Creative Tools 工具激励总池 $245,250**（说明为「Use our sponsored tools in any category to be eligible for extra cash prizes and awards」），Film & TV 池 **$38,000**、Ad 池 **$38,000**，全站总奖池宣传 **$450,000+**（其中含部分实物/职位/邀请权益，不能把 $45 万全额理解成人人均分的现金）。类别页发布日期均为 **2026-12-22**。
+  - **官方自报历史规模与获奖广度（B 级官方披露，非银行流水核验）**：官网写明上一赛季收到 **6,500+ 份提交、来自 5,500+ 位参赛者，产生 300+ 位获奖者与入围者（Winners & Finalists）**；页头宣传「$3M+ in Credits and $700K+ in Cash Given Away Across All Seasons」（另有 `$2M of Credits and $300K in Cash` 并列展示，疑对应不同统计维度/赛季卡片，页面未附逐笔支付清单）。以上数字说明**获奖席位多达数百个（含非现金的工具积分奖与入围荣誉），不等于有数百人能分到主现金奖**。
+  - **新证据排雷（免费额度预期落空）**：MiniMax 类别页与合作推广页引导创作者通过 `submit.chromaawards.com/pack/minimax` 领取 MiniMax 免费试用/赞助权益，但本轮（2026-12-29）直接读取该页，**推广状态明确显示 `NOT AVAILABLE`**，未列出任何可领取的免费积分额度、有效期或国家清单。因此预算模型必须把 **MiniMax 订阅或积分充值成本按全额自费计入**，且参赛成本随抽卡重试次数成倍放大（5 秒镜头反复生成几十次很常见）。MiniMax 中文宣传稿提到的「在 X 发作品并 @Hailuo_AI、带 `#MiniMaxH3` 话题参与 $2,250 奖励」与官方类别页/权益页所述「向比赛部门提交并使用 MiniMax 工具、发布时标记 MiniMax 与 Chroma Awards 并向社区分享完成作品」两套动作表述不完全一致，参赛前应同时完成**官方门户提交**与**社媒按规则标注**以两边都覆盖（均须真人操作）。
+- **参与要求 / 门槛**：
+  - 地区与身份：MiniMax 官方类别页规则为「年满 **18 岁**、来自**非受制裁国家（non-sanctioned countries）**、作品为原创、音乐/IP/素材/人物肖像具备明确使用许可、体现人类主导叙事（human-led narrative）」；**未点名排除中国大陆、中国香港或中国澳门**（大陆不属于全面受制裁国家/地区），但跨赛季完整官方参赛条款未在类别页提供独立 URL 链接，提交门户注册与结算时仍需核实有无额外的地区税务表单（W-8BEN 等）或支付商限制。获奖者须本人配合赞助方身份核验，代领或转让资格风险高。
+  - 收款与税务：官方仅标注「cash」现金奖励，未在公开类别页写明具体出款通道（电汇 / PayPal / Payoneer 或其他第三方付款商）与出款周期；国际电汇通常涉及手续费、外汇结汇与收款人税务申报（美国来源奖金还可能要求 W-8BEN）。这些属于未在公开页核实的环节，必须在中奖确认前向主办方书面确认。
+  - 账号与 AI 政策红线：AI 生成内容正是本赛鼓励的核心交付物，但要求**人类主导叙事、原创且授权清晰**，禁止歧视/骚扰/对受保护群体不敏感的内容；赛事对「标注所用工具并提供证明」有核验要求（OpenArt 等类别写明须显著使用指定工具）。平台上发布任何参赛宣传内容须遵守平台自身规则（X/Instagram 标赞助或 AI 内容、小红书/微信不得脚本托管代发）。排名靠后＝零现金，**不要把奖池宣传当作低成本首笔工资**。
+
+### 79-2 Higgsfield Earn（Higgsfield 官方「做 AI 视频发社媒赚活动费」平台：3 档奖励、单视频封顶 $2,500，Garna 承包商出款） `待评估`
+- **状态**：`待评估`（本文件此前 0 次提及 Higgsfield；核心视频画面可由 Higgsfield AI 工具生成，但发布平台在 Instagram / YouTube，账号实名、社媒发布与提现 KYC 必须由真人承担）。
+- **什么项目**：AI 视频工具厂商 Higgsfield 直接向创作者付费，请创作者用 Higgsfield 工具制作符合活动简报（brief）的短视频并发布到自己的社交媒体账号上，为 Higgsfield 品牌或其指定产品/活动引流曝光。谁付钱：Higgsfield（不是第三方品牌商，也不需要创作者自己去谈广告主）；为什么付钱：用按效果付费的外部创作者内容替代部分自有广告投放。官方声称**无粉丝数门槛（no follower minimums）**、加入 Earn 免费。
+- **怎么做**：
+  - AI Agent 可做：读取活动简报拆解必带链接、话题标签、素材包与禁用元素清单；批量产出不同前 1 秒钩子（Hook）的脚本与镜头提示词；在 Higgsfield 平台内批量生成视频候选并粗剪 5 条版本供挑选（官方用户投稿经验建议多做钩子变体、挑表现好的发）；生成带赞助/AI 披露的合规文案草稿与 24 小时/第 7 天播放数据追踪表。
+  - **必须真人**：① 注册 Earn 账号（邮箱登录即可自动建 Higgsfield 账户，无需先买会员才能进 Earn）并**关联本人 Instagram 账号、把系统生成的专属验证码放进个人简介（Bio）完成所有权核验**；官方说明目前主要面向 Instagram 创作者，另有 YouTube 创作者流程；② **在 Instagram / YouTube 上真人手动发布作品、按平台要求勾选付费合作/AI 内容标签、处理评论与账号健康**（严禁脚本模拟登录自动发帖）；③ 发布后在 Earn 仪表盘点提交视频链接并核对「Available to claim」余额；④ 在出款服务商 **Garna** 用**同一邮箱**注册账户、在线签署承包商服务协议、完成 KYC/自我发票（self-invoice）与银行卡/钱包绑定。
+- **地址**：
+  - Higgsfield Earn 官方入口 https://higgsfield.ai/earn ；官方说明博客（含 Instagram 绑定验证码步骤与 Garna 出款流程）https://higgsfield.ai/blog/Higgsfield-Earn-Talent-And-Collaboration-Monetization ；官方另一篇操作指南 https://www.higgsfield.ai/blog/how-to-make-money-online-using-higgsfield-earn
+  - Higgsfield 服务条款 https://higgsfield.ai/terms-of-use-agreement （官方说明部分活动内提供「生成你的优惠码」按钮与详细提交清单，见上方 `how-to-make-money-online-using-higgsfield-earn` 指南页）
+  - 出款商 Garna 官方页 https://garna.io/en （运营主体 GARNA LTD，塞浦路斯注册号 HE 478114，隶属 Mediacube 集团）
+  - 第三方独立整理指南（非官方，仅作对照；提及「官方自报累计已发放 $1M+」及联盟计划最高 25% 佣金等）：https://higgsfieldsai.com/higgsfield-earn-guide
+- **有没有成功案例**：**C（官方付费机制、3 档奖励结构与单视频封顶价明确，且官方首页展示「Meet the Top Earners」模块；但未公开每个活动每千次播放的具体单价表或保底金额（需登录后在 Active Campaigns 查看），「Top Earners」区在静态页没有披露可核验的个人累计到账金额，官方累计发放总额亦未在本轮静态页核到原文）**。
+  - **官方单价结构（美元 USD，非固定月薪，来自 `higgsfield.ai/earn` 官方 FAQ 与结构化数据原文）**：采用 **3-tier rewards**——① 每条通过审核的视频获得一笔基础报酬（金额随活动 brief 而定，未公开统一单价）；② 发布后 **24 小时**播放表现奖金；③ 发布后**第 7 天（7th-day）**表现奖金。**每条视频上限：首日最多赚 $1,000，单条视频终身累计最高 $2,500**；每个活动可提交多条视频。Day 7 里程碑结束后收益才最终定型并进入可提现（finalized / Available to claim）。
+  - **奖励是「播放表现阶梯奖」而非「保底底薪」**：官方宣传「from day one 获得按表现计算的收益」，但第三方独立指南提醒——新账号粉丝少时初期收益通常很小，且活动按账号匹配（campaigns are matched to creators），**登录后可能一段时间内看不到适合自己的活动**。官方 `$1,000/$2,500` 只是**天花板封顶值**，绝不能当成单条视频平均收入。第三方站点（`higgsfieldsai.com`，声明与 Higgsfield 无隶属关系）称 2026 年 10 月官方帮助中心/Trust 页写有「累计向创作者发放超 $1M」——本轮未在官方静态页复核到该数字原文，故仅作未核验参考，不计为 A/B 级成交证明。
+  - **Garna 出款成本细节（官方 `garna.io/en` 核验）**：Garna 对承包商宣传「任意方式提现 $0 手续费」，但页面脚注明确 **`Free withdrawals depend on the agreement your company signs with Garna`（免费提现取决于合作公司与 Garna 签的协议）**；卡、加密货币等通道由持牌第三方合作方提供，可能另有通道费与汇率差。Garna 的 Contractor of Record（COR）企业端收费为月付款额 **< $50K 收 3%**、≥$50K 收 2.5%（更高阶梯递减），**官方同时说明这笔企业费可由付款方与承包商「按任意比例分摊」**——即 Higgsfield 是否替创作者承担全部 COR 服务费、还是从创作者余额扣一部分，公开页未写明，提现前必须在 Garna 账单预览确认。
+- **参与要求 / 门槛**：
+  - **地区、网络与收款硬门槛（对大陆/港澳差异极大）**：① 收款服务商 Garna 宣传覆盖 **150–200+ 国家、80–104 种币种**，可选银行本地转账/SWIFT 美元电汇、银行卡、PayPal、Payoneer 或加密货币（USDT/USDC 等），最低起付额与各国具体限额未在公开页列出；Garna 首页国家选择器默认只静态展示 5 个国家示例，**本轮未能从公开静态列表确认中国大陆、中国香港、中国澳门是否均开放本地银行/CNY 出款及对应限额**，可用通道需以注册后国家下拉框或发信 `hello@garna.io` 确认为准。中国大陆个人通过 Garna 签署在线承包商合同并提交 self-invoice，还涉及跨境劳务收入结汇合规与境内个税申报。② **社媒平台地域障碍**：核心接单动作是在 Instagram（部分流程提及 YouTube）发视频；这两个平台在中国大陆境内无法正常直连访问，且对异常网络环境注册的账号风控严格，平台注册/使用本身受当地法规与平台条款约束，不能用非法翻墙工具或买卖他人账号规避。
+  - 工具与启动成本：加入 Earn 官方声明免费、无隐藏报名费；**但制作符合 brief 的视频需要使用 Higgsfield 的生成工具/积分**（部分活动虽提供素材包下载，核心玩法仍要求用 Higgsfield 生成内容），需自行核算套餐或积分充值成本与出片成功率。官方提示不要向任何索要「加入费」或账号密码的第三方报名渠道付款，谨防假冒 Earn 钓鱼站（只认 `higgsfield.ai` 官方域名）。
+  - 平台 AI 与广告红线：必须在视频或文案中按社媒规则披露赞助关系（如 Instagram Paid Partnership / 显著广告说明）与 AI 生成内容标签；不得刷粉、买播放量或伪造观看数据（官方及第三方均提示作弊会被清退出计划，虚假播放一旦被识别也不会计入有效 24h/7d 奖励）；不得使用未授权真人肖像或音乐。YouTube 侧若频道同时想拿 YPP 广告分成，还须遵守 YouTube inauthentic content 原创性要求，纯模板批量搬运短视频会被限流或拒付。
+
+### 79-3 Hailuo AI（MiniMax 海螺 AI 国际站）官方联盟营销计划：10%–30% 阶梯佣金、$10 起付、Impact 平台代结 `待评估`
+- **状态**：`待评估`（本文件此前收录了 Kling、Runway 等视频工具联盟线索但未单独收录 Hailuo 官方联盟计划；本条为其官方一手费率与结算规则核查。本质是用 AI 生成的内容帮 Hailuo 拉付费订阅赚 CPS 佣金，**视频制作可高度自动化，流量获取与内容发布必须真人负责**）。
+- **什么项目**：MiniMax 为旗下海外 AI 视频生成产品 Hailuo AI（国际站 `hailuoai.com` / `hailuoai.video`）向内容创作者、测评博主、教程作者与社群运营者支付推荐销售佣金。谁付钱：Hailuo AI（通过全球联盟结算平台 Impact 签约与发放）；为什么付钱：获客成本高，愿意为每个通过专属链接/优惠码完成真实付费订阅的新用户支付订阅额的 10%–30%。
+- **怎么做**：
+  - Agent 可做：① 用 Hailuo 自身视频模型生成有传播力的演示短片、对比测评素材与多语言教程片段（利用官方提供的 banner kit、视频广告模板与卖点素材做二次创作）；② 批量撰写博客测评文、YouTube 视频脚本、Newsletter 推荐段落、SEO 对比表格与关键词优化建议；③ 定期导出后台点击/转化/退款报表（官方支持按日期范围导出 PDF/CSV/Excel），计算各渠道的净佣金与退款率，自动关停低转化内容选题。
+  - **必须真人**：① 通过官方页跳转到 Impact 提交申请（填写真实姓名/主体、税务身份与收款方式），等待 Hailuo 审核批准（官方称快速审批，但非自动秒过）；② 在自有 YouTube / 博客 / Newsletter / 社媒账号上**真人发布内容**并人工维护评论区信任（YouTube 对纯 AI 量产无原创观点频道有 inauthentic content 变现红线，博客站也有广告/联盟披露义务 FTC/ASA）；③ 付费广告投放账户的实名认证与预算审批必须由本人掌控；④ 在 Impact 完成税务表（W-8BEN 等）与收款账户验证并发起提现。
+- **地址**：
+  - Hailuo AI 联盟官方落地页（含完整 FAQ、佣金档位、锁单周期与付费广告限制）：https://hailuoai.com/affiliate
+  - 官方页内嵌的真实 Impact 申请入口（本轮从 `hailuoai.com/affiliate` 页面 HTML 直接提取）：https://app.impact.com/campaign-campaign-info-v2/HailuoAI.brand
+  - Hailuo 服务条款 https://hailuoai.video/doc/terms-of-service.html ；官方合作联系邮箱（页面公开）：partner@minimaxi.com
+  - 本文件内 Impact 平台收款能力参考（第 47 轮 47-4 条：impact.com 官方支持个人 Partner 电汇 CNY/HKD/MOP 等，覆盖大陆、港、澳银行所在地，但仍须过 Impact KYC 与品牌方各自合同审批，且品牌有佣金撤销权）。
+- **有没有成功案例**：**C（官方佣金比例区间 10%–30%、起付门槛 $10、结算周期与退款扣回规则明确，且有公开可申请的 Impact 品牌合作页；但未查到具体个人可核验的成交订单号或付款凭证）**。
+  - **官方明示费率与结算参数（币种 USD，来自官方落地页原文）**：佣金按推荐用户付费金额的 **10% 起、最高 30%** 阶梯计算（「start at 10%, grow to 30%」，具体升到 30% 所需的销量/转化门槛未在公开页列出，需获批后在仪表盘查看阶梯合同），**上不封顶**；最低提现/起付门槛 **$10**；免费加入，无设置费或月费；活跃合作伙伴可获**免费 Hailuo AI Pro 使用权**与新产品内测资格（降低后续持续出素材的工具订阅成本）。用户退款时对应佣金直接从创作者收益中扣除。
+  - **真实回款周期（最容易被忽略的资金占用成本）**：官方 FAQ 原文——「All transactions are locked **27 days after the end of the day** they are tracked, and are paid **30 days after the month they get locked in**.」即交易在追踪日结束后再锁 27 天才锁单（用于覆盖退款窗口），锁单所在月份结束后再过 30 天才发放：**例如 12 月 1 日产生的订单，12 月 29 日才锁单，要等到次年 1 月 30 日左右才发放**，从用户付款到佣金到账整体滞后约 **45–85 天**，并非「次日到账」。发放方式是「via the platform account you used to sign-up for our affiliate program」，即打到申请人的 **Impact 联盟账户**再按 Impact 出款规则提现。
+  - **官方宣传数字的成色说明**：官方 FAQ 写「Our top affiliates earn **$10,000+ per month**」（头部联盟客月入超 1 万美元），但**没有给出任何一位具名联盟客的姓名、频道链接或支付凭证核验**，属于官方营销页的头部极值自述——按本文件标准不能作为普通创作者可复制的案例，仅作 C 级官方宣传口径记录。不存在保底收入：带来 0 个付费订阅就是 $0。
+- **参与要求 / 门槛**：
+  - 地区与收款：官方页未公布排除国家名单，收款落在 **Impact.com** 账户上——据本文件 47-4 已核实的 Impact 官方规则，Impact 个人 Partner 支持含中国大陆/中国香港/中国澳门在内的 CNY/HKD/MOP 本地银行电汇等出款方式（仍需本人真实证件 KYC 与税务表，具体以 Impact 注册页面实时支持国家与 Hailuo 品牌方准入审核为准，不是点了链接就一定能签约）。
+  - 付费广告与推广红线（官方明文）：**允许做付费广告（paid advertising），但严禁在广告系列中使用 Hailuo 的品牌名、关键词或 Logo，也不得把 Hailuo 域名放进广告目标落地页 URL**（即禁止截流品牌词 PPC，违者会被取消佣金）。同时须如实宣传，误导性推广导致退款会倒扣佣金。
+  - 账号、成本与技能投入：联盟本身 0 报名费；主要成本是前期制作演示视频的工具积分（虽然活跃伙伴送 Pro，但新号还没成为「active partner」前冷启动可能需要自备订阅额度或先用免费试用额度测试——注意免费额度生成内容商用授权受 Hailuo 条款约束）与大量内容制作/SEO/社媒运营时间。AI 能写稿和生成画面，但冷启动缺流量、缺账号权重是核心瓶颈；把联盟链接撒进 Reddit/微信群/知乎评论区做垃圾营销极易封号或被品牌方关停合同。
+
+### 79-4 平台转型排雷：MuleRun（骡子快跑）已从「AI Agent 交易市场」转向「7×24 AI 云电脑 / AI Workforce」，创作者工作室与市场入口 404、月度创作者激励停在 2026/01 `待评估`
+- **状态**：`待评估`（本条属 c) 重要平台转型/旧攻略止损信息；MuleRun 此前在本文件 0 次作为项目条目收录，但网上及中文 AI 副业教程仍在推荐「去 MuleRun 上架 Agent 拿 $100 上架奖、躺赚美元被动收入」，本轮用一手页面与官方社区 API 核实其已发生重大转向）。
+- **什么项目**：2025 年 9 月 MuleRun 以「全球 AI Agent Marketplace」出道：创作者封装 Agent 按次定价（用户扣积分运行），平台抽成并发放美元激励（早期宣传上架 Featured Agent 给 $100、月度交易额阶梯奖金最高 $10,000）。但本轮 2026-12-29 核查发现，其运营主体 Intelligent Cloud Computing (Singapore) Private Limited 已把主产品转为 **MuleRun 2.0「Mule Computer」/「Your AI Workforce」（面向个人和团队的 7×24 在线 AI 电脑与自动化工作流）**，旧的「上架 Agent 卖给陌生用户赚分成」市场模式在官网已找不到活跃入口。谁付钱：现在官网收费逻辑主要是**用户向平台购买 AI 电脑/算力/自动化工作流服务**，而不是平台向第三方 Agent 上架者分发交易分成。
+- **怎么做**：
+  - 对普通新入场者的动作：**不要把任何「2025 年 MuleRun 被动收入教程」当作当前可执行项目去付费买课或投入几周开发上架 Agent**。AI Agent 可用于定期只读核验平台官方文档目录（`/docs/llms.txt`）、创作者入口 HTTP 状态码与社区 JSON 活跃度，判断一个平台是否已从「双边交易市场」退化为「单一方卖 SaaS/云电脑工具」。
+  - **必须真人**：若你曾在 2025 年旧模式下架过 Agent 且账户里**有历史未提现美元余额**，务必本人手动登录官网账户后台核实余额与提现入口（不要使用任何第三方自动提现脚本，提现涉及账户密码与 KYC 安全），并在提现后核对银行到账；若打算给当前 MuleRun 的 Skill / Agent 生态做贡献，先确认平台**是否有现行书面分成协议**，不要仅凭旧新闻稿投入开发。
+- **地址**：
+  - MuleRun 现官网（已变为「Your AI Workforce」云电脑介绍）https://mulerun.com/ ；旧创作者工作室入口（本轮实测 HTTP 404）https://mulerun.com/creator/studio ；旧市场入口（HTTP 404）https://mulerun.com/marketplace 与 https://mulerun.com/creator ；旧探索页跳转目标（现为 Skills Hub）https://mulerun.com/explore → https://mulerun.com/skillshub
+  - 官方文档索引 https://mulerun.com/docs/llms.txt ；旧创作者快速上手 URL（200，但正文已被替换为 AI Workforce 说明）https://mulerun.com/docs/creator-guide/quickstart/get-started ；现行服务条款（旧地址跳转至此）https://mulerun.com/docs/legal/user-terms-of-use → https://mulerun.com/docs/legal/terms-of-use
+  - 官方社区活跃度核验接口 https://community.mulerun.com/latest.json ；最后一期月度创作者激励帖（2026/01）https://community.mulerun.com/t/topic/92/1 ；MuleRun 2.0 Mule Computer 发布公告（2026-03-14）https://community.mulerun.com/t/topic/170 ；创作者自述变现案例帖（2026-01-11）https://community.mulerun.com/t/topic/128
+  - 历史报道（量子位 2025-09-16，引平台上线宣传数据）https://www.qbitai.com/2025/09/332580.html ；早期报道「平台抽成约 5%」的白鲸出海 https://www.baijing.cn/article/53845
+- **有没有成功案例**：**历史（2025 年模式）为 B（媒体引述平台官方披露的创作者自报收益，非支付渠道独立核验），但当前新入场者「靠上架 Agent 在该平台赚被动收入」无现行可验证成功案例（D 级旧宣传/卖课文不作数）**。
+  - **2025 年历史高光数字（USD，量子位 2025-09-16 报道，属上线 PR 期口径）**：报道称中国创作者 `Laughing` 的 3D 模型效果图/表情包 Agent「上架数日创造超 **$1,000** 收益」，另一创作者 `芋头小宝` 的 LinkedIn 求职 Agent 与名人合影图像 Agent「已获得超 **$800** 收益且不断增长」。同期官方宣传「创作者收益满 $100 可获最低 $100、最高 $10,000 现金激励」。以上均为**2025 年 9 月冷启动补贴期**的个别早期种子创作者数字，没有支付渠道凭证，也不能外推到今天。
+  - **官方社区与文档的现行硬证据（本轮 2026-12-29 一手抓取）**：
+    - **月度现金激励活动停更在 2026/01**：官方 Discourse 社区搜索 `withdrawal` 仅返回 3 期月度激励帖——2025/11（#36）、2025/12（#27）与最后一期 **2026/01（#92）**。2026/01 档活动期为 **2026-01-01 至 01-31 UTC**，当时规则为：`$20 ≤ 创作者现金收入 < $50`（且 ≥2 个付费用户）额外奖 $15，`$50 ≤ 收入 < $100`（且 ≥5 个付费用户）额外奖 $40；「Featured Agent」评分 ≥80 分发 $100 上架奖金（2025/12 档 Featured 奖金活动期截至 2025-12-31）。**此后社区未再发布任何 2026/02 及以后的月度创作者激励计划**。
+    - **社区活跃度断崖**：`https://community.mulerun.com/latest.json` 按最后发言时间排序，非置顶主题中最新的帖子 #207（`Agent added to Browser, but doesn't work`）创建与最后发言均为 **2026-06-15**；其余 3–5 月帖子多集中在 Mule Computer 报错/超时/自定义域名问题——**距本轮核查已 6 个多月没有新的社区主题动态**。
+    - **官方文档与条款抹去了创作者分成体系**：`/docs/llms.txt` 共 48 行，全部目录为 Chat、Computer、Drive、Knowledge、Pages、Datasources、Browser Connector、Scheduled Tasks、Guide、CLI 与 Legal，**没有任何 creator payout / marketplace / monetization 页面**；旧 URL `/docs/creator-guide/quickstart/get-started` 虽然返回 HTTP 200，正文却变成了「Welcome to MuleRun — Your AI Workforce!」；现行《Terms of Use》全文**检索不到 `Creator`、`Marketplace`、`payout`、`commission` 相关创作者分成条款**（Payments 章节只写「We may require you to pay fees...」即用户向平台付费）。
+    - **市场入口关闭，旧作品页仍存但变成了免费技能目录**：`/creator/studio`、`/marketplace`、`/creator` 均返回 **HTTP 404**；`/explore` 直接重定向到 `https://mulerun.com/skillshub`，页头宣传「Browse 180,000+ Agent Skills」，但展示的是 `playwright`、`invoice-generator`、`n8n`、`ios-simulator` 等社区通用技能描述（与 Claude/Codex 开源技能生态一致），未见按次付费购买创作者自研 Agent 的价格标签。个别旧 Agent 详情链接（如 `https://mulerun.com/@summerail/youtube-awesome-thumbnail`）本轮实测仍返回 200，说明旧数据库页面未完全清空，但承载创作者商业分成的店铺与上架后台已下线/迁移。
+  - **注意「非现金」宣传换算**：2025/12 的 Showcase 投票第一名 $300 属社区拉票小赛，早已在 2026-01-31 截止；市面上任何把 2025 年的「$100 上架奖 + 月入 $1,000」当作 2026 年底仍可领的现行政策文章，都是过时信息或引流标题党。
+- **参与要求 / 门槛**：当前平台主要门槛是**作为付费用户使用 MuleRun 的云电脑/AI Workforce 订阅**（面向使用者收费，不是给创作者发钱）；运营主体为新加坡公司 `Intelligent Cloud Computing (Singapore) Private Limited`，现行服务条款未给中国大陆/香港/澳门单独的个人创作者分成与结算承诺。若未来重新开放 Agent Builder 或 Skills 商业化，也必须先看到**新版书面分成比例、提现门槛、出款通道与大陆/港澳 KYC 支持范围**再评估；此前千万不要为不存在的上架奖金去批量搬运 n8n 模板到该平台。
+
+### 79-5 补充更新 32-7 ElevenLabs Voice Library：官方披露时间线（2025-11 $11M → 2026-05 $22M+ / 10,400+ 创作者）与英文/中文 Payouts 支持国家列表不一致核查 `待评估`
+- **状态**：`待评估`（本条属 b) 已有项目的补充更新与精确校准；**32-7 原条目完整保留，本条只补充新证据并细化「出款国家名单」的精确范围**）。核心定性不变：这不是「AI Agent 自己干活赚钱」，而是**真人把自己的专业嗓音（PVC 克隆）授权给平台按使用分成**，Agent 只能辅助管理上传清单与收益对账。
+- **什么项目**：补充 32-7（粤语等特定 Standard 配音招募岗的一次性 $500/$250 奖金之外）的**常规 Voice Library 音色市场持续版税（Voice Actor Payouts）**：配音者上传专业语音克隆（PVC）并设置授权用途、价格档位与撤回通知期（notice period，即时下架至最长 2 年），全球付费用户用该音色生成语音时按作者设定条款计酬。谁付钱：ElevenLabs（源于使用这些音色的付费订阅客户）；为什么付钱：扩充多语种、多方言、多风格的真实授权音色库，替代传统一次性买断录音授权。
+- **怎么做**：
+  - AI Agent 可做：帮配音者批量检查录音文件响度/采样率/底噪指标、生成多语种音色简介与角色标签草稿、按 `My Voices → Sharing Options → View Metrics` 导出的数据做月度收益与预扣税对账表（区分 ElevenReader 与主库收益）。
+  - **必须真人（硬门槛全在本人）**：① 本人录制约 2 小时干净人声（官方博客写 PVC 最少 30 分钟、建议数小时；新指南建议约 2 小时）并在规定时间内朗读随机文本完成 **Voice Captcha** 声纹活体核验（必须本人声音，合成声音套娃会被追回并封禁）；② 创建 PVC 需 **Creator 及以上付费套餐**（注意：官方 Payouts 文档同时写明「**接收奖励本身无需持续保持付费订阅**」，两者不矛盾——训练建 PVC 要 Creator+，后续领钱不再强制续费）；③ 本人在 Stripe Connect 完成实名/银行开户与 W-8BEN 或 W-9 税表认证；④ 人工审核音色用途限制（Live Moderation）与处理下架通知期。
+- **地址**：
+  - 官方里程碑博客《$22 million earned by voice creators on ElevenLabs》（2026-05-22 发布、2026-11-03 最后更新，作者 Aneri Amin / Roger Barrull）https://elevenlabs.io/blog/22-million-earned-by-voice-creators-on-elevenlabs
+  - 官方 Payouts 文档英文版 https://elevenlabs.io/docs/eleven-creative/voices/payouts ；官方中文版 https://elevenlabs.io/docs/zh/eleven-creative/voices/payouts ；帮助中心《What are Voice Actor Payouts?》https://elevenlabs.io/docs/help-center/product/monetization-business/payouts/what-are-voice-actor-payouts
+  - 官方推出 PVC 收益功能的博客（含 PVC 30 分钟最低录音说明）https://elevenlabs.io/blog/introducing-voice-actor-payouts ；Voice Library 附加条款 VLA https://elevenlabs.io/zh/vla ；32-7 涉及的配音招募岗位入口 https://elevenlabs.io/zh/voice-actor-jobs
+- **有没有成功案例**：**B（官方正式披露累计发放金额、时间区间与赚钱创作者总数，属于平台官方口径的支付规模证据；但不是支付渠道独立审计数据，也未公布个人中位数或具名美元到账金额）**。补充更新：32-7 此前只引用了 VLA/payouts 页头的静态 `$30M+ / 25,000+` 未审计宣传口径与岗位单价，未给出中间里程碑的官方博客时间序列，新证据如下：
+  - **官方累计发放时间线（USD，ElevenLabs 官方博客原文）**：「In November 2025, voice creators on the ElevenLabs Voice Library had earned **$11 million**. Six months later, that number has doubled to over **$22 million**. There are now **10,400+ creators** earning on the platform.」即官方口径：**2025 年 11 月累计 $11M → 2026 年 5 月累计 $22M+（半年翻倍）→ 32-7 在 2026-12-27 抓取的页面页头已进一步显示 `$30M+` 与 `25,000+` 创作者/账户规模宣传口径**（不同页面对 creator 统计定义可能不同，$22M 博客里的 `10,400+ creators earning` 指有收益的创作者数）。**算一笔清醒账**：按 $22M ÷ 10,400 位有收益创作者粗算，人均**累计**收益仅约 **$2,115 美元**（还是半年内陆续上架的累积总额，不是月收入，且头部音色会拉高均值，中位数大概率远低于均值），免费用户生成的音频完全不计分成（只算付费用户调用）。
+  - **创作者个案（官方博客定性自述，无美元数，不作独立收入证明）**：官方博客采访美国爱达荷州电台主持人 Brad Barlow（上传了 20 个音色）、配音演员 Jessica Anne Bogart（官方称她从 Voice Marketplace 赚得的钱超过了她此前 5 年演艺生涯的总和——原文 `earned more ... than from the previous five years of her acting career combined`，但未给出具体美元金额与起止月份），以及另一位声音创作者的女儿 Abby 的音色 `Amelia`（官方称收入让她辞去白天工作专职写作，同样未披露具体数字）。这些证明**头部少数音色确实能赚到全职级收入**，但不能当成普通上传者的平均水平。
+  - **费率与预扣税细节（官方 Payouts 文档原文核验）**：**最低提现门槛通常为 $10**（部分国家因法规/支付商要求更高），累计超过门槛后自动定期出款（Payouts 文档写「通常每周一次」，帮助中心 FAQ 写「每 6–8 天处理一次」，以 Stripe 实际批次为准）。**仅对美国客户使用产生的收益预扣美国税款**：非美国税务居民默认预扣 **30%**，若通过 Stripe 提交 W-8BEN 并勾选适用的税收协定待遇可降为协定税率（中国大陆与美国、中国香港/中国台湾各自的税收协定或安排待遇不同，以 Stripe 表单下拉可选税率与税务专业意见为准，不要直接套用 0%）；未提交 W-8 税表可能导致无法付款或被按最高 30% 预扣。平台在次年 3 月 15 日前提供 **Form 1042-S**（汇总已付总额与预扣税），非美国客户使用部分不计入美国预扣基数。
+- **参与要求 / 门槛**：
+  - **本轮新发现——官方英文与中文 Payouts 支持国家列表不一致（精确校准 32-7）**：
+    - **英文官方 Payouts 文档**（`elevenlabs.io/docs/eleven-creative/voices/payouts`）在「Greece」之后紧接着列 **`Hong Kong SAR China`**、然后是 `Hungary`（直到 `Thailand` 后是 `Taiwan`）：即**明确包含中国香港（Hong Kong SAR China）与中国台湾（Taiwan）**，而 `China` 一词只出现在 `Hong Kong SAR China` 里，**列表中没有独立的中国大陆（Mainland China）条目，也没有中国澳门（Macao / Macau）**。这与 32-7 粤语岗位页「含香港、台湾，不含大陆与澳门」的结论一致——所以「香港个人凭香港证件与本地银行收款」和「澳门仍未在支持名单」两条维持不变。
+    - **中文官方 Payouts 文档**（`elevenlabs.io/docs/zh/eleven-creative/voices/payouts`）同一位置却写成「希腊、**中国香港特别行政区、中国**、匈牙利……西班牙、瑞典、瑞士、泰国、**中国台湾**、土耳其」——比英文原文**多出了一个独立的「中国」条目**（紧挨在中国香港之后）。
+    - **审慎结论（修正方向明确、不盲目乐观）**：中文页面多出的「中国」可能是本地化时把某字段误译或重复渲染，也可能是中文版本先行更新的支持名单——**仅凭中文文档多出的这两个字，不足以推翻 32-7 对大陆个人的审慎结论**。建议持有中国大陆身份证/银行卡的创作者**先只读验证**（登录后在 `Payouts → Set up payout account` 查看 Stripe Connect 表单「国家/地区」下拉框是否真有可选的中国大陆，或邮件咨询官方 support 确认），**在确认 Stripe Connect 真能开户绑卡之前，不要先花钱订阅 Creator 套餐和买专业麦克风录 2 小时音频**。若下拉框无中国大陆，则只能由本人真实具备香港等支持地区的身份与银行账户参与（严禁伪造地址、买号或冒用他人身份，Stripe Identity 会核验证件与生物信息）。中国澳门用户在英文与中文官方列表中均未见「中国澳门 / Macao / Macau」，仍按不支持预估。
+  - 其他 AI 与合规红线（沿用并强化 32-7）：仅限 PVC（Professional Voice Cloning）参与财务奖励，普通 Instant Voice Clone 或纯 AI 文字生成虚拟音色（Voice Design）**没有 Voice Actor 现金奖励资格**（官方 2025 博客明确写以前只有 Voice Design 音色能分，现开给真人验证 PVC 并明确 PVC 才有奖金/版税）；必须本人真实嗓音通过 Voice Captcha，禁他人声音、禁合成声音克隆套娃、禁多账号刷奖，违规适用追回（Clawback）；美国伊利诺伊州居民因生物识别法限制被 VLA 排除（32-7 已记）。
+
+### 本轮给下一轮的新增建议（不改动下方原有 `## 下一轮研究方向` 列表）
+- 人工实测（仅打开登录页查看，不提交虚假信息）Stripe Connect 在 ElevenLabs Payouts 开户流程的国家下拉框是否包含中国大陆，以彻底裁决官方中英文 Payouts 文档「中国 / China」不一致之谜；同时用真实香港身份核对中国香港本地银行入账与 W-8BEN 版税预扣率。
+- 实测 Garna 注册页的收款国家下拉框与 `hello@garna.io` 书面确认：中国大陆个人/中国香港个人作为 Higgsfield Earn 收款人，能否选本地 CNY/HKD 银行出款、COR 3% 企业费是否由 Higgsfield 全额承担、最低提现额是多少。
+- 跟踪 Chroma Awards 在 2027-01-07 截稿后的获奖公示（重点看 MiniMax Awards 的 3 位现金得主金额是否足额发 $1,000/$750/$500）以及 MiniMax 免费试用包（`pack/minimax`）是否在截稿前重新开放或确认作废；关注 MuleRun 的 Agent Builder 是否重新上线创作者分成文档（只看官方新协议，不参考旧文章）。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
