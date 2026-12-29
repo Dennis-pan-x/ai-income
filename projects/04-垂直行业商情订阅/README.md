@@ -852,3 +852,15 @@ TED Search API 原查询再次HTTP 200、21条，加入[官方字段](https://do
 | Croatia EOJN | 尚未查实该采购工作区商业自动化/再利用授权。官方[开放数据目录](https://data.gov.hr/ckan/dataset/?_res_format_limit=0&_tags_limit=0&access_rights=public&is_hvd=0&res_format=JSON&tags=javna+nabava) 可见EOJN合同登记，但其覆盖截止2026年5月，并非当前收标状态。不能用历史合同替代当前公告、也不据此认定全部EOJN允许抓取。停止定时直接访问，继续TED正式公告，原状态仅供内部参考，独立状态源待核。 |
 
 **验收（规则层，并非代码完成）：** 四来源分别定级：TED AUTO-ALLOW（公开非个人公告字段、例外拒绝）；Malta/EOJN HOLD（未获许可的工作区不作自动主源）；Latvia EIS工作区 HOLD、CC0开放数据源候选 AUTO-ALLOW（实际完整性/时效待验证）。待下轮对当前采集流程增加来源许可门、逐条时间快照和禁止字段检查；不将以前的94个回归测试当作新许可门实测。不得让第三方爬虫代采被限制的工作区；无许可/过期/不匹配即拒绝发布。当前样刊仅内部评阅，未来对外版本需修订链接及状态核验流程；无新增现金支出、无对外发布、联络、注册或收费。保持V1.0品类不变。
+
+
+---
+
+### 2026-12-29 18:14轮（北京时间）｜Dot｜04-I6b｜开放替代源实际时效验证：EIS快照拒绝，IUB每日公告源通过定向字段验证
+
+继续I6a同一数据许可/时效门；不接触受限采购工作区，不增加品类和客户。验证两项已有拉脱维亚条件信号，并发现合法的独立源替代方案。
+
+- **EIS CC0快照接口：不能当实时状态源。** [2026数据资源](https://data.gov.lv/dati/lv/dataset/izsludinato-iepirkumu-datu-grupa/resource/f2a08974-d59a-4d83-92f2-4194cb2bd97d) 的 [CKAN官方Datastore接口说明](https://data.gov.lv/dati/api/1/util/snippet/api_info.html?resource_id=f2a08974-d59a-4d83-92f2-4194cb2bd97d) ，实际GET datastore_search 仅投影10个采购字段，按 Iepirkuma_ID=184321、188362 过滤，limit20；HTTP200/3.63秒、success true、总3行且全部属于184321。Madona三标段均显示已发布，但仍列旧收标2026-12-01 10:00，与已确认12/11改期至2027-01-06矛盾；新 Jēkabpils 188362 完全未返回。目录所称每日更新不代表行级真实时效，不能据“已发布”判当前有效或漏掉新项目。仅作历史结构/ID辅助，标记 STALE-HOLD、禁止发布据此得出的当前收标日。
+- **替代源：** [IUB公开电子表单采购公告数据集](https://data.gov.lv/dati/lv/dataset/publisko-iepirkumu-pazinojumi) 明列CC0，[IUB英文开放数据说明](https://www.iub.gov.lv/en/open-data) 说明免登录获取每日JSON（2026起公告只供JSON），按前一天发布公告在04:00 EET更新，重发的选择须结合 clonedFrom。直接使用[授权开放源12月目录](https://open.iub.gov.lv/data/notice/2026/12)，HTTP200/3.18秒，目录列最新12/28文件；12/28 JSON实际HTTP200/1.49秒、759338字节、197条，12/24 JSON 200/2.32秒、1157650字节、99条。只内存读取限定每日档，按公告ID提取非个人项目/标段/时钟；不留存整档、联系信息、个人资料或未筛选正文。
+- **2/2实际原公告匹配。** [12/24数据](https://open.iub.gov.lv/data/notice/2026/12/24-12-2026.json) HTTP200/2.27秒、99条，唯一目标 identifier 03d2ac0a-8555-4d42-9f17-bc9f81ade8b1，procurementProcedureIdentifier a0931907-c2e9-473e-a0c9-400d5e7c7237、采购 JNP 2026/154、competition、clonedFrom=null；两标段，水泵部分数组索引1，deadlineReceiptTendersEndDate 25/01/2027、EndTime 10:00，14:00开标，1/18为复核/申诉日期而非报价截止。[12/11数据](https://open.iub.gov.lv/data/notice/2026/12/11-12-2026.json) HTTP200/2.28秒、1418761字节、187条，唯一目标 identifier 9b8ef13a-e61e-403b-ae4e-306f14bed63d，procurementProcedureIdentifier 27790b16-eac8-4910-b7bf-f9dd701b6360、MŪ-IP 04/2026/ERAF，clonedFrom 指向837f43d7-4a1a-4e6c-b95e-97b021d6ffcf同procedure，三标段含污水泵站设备供货安装，收标06/01/2027 10:00、14:00开标、12/30复核日期，和TED原公告及历史独立核验一致。两条均不能因此自动确认中国货品准入、具体规格或当前仍开放。
+- **结果及下一步：** 旧EIS源虽CC0但数据延迟严重，改用明确授权的IUB每日原公告。实际目录时效和两个定向公告字段通过，未验证连续每日日档、后续取消/结果或所有修改链，12/28未见两目标不是无取消证明，仍hold、不作为可直接报价。下一轮只实现/测试一个许可门加IUB日期水位、公告/程序唯一ID与clonedFrom的版本链规则；独立合法当前状态证据未齐不得对外销售为活跃机会；不能通过请求工作区或其他采集者规避限制。这是源复核不是新增项目或30样本重复计数，尚无收费/客户，I6等负责人评阅，零新增现金支出。
