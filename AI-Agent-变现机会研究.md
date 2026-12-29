@@ -5758,6 +5758,160 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 2. **明确排雷与黑盒预警**：**Statamic Marketplace** 虽在 2026-12-07 新规中罕见明确欢迎 AI 开发且给到 75% 即时分成，但官方页**直接点名排除 China** 且拒绝 Stripe Connect 以外任何打款渠道，大陆个人主体直接跳过；**Matomo Marketplace** 客单价高（$39–$269+/年），但分成比例与个人/出款规则全属黑盒（2026-12 官方论坛仍只让发邮件问 `shop@matomo.org`），切忌先开发后谈条款。
 3. **本轮排序建议**：若以大陆个人主体零海外公司启动，优先度排序为 **OpenCart Marketplace（验证 4.x 细分缺口）≈ Joomla JED + 外部 MoR（验证 GPL 订阅模式）> Craft CMS Plugin Store（核实 PayPal/电汇可行性）> Matomo（先邮件核实）> Statamic（大陆个人直接排雷）**。
 
+## 2026-12-29 14:08（北京时间）第 76 轮（WorkBuddy）：POS 与工程/建站垂直插件市场核查（Square 新上架暂停与 404 文档、Clover 强制站内计费与 70% 分成、Procore 外部自收与 Agent Marketplace credits 黑盒、CS-Cart、nopCommerce 按日上架积分、XenForo XFRM 权限售卖边界、Kirby 邮件提交）
+
+> 本轮承接文末《下一轮研究方向》第 41 条，核查 7 个此前全文未单独成条的 POS、电商、论坛与轻量 CMS 商业扩展生态。全程公开只读核验，未注册账号、未上架、未充值或绑卡；证据等级统一按本文件口径（A=公开真实成交/赏金支付或可确认付费订单；B=官方付费机制明确+明确需求公开任务/公开销量/使用迹象或媒体采访自报；C=有官方付费机制与单价但无公开付费成交信号，含未核验自报收入；D=想法/卖课宣传/无凭证截图，仅作避坑）。访问异常已如实标注：Square 部分 App Subscriptions/分成旧文档链接线上实测 HTTP 404（仅搜索索引缓存可见）；CS-Cart 市场页被 Cloudflare 403 拦截（内容取自官方页搜索索引摘录）；Clover 开发者条款/政策页直连为 React 空壳（已结合 `docs.clover.com` 可访问官方文档 `.md` 端点与搜索全文索引交叉核对）。
+
+### 76-1 Square App Marketplace 与 App Subscriptions（含排雷：新伙伴上架暂停 + 仅限美国主体订阅代扣） `待评估`
+
+- **状态**：`待评估`（偏排雷/暂缓：纯中国大陆或香港主体基本出局，新上架通道当前关闭）。
+- **什么项目**：为 Square 中小商户（餐饮、零售、服务业）开发收银辅助、库存同步、预订或 AI 经营分析应用，商户按月订阅付费（Square 代扣）或通过支付抽佣 `app_fee` 付费；商户付钱是因为能直接嵌入其 Square POS/后台工作流并省去人工对账。
+- **怎么做**：AI Agent 可完成 Square APIs/OAuth 对接、Webhook 同步、多店库存/报表插件编码、测试与商户帮助文档；**必须真人**完成 Square 开发者账户注册、伙伴协议（PIMA/DIMA）签署与税务 KYC、官方伙伴评估沟通、至少 5 个活跃卖家的真实接入拓展、违规申诉及 App Subscriptions 地区合规审查。
+- **地址**：
+  - 上架暂停官方论坛确认（2026-11-25，Square 员工 jseok 回复 "applications are still paused"，实测 HTTP 200）：https://developer.squareup.com/forums/t/is-app-marketplace-partner-onboarding-still-paused-for-developers-without-an-assigned-partnerships-contact/28752
+  - 上架暂停补充确认（2026-11-30，员工 Isolde 回复 "applications to Square App Marketplace are currently on hold"，未上架应用仍可自行站外分发，实测 HTTP 200）：https://developer.squareup.com/forums/t/restrolady-square-app-marketplace-listing/28807
+  - 仅向签有 Square Partnerships 协议的伙伴开放说明：https://developer.squareup.com/forums/t/clarification-on-square-app-marketplace-submission-process-for-existing-integration/28402/3
+  - 最低 5 个活跃卖家门槛官方答复（实测 HTTP 200）：https://developer.squareup.com/forums/t/app-does-not-meet-the-minimum-seller-count-requirement-to-submit/21729
+  - App Subscriptions 官方文档（**注意：本机实测线上返回 HTTP 404，`/docs/sitemap.xml` 已无 app-marketplace 条目**，下列订阅规则取自搜索引擎仍索引到的官方原文缓存，须以现行 PIMA 合同为准）：https://developer.squareup.com/docs/app-marketplace/app-subscriptions 与 https://developer.squareup.com/docs/app-marketplace/rev-share
+  - 支付抽佣 `app_fee_money` / `app_fee_allocations` 现行可用文档（实测 HTTP 200）：https://developer.squareup.com/docs/payments-api/take-payments-and-collect-fees
+  - App Partner 官方宣传页（FAQ 仍写任何开发者可申请，与论坛暂停公告冲突，属过时表述，实测 HTTP 200）：https://squareup.com/ie/en/partnerships/app-partner
+- **有没有成功案例**：证据等级 **B**（官方订阅扣费/支付抽佣机制明确，市场上已有真实第三方应用；但**未检索到可核验的个人开发者 App Subscriptions 净收入或到账数字**）。订阅代扣费率（来自上述已 404 文档的搜索缓存）：信用卡手续费 2.9% + $0.30，ACH 1%（最低 $1），上线首年免 revenue share，第二年起按 PIMA 抽成；第三方 ISV 分析站 `https://isvpaymentintegration.com/tools/isv-platform-economics-index` 引用 DIMA §6 称 Square 推荐客户软件收入抽 **20%**、Square 支付处理推荐前 12 个月返 10%，**该比例未经原合同 PDF 直接核实，仅作二手参考**。官方伙伴页与论坛均不构成新个人开发者的收入背书。
+- **参与要求 / 门槛**：
+  - **地区硬排雷**：Square 收单仅覆盖 8 国（美国、加拿大、澳大利亚、日本、英国、爱尔兰、法国、西班牙），**不支持中国大陆，也不支持中国香港**；商户账户与提现银行账户须位于支持国。App Subscriptions 缓存原文更明确要求 “Your business must be US-based, meaning that your Square account is registered to a US address”（仅限美国地址注册的 Square 账户）。
+  - **上架暂停与数量门槛**：2026-11 官方员工两次确认 App Marketplace 新上架暂停，现主要面向已签 Partnerships 协议的伙伴；常规上架还要求至少 **5 个活跃 Square 卖家**真实在用，无临时/试用上架通道。
+  - **自分发与抽佣替代路径**：未上架应用可自行分发（ OAuth 授权给商户），用 `app_fee` 从交易中扣应用费，但应用费进开发者 Square 账户余额且**须在每个收款国家/币种各开一个当地 Square 账户**（JP 站另有 app fee 仅限服务费口径的论坛提示），大陆个人仍绕不开海外主体与银行账户。
+  - **启动成本与 AI 政策**：开发工具本身免费，但跨境主体/银行成本与商户拓展成本高；官方开发者政策未见禁止 AI 辅助编码条款，推荐返佣出款涉及 Certa 供应商入驻与非美/加地区自行交发票（Tradeshift/应付账款），均须真人处理。
+
+### 76-2 Clover App Market（Fiserv 旗下 POS：70% 净订阅分成、强制站内计费、禁 App 内广告、支持国际 SWIFT/IBAN 出款） `待评估`
+
+- **状态**：`待评估`。
+- **什么项目**：为美、加、英、爱、德、奥等 Clover POS 商户开发店铺管理、库存、会员营销、报表或 AI 助手类付费应用，商户按月支付订阅费或按用量付费；商户付钱是因为应用直接跑在收银机与商户后台里，获客和扣费都由 Clover 完成。
+- **怎么做**：AI Agent 可基于 Clover REST/SDK 开发 Android/Web 应用、实现订阅状态同步与 metered billing 用量事件上报、生成快速参考指南（Quick Reference Guide）与测试；**必须真人**提交 Individual/Business 全球开发者认证、上传护照/税务材料至 Clover Box、完成 OFAC 与税务居留地核验、绑定唯一出款银行账户，并负责商户客服与每 6 个月至少一次登录开发者账户保活。
+- **地址**：
+  - 官方应用变现与计费文档（WebFetch 读取正文成功）：https://docs.clover.com/docs/monetizing-your-apps
+  - 官方全球开发者账户认证与个人/企业材料要求（`.md` 纯文本端点实测可直读）：https://docs.clover.com/dev/docs/submit-global-developer-account-for-approval.md
+  - 官方出款银行账户规则（`.md` 实测可直读）：https://docs.clover.com/dev/docs/add-developer-bank-account-information.md
+  - 官方应用市场政策（直连为 React 壳，正文经搜索全文索引核对）：https://www.clover.com/ca/fr/app-market-policies
+  - 开发者协议（§9.2 30% Net Revenue 抽成经第三方逐字引用交叉核对，官方页 SPA）：https://www.clover.com/developer-agreement
+  - 第三方条款核对参考（非官方，仅辅助验证 §9.2/§9.3）：https://isvpaymentintegration.com/reviews/fiserv
+
+- **有没有成功案例**：证据等级 **B**（官方 70% 开发者分成机制明确，Clover App Market 内有 Shopventory 等大量公开评分与安装使用迹象的付费订阅应用；但**未找到可核验的个人开发者公开净收入/到账案例**，实际收入黑盒）。
+- **参与要求 / 门槛**：
+  - **分成与计费红线**：开发者得 Clover **实际从商户收取金额的 70%**（开发者条款 §9.2 2025-02-20 版称 Clover 抽 30% Net Revenue；§9.3 允许书面通知调整费率及免费应用分销费，二手核对）。官方明文强制：**“All app fees, merchant app usage payments, and merchant-customer payment processing must be implemented within the Fiserv or Clover platforms.”** 不可绕开平台私下收费解锁功能。
+  - **App 内严禁任何广告或促销**；禁做金融服务、附加费（surcharging）与现金折扣（cash discounting）功能。免费试用支持 14/30/60/90 天档；订阅按月 1 号预扣并按剩余天数折算，老安装商户不自动升级新定价（卸载重装才按新价）。
+  - **结算周期**：商户账户扣款后，Clover 在**次月第三周**向开发者打款（欧洲自 2023-11 起仅按实际收到商户款项结算 Remittance Amount）。
+  - **大陆/港澳个人准入与收款（重点机会与未决风险）**：开发者认证支持 **Individual（个人）**，非目标市场地址者须提供有效护照（加/英可用驾照），做 OFAC 制裁筛查且**每月复查**；可自选 **Tax Residency Country**（期望出款国家）；Business 主体需 9 位 EIN/Tax ID。出款**只支持银行直接存款**（不支持支票/现金），每账户**仅绑 1 个银行账户**，支持美国/加拿大 Routing Number、国际 IBAN+BIC、**SWIFT/BIC** 以及英国 Sort Code。官方公开文档**未见明文排除中国大陆 SWIFT 收款**，但也未查到大陆个人开发者用国内银行 SWIFT 实收的成功案例，且银行可能收取中转行/入账手续费，开发前须先用小额验证或向 `developer-support@clover.com` 书面确认。需 2FA，材料要求 10 个工作日内上传到 Clover Box。
+  - **设备与成本**：Gen 1 老设备已于 2026-03-30 停止新安装与新版本推送，新项目只适配现行 Clover 设备；开发者注册无上架费，但需准备护照、税务信息与合规客服精力。官方政策未见禁止 AI 辅助开发条款。
+
+### 76-3 Procore App Marketplace 与 Procore Agent Marketplace（工程建筑 SaaS：伙伴自定价自收款 0 上架费；新 Agent 商店按 Procore AI credits 扣量但伙伴分成黑盒） `待评估`
+
+- **状态**：`待评估`（Agent Marketplace 对纯个人门槛极高，外部定制集成/垂直 SaaS 可评估）。
+- **什么项目**：面向建筑总包/分包与工程项目团队开发预算、进度、安全、现场影像或文档自动化工具。App Marketplace 模式下由**工程企业直接向软件伙伴付费**（Procore 不经手应用费）；2026-10 新推出的 Agent Marketplace 则让企业员工在 Procore AI 里直接调用伙伴 AI Agent，按企业购买的 Procore AI credits 消耗计费。
+- **怎么做**：AI Agent 可用 Procore API/OAuth 或官方 Developer MCP 开发数据连接器与 Agent 工具、生成认证测试用例和双向集成文档；**必须真人**申请伙伴计划并对接战略契合评估、签 Partner Agreement、配备 Partnership Manager 与技术支持资源（企业客户拓展）、承诺客户案例与 SLA，并通过企业管理员审批安装及变更动作的人工复核。
+- **地址**：
+  - 官方技术伙伴计划页（实测 HTTP 200，含 5 步准入与层级标准）：https://developers.procore.com/partner
+  - 官方 Partner Program Guide PDF（明确伙伴计划当前无费用）：https://mkt-cdn.procore.com/downloads/guide/Procore_Partner_Program_Guide.pdf
+  - 官方 FAQ「谁定价与收款」（Each publisher manages its own pricing and terms）：https://support.procore.com/faq/common-questions-apps-and-marketplace （中文镜像：https://zh-sg.support.procore.com/faq/common-questions-apps-and-marketplace）
+  - Agent Marketplace 官方 FAQ（支持套餐、credits 扣量、权限与数据规则）：https://zh-sg.support.procore.com/faq/what-is-the-agent-marketplace-and-which-partner-ai-agents-are-available
+  - 官方开发者 MCP：https://developers.procore.com/documentation/developer-mcp
+  - 伙伴文档入口：https://www.procore.com/partners/documents
+
+- **有没有成功案例**：证据等级 **C**（官方企业付费与 credits 扣量机制明确，伙伴计划官方自报 3M+ 活跃用户、17,850 客户、400+ 集成、95%+ 客户使用 1+ 集成，且官方页面展示首批 **15 个**伙伴 AI Agent；但**伙伴侧 credits 消耗单价与分成比例完全未公开，也没有第三方开发者公开付费到账数据**）。注意：伙伴页上出现的 “Sitewise Analytics 1,240 installs / 4.8 rating” 是网页装饰性 mockup 示意图，**不是真实销量**。Procore AI 采用量背景参考：Q4 2025 财报电话会（2026-02-12）披露 Procore AI 有 66,000 独立活跃用户、近 700 客户创建数千个 Agent（https://finance.biggo.com.tw/quote/PCOR/earnings-call/US_PCOR_2026-02-12）。
+- **参与要求 / 门槛**：
+  - **费用与资金归属**：官方 Partner Program Guide 明确当前参加 Procore Partner Programs **无费用**（保留未来调整权）；每个发布商**自行定价、自行签合同并自行收款**，因此开发者可自主选择 Payoneer、PayPal 或支持大陆企业的 MoR/银行电汇收款，平台不经手资金。
+  - **准入与年审（非零起步个人市场）**：5 步准入（Partner Application 战略契合筛选 → Technical Feasibility → App Certification → Partner Agreement → Launch & GTM）。年度层级考核：Foundation 需 **1+ 测试客户、1+ 月活跃客户、完成应用验证、<48 小时伙伴响应 SLA**；Select 需 **100+ 月活跃客户、双向数据集成、客户案例、<36 小时 SLA**；Premier 仅邀请。联系邮箱 `techpartners@procore.com`。纯大陆个人若无建筑行业客户资源，冷启动很难；现实切入点是用 AI 给已有建筑 SaaS 商做定制 Agent 开发外包。
+  - **Agent Marketplace 规则（2026-10-21 Groundbreak 发布）**：首批 15 个伙伴 Agent（Track3D、Evercam、TrueLook、Planera、Billy、Miter、Wipfli 等，几乎全部依托既有硬件/数据源/垂直 SaaS）。买方须订阅 **Digital Coworker Pro 或 Enterprise**（Starter 不可用），调用从企业分配的 **Procore AI credits** 扣量，客户侧无需另签伙伴合同；Agent 以发起用户本人 OAuth 权限运行、公司管理员批准安装；双方不得用客户私有项目数据训练公共模型，AI 在 Procore 内执行变更前须经人工审查批准。
+  - **AI/数据红线与成本**：无公开上架费，但企业级客户拓展、安全审查与专属支持人力成本高；严禁跨客户私域数据混训，需按官方 OAuth 最小权限设计。
+
+### 76-4 CS-Cart Add-on Market（原 Marketplace：官方托管结账 + 授权/升级服务器；现行抽成比例与出款规则未公开核实） `待评估`
+
+- **状态**：`待评估`（条款黑盒 + 商业授权成本较高，先邮件核实再开发）。
+- **什么项目**：为使用 CS-Cart 或 Multi-Vendor 多商户商城的企业/站长开发 PHP 插件（支付/物流对接、PWA、AI 客服/RAG、营销工具），站长在市场内直接下单购买授权、安装服务与延长支持期。买家付钱是因为商城闭源商业生态需要稳定兼容的官方审核扩展与升级保障。
+- **怎么做**：AI Agent 可编写 CS-Cart PHP 扩展、生成 `addon.xml` 打包、适配 4.2x 多版本与 Multi-Vendor 档位、撰写英文商品说明与安装服务 SOP；**必须真人**购买/租用开发测试授权、申请供应商入驻并谈清分成合同、对接官方 licensing/API 授权服务器或自有许可服务、提供安装付费服务及售后支持工单。
+- **地址**：
+  - 官方市场首页（本机 urllib、WebFetch 与 Jina 代理均遭 Cloudflare “Just a moment...” 403，以下市场信息取自官方页 WebSearch 索引摘录）：https://marketplace.cs-cart.com/
+  - 官方卖家上架说明（搜索索引可见：按 Domain Name、安装服务、支持期、Multi-Vendor 版本档位计费，支持 30 天试用与官方授权/升级机制）：https://marketplace.cs-cart.com/help-center/vendor/getting-started/why-sell-here.html
+  - 旧版公开 Marketplace Program Agreement（签约主体 Bolide Network LLC，搜索索引取得全文，直连同样 403）：https://marketplace.cs-cart.com/marketplace-program-agreement.html
+  - 官方授权价格对比页（商业闭源 EULA 与 Multi-Vendor 档位价格）：https://www.cs-cart.com/compare
+  - 官方企业 Partner 计划（卖 license 最高 40% 差价，但主收入为定制开发/维保合同）：https://www.cs-cart.com/partner
+
+- **有没有成功案例**：证据等级 **B**（官方市场有托管结账页、明码标价商品及公开评价/促销使用迹象：如 Base.com 集成 **$299**（20 条评价、5.0 分）、PWA 插件标价 $30 折后 $15、评论生成包 **$133**，以及 AI Agent / Assistant Chat Bot RAG 插件；但这些是**公开标价与评价信号，不是某开发者的净收入或到账凭证**，市场页亦未公开总成交额）。**注意**：旧版协议写的是开发者在官方目录发布信息并放指向自有网站的超链接、双方为独立承包商（提前 15 天通知可终止），与现行站内托管结账页存在版本差异，旧协议不能证明当前站内结算条款。
+- **参与要求 / 门槛**：
+  - **分成与出款黑盒（严禁套用网传比例）**：现行第三方开发者的**确切抽成比例、最低提现额、PayPal/电汇出款门槛及是否支持中国大陆个人银行**，因 Cloudflare 拦截且公开协议版本滞后，**未能从官方原文核实**（不编造 70/30 之类比例）。开发前必须邮件官方市场团队书面确认。§5 旧协议文本中出现 “not using any automation facilities” 的个人数据处理表述，需向官方确认是否限制自动化处理买家个人数据（正常插件运行不受此字面理解影响，但批量爬取/处理买家数据应避免）。
+  - **商业 EULA 与开发测试授权成本**：CS-Cart 源码可见但为闭源商业许可（不可再分发源码）；Multi-Vendor Standard 为 **$725/年**（仅订阅），Plus **$1,449/年** 或买断 **$3,590**，自建演示/开发环境若按许可合规要求需计入成本。4.22.1 起引入 MCP server 与 llms.txt 编辑器（Plus 及以上），为 AI 相关插件提供官方基础。
+  - **变现附加费结构**：买家结账可按域名授权、安装服务（示例如 +20%）、支持期延长（3 个月免费起，6/12 个月加价）、Multi-Vendor Plus +10% / Ultimate +25% 版本差价付费，开发者可把收入做在「付费安装 + 年维保」而非单卖代码上。
+  - **收款替代**：若官方站内结算不支持大陆个人，旧协议的外部超链接模式或面向 Multi-Vendor 站长的定制开发可改用支持大陆的 PayPal/Payoneer/MoR 收款，但须确认市场是否允许站外交易。官方 Partner（40% license 差价）主要适合有公司主体做实施交付的团队，非纯 Agent 自动项目。
+
+### 76-5 nopCommerce Marketplace（0% 销售抽成的外部自销目录，但付费插件按日扣上架积分；假免费直接黑名单） `待评估`
+
+- **状态**：`待评估`（大陆个人收款友好，但按日扣费倒逼转化效率）。
+- **什么项目**：为 .NET/C# 开源电商系统 nopCommerce 的中小跨境卖家开发付费插件（支付网关、物流面单、AI 商品描述/多语言 SEO、数据导入导出），商户在目录看到插件后跳转到开发者自己的网站付款下载。商户付钱解决具体开店功能缺口；开发者赚站外软件授权/订阅费。
+- **怎么做**：AI Agent 可编写符合 `Nop.Plugin.{Group}.{Name}` 规范的 C#/.NET 插件与 `plugin.json`、做多版本（4.10–5.00）兼容测试、生成英文商品页与操作手册、定期更新版本；**必须真人**注册 nopCommerce 账号并充值电子钱包 credits、配置自有商店（如 foxnetsoft.com 式独立站）的 MoR/PayPal 收款与自动授权交付、处理买家退款与售后工单，避免触发“假免费”黑名单。
+- **地址**：
+  - 官方上架积分（credits）扣费规则（WebFetch 成功读取全文；urllib 直连 403）：https://www.nopcommerce.com/credits
+  - 官方 Marketplace 入口：https://www.nopcommerce.com/marketplace
+  - 第三方付费插件实证页（foxnetsoft PayPal Standard Pro，WebFetch 成功）：https://www.nopcommerce.com/en/paypal-standard-pro-foxnetsoftcom
+  - 官方广告位价格页：http://nopcommerce.com/advertise
+  - 官方插件开发文档：https://docs.nopcommerce.com/developer/plugins/how-to-write-plugin-4.70.html
+
+- **有没有成功案例**：证据等级 **B**（官方目录长期有大量第三方商业插件真实在售并跳外部网站成交；实证 foxnetsoft 的 PayPal Standard Pro 插件标价 **$50**、页面显示 **14 条评价**、该作者累计上架 **276 个产品**、最近更新 2026-11-02，按钮 `Get extension` 指向 `/download-product/2742` 并明示 “*You will be re-directed to the developer's website to download this plugin*”，正文 Buy now 直链 `https://www.foxnetsoft.com/paypalstandardpro`）。**注意**：评价数不等于精确付费订单数，作者总销售额与净收入未公开。网上有第三方 AI skill 文档声称平台代收银抽 20%–30%，与官方积分规则和跳转开发者站收款页面矛盾，**不采信**（仅 `By nopCommerce team` 官方第一方插件如 Web API $1,400 由 nopCommerce 直营）。
+- **参与要求 / 门槛**：
+  - **资金与大陆收款**：第三方 partner 插件**站外自行收款交付**，nopCommerce **不经手资金、无平台出款 KYC 和国别封锁**，大陆个人可接支持国内的 MoR（如 PayPro Global/Creem 等）或 PayPal 企业/个体工商户方案自行结汇。
+  - **按日上架积分成本（核心机制）**：1 credit = **$0.05**，从账户电子钱包**按天扣费**。免费插件完全免费（0 credits）；付费插件**前 10 个每个 10 credits/天（$0.50/天，约 $15/月）**，第 11–30 个 8 credits/天，第 31 个起 6 credits/天；**定价 <$20 的低价插件按 5 credits/天（$0.25/天）**计。一次买 6 个月量打 8 折、12 个月量打 6 折。**新付费插件前 30 天豁免积分**；试用到期不充值则**自动下架**。官方示例：19 个付费 + 2 个免费每天扣 172 credits，30 天共 $258。即每款付费插件每月固定占位成本约 $9–$15（折前），滞销长尾会净亏上架费。
+  - **严重红线（假免费黑名单）**：若把插件标为免费上架，但开发者自己官网显示该插件为商业付费产品，**直接列入 blacklist 永久禁止发布**。免费版必须真实可用，Pro 功能拆分需合规清晰。
+  - **可选广告与技能门槛**：非必买广告首页推荐位 $950–$1,100/月（官方称 Marketplace 月浏览 125,000+、首页 39K），其他分类 $125–$550/月，Newsletter $0.05/订阅者。技术栈为 C#/.NET，跨 4.10–5.00 多版本适配与每年框架升级是主要维护工作量；官方目录另有免费 ChatGPT shopping 插件，说明官方对 AI 集成方向持开放态度，未见禁 AI 编码条款。
+
+### 76-6 XenForo 官方资源市场与 Resource Manager（XFRM）（原生只卖用户组/分类权限；单资源付费须第三方插件；官方市场作者结算规则黑盒） `待评估`
+
+- **状态**：`待评估`。
+- **什么项目**：面向 XenForo 论坛站长（兴趣社区、游戏公会、付费社群）开发 UI 美化、AI 内容辅助、消息/通知增强或付费下载扩展。站长付钱购买插件授权与年度续费更新；若自建 XenForo 下载站，也可直接卖给站长或终端会员。
+- **怎么做**：AI Agent 可编写 XenForo 2.x PHP 插件/模板修改、XFRM 资源描述与版本更新包、兼容性测试；**必须真人**购买 XenForo 与 Resource Manager 授权、注册 xenforo.com 账户并满足市场购买/销售权限、配置自有商店收款（Stripe/PayPal/2Checkout 或 MoR）和许可证密钥服务、处理站长工单与续费。
+- **地址**：
+  - 官方资源市场（实测 HTTP 200）：https://xenforo.com/community/resources/
+  - 最新资源列表（实测 HTTP 200）：https://www.xenforo.com/community/whats-new/resources
+  - 付费资源样本页（实测 HTTP 200，Immersive Messenger €49）：https://xenforo.com/community/resources/immersive-messenger.10591/
+  - 第三方单资源购买插件样本（实测 HTTP 200）：https://xenforo.com/community/resources/xb-xfrm-purchasable-resources.8784/
+  - XFRM 官方手册（重定向后地址）：https://docs.xenforo.com/manual/official-addons/resource-manager
+  - 官方论坛 2026-12-09 第三方单资源售卖插件说明帖：https://xenforo.com/community/threads/forumf-paid-resources-sell-resources-one-at-a-time-paid.241910/
+  - 自托管价格页（实测 HTTP 200）：https://www.xenforo.com/purchase/self-hosted
+  - 官方支付配置手册：https://xenforo.com/xf2-docs/manual/payments/
+
+- **有没有成功案例**：证据等级 **B**（官方资源市场有大量明码标价资源与公开评价，如 `[XenCustomize] News Publisher` **$55**（9 条评价、5/5）、`Ultimate Multi Host System` **$98**、`[XB] Content Watch Extended` **$15**、`Immersive Messenger` **€49**（2026-07 首发、3 条评价、5/5）；但评价与标价**不等于作者净到账**）。**关键访问现象**：未登录访客在资源页看到的是禁用灰钮 **`No permission to buy ($xx / €xx)`**，购买需登录并满足站内权限/授权要求；不少作者同时在自己的 Support/描述链接里放站外商店（例如 XFA 链至 `xen-factory.com` 商店，Immersive Messenger 链至 `https://xen-support.com/community/store/view/immersive-messenger.6/`）。**未检索到 xenforo.com 官方市场向第三方作者抽成、打款周期与收款渠道的公开规则文档**，官方站结算细节属黑盒。
+- **参与要求 / 门槛**：
+  - **XFRM 能力边界（防踩坑核心）**：XenForo 原生 Resource Manager **只能按用户组/分类售卖访问权限**（例如买「Premium 用户组」后下载分类内所有资源），**不能原生实现按单个资源购买、带独立许可证密钥下载**。若做自建资源商城按单件售卖，必须额外购买第三方插件（如 `[ForumF] Paid resources` $20、`[XB] XFRM: Purchasable Resources` $40 + $20/年续费，或 `[XFA] RM Marketplace/Shop` €60 + €30/年续费——后者支持 XF payment profiles、PayPal 平行分账抽佣、加密货币与人工银行转账）。
+  - **授权与启动成本**：搭建自用开发/交易站需 XenForo **$195** + Resource Manager **$70** = **$265 起**，每年 extension 续费 $60 + $10（安装服务 $60、去版权 $350 另计）。仅作为作者在 xenforo.com 市场卖资源本身不需另买 XFRM，但市场卖家资格/权限细则未公开，需登录后核实或询问官方。
+  - **大陆个人收款**：若在 xenforo.com 官方市场内成交，出款方式与大陆支持度未知（先核实）；若跳转自有 XenForo 商店，XenForo payment profiles 原生支持 **Stripe、PayPal、Braintree、2Checkout**（大陆个人可用 PayPal 或合规 MoR，Stripe 需海外主体），并需自行实现数字交付与发票税务。
+  - **AI 规则与维护**：官方资源政策未见一刀切禁 AI 辅助编码；论坛站长对安全漏洞与 XF 大版本（如 XF 2.3）兼容性敏感，需持续维护。中文第三方 XenForo 资源站公开下载量普遍仅几十到百余次，不能作为旺盛需求证明。
+
+### 76-7 Kirby CMS Plugins 目录（0% 抽成纯外部自销，但社区盘子极小、仅邮件人工收录；官方许可证声明只是显示而非锁） `待评估`
+
+- **状态**：`待评估`（更适合给既有 Kirby 站点做小定制，纯公开目录冷启动价值偏低）。
+- **什么项目**：为使用 Kirby CMS（文件式无数据库 CMS，欧洲小型工作室/机构站较多）的开发者或 Agency 开发表单、电商支付（Merx 类）、AI 内容助手或多语言插件；买家跳开发者自己的网站付款购买授权后下载安装。
+- **怎么做**：AI Agent 可编写 PHP Kirby 插件、在 `Kirby::plugin(license: [...])` 中声明许可证元数据、撰写文档与更新日志、维护 GitHub 仓库；**必须真人**发邮件给 `plugins@getkirby.com` 提交收录、自建带支付与授权分发的私有下载商店（如用外部 MoR + 签名下载链接）、购买自用店铺所需 Kirby license 并处理许可证售后。
+- **地址**：
+  - 官方插件目录（实测 HTTP 200）：https://plugins.getkirby.com/
+  - 付费插件分类页（实测 HTTP 200）：https://plugins.getkirby.com/licenses/paid
+  - 官方提交说明（WebFetch 读取成功）：https://plugins.getkirby.com/submit
+  - 官方插件许可机制文档（实测 HTTP 200）：https://getkirby.com/docs/guide/plugins/licensing
+  - Kirby 核心商业许可与购买页（实测 HTTP 200）：https://getkirby.com/buy 与 https://getkirby.com/license/2023-11-28
+  - AI 插件样本页（Copilot，实测 HTTP 200）：https://plugins.getkirby.com/johannschopplich/copilot
+
+- **有没有成功案例**：证据等级 **C**（目录存在付费分类与知名付费插件如 Merx、DreamForm、Content Translator、Copilot 等，目录本身 0 抽成、站外自销机制明确；但**插件详情页根本不显示插件售价、购买按钮或销量**，只显示版本、许可证类型、GitHub stars、更新日志/文档/Issues/邮箱链接，因此**无公开成交额或收入数字可核验**）。社区体量参考：目录内最高 star 的免费插件 Uniform 也仅 **262 stars**（KQL 151、Retour 149）；Copilot（支持 MCP 连 Claude/ChatGPT/Cursor 的 AI 插件，v4.8.0、2026-12-26 更新）仅 **11 stars**；付费榜 DreamForm 约 61 stars。盘子明显偏小。
+- **参与要求 / 门槛**：
+  - **收录方式（反常规）**：官方提交页明确写 “We are currently working on ways to sign in as plugin developer and submit new plugins... let us know about new plugins via email in the meantime.” 当前**没有自助开发者后台，只能发邮件至 `plugins@getkirby.com` 人工申请收录**；目录 0% 抽成、不经手资金，大陆个人可自由搭配外部 MoR/PayPal 收款，无平台国别结算限制。
+  - **许可证机制真相（防误信技术护城河）**：官方文档支持在 `Kirby::plugin` 声明 license 名称、链接与状态，但**官方原文明写 “The status is a display, not a lock.”**——代码在用户自己服务器上可被修改，许可状态只是给诚实用户看的提示，**不是防破解激活锁**。付费私有插件也无法直接用公开 Composer 安装流程，作者必须自建付费分发（或打包私有仓库授权）与下载交付。
+  - **Kirby 核心付费成本与版权红线**：Kirby 源码公开但非免费开源，属商业 EULA。Basic（年营收/融资 <€1M）**HK$849/站**、Enterprise **HK$2,999/站**，一次买断含 3 年更新。纯展示插件的 Extension Demo 可免 Kirby 授权，但**用 Kirby 搭建的插件售卖店铺属于 Public Site，须另购正版 license**；严禁捆绑分发 Kirby 核心源码或改名换皮转售核心。
+  - **AI 插件设计注意点**：如 Copilot 类让 Agent 以 Kirby 用户身份改内容的插件，默认应保留**人工发布确认（draft → publish）**与操作日志，避免直接自动上线客户官网内容引发合规与品牌风险。官方未见禁止 AI 辅助插件开发条款。
+
+### 第 76 轮结论与给下一轮的新增建议（不改动下方原有列表）
+
+1. **明确排雷/暂缓项**：**Square App Marketplace** 当前新伙伴上架暂停（2026-11 官方两次确认），App Subscriptions 仅限美国地址主体且关键 rev-share 文档页线上已 404，叠加 Square 收单不支持陆港，纯大陆/香港主体直接跳过；**Kirby Plugins** 仅邮件人工收录、页面不展示价格/销量且社区头部插件 stars 仅百级，市场规模太小，不宜作为主力自动化赛道。
+2. **大陆个人相对可评估项**：**nopCommerce Marketplace** 站外自收无资金托管（0% 平台销售抽成），但要算清每月 $9–$15/插件的积分占位费并严守「假免费黑名单」；**Clover App Market** 支持个人开发者、国际 SWIFT/BIC 出款与 70% 实收分成，但强制站内计费、禁 App 内广告，且大陆 SWIFT 实收尚无公开案例，宜先邮件确认银行入账再投入；**Procore App Marketplace** 自定价自收款 0 伙伴费，适合接建筑 SaaS 定制开发而非零客户冷启动。
+3. **下一轮建议（新增，不替换原列表）**：
+   - 邮件向 Clover 开发者支持与 CS-Cart 市场团队书面确认「中国大陆个人身份 + 大陆银行 SWIFT/IBAN」的可签约与到账细则、CS-Cart 现行抽成比例，拿到书面答复后再评 76-2/76-4。
+   - 核验 Clover App Market 内 2025–2026 新上架且评分 4 分以下的订阅插件差评，筛选「多平台库存同步、AI 评价回复但保留人工确认」类 $15–$49/月细分缺口。
+   - 针对 XenForo 官方资源市场，登录后只读核查第三方卖家的实际申请门槛、官方是否代收款及结算周期，补齐 76-6 官方结算黑盒。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
