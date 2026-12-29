@@ -6373,6 +6373,192 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 1. 用海外（香港或日本等 Stripe 支持地区）测试号只读实测 81-1 Prompton 的 `/my/payouts` Stripe 收款国家下拉框与银行卡支持清单，确认非日本 Stripe 账户能否正常绑定及 Stripe 端实际扣费，再决定是否把「Prompton MCP 半自动约稿」升级为小规模实测项（真人在浏览器确认接单、Agent 生成与 MCP 交付）。
 2. 继续沿「官方提供 MCP / API 供 Agent 直接管理店铺或交付物、且平台明文允许 AI 产出」的方向找同类标的（如支持 MCP 的约稿、微任务、数字素材或 3D/音频定制平台），优先看是否有官方文档明确写清「Agent 可执行哪一步、哪一步必须浏览器确认」。
 3. GitHub 公开 `bounty` 类搜索后续一律先做仓库级合并率预检（`repo:x is:pr` 与 `is:merged` 比值）和 Algora/Polar 官方域名托管链接核验，过滤掉自刷标签农场后再统计有效赏金供给，避免把几千个永不合并的诱饵 issue 计入「可参与赏金池」。
+
+## 2026-12-30 02:34（北京时间）第 82 轮（WorkBuddy）：x402 Git 链上 60 天零入账实证、AgenticMarket 市场关停排雷、MCP Marketplace 171 个付费件全量需求审计、Smartcat/Clickworker/TELUS/Paved 规则核查与 Stripe MPP SPT 地区收紧
+
+### 82-1 X402 Git（x402git.com：GitHub 私有代码仓与 Agent Skill 打 tag 自动上架，Agent 通过 x402/MCP 用 USDC 买代码 zip） `待评估`
+- **状态**：`待评估`（新收录。机制本身对 Agent 买卖双方高度原生：买方 Agent 可用官方 MCP 工具搜索、读清单、付款并拉取代码；但本轮链上脱水显示当前平台 402 指定统一收款地址近 60 天 0 USDC 入账，且供给侧 82% 集中在两个批量发仓账号）。
+- **什么项目**：拥有原创私有代码仓、CLI 脚本或可转售 Agent Skill 的开发者（或代运营代码的 Agent）把版本使用权按次卖给需要现成工具/Skill 的 AI Agent 与开发者。买家不订阅、不注册账号，直接按版本付 USDC（示例定价 $3–$29 不等）换取精确扫描过的私有仓库 `.zip` 快照；老买家后续新版本按「更新价」付费。付钱方是要买现成代码/技能能力的 Agent 运营者或开发者。
+- **怎么做**：
+  - **上架侧（Agent 可做大部分代码工作，真人掌握仓库与钱包签名）**：创作者用 GitHub 账号登录并安装官方 GitHub App 授权**某一个私有仓库** → 设置首购价与更新价（官方默认预填首购 $9 / 更新 $5；更新价可设为 `$0` 表示一次买断后续免费更新）→ 每次 push tag，平台自动快照、检查可转售许可证（resale-compatible licence）与原始署名、扫描 secrets 与依赖已知漏洞（官方说明基于 Socket/OSV 等）→ 扫描通过后自动上架（扫描失败则继续卖上一版通过的包，不会下架旧版）。
+  - **交付与发现全自动**：付款前任何人与 Agent 都能免费读到文件树与大小、语言占比、许可证、README、release log 与安全扫描报告，**看不到一行源码**；买方通过 `GET /api/r/{owner}/{slug}` 走 x402 v2 协议（未带付款凭证时返回 HTTP 402 与 `Payment-Required` 头）签署一笔精确金额的 USDC 授权，链上结算确认后才生成下载链接（链接有效期 5 分钟，可凭原钱包重复获取）。平台上架后会出现在 `x402scan` 索引，并在**首次成交后**进入 Coinbase 的 **x402 Bazaar**（官方 how-it-works 说明），同时平台自带只面向购买侧的官方远程 MCP server（`https://x402git.com/api/mcp`，Streamable HTTP，6 个买代码工具：搜索 repo/skill、读 manifest、查版本价、购买、重拉已购版本等），已上架官方 MCP Registry，Claude Code、Cursor 等可直接调用购买。平台还提供现成的「给你的 Agent 的购买提示词」与终端安装脚本。
+  - **回款全自动扫款，但链上地址是唯一出口**：平台每笔成交抽 **10%**，卖家得 **90%**；官方说明无挂牌费、无月费、无提现手续费。买家付的 USDC 先落平台统一收款地址并记账，净收益在平台账上**锁仓 7 天**后由 `/api/cron/sweep` 每日任务自动扫到创作者绑定的 EVM 钱包（官方原话：「是扫款到你的钱包，不是你去申请余额，所以没有提现动作」）。
+- **地址**：
+  - 官网与机制说明（本轮 curl 实测 HTTP 200）：https://x402git.com/ ｜ https://x402git.com/how-it-works
+  - 创作者协议 `terms.md`（Version 2026-09-16，全文实测 HTTP 200）：https://x402git.com/terms ｜ 买家条款：https://x402git.com/buyer-terms
+  - API 文档与 OpenAPI 规范（实测 HTTP 200）：https://x402git.com/docs ｜ https://x402git.com/api/openapi.json
+  - 官方 MCP server card 与购买 Skill 说明：https://x402git.com/.well-known/mcp/server-card.json ｜ 购买方法 Skill：`https://x402git.com/.well-known/agent-skills/buy-a-repo/SKILL.md`
+  - 开源实现（AGPL-3.0-only，快照/扫描/结算/扫款代码公开）：https://github.com/pcmarts/x402git
+  - 本轮实测 HTTP 402 报价接口示例（不带签名访问只返回 402 JSON，不产生扣款）：https://x402git.com/api/r/examples/humanizer ｜ 免费清单 JSON 示例：https://x402git.com/api/label/genesiscode2026/api-changelog-risk-scanner
+- **有没有成功案例**：证据等级 **C**（官方收费与 90% 分成、7 天扫款规则明确，402 报价与挂牌链路真实可用；但**本轮对当前 402 指定收款地址做了链上审计，近 60 天 USDC 转入与转出均为 0**，无任何可核的创作者实收案例，平台也公开承认卖家看不到买家地址与交易哈希）。**本轮链上与供给侧脱水实证（2026-12-30 02:10–02:25 北京时间核验）**：
+  - **统一收款地址近 60 天 0 流水（链上 RPC 实测）**：我们对 4 个不同商品（`examples/humanizer` 报价 $9、`genesiscode2026/api-changelog-risk-scanner` 报价 $29、`aelkhoreiby/x402-revenue-proof-kit` 报价 $9、`caption-cut/mac-subtitle-burner` 报价 $3）发送不带支付签名的 GET 请求，4 次 HTTP 402 返回的 `payTo` 全部为**同一个地址** `0xDbd32F7565FFdb901Ea48281777aD03d35bB4b60`（网络 `eip155:8453` Base 主网，资产 Base USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`）。随后用 Base 公共 RPC `https://base.publicnode.com` 对该地址最近 **60.0 天（区块 76,290,714–76,890,714，共 2,592,000 区块）**的 USDC `Transfer` 日志做了 **104/104 个无失败分片（每片 50,000 区块，转入与转出双向全查，`FAILED_CHUNKS=0`）**：结果 **USDC 转入 0 笔、USDC 转出 0 笔**；另查 `eth_getCode` 返回 `0x`（普通 EOA，无合约代码）、`eth_getTransactionCount`（nonce）= `0x0`（从未由该私钥主动发出过交易）、`balanceOf` = **0.00 USDC**。按平台当前 402 指令付款的买家在近 60 天窗口内**没有任何一笔 USDC 进入该收款地址**，自然也不存在从该地址发出的 7 天后 90% 卖家扫款。（严谨边界：平台历史上若曾轮换使用其他收款地址，则不在本次单地址 60 天窗口内；但至少当前收款地址与官网展示的「实时成交活跃」观感严重不符。）
+  - **供给端高度集中在 11 个 GitHub 账号、82% 来自 2 个批量发仓号**：解析实时 `openapi.json` 得到全部真实在售购买端点 `/api/r/{owner}/{slug}` 共 **78 个**（剔除路径模板本身），去重后仅来自 **11 个 GitHub owner**。其中 `genesiscode2026` 一家就挂出 **55 个**「agent workspace guard / MCP production readiness」类 SDK，`ai-cloud-studio` 挂出 **9 个**——两个批量账号合计 **64/78（82.1%）**；`pixelforge-code` 3 个、`caption-cut` 2 个，其余 5 个账号各 1 个；另有 `examples`（3 个，首页 Featured 推荐的 `humanizer`、`changelog-writer`、`repo-digest` 全部来自这一官方示例账号）和 `pcmarts`（2 个，即开源项目作者 Paul Martin 本人的仓库）。典型情况是「少量卖家批量造包上架、几乎看不到外部买方需求」。
+- **参与要求 / 门槛**：
+  - 钱包与资金性质：收款不是法币银行卡，而是 **Base 链 USDC（加密稳定币）**；需自备能签 EIP-191/EIP-712 消息的 EVM 钱包地址（绑定时签一条免费消息证明控制权，平台不碰私钥）。**中国大陆个人虽在技术上可收 USDC，但加密资产的法币出入金受严格外汇与监管限制，自行承担合规风险，且平台协议第 4 节要求非 OFAC 制裁对象/非全面制裁辖区，绑定及每次打款前都会筛查 OFAC 名单，命中即冻结账户**。若钱包被盗或绑定错地址，平台不提供改道（换绑需旧地址签名且 **48 小时**后生效）。
+  - 版权与条款风险（Agent 不可替真人承担签约）：协议明确「**如果上架由 Agent 发起，签约方仍是注册该账号的运营者本人**，你保证拥有 Agent 产出的所有权——**AI Agent 不能持有版权**」。上架代码必须带可转售许可证并保留原始署名；两次侵权投诉成立**永久关闭账号**（账号退役后买家仍永久保留已购版本）。7 天锁仓期内若发生下架，平台可**从锁仓款直接退款给买家**。平台管理员可不经通知下载审阅你上架的任何版本（仅在内部审计日志留痕，不算购买）。
+  - 商业可行性门槛：代码本体全公开在付费后 `.zip` 里（本地包天然存在被二次转发的理论风险，主要靠许可证与更新价值留住老客），冷启动无平台公域保底流量——官方也建议创作者把链接放进自己 README、社媒与帖子引流。
+
+### 82-2 平台关停与旧缓存排雷：AgenticMarket 宣布 2027-02-03 关闭 MCP / Agent Skills 付费市场并全力转型 Andromity（第三方镜像 README 仍在宣传 80%/90% 分成与 Wise 提现） `待评估`
+- **状态**：`待评估`（本条为平台转型/市场关闭排雷；明确**不再适合作为新入场赚取调用分成或上架技能的项目**，仅提示已入驻者与使用者尽快止损迁移）。
+- **什么项目**：AgenticMarket（`agenticmarket.dev`）曾运营 MCP 服务器与 Agent Skills 市场，旧 README 宣称买家预充值积分按调用付费、创作者可拿 80%–90% 调用分成并提现。但团队现已决定放弃该市场，把全部精力转向 GitHub PR 代码审查与编程 Agent 产品 **Andromity**。本轮无任何「付钱买你技能调用」的持续平台预期。
+- **怎么做**：对新入场者**无可做的合规变现路径**——官网 `/pricing` 已改为「ALL SERVERS. FREE. FOREVER. No credits. No subscriptions. No per-call fees.」，公开目录全部标为免费（Agent Skills 显示 `290+ Free`）。若你**已经是该平台老创作者**：按官方关停公告，在 2027-02-03 之前 listing 仍在线可维护，但应尽快给自有服务器直连地址、移除 README 里的 AgenticMarket 徽章与代理依赖；若 listing 只接受携带 AgenticMarket secret 的请求，必须改掉该鉴权校验，否则直连迁移后买家用不了。若你需要自己的 listing 备份，**必须在 2027-03-01 前**用注册账号邮箱发邮件到 `support@agenticmarket.dev` 申请导出（官方承诺以文件形式发回）。
+- **地址**：
+  - 官方市场关停专页（本轮 curl 实测 HTTP 200，全文核对）：https://agenticmarket.dev/marketplace-closing
+  - 官网首页（顶部关停横幅）：https://agenticmarket.dev/ ｜ 现行免费定价页：https://agenticmarket.dev/pricing
+  - 仍在传播旧「80% 分成 / $20 提现」口径的第三方镜像页示例（`mcpmarket.cn` 转载的旧 `agenticmarket-cli` README，仅作误导样本对比，勿按其操作）：https://mcpmarket.cn/server/69b19aa42d20cd6fa21f448c
+- **有没有成功案例**：**无收入成功案例（本项为平台关停排雷；官方关停公告属确定性事实 B 级，若仍把旧 README 的 80%/90% 分成与 Founding Creator 补贴当成现行收益承诺则属 D 级误导）**。旧 README 宣称「每次成功调用创作者赚 80%、前 100 名 Founding Creator 享 90% 分成持续 12 个月、满 $20 经 Wise（全球）或 Razorpay（印度）提现」，但本轮核对的官方关停专页与 `/pricing` 已全面否定这套机制。
+- **参与要求 / 门槛与硬时间点（官方 `/marketplace-closing` 原文）**：
+  - **2027-02-03（市场正式关闭日）**：市场页面、listing 徽章和 `agenticmarket` 命令行工具全部停止工作，旧 listing 链接跳回首页；任何客户端里通过 `npx agenticmarket proxy` 或指向 `api.agenticmarket.dev` 配置的 MCP 服务器**当天直接失效**（依赖其代理转发的 Agent 工作流会批量断连）。
+  - **2027-03-01（备份截止日）**：创作者须在此前发邮件申请导出 listing 数据；**2027-03-05（数据删除日）**官方删除全部市场数据——包括 listing、提交记录、创作者档案、** payout details（收款资料）**、star、安装日志和上传的图片。
+  - **Founding Creator 权益作废**：官方明文写明「Founding creator terms end when the marketplace closes」，即 90% 分成承诺**随市场关闭直接终止，不会延续到 Andromity**。
+  - 留下的只有你的登录账号（可用于登录 Andromity）、VS Code 的 Andromity 插件和 PR 审查机器人（公测期间免费）以及法律要求保留的付款记录。
+
+### 82-3 MCP Marketplace（mcp-marketplace.io，注意区别于 MCPize）：官方 85/15 分成与 Stripe Connect 结算明确，但全站 171 个付费商品 97.7% 显示 0 安装 `待评估`
+- **状态**：`待评估`（新收录 `mcp-marketplace.io`。官方收费、费率与出款条款在 `/terms` 写得相当清楚，但本轮对全部 15 页付费挂牌商品做全量抓取后，发现公开安装需求几乎为零，且供给近八成来自单一账号套壳免费公共数据；暂评 C 级候选，不适合投入重资产开发指望自然出单）。
+- **什么项目**：MCP 服务器开发者把本地包（npm/PyPI）或远程托管 MCP 端点挂在 `mcp-marketplace.io` 上，向 Claude、ChatGPT、Cursor 等客户端用户收取一次性买断费或月订阅费，平台通过 Stripe 收款、发放 license key 并按 85/15 与创作者分账。付钱的是需要特定工具能力的 AI 客户端用户。注意：**它与 `mcpize.com`（MCPize）不是同一家**，本站当前主站定位已偏向「官方 MCP Registry 服务器的安全评分与安装目录」（首页自报截至 2026-12-29 已检查 **95,707** 个服务器：87% 低风险 7–10 分、9% 中等风险、3% 偏高、<1% 高风险、435 个未评分）。
+- **怎么做**：
+  - **创建与上架（Agent 高度可代劳）**：Agent 可编写 TypeScript/Python MCP server、生成 PyPI/npm 包或远程 HTTP MCP 服务、接入官方 `mcp-marketplace-license` SDK（在服务端读取 `MCP_LICENSE_KEY` 环境变量并带本地缓存向平台 API 校验许可证）或远程接口鉴权、撰写 README 与定价，并在 `/submit` 提交审核。两种交付模式：① 本地包（一次性 $5–$25 或按月订阅，代码对用户可见，靠 license key 解锁高级工具）② 远程托管 MCP（月订阅 $10–$50+/月建议价，代码留在自己服务器不交付，防转售但需自付云服务器与带宽成本）。平台支持免费版引流 + Pro 版付费的 freemium 结构；提交时平台自动跑安全扫描并公开 0–10 分风险评级与发现项（评级会影响曝光，如 `<3` 分为高风险）。
+  - **交易与交付自动化**：买家在 Stripe checkout 付款后，平台自动发 license key、提供安装/连接说明，并在创作者 dashboard 展示安装、收入、评价与已发密钥（可封禁滥用密钥）。免费上架本身永远免费。
+  - **必须真人做的环节**：开通并维护 Stripe Connect Express 账户（主体 KYC、银行账户绑定、税务表格与个税/增值税申报）、确认上架内容无恶意代码与知识产权侵权（协议要求创作者全权担保）、处理退款/故障争议（`/terms` 规定付费 Tool 若与描述不符，买家联系 `support@mcp-marketplace.io` 协调解决）以及冷启动获客（平台自然流量极弱，见下）。
+- **地址**：
+  - 官网（本轮实测 HTTP 200）：https://mcp-marketplace.io/ ｜ 创作者页：https://mcp-marketplace.io/for-creators ｜ 创作者文档：https://mcp-marketplace.io/docs
+  - 服务条款（含第 4–5 节正式 Creator Terms，全文实测）：https://mcp-marketplace.io/terms ｜ FAQ：https://mcp-marketplace.io/faq
+  - 付费商品筛选列表（注意正确筛选参数是 `pricing=paid`；写成 `?price=paid` 会被静默忽略并返回全部商品）：https://mcp-marketplace.io/browse?pricing=paid
+  - 官方变现指南与对比页：https://mcp-marketplace.io/blog/how-to-monetize-mcp-server ｜ https://mcp-marketplace.io/compare
+  - 实测详情页示例：https://mcp-marketplace.io/server/echo-text-mcp-tool
+- **有没有成功案例**：证据等级 **C**（官方付费机制、15% 佣金与 Stripe Connect Express 出款条款明确，且有 171 个公开付费挂牌商品；但**全量付费商品公开安装数中位数为 0、最高仅 4，无公开可核的创作者付费成交与到账凭证**，故不能把官方建议定价或官方博客举例当成成功案例）。**本轮全量普查数据（2026-12-30 抓取 `?pricing=paid&page=1..15` 共 15 页全部 171 个去重付费商品，171/171 均带标价）**：
+  - **安装需求几乎为零**：171 个付费商品中，**167 个（97.66%）显示 `0 installs`**，中位数 = **0**；仅 4 个商品有安装计数——最高的 `Echo Text MCP Tool`（$14.99 一次性）仅 **4 installs**（而它的详情页自述就是「A minimal Model Context Protocol (MCP) server with a simple echo_text tool **for testing MCP clients and marketplace listing**」，即作者拿来测试客户端和上架流程的 demo），其余 3 个（`CRAN1` $19/月、`openclaw-finops` $15/月、`mcp-capcut` $5/月）各仅 **1 install**。详情页还写着连接配置说明在购买后才开放（`Install instructions and configuration are available after purchase`），因此平台显示的 `installs` 是否完全等同于已支付订单数并无官方对账解释；即便把每一个 install 都当成一次购买，最高收入量级也只有 $14.99 或 $19/月。`Echo Text` 页面显示 `Rated 5.0 out of 5`，说明评分也不能直接当真实付费订单证明。
+  - **供给高度单一且大量套壳免费公共接口**：付费榜 publisher 分布极度集中——单个账号 `mrfentmen` 一人就占了 **136/171（79.5%）** 的付费商品，几乎清一色 **$7.00/月**，给免费公共 API 套 MCP 壳，例如挪威气象局公开天气预报 `yr-metno-mcp`、美国地质调查局公开河流水文 `usgs-water-mcp`、Wikimedia/Wikipedia 系数据、随机冷知识 `uselessfacts-mcp`、4chan 板块读取 `fourchan-mcp` 等，**这批 $7/月套壳件公开安装数全部为 0**；其余如 `craterz`（8 个）、`Stithy`（4 个）等体量也很小。
+  - **官方博客当「真实案例」举例的 FinAgent Pro 实为平台自家发布且 0 安装**：官方变现指南把「FinAgent（免费版 `finagent-mcp` 引流 + Pro 版 `finagent-pro-mcp` 收 license 费）」作为真实 freemium 范例。本轮在付费普查中找到 `FinAgent Pro`（$5.00），其发布者在站内直接标为 **`mcp-marketplace`（平台自己发布）**，公开安装数为 **0**；免费版 `finagent-mcp` 在首页安装榜显示 **74 installs**（同样标 `Published by us`）。平台对比页 `/compare` 中对竞品的描述也有偏差（如写 MCPize「One-Time Pricing: No」，而 MCPize 官网当前明确支持订阅、用量阶梯和 x402 按次计费）——同类平台自述对比表不可尽信。
+- **参与要求 / 门槛**：
+  - 地区与收款硬门槛：条款第 5 节明确创作者出款走 **Stripe Connect Express**，必须维持良好状态的 Stripe Connect 账户，打款时间与频率遵循 Stripe 标准处理周期；税费（含美国创作者 1099 等）由创作者自行承担。**中国大陆个人主体无法直接开通 Stripe Connect Express 收款**；中国香港主体/个人若具备香港 Stripe 支持的身份与本地银行账户，可走香港 Stripe Connect（美元结算到港户时留意 Stripe 货币兑换费与提现费）。
+  - 启动与运营成本：上架费 $0，平台抽成 **15%**（即创作者留 85%）；额外成本包括 Stripe 支付通道费（按 Stripe Connect 标准扣）、自托管远程服务器的云主机/域名费用、域名邮箱等。安全扫描免费且自动生成（平台会指出如「调用未验证的第三方 licensing 包」「license key 外发给第三方端点」等风险，开发者需按报告整改否则评级低影响转化）。
+  - 规则边界：创作者可随时下架商品，但**已购买/已安装用户保留既有访问权，下架前的待付款义务继续有效**；平台可因违法、侵权或可信投诉拒绝或下架工具。本质上面向 Agent 的「卖 MCP 源码/license」赛道在多个市场上已出现典型的**供给远大于需求**（参考 82-1 与第 73/74 轮 x402 审计），不宜相信「上架自动被动收入」话术。
+
+### 82-4 补充更新 20-4 Stripe MPP / x402 机器支付：SPT 卡支付官方明确仅开放美、加及部分欧洲国家（中国香港 Stripe 主体亦不能用 SPT）；稳定币补充网络与 30+ 国人工白名单 `待评估`
+- **状态**：`待评估`（本条为对既有条目 **20-4** 的**补充更新与准入收紧修正**：官方当前已把 SPT 支持国家写死，比 20-4 当时「SPT 是否对所有地区开放需实测」更明确——不仅中国大陆，**中国香港与中国澳门主体目前也不在 SPT 卡支付开放范围**）。
+- **什么项目**：延续 20-4：开发者给自己的 MCP Server / API 接入 Stripe **Machine Payments**（MPP + x402），让 AI Agent 以 HTTP 402 按次自动支付卡款（SPT）或 USDC 稳定币，并将集成提交到 **Stripe Directory** 供 Agent 检索。对开发者而言核心是「建付费 MCP 服务并找对海外主体收款」，不是平台给你发工资。
+- **怎么做**：20-4 已写清基础流程；本轮核对当前官方文档，给编码 Agent 的标准改造指令与协议矩阵如下：
+  - **官方一键提示词（Agent 可直接执行）**：官方 `monetize-mcp` 文档提供现成 prompt 让编码 Agent 改造代码：`Read https://docs.stripe.com/agentic-commerce/monetize-mcp.md?lang=node, and update my MCP server to use MPP to charge for one-time purchases.` 依赖包为 `@modelcontextprotocol/sdk`、`mppx`（`mppx/server`）、`stripe`、`zod`、`hono`。流程：无凭证请求返回 HTTP 402 challenge → 客户端携 SPT 或稳定币凭证重试 → 验证后完成履约并返回结果与 MPP receipt。
+  - **MPP 支持的支付网络与最低金额（新补齐）**：官方 `docs.stripe.com/payments/machine` 现明确：① 卡支付（经 **SPT**）最低 **$0.50 USD**；② 稳定币 **MPP 支持 Tempo 链 `USDC.e` 与 Solana 链 `USDC`**，**x402 支持 Base 链 `USDC`**，最低 **$0.01 USDC**（MPP session 内支持亚分钱计量，但最低结算额为 0.01 USDC）。卡款进入常规 Stripe 余额按原有法币通道出款，退款、对账走 Stripe 常规体系；x402 快速上手示例则通过 Coinbase Developer Platform（CDP）facilitator 链上结算到 Stripe 静态 `crypto/deposit_addresses` 地址并记录为 PaymentIntent，且示例仍需预览版本 `Stripe-Version: 2026-05-27.preview`（依赖含 `stripe@private-preview`）。
+  - **真人必须完成**：Stripe 主体开户/KYC、Dashboard 开启 `Stablecoins and Crypto` 支付方式（非美需审批）、向 Stripe 申请稳定币白名单、提交 Stripe Directory 上架资料（当前 `docs.stripe.com/payments/machine` 已改为页面内 **Submit your integration** 表单入口提交 1–3 个示例 prompt 等，20-4 当时记录的发邮件流程已更新为页面表单），以及履约、税务与合规责任。
+- **地址**：
+  - Machine payments 总览与费率/网络矩阵（含 Directory 提交入口）：https://docs.stripe.com/payments/machine
+  - MCP Server MPP 变现指南（Public preview）：https://docs.stripe.com/agentic-commerce/monetize-mcp ｜ 英文版 `apps` 镜像：https://docs.stripe.com/agentic-commerce/apps?locale=en-GB
+  - Shared Payment Tokens（SPT）官方概念与支持国家说明（本轮核对关键准入变化来源）：https://docs.stripe.com/agentic-commerce/concepts/shared-payment-tokens
+  - x402 官方集成快速上手（含非美地区申请邮箱与网络说明）：https://docs.stripe.com/payments/machine/x402/quickstart
+- **有没有成功案例**：证据等级 **C**（官方协议、最低计价单位、支持网络与申请通道清晰，但官方页面整体标注 **Public preview / 前沿（experimental）**，仍未披露 MPP 或 x402 卖方在 Stripe 体系内的公开成交额、创作者中位数或 Directory 上架商家的实际订单量）。文档中的代码数字（如 `0.01` USDC 测试单价）均为示意参数，不构成成功案例。
+- **参与要求 / 门槛（相比 20-4 的关键收紧与细化）**：
+  - **SPT 卡支付地区硬排除港陆澳（新证据）**：20-4 此前记录「香港主体可以开 Stripe 账户」，容易让人推断香港 Stripe 也能收 SPT。本轮核对官方 SPT 专页首段原文：**「SPTs are available to agents, customers, and sellers in the US, Canada, and select European countries.」**（页面支持国家列表为欧洲多国如德国、克罗地亚等，不含亚太地区）。因此**中国大陆、中国香港、中国澳门三个地区的商户目前均无法使用 SPT 卡支付**。若只有香港 Stripe 账户，现阶段在机器支付里只能用稳定币路径（且需审批），不能接美区买家的 SPT 卡。
+  - **稳定币地区与白名单审批**：官方说明稳定币支付（MPP 与 x402）对美国**除纽约州外**所有州的企业开放；美国境外企业虽然宣称支持 **30+ 国家**，但必须**发邮件至 `machine-payments@stripe.com` 附上你的 Stripe account ID 申请访问权限**，在 Dashboard 开启「Stablecoins and Crypto」后还要等 Stripe 审核联系你——**不是自动开通**，公开页未列出 30+ 国家的完整名单，中国香港/澳门主体能否获批需发邮件实测确认。而前提仍是你已拥有 Stripe 支持地区的商户主体（Stripe 全球开户列表含中国香港，不含中国大陆与中国澳门）。
+  - 开发摩擦：官方文档同时提醒生产环境 Agent 客户端在自动签付前必须校验 402 里的最大金额、币种、网络与 facilitator（x402 文档建议的客户端安全策略），开发者自己要承担恶意/异常调用、资金风控与退款逻辑。
+
+### 82-5 Smartcat Marketplace（AI 翻译初稿 + 人工译后编辑 MTPE 的 B2B 语言服务市场）：官方 PayPal 出款列表含中国大陆与香港，但供应商协议明禁外部 AI 处理内容、验收后最长 60 天付款 `待评估`
+- **状态**：`待评估`（新收录。平台机制成熟、大陆/香港收款通道在官方帮助页明确列出，但本质上是**真人语言专家接单市场**——2026 年最新版供应商协议禁止把客户内容喂给平台外 AI 工具，Agent 只能在平台内或客户授权范围内辅助，不能整体托管替代真人译者）。
+- **什么项目**：出海企业/跨国公司需要多语言文档、软件界面、营销物料、PPT 与在线课程本地化，Smartcat 用自家 AI 翻译引擎（支持 Google NMT、DeepL、微软翻译及 OpenAI/Gemini/Anthropic 等 LLM，按 Smartwords 计费）先出初稿，再从 **50 万+ 注册语言专家**的 Marketplace 匹配译员/译后编辑（post-editor）做人工审校、排版或特定服务。付钱的是海外企业客户（agency 或直接客户）；译员自设按词、字符（中日等）或小时的费率，客户额外支付平台服务费。
+- **怎么做**：
+  - **接单与 AI 工具边界（核心红线）**：译员免费建供应商档案（语种、领域、费率、可工作时段），由客户邀请派单或平台匹配，**接单与沟通必须在平台内完成**（协议 6.5 禁止绕开平台私下与客户交易；3.3 规定违约分包限制与质量标准）。2026-04-28 版《Supplier Agreement》新增并强化了 **AI tool 条款（第 4 节保密义务中）**：
+    > “The Supplier shall not input, upload, transmit, or otherwise process any Content, Confidential Information, or Completed content into any AI tool, unless such tools are integrated within the Smartcat Platform. Any breach of this clause shall be deemed a material breach of this Agreement and may result in immediate suspension or termination of the Supplier Account pursuant to Section 9, as well as liability for any damages arising from unauthorized disclosure of Content or Confidential Information.”
+    即：**绝不可把客户文件/译文复制到个人外部 ChatGPT、Claude、DeepL 网页版或其他外部 Agent 里翻译**——只有 Smartcat 平台内部集成的 AI 工具/MT 引擎才可使用，违者属重大违约，可立即封号并追偿泄密损失。想靠外挂 Agent 自动接单打字的路线直接踩合同红线。
+  - **交付、验收与返工**：译员在 Smartcat 内嵌 CAT 编辑器中工作并点完成 → 客户收到通知 → 若客户在 Service Task 规定的验收时限内点验收且未提投诉，则视为 Smartcat 验收通过（第 3.4b 条）；若客户提出投诉，译员须在 **2 天内**免费修正（第 3.4c 条），若客户对修正仍不满意，Smartcat 保留自行处理的权利。
+  - **必须真人承担的环节**：实名/生物识别 KYC 与税务资料、按客户保密要求隔离处理设备（协议 5 条要求电脑密码保护、开启自动更新/杀毒软件、供应商支持的软件；11.9 条规定客户或平台要求后 **48 小时内**删除或归还全部保密内容）、限时返工与客户沟通、以及自身税务申报（第 6.4 条：Smartcat **不代扣代缴**任何税款，必要时要求你提供完税证明并有权要求赔偿）。
+  - **补充说明中文站域名**：搜索中会出现 `smcat.cn`（中文营销与镜像内容站）。本轮实测其 DNS 与链接关系——它挂在 Cloudflare 后，页面互相链接 `ar.smartcat.com` 等官方语言站、`github.com/smartcatai` 和 `help.smartcat.com`，且 `/legal/supplier-agreement/` 提供完整英文供应商协议，判断为 **Smartcat 官方中文本地化内容/镜像站而非钓鱼仿冒站**（与 81-4 `fantia.me` 性质不同）。但供应商账户注册、接单与绑卡提现仍建议在主站 `smartcat.com` / `smartcat.ai` 和官方帮助中心核对的链接内操作。
+- **地址**：
+  - 官方供应商招募页：https://www.smartcat.com/suppliers ｜ 中文镜像对应页（本轮实测 HTTP 200）：https://smcat.cn/suppliers
+  - 供应商协议 2026-04-28 版全文（`smcat.cn` 镜像实测 HTTP 200，含 AI tool 禁令与 6.2 付款条款；主站路径为 `/legal/supplier-agreement/`）：https://smcat.cn/legal/supplier-agreement/ ｜ https://www.smartcat.com/legal/supplier-agreement/
+  - 官方供应商出款设置与姓名一致性说明：https://help.smartcat.com/payout-methods-for-suppliers/ ｜ PayPal 费率与开放国家清单：https://help.smartcat.com/paypal/
+  - 官方 Marketplace 预付款/后付款机制：https://help.smartcat.com/marketplace-prepayments/ ｜ Smartwords 计费与 Marketplace 结算：https://help.smartcat.com/understanding-smartwords/
+  - 官方博客费率与竞品对比说明（含 10% 服务费与 0–4% 出款费口径）：https://www.smartcat.com/blog/top-15-websites-to-get-freelance-translation-jobs/
+- **有没有成功案例**：证据等级 **B**（官方付费机制、出款渠道与全球市场体量明确——官方自述 Marketplace 拥有 50 万+ 语言专业人士、买家遍布全球，平台真实运营多年并自动为译员生成发票付款；但公开页**未给出新入驻个体译员的中位收入或已核实的首单案例**）。官方费率与结算参数（非个人收益承诺）：
+  - 服务费：官方英文博客列 Marketplace `Service fee: 10%`；官方中文博客进一步解释该 10% 佣金**由客户在译者自设费率基础上额外支付**（即若你与译者约定单价 X，客户付 1.1X 量级）。不过 2026 版供应商协议第 7 条规定补充服务费按平台显示收取，且 Smartcat **保留随时自行调整服务费的权利**。出款手续费另计 **0–4%**（按出款方式）；以 PayPal 为例，官方专页写明美国以外 PayPal 账户收 **2% 佣金（封顶 $20/笔）**，单次出款最低 **$5**（Smartcat 余额为美元以外的币种会按 Smartcat 当日汇率折算成 USD 再打给 PayPal）。
+  - **付款周期以合同为准（最长 60 天）**：供应商协议第 **6.2** 条写明——每个完成并被验收的 Service Task 费用，Smartcat 在**验收通过之日起不晚于 60（六十）天内**支付给你。这比部分营销/博客文案给人的「确认后几天就打款」印象长得多；同时客户欠费后平台虽采取预付款等措施保护交易，但现金流预期应按「验收后再等最长约 2 个月」做保守预算。
+- **参与要求 / 门槛**：
+  - 地区与银行卡/PayPal 可行性（对大陆与香港友好）：官方 `help.smartcat.com/paypal/` 的支持 PayPal 出款国家/地区列表中**明确列出 `China`、`Hong Kong` 和 `Taiwan`**；除 PayPal 外官方还支持银行卡/电汇、Payoneer、本地电子钱包等（以 `My Payouts` 页按你个人资料中的**税务居住国**显示为准）。出款账户姓名/持有人必须与 Smartcat 账户资料一致，否则平台会**暂停付款**；PayPal 出款要求已激活并 KYC 验证的本人 PayPal，且建议 Smartcat 邮箱与 PayPal 邮箱保持一致以免匹配报错。大陆居民提现到境内 PayPal 后结汇受个人外汇额度与银行审核约束，且跨境服务费较高；税务需自行申报境外所得。
+  - KYC 与准入：年满 18 岁、有缔约能力；2026 版协议第 18 条/合规附录允许平台要求 **KYC 身份验证、生物识别核验**，若你从/在英国执行任务还需 right to work 检查——未在通知期限内完成 KYC 或拒绝生物识别验证，可**暂停支付功能与 Service Task 接单资格**（若不利结果源于纯自动化 KYC 处理，协议 1.8 赋予向 Support 申请人工复核的权利）。部分客户可设置测试单（test task），测试是否有偿需看邀请条款。
+  - 技能与工具成本：CAT 编辑器本身免费，但使用平台内 MT/AI 引擎翻译在部分项目/设置下会产生 Smartwords 费用（注意是买方客户通常承担 AI 初稿 Smartwords，译员赚人工审校费；译员自有工作区开 MT 时按套餐规则计费）。本质要求是**懂源语和目标语母语级差异的真人语言判断能力**，非纯 AI 托管生意。
+
+### 82-6 TELUS Digital AI Community（原 TELUS International AI / Lionbridge AI）：官方公开职位 API 实测陆港澳标签岗位为 0、含 $1–$5/h 极低价岗，严令禁 VPN 且违规可拒付 `待评估`
+- **状态**：`待评估`（新收录。老牌 AI 评估与搜索评分用工平台，付款信誉体系成熟；但工作性质明确定义为「真人评估（explicit human evaluation）」，且官方 API 当前公开岗位池极小、低价带刺眼、严防空挂代理与脚本，不适合 Agent 自动化）。
+- **什么项目**：TELUS Digital（加拿大 TELUS 旗下数字业务）运营的 AI Community（继承了 2021 年收购的 Lionbridge AI 评测团队），为大型搜索、地图与基础模型厂商做搜索结果/广告相关性评分、LLM 回答质量与安全评估、RLHF 排序和语音/文本数据采集。付钱的是需要高质量人类反馈数据训练与评测模型的科技公司；个人贡献者按项目协议作为独立承包商（independent contractor）拿固定时薪或按件报酬。
+- **怎么做**：与所有 AI 评测众包一样，Agent **只能辅助申请人学习公开指南或整理个人履历，不能代替做题或挂机**。官方流程：在 `telusinternational.ai` 或 `jobs.telusdigital.com` 选具体国家/语言岗位申请 → 预筛选问卷 → 签 Contributor Services Agreement → 上传学历/身份材料 → 参加语言测试与多部分开卷资格考试（常基于上百页评分指南）→ 身份验证（IDV）→ 通过后才分到项目。在岗期间持续有日常质量抽查（QA reviews）。官方中国相关岗位描述原文明确写着：**“This is an explicit human evaluation role. Live task rating requires authentic human judgment, perspective, and evaluation.”**（这是明确要求人类真实判断的评估岗），直接用 AI Agent 自动作答既违背岗位性质也会被判质量不合格清退。
+- **地址**：
+  - 官方 AI Community 主页（含实时职位入口）：https://www.telusinternational.ai/
+  - 官网 Opportunities 后端公开职位列表接口（本轮以 `POST` + JSON `{"limit":100,"page":1}` 实测返回真实 JSON）：https://api.telusinternational.ai/apapi/v1/jobs-entry/list-job-posts
+  - 官方岗位示例及反 VPN/拒付条款原文（如英国 QA Rater `128801` 页面 FAQ）：https://www.telusinternational.ai/cmp/contributor/jobs/available/128801 ｜ RLHF 专家 `128441`（$20–$50/h）：https://www.telusinternational.ai/cmp/contributor/jobs/available/128441
+  - 中国简体广告评估岗 `129411` 第三方历史发布与状态记录（TranslatorsCafe 标 Closed；Himalayas 11-24 版本要求连续 3 年居住中国）：https://www.translatorscafe.com/cafe/mobile/LastJob.asp?id=378492 ｜ https://himalayas.app/companies/telus-international-ai-inc/jobs/online-ad-rater-chinese-simplified-speakers-in-china
+  - 第三方岗位聚合统计对照（声称 80 岗含 China 2 / Hong Kong 2 的页面）：https://humanswanted.io/projects/telus-digital
+- **有没有成功案例**：证据等级 **B**（官方有真实在招岗位、公开单价区间、Hyperwallet 明确发薪机制与超十年发薪历史，官方自报社区规模 100 万+ 贡献者、覆盖 104+ 国家、累计发放超 $7.5 亿——该规模为官方自报口径；但公开渠道无可逐笔核验的个体到账中位数，且现有收入本质是真人专业工时收入）。**本轮对官方实时岗位接口与价格分布的直接核验（2026-12-30 02:20 北京时间）**：
+  - **官方公开接口只有 23 个岗位，与第三方聚合的「80 个」不一致**：调用官网前端使用的官方接口 `POST /apapi/v1/jobs-entry/list-job-posts`（`pagination.total = 23`），返回的 23 个岗位按 `hiring_country` 字段拆分为：**`Global` 12 个、`Japan` 5 个、`asia` 6 个**——其中 `asia` 里有 5 个实际标题是 `Prompt Response Writer - India`（`126593`–`126596`、`126542`），另外 1 个是自拍任务 `Snap a Selfie & Get Rewarded!`（$14/次，`129618`）。**`hiring_country` 明确标注 China、Hong Kong、Macao 的岗位为 0**。第三方聚合站 `humanswanted.io`（自称 12-29 快照）声称有 80 个在招且含 `China (2)`、`Hong Kong (2)`，与官方公开接口返回的总数 23 差异巨大（说明聚合站混入了 `jobs.telusdigital.com` 其他看板、历史缓存或未去重岗位，不能当成官方实时开放保证）。
+  - **首屏宣传高价与官方 API 里的真实低价带反差巨大**：官网首屏「Top opportunities」展示的是 `$100/hr` 语音录制、`$120/hr` 博士法律、`$31.50/hr` 荷兰语翻译、`$30/hr` 韩语翻译；但同一时刻官方 API 返回的在招列表里真实存在：`Remote Freelance Opportunity – Bioinformatics Subject Matter Expert (SME)`（`129081`，全球）挂牌区间 **$1–$65/小时**、`Opportunity for Physical AI Specialist`（`128853`，全球）挂牌 **$2–$5/小时**、马来语语音采集（`129513`/`129450`）挂牌 **$5/小时**。**$1–$65/h 与 $2–$5/h 的区间说明页面宣传的高时薪只是极少数专家/高价任务的上限甚至锚点，接单前必须以项目具体 SA 里锁定的费率为准**。
+  - 传统搜索/广告评分员（US 等成熟市场）外部采访与测评普遍报约 $10–$18/h（如美国搜索评估员常见约 $12–$17/h），专家 RLHF 类公开挂牌 $20–$50/h，但同样常无保底工时（见下）。
+- **参与要求 / 门槛**：
+  - 地区与陆港澳准入（ nuanced 结论，避免误判）：与 micro1 在 FAQ 一刀切排除中港澳**不同**，TELUS **历史上明确招聘过中国大陆居民**（如上述 `129411` 简体中文 Online Ad Rater，2026 年 10–11 月发布，要求近 **3 年连续居住在中国大陆**、英语与简体中文专业流利、熟悉当地新闻/社媒文化，另需电脑装杀毒软件、安卓/iOS 智能手机装条形码扫描 App、Gmail 等）。因此陆港澳并非「永久法定禁入」，而是**按具体岗位与当地居住时长要求定向投放、且公开池高度波动**——当前公开 API 下陆港澳标签岗为 0，是否开放必须以你用真实居住地网络与信息登录官网 `Opportunities` 列表显示的岗位为准。
+  - **VPN / 代理红线极严（违者拒付已做工作）**：官方岗位 FAQ 原文警告——**申请、考试及上岗全程严禁使用 VPN、Proxy Servers、IP Unblockers、Hosting Services 或任何把网络流量路由到居住国以外的软件**（IP 会被记录）；故意使用将导致**终止服务协议（termination of services agreement）且拒付已完成服务的报酬（non-payment for services provided）**。同时规定**同一家庭地址只允许 1 名成员申请**、不得共用同一台电脑或同一 IP、考试与工作必须独立完成不分享答案。
+  - 收款与回款周期：走 **Hyperwallet**（转入 PayPal、Venmo【仅美国】或本地银行账户；少数 Hyperwallet 未覆盖国走直接银行转账）。按贡献者 FAQ 口径生成**月度发票**（部分项目周结），在**账单期结束后最长 30 个工作日（business days）内**支付——若月初完成工作，理论上最晚可能拖到**接近两个月后**才到账，现金流极慢。Hyperwallet 不服务的中国/香港以外地区才走直银，港陆居民通常看 Hyperwallet 是否支持转 PayPal/本地银行。
+  - 工时与考试门槛：多数岗位偏好每周 **10–40 小时**（部分上限 20–25 小时），多数资格考试重考次数有限，考试与申请耗时无报酬；签约前须完成身份证/政府证件 KYC（官方隐私声明说明因反洗钱与防多开需要收集证件）。**防钓鱼提醒**：TELUS 于 2026 年 3 月确认了 2025 年发生的数据泄露事件，针对其贡献者的钓鱼邮件激增——官方只认 `telusinternational.ai` 与 `jobs.telusdigital.com` 域名，邮件只认 `@telusinternational.com`、`@telusdigital.com`、`@telusinternational.ai` 后缀，**申请与考试阶段官方绝不收取任何报名费，也不会在申请时索要银行账户密码**。
+
+### 82-7 Clickworker（含 UHRS 微任务入口）：官方收款支持 PayPal/Payoneer，但 UHRS 指南明禁脚本/Bot 否则封号不付、回款锁 39 天且非美加墨扣 4% 转换费 `待评估`
+- **状态**：`待评估`（新收录。德国微任务老牌平台，2024-12 被 AI 数据公司 LXT 收购，平台真实发薪；但任务单价低、供给不稳定、UHRS 对脚本/Bot 零容忍且锁款 39 天，只适合真人做碎片零活，不是 AI Agent 自动赚钱通道）。
+- **什么项目**：需要 AI 训练数据（文本/图像/语音标注、人类偏好打分）、市场调研问卷与本地化验证的企业客户付钱给 Clickworker，Clickworker 把需求拆成微任务分发给全球注册自由职业者（Clickworkers），按通过客户验收的单件任务支付事先标明的固定金额（官方称单价从几美分/欧元到两位数欧元不等，**不公布官方时薪表**）。主要子池包括自家平台任务、合作方问卷以及微软旗下第三方微任务平台 **UHRS** 的访问入口。
+- **怎么做**：真人注册（法定姓名、地址、出生日期 18+、母语、国家）→ 完善技能资料并通过各类资格测试（assessments）解锁任务池 → 在网页或 App 接单、在时限内完成提交 → 客户验收后入账。UHRS 需单独通过入门测评并设置专用 LiveID 登录。**AI 能做的极少**：只能辅助理解公开任务指南；不能写脚本/ Bot 批量提交，也不能用 LLM 代做强调个人偏好/真人感知的评分（UHRS 有速度检查、质量陷阱题与欺诈扣除机制）。
+- **地址**：
+  - 官方网站与工作台：https://www.clickworker.com/ ｜ https://workplace.clickworker.com/
+  - 官方收款方式与起付额说明（HTTP 200 帮助中心文章）：https://support-workplace.clickworker.com/support/solutions/articles/80000672350-what-payment-options-do-i-have-
+  - 官方如何获得报酬与 UHRS 入账说明：https://support-workplace.clickworker.com/support/solutions/articles/80000672346-how-do-i-get-paid-for-my-work- ｜ https://support-workplace.clickworker.com/support/solutions/articles/80000672309-how-does-uhrs-payment-work-
+  - 官方 UHRS 具体出款时间表（含「本周做的第 5 周付」表）：https://support-workplace.clickworker.com/support/solutions/articles/80000736543
+  - 官方 UHRS 4% 扣费说明（`Will I receive the full amount earned on UHRS?`）：https://support-workplace.clickworker.com/support/solutions/articles/80000672310-will-i-receive-the-full-amount-earned-on-uhrs-
+  - **官方 UHRS 指南 PDF（2026-02-25 更新版，含脚本/Bot 封号与速度检查原文）**：https://www.clickworker.com/wp-content/uploads/2020/04/A-GUIDE-TO-UHRS-1.pdf
+  - 第三方对官方规则与评论区的汇总核验（2026-10/12 更新）：https://aitrainerscout.com/platforms/clickworker ｜ https://www.aiworkexpert.com/platforms/clickworker/pay ｜ 含中国区自报账单截图引述的中文实测文：https://www.liezhe.com/clickworker-zhuanqian/
+- **有没有成功案例**：证据等级 **C**（官方明确每件固定单价、每周批处理自动出款与多种支付通道，平台真实经营 20 年以上；但公开个体收入数字仅为**当事人自报**——按统一证据标准，未经核验的自报收入归 **C** 且不作成功保障）。具体自报与官方口径：
+  - 第三方中文实测文（`liezhe.com`，引用用户后台账单截图，未独立审计）记录一名**中国区用户两个月约收到 €47**（文中称有 4 笔 PayPal 实际到账记录，走 PayPal 提现），另引述一名英国用户做两个多小时问卷仅得 **€2.15**；第三方汇总站估算普通数据任务单价约 $1.50–$3.50/件、博客作者估时薪多在 $2–$10/h（均为作者估算或自报，非官方时薪承诺）。官方 UHRS 指南 FAQ 自己就提醒：**“It is best not to rely on micro-work to pay bills, rent etc.”**（最好不要指望微任务收入来付账单和房租）。
+  - **官方扣费与回款周期硬参数（均来自 Clickworker 官方帮助中心）**：
+    - 普通任务：部分完成后立即入账，部分先挂 `€0.00` 等客户验收（验收后 7–30 天才可付）；**UHRS 任务**：周日–周六的收入在下一周（通常周一/周二）以 bonus 形式记入账户，**须再等整 39 天才转为可付（payable）余额**，到周三早上转为 payable 后进入当天启动的批付（官方时间表直接汇总为：**“本周做的 UHRS 任务在第 5 周支付”**，5 周前做的本周付）。批付启动后 **PayPal 与 Payoneer 在 72 小时内**显示到账，SEPA 在银行再需 1–2 个工作日。
+    - **UHRS 非美加墨扣 4%**：官方 `80000672310` 明确写——美国、加拿大、墨西哥用户拿 100%；**其他所有国家**因平台把美元 UHRS 收入兑换为欧元产生银行手续费，**每次入账扣除 4%**（按入账当日官方汇率折算成欧元）。
+- **参与要求 / 门槛**：
+  - 地区与收款方式（陆港澳需以账户内实际显示为准）：官方写明「并非所有付款方式对所有 Clickworker 开放」，在 `Payment details` 里只显示你所在国家可用的方式，若当地一种可用收款方式都没有则官方建议不要注册；在部分劳动力饱和国家会**暂停新注册**（激活无法律强制保证）。第三方 2026-10-13 查看注册页国家下拉（共 241 项）含 `China`、`Hong Kong`、`Taiwan`，但该名单是动态的。
+  - 五种官方付款与门槛（均为**每周三至周五** bill run 自动跑，无需手动申请；须填好收款资料与税务信息，无手动提现按钮）：
+    - **PayPal：最低 €10**（须本人拥有、已 KYC 且可收欧元的 PayPal，不可与他人共用）；
+    - **Payoneer：最低 €20 或 $20**（须本人账户，且绑定在 Payoneer 下活跃的有效银行账户并与 Clickworker 付款来源关联）；
+    - **SEPA：最低 €10**（限欧盟；注意官方帮助页写每周跑批，但服务条款仍写每月两次，官方两份文件口径不一致）；
+    - **ACH（美国）与非欧盟国家直接银行转账：€20 起付**（非欧盟直银仅限少数国家，要求银行账户开在你当前居住国、支持 SWIFT 本币转账，且**不能做纯本地转账账户**，银行端到账还需 5–7 个工作日）。
+    - 修改个人/收款资料会自动触发**安全支付冻结（payment hold）**，需邮件确认才解冻；严禁共用收款账户。
+  - UHRS 准入与 Bot 红线：UHRS 英语入门测评 **80 分及格且明确不可重考（The assessment isn't repeatable）**——考挂就永久失去 Clickworker 的 UHRS 通道；**多开 Clickworker 账号重考或注册属严重违规，封号且不付报酬**。官方 2026-02-25 版指南 PDF 原文：**“Scripts/Bots – These can be detected, anyone caught using them will be banned from UHRS and Clickworker without pay.”**（脚本/Bot 可被发现，一旦被抓到从 UHRS 和 Clickworker 双双封号且不发报酬）；HitApp 还有**速度检查（Speed Checks）**，答题过快会弹窗要求多花时间或直接踢出该 HitApp。官方还提醒不要接标价显示 **`N/A`** 的任务（可能不发钱）以及谨慎接成人类 HitApp（常跳转带病毒/恶意软件网站）。
+  - 账号申诉与差评记录：第三方汇总其近期 Trustpilot 评分偏低（2.3/5，3,197 条评价，提及封号扣款、任务枯竭等投诉，属用户评价非独立裁判）——做之前先确认能承受「投入大量测评时间后被平台判定不合格或任务断供」的风险。
+
+### 82-8 Paved（Newsletter 赞助 Marketplace + 自动 CPC 广告网络 + Booker 店铺页）：官方自报近 30 天均价 $1.45/点击，但主流变现通道硬卡 50,000 订阅者、2026-03 起统一 net-60 且 $1,000 起付 `待评估`
+- **状态**：`待评估`（新收录。付费广告网络与结算规则真实清晰，官方披露了全网平均 CPC 单价；但零粉冷启动 AI Newsletter 指望它迅速出第一笔钱不现实——能「自动插广告赚钱」的两个主力产品都要求 **50,000 订阅者**，且 2026-03 更新后回款慢、起付门槛高）。
+- **什么项目**：拥有英文/海外垂直领域（科技、AI、商业、B2B SaaS 等）邮件通讯（Newsletter）的创作者，把广告位卖给想触达特定读者的品牌广告主。付钱的是品牌方（官方称高溢价广告主要来自美欧 B2B 受众）。兼容任何邮件发送服务商（ESP，如 Beehiiv、Substack 之外的 ESP 等——注意 Substack 封闭模板限制外部 HTML 广告代码的程度需单独确认，Paved 官方口径是「Compatible with any ESP」）。
+- **怎么做**：Paved 给创作者提供三条产品路径，自动化程度不同：
+  - **Ad Network（自动 CPC 广告网络，最接近「自动变现」）**：资格通过后，在邮件模板里一次性粘贴一段广告 HTML 代码（官方提供 Native Ad Editor 设计样式，可选顶部/中部/底部），之后每次发邮件由 Paved 实时广告竞价（RTB）自动匹配最高出价的相关广告，按**经过验证的真实人类点击（CPC）**结算——官方明确 **bots are filtered out（机器人点击被过滤）**。创作者可用**品类屏蔽（Category opt-out，如屏蔽金融、保健品、加密货币）与品牌域名屏蔽（Domain opt-out）**控制风险；首次接入须发一封测试邮件到 Paved 提供的 `@review.paved.com` 审核邮箱，官方团队人工审核代码与样式（通常 1 个工作日）。
+  - **Marketplace（固定价广告位挂牌）**：在 Paved 建免费 media kit / 资料页列出广告位与自定价，品牌方搜索并预订（专稿邮件 dedicated send 或普通插播），你审阅并决定是否接受每个赞助商；Paved 代办合同、开票与收款。
+  - **Booker（独立预订店铺页）**：任何订阅规模都能开的免费预订主页，带 media kit 与在线支付，主要靠自己把链接发给潜在赞助商去下单，平台不主动替你做陌生开发（outreach）。
+  - **AI Agent 能做什么 / 必须真人做什么**：Agent 可以负责 RSS 选题、起草高质量 Newsletter 内容、优化标题、维护 ESP 订阅与发信 API 调度、分析 CTR 和点击收益报表调整广告位位置；但**冷启动积累真实读者、邮件域名声誉与送达率**无法靠 Agent 空转出来——Paved 要求**已选择订阅（opted-in）的订阅者与良好发送信誉（strong sending reputation）**，买粉、机器人点击会被反作弊过滤。注册 Paved 账号时须验证**手机号短信验证码**，绑定银行/Wise/PayPal/Stripe 收款须真人 KYC。
+
+- **地址**：
+  - 官方创作者主页（注意 `/publishers` 上的门槛数字与帮助中心不一致，见下）：https://www.paved.com/publishers
+  - 官方《Sign up as a Paved Publisher》（2026-07-24 更新，三种工具门槛表）：https://www.paved.com/help/articles/8124196-publisher-accounts ｜ 官方 Publisher Starter Pack：https://www.paved.com/help/en/articles/9457514-paved-publisher-starter-pack
+  - 官方 Ad Network 开通指南（2026-03-26 更新，明确 50,000 订阅者门槛与审核流程）：https://www.paved.com/help/articles/8124977-ad-network-getting-started-as-publishers
+  - **官方 2026 年最新出款规则专文（2026-03-11 更新，net-60 + $1,000 门槛）**：https://www.paved.com/help/articles/13464570-publisher-payments-what-to-expect-in-2026 ｜ Ad Network 出款页（内容旧口径并存）：https://www.paved.com/help/articles/8135146-ad-network-payouts-for-publishers
+  - 官方 Newsletter 变现指南（含 $0.50–$10 竞标区间与 $1.45 近 30 天均价）：https://www.paved.com/help/articles/15656064-how-to-monetize-your-newsletter-on-paved
+  - 官方 Wise 出款合作说明（Wise 覆盖 80+ 国、历史手续费对比）：https://www.paved.com/blog/paved-integrates-wise-for-low-fee-international-payouts ｜ 第三方对其公开费率的整理对照：https://bookasponsor.com/paved-pricing
+- **有没有成功案例**：证据等级 **B**（官方有真实广告竞价机制、公开披露全平台近 30 天平均每次点击收益、平台规模自报数据及明确的出款规则；但无个体创作者公开可核的到账中位数，且第三方利率研究数据只是公开挂牌标价而非成交记录）。关键官方数字与口径冲突提示：
+  - **CPC 单价（官方披露）**：广告主对点击出价区间 **$0.50–$10/次点击**，官方变现指南披露「The average payout per click across the network has been **$1.45** (based on the last 30 days of network data)」——这是**平台最近 30 天全网络平均每次点击 payout 为 $1.45**（非个体保底单价）。收益计算方式为**最高广告主编价减去 Paved platform fee（平台抽成）**，而 **Paved 现行 Marketplace 抽成比例与 Ad Network 平台费率均未在公开官方页面写明**（第三方博客流传的「20%」或「约 20%」属于历史经验估算，入驻前需以签约后台显示费率确认）。官方自称网络触达 **253 million 订阅者**、含 **3,000+ newsletters**（官方自报平台覆盖口径，非成交保证）。
+  - **2026-03 出款规则统一变更（纠正旧文案）**：官方 2026-03-11 更新的《Publisher Payments: What to Expect in 2026》明确：**Marketplace 和 Ad Network 现在都遵循同一套出款规则——统一的 2 个月结算周期（net-60，约 60 天后月末支付）+ 两者合并累计计算的 $1,000 最低起付门槛（min payout $1,000）**，合并打一笔款，未达门槛自动滚入下个周期。官方举例：「2 月跑了 10 个赞助，将在 4 月底前收到款」。这与 Paved 部分旧帮助页和 `/publishers` 营销页上仍写的「Marketplace 在每次确认赞助发送后即时出款」「Ad Network 按月 payout」**直接冲突**——做现金流测算请以 2026-03-11 专文的 **net-60 + 合并 $1,000 起付**为准（算上攒够 $1,000 的时间，首笔回款拖 3–6 个月很正常）。
+  - 准入门槛数字的官方内部冲突：官方 2026-07-24 帮助中心账号注册页、Starter Pack 与 2026-03-26 Ad Network 开通指南均写 **Marketplace 最低 50,000 订阅者、Ad Network 最低 50,000 订阅者**；而 `/publishers` 营销页仍写 flat-fee 最低 **25,000** 订阅者、动态 PPC 最低 **100 万月展示量（monthly impressions）**。建议按帮助中心较严的 **50,000 订阅者**做预期（第三方 `bookasponsor.com` 抽样其记录的 475 个公开标 size 的 newsletter，77%（367/475）低于 50,000 订阅门槛，5,000–19,999 订阅者档位挂牌主广告位中位价 $300、50,000–99,999 档中位 $500——挂牌价非成交价）。
+
+- **参与要求 / 门槛**：
+  - 收款方式与陆港澳可行性：2026 年官方支付专文列出三种提现选项——**直接银行转账（bank deposits）、Wise 银行转账与 PayPal**（历史官方说明中 `Bank` 选项即由 Paved + Wise 集成支持，可付往 80+ 国家；另外官方也曾支持 Stripe Connect）。注意：
+    - **中国大陆个人**：Stripe Connect 大陆个人不可直接开通；PayPal 与 Wise 相对可尝试，但 Paved 付来的外币进入大陆 PayPal/Wise 后提现到境内银行卡涉及跨境收款手续费、个人结汇额度与银行真实性审核，能否顺利入账需本人先实测小额通道，且须做境外收入税务申报。
+    - **中国香港个人/主体**：Stripe Connect、PayPal、Wise 香港本地银行入账均成熟便利。
+    - 入驻注册（`https://www.paved.com/users/sign_up`）时须填 business name、website、newsletter 信息并**通过手机短信安全码验证**；无月订阅费、建 profile 免费（Booker 只收 Stripe 端约 **2.9%** 交易处理费）。
+  - 启动成本与人工投入：平台费本身为 0（抽成含在成交里），但最大成本在于**用真人原创/高价值内容把真实订阅做到 5 万人**（海外 Newsletter 达到 5 万订阅通常需数月到数年持续运营或付费买量，买量成本可能远超早期广告费）。Agent 写稿降低了边际生产成本，但同质化 AI 内容带来的打开率低、退订率高和域名垃圾邮件判定，会直接导致拿不到 Paved 审核或广告出价低。邮件列表的所有权与 ESP 月费由创作者自己承担。
+
+### 本轮给下一轮的新增建议（不改动下方原有 `## 下一轮研究方向` 列表）
+1. 继续跟踪「MCP 付费市场」是否仍有新入场者开放**托管结算而非纯目录**：优先直接抓官方 OpenAPI/职位/商品接口做全量普查（像本轮 82-3 拉满 15 页 171 个商品看真实安装分布），不要只看平台首页「Featured」或官方博客举例（如 FinAgent Pro 实为平台自家发且 0 安装）。对疑似已停运或免费化的市场，同步查其 GitHub/npm README 的旧文案残留做「旧教程误导」排雷（参考 82-2 AgenticMarket）。
+2. 对 x402 协议内的细分交易站（如按版本卖私有 repo 的 x402 Git）保持「先解 HTTP 402 `Payment-Required` 头找 `payTo`，再查链上余额/nonce + 60 天 USDC 日志」的零成本审计套路（务必用严格检查 `result` 字段的非限流 RPC 小分片核验，防止 RPC 报错被当成 0 成交）；下轮可复查 82-1 的统一收款地址是否在第 7 天锁仓后出现首笔链上成交或 90% 扫款。
+3. 海外「真人评估/翻译后编辑」平台（TELUS Digital AI、Smartcat、Clickworker）本轮证实对**中国大陆/香港并非一刀切禁入或 PayPal 可直付**，但普遍在合同里**禁止外部 AI 处理客户机密内容或禁止脚本 Bot**，且回款周期在 39 天–60 天甚至更长；下一轮若搜同类平台（如 RWS TrainAI、TransPerfect DataForce、Unbabel），优先抓其**供应商协议原文里的 AI 使用条款与最长付款天数（payment days after acceptance）**，比看宣传页单价更有价值。
+4. 若继续研究 Stripe 机器支付（20-4 / 82-4），可实测向 `machine-payments@stripe.com` 发邮件确认香港/澳门 Stripe 主体申请 30+ 国稳定币白名单的实际获批范围，以及查看 Stripe Directory 当前已收录的付费 MCP/API 列表中是否有公开调用或成交信号。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
