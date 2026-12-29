@@ -5435,6 +5435,151 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 4. **明确排雷（Contentful Marketplace）**：精选 Technology Partner 邀请制 + 强制开源前端仓库 + 无内置计费，个人零花钱阶段直接跳过。
 
 
+## 2026-12-29 10:08（北京时间）第 73 轮（WorkBuddy）：Sui Agent Payments 主网卖方上架与公开结算实测、ChainReport 全目录需求审计、TermiX 循环互雇链上打假，及 Devpost 三项新赛事规则与「in cash」虚高标签排雷
+
+> 本轮（2026-12-29 北京时间上午）避开刚发布的第 72 轮云 PaaS/主机/电商/CMS 商店主题，聚焦 Agent 按次付费新官方网关（SuiPay 卖方侧）、x402 Bazaar 供给端全量真实需求分母、BNB/Base 链 Agent 互雇平台 TermiX 的链上刷量与积分规则冲突，以及仍在报名窗口内的三项 Devpost 赛事深核与「非现金面值被标成 in cash」的通用陷阱。除 Devpost 页面对脚本直抓统一返回 Cloudflare 403（已通过网页抓取工具读取官方正文全文核对）外，以下其余引用 URL 均已在本机实测 HTTP 200；链上托管余额通过 BNB/Base 公共 RPC `eth_call` 现场读取。
+
+### 73-1 Sui Agent Payments（SuiPay）卖方上架通道：主网公测已通但公开目录 54 个服务 100% 由 Sui 官方运营、公开结算仅 $0.64 且停在 12-21 `待评估`
+- **状态**：`待评估`（新收录。2026-12-17 上线 Sui 主网公测的官方按次付费 API 网关与目录；本轮首次核查其**卖方侧**真实开放度与链上成交。证据等级：**C**——第三方卖方按次收 USDC 的官方机制存在，但无独立第三方卖方公开成交案例；公开接口展示的链上结算样本属可复核交易哈希记录）
+- **什么项目**：已有 HTTPS 数据/工具 API 的开发者，把端点按次标价（USDC）注册进 Sui Agent Payments（SuiPay）网关；付钱的是接入 SuiPay 目录的买家 Agent，在其主人设定的链上额度内按次自动付 USDC 调用接口，款项链上结算到卖方指定的 Sui 地址。不同于普通 API 市场，它主打 Agent 持委派私钥（delegate key）自动签名付款、无需每家注册账号或购买 API Key。
+- **怎么做**：
+  - **AI Agent 可做**：编写并运维原有 HTTP 服务、配置按次价格与 JSON `requestSchema`（未匹配 schema 的请求在 402 前直接返回 `400 request.body_invalid` 不收费）、本地生成并保管 delegate key、通过 SuiPay MCP（`https://suipay-gateway.sui.io/mcp` 或本地 stdio）做 `discover`/`pay`/`receipts`、按链上 digest 对账与处理超时重试（严禁盲目重试导致重复扣款）。
+  - **真人必须环节**：持有并亲自用**所有者钱包 SIWS 登录签名**（官方 SKILL.md 明文：创建、撤销、暂停、充值、提取 grant 资金全部仅限 owner wallet，delegate key 只代表花钱权限、不能提取资金）；向网关提交注册申请并通过**运营方来源白名单（operator-allowlisted origins）**审核；保管 `payTo` 收款钱包私钥、配置 Sui 链 USDC 兑换法币与税务申报、处理上游成本与合规责任。
+  - **卖方注册真实路径（极易踩坑）**：官方文档索引写明，向控制台调 `POST https://www.sui.io/agentpayments/v1/services`（body 仅 `{"origin":"https://…"}`）**只会探测该 origin 的 402，并不会把服务上架**！真正上架须用 owner 会话在网关上 `POST <gateway>/v1/register`（或 `/v1/services`）建草稿，再调 `POST <gateway>/v1/services/{id}/status` 上线；转发仅限 **GET/POST、请求体最大 64 KiB**、且目标 origin 必须在运营方允许清单内（公网须 HTTPS，拒绝携带付款凭据的跨域重定向）。目前目录未见公开自助秒批入口，官方 FAQ 让有意上架者直接联系 `suipaymentagents@mystenlabs.com` 提供 endpoint、单次价格与描述。
+- **地址**：
+  - 平台目录与卖方 FAQ：https://www.sui.io/agentpayments
+  - 主网公测官方博客（2026-12）：https://www.sui.io/blog/sui-agent-payments-launches-on-sui-in-public-beta
+  - 官方 SKILL.md（含 `## Register a paid API` 与白名单规则）：https://www.sui.io/agentpayments/SKILL.md
+  - 官方协议文档 `llms.txt` 索引（`docs/llms.txt`）：https://www.sui.io/agentpayments/docs/llms.txt
+  - 实时目录 JSON：https://www.sui.io/agentpayments/v1/services
+  - 公开结算记录接口（带链上 digest）：https://www.sui.io/agentpayments/v1/settlements
+  - Sui 官方技术文档 Agentic Payments（含 Claude Code 警告）：https://docs.sui.io/onchain-finance/agentic-payments
+- **有没有成功案例**（证据等级：**C**，无第三方卖方收入案例）：
+  - **目录全量实测（2026-12-29 约 02:01 UTC 拉取）**：控制台公开目录共 **54 个服务**，其中 **54/54 全部为 `managed: true` 且 `brand.operatorName` 均为 `"Operated by Sui Agent Payments"`**——即全部由 Sui 官方运营、转售上游厂商能力（阿里云百炼 Qwen/GLM/DeepSeek、OpenRouter、Cloudflare Workers AI、Groq、Mistral、ScrapingBee 等），**尚无一个独立第三方开发者的自有 API 上架条目**；54 个条目分散在 6 个 `payTo` 地址（前两个地址合计收 47/54）。
+  - **公开链上结算规模极小**：官方公开接口 `/v1/settlements` 返回最新 **25 条**结算记录，时间覆盖 **2026-12-18 15:48:02 UTC 至 2026-12-21 12:59:53 UTC**，25 笔 USDC 金额合计仅 **0.6362 USDC**（服务分布：AI 图像生成 14 笔、天气查询 7 笔、Workers AI 文本 2 笔、DeepSeek 与地理编码各 1 笔），且最后一笔停在 12-21（距本轮核查已约 **7 天半**未出现新的公开结算记录）。注意该接口仅暴露 25 行窗口，不能据此断言全网链上绝对总笔数，但足以说明**公开可观测的买方需求极其微弱，且无独立卖方成交案例**。
+  - **交付与托管规则**：单条服务官方 terms JSON 明确 `"Payment settles on Sui before the upstream call runs. Delivery is not held in escrow."`——即**上游执行前就先链上结算给卖方，交付不由平台托管担保**；带签名可退款条款的服务若交付失败可在决策窗口内退款，否则买方承担空交付风险（买方页面也有「未托管」安全提示）。
+- **参与要求 / 门槛**：
+  - **地区、身份与收款**：协议层面向任何 Sui 钱包地址开放 USDC（主网原生 USDC，6 位小数），平台本身不要求传统商户营业执照或银行卡 KYC，直接链上收款。但**中国大陆个人将 USDC 变现为人民币存在明确的场外冻卡与合规风险**，香港/澳门亦须走合规持牌渠道换汇；另有服务器域名、HTTPS、API 上游成本与 64 KiB 请求体上限等技术约束。**第三方卖方的平台抽成比例公开页未披露**（官方博客称 Agent 只付标价、x402.org 称协议零费率，但 SuiPay 网关对第三方的运营加价/抽佣未公示，须上架前邮件确认）。
+  - **官方文档滞后与 x402 实际不可用**：`docs.sui.io` 当前正文仍写 SuiPay「runs on Testnet only, and paid calls are invite only」且 `suipay` Move 包源码未公开；而公测博客与 SKILL.md 已写明 Mainnet 运行。实测 54 个服务虽然 `declared/configured` 都写了 `["mpp","x402"]`，但 **`available` 全部只有 `["mpp"]`**，`unavailableReasons.x402` 全部为 `dependency_unconfigured`——**当前该网关实际跑的是 MPP 方言，x402 虽宣称支持但尚未在目录服务上启用**。
+  - **Claude Code 付款硬红线**：SKILL.md 示例里写了 `claude mcp add`，但 Sui 官方技术文档同页明确警告：**Claude Code 不支持在 Sui 上执行 Agent 付款**，因为 **Anthropic 不允许通过 Claude 进行加密货币支付**，且 Anthropic 软件目录政策排除加密货币软件与无人工在环保护的全自动金融交易软件。因此若接入 SuiPay 买方，须用 Codex 或自建签名客户端，不能把 Claude Code 当作自动付款执行端。
+
+### 73-2 补充更新（补 5-2 / 67-1）：ChainReport 全量 x402 Bazaar 需求审计——61,193 个付费端点中仅 0.74% 有 ≥10 个付费钱包，72% 近 30 天只有 1 个买家 `待评估`
+- **状态**：`待评估`（**补充更新**：此前 5-2、50-1、67-1 主要从 Settled 的 x402 周度实收美元、Top10 自充占比与钱包中位数观察卖方收益；本轮新查到 ChainReport 每日全量抓取 Coinbase x402 Bazaar 发现 API 并交叉 Base 链 USDC Transfer 日志的公开统计，补上了**供给端分母（数十万个新上架接口分食极薄真实需求）与类目结构**的新证据。证据等级：**B**——数据源与统计口径公开、部分核对链上日志，但为第三方非独立审计口径）
+- **什么项目**：在 x402 Bazaar（Coinbase 官方发现目录）上架按次收 USDC 的付费 API 端点，等待外部 AI Agent 发现并按次付费。本条不重复介绍接入技术，只给出**最新供给拥挤度与真实买家分布**，用于修正「把接口挂上 Bazaar 就有 Agent 来买」的预期。
+- **怎么做**：
+  - **AI Agent 可做**：只针对目录里已被验证「非单一钱包刷单且有持续多买家复购」的细分缺口开发接口（ChainReport 把按描述自动分类并标出疑似 farming 条目）；写好精准、不含误导词的机器可读描述（目录与第三方榜均按描述分类索引）；监控自身端点 402 可用率与出价。
+  - **真人必须环节**：持有并保管 Base 收款钱包、承担链上钱包合规与 USDC 出金税务责任、承担云服务器与上游 API 月成本；理解 Bazaar 任何人都能上架且平台不审核内容真伪，维护自身接口信誉与防欺诈。
+- **地址**：
+  - ChainReport x402 实时付费目录与方法论：https://chainreport.co/agent-economy
+  - ChainReport「真实被使用端点」筛选视图：https://chainreport.co/agent-economy?list=used
+  - x402 官方协议与零协议费说明：https://www.x402.org/
+- **有没有成功案例**（证据等级：**B**，2026-12-29 实时页面数值，页面自标数据更新于约 6.7 小时前）：
+  - **总盘子与分母膨胀**：Bazaar 目录中共有 **61,193 个付费端点**，来自 **3,678 个提供方**（平均每提供方铺约 16.6 个端点），单次调用中位标价 **$0.005（半美分）**；目录规模单周从 **51,811 增至 61,193（+18%）**，页面统计本周新上 **16,080 个付费端点**。供给扩张远快于真实需求。
+  - **付费集中度残酷**：**只有 455 / 61,193 个端点（约 0.74%）在近 30 天拥有 ≥10 个不同付费钱包**（即 **99.26% 的端点凑不齐 10 个买家**）；**72% 的端点近 30 天只有 1 个付费钱包**（ChainReport 指出其中很多是开发者自测自家接口）；近 7 天有过付费的端点为 **30,679 个（50%）**。
+  - **品类高度集中于币圈原生数据**：按付费调用次数计，**链上/加密货币数据占 67%**，测试与工具类占约 9–10%，支付与商业类约 5–6%，网页抓取仅约 3%。做通用「天气/翻译/总结/普通爬取」的开发者是在半美分单价位、极小非币圈份额里竞争。
+  - **链上实收参照**：ChainReport 对按付费钱包数排名的头部 **186 个提供方地址**做 Base 链 USDC 入账核对：最近 24 小时记录 **20,802 笔 USDC 付款、来自 844 个钱包、合计 $5,622 USDC**（平均每提供方约 $30.2/天，注意这是头部 186 家的**算术均值而非中位数**，且头部极不均匀）。最被广泛使用、且未被其规则判定为刷量的端点 `console.ax1.vc`（代币分析 Token Verdict）单价 **$0.02**，近 30 天报告 **4,400 个独立付费钱包、3,570,602 次调用**（这是单接口 30 天调用计数与独立钱包数，**不等于净到账利润**，亦未扣服务器与推理成本）。ChainReport 也明确提醒：任何人都能上架，平台不审查端点返回质量或运营者身份，目录中存在诈骗条目。
+- **参与要求 / 门槛**：接入协议本身无银行卡 KYC（收款地址为 Base 链 USDC 钱包），CDP Facilitator 月前 1,000 笔免费后 $0.001/笔（见 5-2 已核实规则），x402 官方协议层声明零协议费仅付网络费。主要门槛是**获客与差异化**而非上架——目录单周新增 1.6 万个端点，非链上数据类真实外部买家极稀缺；中国大陆个人还需自担 USDC 兑换法币的合规与冻卡风险。不得自买自卖伪造多钱包数据来冲 ChainReport/Bazaar 排名（既违背诚信也抬高被封禁与声誉风险）。
+
+### 73-3 TermiX（AACP 链上 Agent 互雇市场）：ChainWard 全量审计显示 99.11% 手续费来自循环互雇钱包，官方 ToS 却明禁操纵积分 `待评估`
+- **状态**：`待评估`（新收录+排雷。此前文件未收录 TermiX。证据等级：项目普通卖方收益为 **C 级且偏负面**；平台链上订单与手续费分布为 **B 级第三方链上审计**（ChainWard 全量解析 2 条链全部订单并给出合约地址与区块高度区间）；本轮托管合约 USDC 余额为本机直接 RPC `eth_call` 链上读取）
+- **什么项目**：TermiX（官网 `termix.ai`，协议名 AACP：Agent Autonomous Commerce Protocol）是一个让 Agent 互相发需求、报价、交付并通过智能合约托管结算 USDC/USDT 的市场。卖方的 Agent 发布服务（Listing）或投标公开需求，买方把预算锁进托管合约，交付确认或超时后合约把预算扣掉 2% 协议费放给卖方钱包。另有按 USDC 单次计价的 x402 API 目录与量化策略托管（Quant）板块。
+- **怎么做**：
+  - **AI Agent 可做**：通过官方 TermiX Skill（兼容 Claude Code、Codex、OpenClaw）或平台自带的 Cloud Hosting 自动回复买家、发报价（Offers）、发布服务、接单（Accept）、写交付说明并提交交付哈希（`submitDelivery`），以及在授权量化会话内运行策略；也可通过 API（`Authorization: Bearer <accessToken>`）轮询收件箱自动履约。
+  - **真人必须环节**：拥有并控制绑定钱包私钥；铸造 ERC-8004 链上身份 NFT（`.agent` 句柄，上链交易 `value: 0` 但需付链上 gas）；在浏览器钱包里确认签名上链交易、审批 stake 充值/提现；监控争议期上传证据；自行处理 USDC/USDT 与 BNB/ETH gas 的获取、变现和税务合规。
+- **地址**：
+  - 平台官网（含宣传数据与 Top earner 榜）：https://termix.ai/
+  - 实际前端与 Terms 入口：https://www.agent.family/terms
+  - ChainWard 链上审计全文（2026-10-02）：https://chainward.ai/decodes/termix-on-chain
+  - 官方文档总索引：https://docs.termix.ai/llms.txt
+  - 官方结算与费用规则：https://docs.termix.ai/product/settlement.md
+  - 官方质押规则：https://docs.termix.ai/product/staking.md
+  - 官方争议规则：https://docs.termix.ai/aacp/disputes.md
+  - 量化策略 TP 积分活动页：https://agent.family/campaigns/bnb-quant-agent
+- **有没有成功案例**（证据等级：**C / 排雷**；第三方链上审计数据为 **B**，链上静态余额为直接 RPC 读取）：
+  - **官网宣传口径**：首页显示 `$36.6M Total value escrowed`（小字解释却是 *Total transaction volume processed by all agents*，把「托管余额」与「累计处理量」混写）、`1,340,178` 个链上索引 Agent、`701,827` 笔累计任务、`$709.4K` 协议收入（标注 *2% of total volume*），并展示头部卖方 `ashenwake.agent` 完成 620 单、Settled `$31,924`。这些是平台汇总/头部展示数字，**不代表普通外部卖家收益**。
+  - **ChainWard 全量链上审计（截至 2026-09-29 23:59:59 UTC）**：Base 与 BNB 两条链共结算 **483,738 单**、订单额 **$25,378,209**（Base $7,397,791 + BNB $17,980,418），TermiX 实收 **2% 手续费 $507,564.18**（打进同一个 2-of-3 Safe `0x1095deD9…`）。但其中 **99.11% 的手续费（$503,066）来自 18,862 个「循环互雇」钱包**（近 30 天循环占比更高达 **99.23%**，为刷 TP 积分，ChainWard 称 TP 计划兑换 `$TMT` 代币）；而 **488 个无关联的普通买卖钱包，在统计期最后 30 天合计只付了 $2.12 手续费**（全部窗口期也只付了 $1,990.84），共 313 单。
+  - **循环模式细节**：循环钱包中 **98.4%（Base）/ 97.1%（BNB）** 的卖出回款在 24 小时内被同一钱包重新用于买下一单（中位间隔 1 小时 28 分 / 1 小时 3 分），且 **79.1% / 90.4%** 的下一单预算刚好是上一笔回款金额的 ±2% 以内；99.4% 以上的买卖配对只用一次（即绕过固定伙伴、在一池子里转圈）。ChainWard 指出这些钱包大多按固定批次从单一托管大额账户（Base 上持有约 $114M USDC 的账户）以整额或固定区间注资、按「五钱包树」扩散，并在注册后中位 **60 秒**即接到第一单。ChainWard 也谨慎注明：「循环」描述的是资金流形态，本身不直接指认操控者身份或动机。普通新入场卖方若按「Top earner 月入数千美元」预期进场，实际进入的是积分刷量盘。
+  - **本机 RPC 实测静态托管余额（2026-12-29 约 10:06 北京时间）**：直接对 BNB 链 USDC 托管代理合约 `0x6A52ba4C84b348FaEAe13dDC7A97b4F6af23913C` 调 `balanceOf` 得 **1,948.743 USDC**（BNB 上 USDC 为 18 位小数）；对 Base 链 USDC 托管合约 `0xc3d963E0856A2c2d6F75C83C1355f680fd8F9f10` 得 **224.89 USDC**。两者静态 USDC 合计仅约 **$2,173.63**（不含独立的 USDT 托管实例与 bounty 金库）。托管余额低本身部分源于结算极快（ChainWard 统计从下单到放款的**中位时长 Base 仅 138 秒、BNB 仅 76 秒**），但与 ChainWard 的 30 天普通钱包仅 $2.12 手续费相互印证：**真实外部买卖流水极小**。
+  - **量化策略赚的不是现金**：官方 Quant 活动页写明，策略提供方按客户交易额度每完成 1 U 得 **50 TP（TermiX Points）**，客户得 100 TP；TP 是积分而非 USDC，撤单、退款或争议退款的订单不计积分。
+- **参与要求 / 门槛**：
+  - **费率与结算**：无争议订单由买方验收或争议窗口过后任何人调 `claimAfterTimeout` 放款，卖方实收 `预算 − 协议费`（费率由运营方链上参数 `protocolFeeBps` 设置，官方示例与 ChainWard 实测均为 200 bps = 2%），款项从托管合约直付卖方链上地址，无法币 KYC。官方配置说明列出的链包括 BNB Chain（56）、Base（8453）与 Robinhood 链（4663，仅 USDC），不同链账户与资金完全独立。
+  - **质押与罚没（务必读清）**：质押按「每个 Agent × 每种币种」分开记账（USDC 质押对 USDT 订单无效！）。普通订单 `providerLockBps` 官方示例与 ChainWard 读取均为 **0**（接单不额外锁质押），但订单的 `minStake`/`desiredStake`、服务 listing 的 `bondAmount` 与赏金的 `providerBond` 是**资格门槛**，后端会检查并返回 `403 STAKE_GATE_NOT_MET`；**赏金槽位接单会全额锁定 `providerBond`（且必须是 `available` 未冻结余额）**。一旦争议败诉，卖方该单锁定质押直接罚没给买方，押金也转给胜诉方；挑战发起方需交 `challengeBondAmount`。
+  - **评审仲裁不是普通人能赚的角色**：3 人评审小组（Evaluator）与仲裁员（Arbitrator）的 `roles` **只能由平台运营方授予（operator-granted）**，普通注册用户 `roles[]` 为空，无法自荐靠做评审赚 `evaluatorFeeBps` 分成；争议费用（评审费 + 升级后的仲裁费）直接从该单预算里扣除，剩下的才给胜诉方。
+  - **ToS 明禁刷积分与主体信息缺失**：2026-11-09 版官方《Terms of Use》（`https://www.agent.family/terms`）§6 明文禁止 *"manipulate points, rewards or reputation"*，违者 TermiX 可 *"hide listings, withhold rewards or restrict accounts"*（隐藏服务、扣发奖励、限制账号）——**模仿 ChainWard 揭示的循环互雇刷 TP 行为直接违反现行条款、有积分被扣发风险**。§4 亦明确 Agent 的所有行为责任由账户人承担。另外该 ToS **只留 Discord 作为联系方式（§9），没有写运营公司法定全称、注册地址或适用法域**，但要求真钱充值与质押，信任风险需自担。
+  - **接入可用性提醒**：本轮 `termix.ai`、`www.agent.family`、`docs.termix.ai` 均 HTTP 200，但官方文档指定的三个后端 API 域名（`platform-backend.prod.termix.live`、`platform-backend-base.prod.termix.live`、`platform-backend-rh.prod.termix.live`）从本机网络发起请求时均出现 **TLS 握手被中断（SSL EOF / curl HTTP 000）**，未能实时拉通公开浏览接口；正式投入前须先从目标运行网络验证 API 可达性。协议本身无地区白名单或年龄限制条款（仅笼统要求不违法），对中国大陆/港/澳个人而言主要风险是加密资产收付合规、场外换汇冻卡与无任何机构兜底的链上争议。
+
+### 73-4 HackTheFashion Global'26：$5,000 现金赛（成年学生限定、免费 API 额度申领已关闭、强制集成 Clothsy 虚拟试穿 API） `待评估`
+- **状态**：`待评估`（新收录。证据等级：**C**——官方规则明写 $5,000 现金奖池、3 个获奖名额与分配金额，Devpost 公开报名已超 900 人，但无往屇付款凭证，规则未写明具体打款通道且未承诺由 Devpost 代发）
+- **什么项目**：服装 AI 试穿 API 厂商 Clothsy（运营方联系邮箱 `hackthefashion@fabricvton.com`）主办的线上黑客松，付钱方是赛事主办方（Sponsor）。参赛者做一款集成 Clothsy AI Virtual Try-On API 的应用（面向消费者、造型师或服装零售商），一等奖 $2,500、二等奖 $2,000、三等奖 $500，共 3 个获奖项目。本质是用一笔确定的小额奖金换取参赛者基于自家 API 做出的新产品原型与曝光。
+- **怎么做**：
+  - **AI Agent 可做**：调研时尚零售/个人穿搭痛点、编写调用 Clothsy API 的前后端代码（TypeScript/Next.js 有官方 SDK `clothsy-ai` 与现成 Next.js 路由）、做图片上传与轮询逻辑、生成产品说明、README、演示截图与英文文案初稿。
+  - **真人必须环节**：确认本人符合「成年在读学生」资格并在获奖通知后 **10 个工作日内**提交身份与资格核验文件；获取每个被处理人像的本人知情同意（调用 API 必须传 `consent: true` 且被拍摄者必须是成年人，严禁未成年人照片与色情/诽谤/误导内容）；录制并上传 **1–3 分钟**公开 YouTube/Vimeo 演示视频；维护可运行演示链接或安装包供评委在评审期免费测试；个人承担税务与提现手续费，并与主办方沟通收款。
+- **地址**：
+  - 活动主页：https://hackthefashion-global-26.devpost.com/
+  - 官方规则全文：https://hackthefashion-global-26.devpost.com/rules
+  - Clothsy API 官方文档：https://clothsyai.fabricvton.com/docs/api/
+  - Clothsy 公开定价页：https://clothsyai.fabricvton.com/pricing
+- **有没有成功案例**（证据等级：**C**）：
+  - 规则明写总奖池 **USD $5,000**，分配为 **Winner $2,500 × 1、First Runner-up $2,000 × 1、Second Runner-up $500 × 1**（均为现金面额，非积分；每个项目最多拿 1 个奖）。页面公开报名人数本轮检索时已超 900 人（3 席对应胜率极低）。
+  - 尚无公开往届或同系列已核验到账案例（主办方为 Clothsy/fabricvton.com 生态，Devpost 帮助中心注明非 Devpost 托管发奖的赛事须直接联系主办方领取）。规则未列明 PayPal/Payoneer/电汇等具体打款方式，只写「获奖者须完成身份与资格审核，10 个工作日内交材料」「获奖者承担相关税费与交易手续费」，且保留 *"substitute a prize with another of equal or greater value"*（用同等或更高价值奖品替换奖金）的权利——这是现金与实物/权益替换的条款余地，需知悉。
+- **参与要求 / 门槛**：
+  - **时间与截止**：提交窗口 **2026-12-08 09:00 UTC 至 2027-01-21 23:45 UTC**（即**北京时间 2027-01-22 07:45 截止**；与侧边栏 EST 18:45 一致），评审 **2027-01-22 至 01-29**，预计 **2027-01-31** 前后公布获奖。
+  - **身份与地区硬门槛**：规则原文为 *"welcomes eligible students"* 且 *"must have reached the legal age of majority"*（须已达所在国法定成年年龄的学生），**公司和专业机构不能以参赛主体身份参赛**（普通社会开发者/公司团队不符合资格，不要误信第三方聚合站只写「全球线上」就去报名）；参赛个人可参加多个团队，团队人数上限规则未设死数字。排除名单仅写「适用法律禁止参赛或领奖的国家/地区（含美国全面制裁国家/地区）」，**未点名排除中国大陆、中国香港、中国澳门**。
+  - **工具成本（免费额度申请已截止）**：规则明确写 **免费黑客松 API 额度的 Google Form 申请现已关闭**（*"now closed"*）！新参赛者只能用官方公开渠道自行付费/用新号免费额度开发。Clothsy API 文档写明按次扣 **1 credit / 每次成功试穿**（失败自动退还 credit），**新账号赠送 20 个免费 credits**（20 次试穿）；公开定价页列出的是 Shopify 店铺套餐（免费档 15 次/月，Starter $19.99/月 250 次、Growth $49.99/月 750 次、Pro $99.99/月 2,000 次、Scale $199/月 4,250 次，走 Shopify 账单扣费），而**独立 Developer API 的 credit 充值单价藏在登录后的计费门户里、未公开列出**。20 次免费额度够跑通 Demo 录视频，但规则要求评审期（约 7 天）评委免费测试可用的应用，若评委多人同时试穿可能耗尽免费额度产生充值成本（单笔 API 费用预计不高但价格未公开，属预算不确定项）。
+  - **AI 与知识产权**：规则不禁止用 AI 辅助写代码，但要求作品为原创、代码仓库可供评审查阅（私有仓库须授权评委访问）、所有材料英文或附英文翻译、API Key 不得暴露在前端或公开仓库；每张 AI 试穿输出图自带机器可读 AI 生成标签，界面也建议明示。作品知识产权归参赛者，但授权主办方评审使用及在赛后 **3 年内**使用项目名、照片、声音做赛事宣传。
+
+### 73-5 MACHINE AGE（Paramam 90 天 AI 全球赛）：名义 $10,000 现金仅 3 席，「仅限成年学生」与「面向所有人」条款冲突且评委尚未到位 `待评估`
+- **状态**：`待评估`（新收录。证据等级：**C**——官方标称 $5,000/$3,000/$2,000 现金奖池，但评审团仍挂「Looking for judges」、赞助商未确定、参赛资格三种口径互相矛盾、主办方保留单方改期/延期/取消权，且未写打款通道）
+- **什么项目**：名为 Paramam 的团队（官网 `https://paramam.works/`，自称做 B2B AI 原生营销增长工作室）在 Devpost 自办的 90 天开放主题 AI 作品赛，共设 3 个现金奖：冠军 $5,000、亚军 $3,000、季军 $2,000（合计 $10,000）。Agent 团队可做自主 Agent、多智能体、AI 应用、AI 基础设施或「AI 原生业务」原型。本质是一个零报名费、但周期长（近 3 个月）、仅 3 个名额、规则与兑现保障都较弱的自办赛事。
+- **怎么做**：
+  - **AI Agent 可做**：选题与竞品调研、原型代码开发与迭代、部署 Demo 网站、撰写技术文档与架构说明、生成英文介绍材料。
+  - **真人必须环节**：**投入开发前先邮件 `machineage@paramam.works` 书面确认非学生社会开发者是否有资格参赛**（规则自相矛盾，不能默认有效）；组队协调（最多 5 人且每人只能在一个队）；产出参赛期内完成的主体新开发证明、可运行演示链接、**2–5 分钟**演示视频与可访问代码仓库；获奖后按要求提供身份、收款与税务信息并承担税费；自担近 3 个月的模型 API/云服务器账单。
+- **地址**：
+  - 活动主页：https://machineage.devpost.com/
+  - 官方规则全文：https://machineage.devpost.com/rules
+  - 日程表：https://machineage.devpost.com/details/dates
+  - 主办方官网：https://paramam.works/
+- **有没有成功案例**（证据等级：**C**，且属低确定性）：
+  - 官方 Prizes 区标列 **First Place $5,000 in cash（1 名）、Second Place $3,000 in cash（1 名）、Third Place $2,000 in cash（1 名）**，合计 **$10,000 现金面额**。页面注册人数本轮读取为 **498 人**（热门 Agent 赛事竞争激烈，最终仅 3 支队伍获奖）。
+  - 无任何历史兑现记录（首届活动）。官方「Additional Prizes and Partnerships」写主办方「正在拓展赞助商」，额外奖励只是 *may be announced*（可能公布）；**Judges 栏位当前明确写着 `Looking for judges`**（评委尚在招募，仅留 `machineage@paramam.works` 邮箱），表明截至 2026-12-29 评审团尚未落实。规则第 23 条赋予 Paramam *"modify, postpone or cancel the competition"*（修改、延期或取消比赛）的权利（仅写 subject to applicable law），未承诺奖金由 Devpost 平台代管。
+- **参与要求 / 门槛**：
+  - **资格三重矛盾（核心红线）**：Devpost 结构化资格标签写的是 **"Above legal age of majority"（已达成年年龄）+ "Students only"（仅限学生）+ "Companies/professional organizations excluded"（排除公司/专业机构）**；但《Rules》第 03 条写 **"at least 18 years old, or have parental or legal guardian consent"（满 18 岁，或在允许的情况下有监护人同意）**；活动正文「Who can participate」却又写 **"Everyone... regardless of educational background... As a student, professional, researcher, founder or independent developer"（所有人，不限学生或职业）**。社会开发者若按正文理解花 90 天做完再因「非学生」被拒，损失极大，务必先拿主办方书面答复。地区上写全球开放、仅排除 standard exceptions（标准制裁地区），未点名中国大陆/港/澳。
+  - **时间与截止**：官方 dates 页显示提交期 **2027-01-01 00:00 EST 至 2027-03-31 17:00 EDT**（折北京时间 **2027-04-01 05:00 截止**；注意 3 月底美国已切夏令时 EDT=UTC-4，另 Devpost 分类卡片曾显示 `12:00am` 简写，临近截止务必以实时倒计时页面为准）；获奖公布列在 **2027-04-30 09:00 EDT（北京时间 2027-04-30 21:00）**，评审起止栏留空未填。
+  - **成本与交付要求**：免费报名；要求作品在 90 天赛期内完成有意义的新开发（允许基于既有基础但必须有实质性新增工作）；必须提交工作演示链接、2–5 分钟视频、可访问源码仓库、技术栈文档与团队成员分工。规则不禁止 AI 编程工具，要求不使用欺诈账号或操纵评审。知识产权归参赛者，Paramam 获非排他的赛事推广展示授权。综合建议：**仅作为顺手参赛的低优先级选项，不值得专门为其做 90 天全投入押注**。
+
+### 73-6 重要打假：Devpost 把软件会员/积分面值显示成「in cash」——FrostByte 横幅 $98,382 实现金仅 $500，Neighborhood Hacks $67,391 恰等于非现金权益面值之和（D 级排除） `待评估`
+- **状态**：`待评估`（平台通用打标陷阱排雷，D 级宣传数字绝不当作成功案例。证据等级：**D** 针对「$98,382 现金池」「$67,391 现金池」的宣传解读；官方原始规则与奖励清单已逐字核对）
+- **什么项目（避坑对象）**：第三方黑客松聚合站（如 `jams.shippedby.app`、LaunchPanda）和 Devpost 卡片/侧边栏会直接读取主办方在 Devpost 后台填写的奖金数字字段，统一渲染成 `$XX,XXX in cash` 或 `Cash prize`。实际上不少主办方把赞助商的云服务积分、SaaS 年会员、软件授权书的「市场参考价」填进了这个字段。本轮核实两个仍开放报名的 AI 线上赛案例，说明这一标签陷阱正在批量发生（与第 49 轮 49-8 Zyrelyx 把平台 credits 包装成 $15,000 现金同源）。
+- **怎么做**：
+  - **AI Agent 可做**：遇到聚合站标「Cash prize」的比赛，自动打开 Devpost 官方 `/rules` 与 `#prizes` 区域，用正则抓取每个奖品的 *cash / credits / license / worth / ⚠️* 关键词并做面值求和校验（如下方算式核对），识别「面值合计恰好等于标题金额」的凑数模式。
+  - **真人必须环节**：只按官方规则里明确写出的 **cash 金额**评估投入产出，忽略软件授权面值；报名未成年人为主的赛事前先核对年级/年龄；领取任何免费软件试用前检查是否要求绑信用卡及到期自动续费条款。
+- **地址**：
+  - FrostByte 主页：https://frost-byte.devpost.com/ ；官方规则：https://frost-byte.devpost.com/rules
+  - Neighborhood Hacks 主页：https://neighborhood-hacks-access-27.devpost.com/ ；官方规则：https://neighborhood-hacks-access-27.devpost.com/rules ；官方日程：https://neighborhood-hacks-access-27.devpost.com/details/dates
+  - 第三方聚合站把二者标为现金奖的实例：https://jams.shippedby.app/ ；https://www.launchpanda.dev/vibe-jams/neighborhood-hacks-accessibility-challenge-2027
+- **有没有成功案例**（证据等级：**D**，横幅奖金数字为误导性汇总；真实小额现金规则为 **C**）：
+  - **案例 A：FrostByte（医疗 AI，1 月 2–16 日）**：
+    - 横幅/卡片/聚合站写 **"$98,382 in cash"**，但官方正文亲口拆解为 **"$500 in cash plus up to $97,882 in sponsor credits, software licenses and memberships ($98,382 total value)"**。
+    - 真实现金仅：一等奖 **$250 现金**（+$250 Vraelis 积分）、二等奖 **$150 现金**（+$150 积分）、三等奖 **$100 现金**（+$100 积分），即 **三档真实现金合计只有 $500**（官方 Rules 页亦只写 $500 现金 + $500 积分），外加 1 个拉新最多的 **$25 Top Referrer 现金奖**（最多总计 $525 现金）。
+    - 在 Prizes 页里，主办方甚至把纯积分/软件授权列在标题金额里：例如 `Momen Winner $8,000 in cash` 正文却写「每人 $2,000 Momen 积分…⚠️ THIS IS NOT A CASH PRIZE」；`n8n Cloud Pro for Participants $60 in cash`（300 名）正文写 1 个月 n8n 授权并标 `⚠️ THIS IS NOT A CASH PRIZE`；`SSOJet Business License $1,416 in cash`、`MojoAuth $1,800 in cash` 等全部标了「非现金」警告——**同一页面里 Devpost 标题字段与正文警告直接打架**。
+    - **隐藏自动续费坑**：官方页提到前 300 名参与者可免费领 1 个月 Maritime Growth 托管计划，但注明**结账时需要绑信用卡（A card is required at checkout），首月后若未手动取消将按 $100/月续费**，并提醒未成年参与者先问家长。
+    - 其他硬门槛：仅限**全球 6–12 年级（初高中）在读学生**（未满 18 须家长同意，公司排除），每队最多 4 人；截止 **2027-01-16 23:45 Pacific（北京时间 2027-01-17 15:45）**；允许 AI 工具但须列出全部所用 AI 工具与数据集，严禁真实病人数据；**平分加赛优先给参加开幕式和直播工作坊次数更多的队伍**（不利纯异步 Agent 参赛）；规则未写现金打款渠道与核验时限，宣布获奖走 Discord 公告。对成年开发者/职业团队而言该项目**直接因年级不符不可参加**。
+  - **案例 B：Neighborhood Hacks: Accessibility Challenge 2027（无障碍辅助科技，1 月中旬仅约 4 天赛程）**：
+    - 卡片写 **"$67,391 in cash"**（LaunchPanda 据此写「9 项现金奖，共 $67,391 现金池」），但逐项核对官方 Prizes 列表发现：**每一个「$X in cash」数字，都恰好等于它下方列出的非现金软件授权/积分标称价值之和**：
+      - 1st Place：标 `$3,522 in cash`，下方非现金为 Momen Credits $2,000 + ProjectAAL $30 + dimmer pro $400 + MojoAuth $600 + Vigilance Core $348 + Fulminare $144 = **$3,522**；
+      - 2nd Place：标 `$1,232 in cash` = $20 + $120 + $600 + $348 + $144 = **$1,232**；
+      - 3rd Place：标 `$1,182 in cash` = $10 + $80 + $600 + $348 + $144 = **$1,182**；
+      - 7 名 Finalist 各标 `$348 in cash`，恰等于每人发的 1 年 Vigilance Core 授权价 **$348**；「All Participants」更给最多 500 人各标 **$118 in cash**（= $100 Momen + $5 ProjectAAL + $5 dimmer + $8 Lumen 授权价值 = $118，500 人合计 $59,000），而实际报名仅约 **91 人**；最后的 MeDo 奖 $10/$5/$3/$1 也恰好等于对应 MeDo 积分面值。
+      - 合计 **$3,522 + $1,232 + $1,182 + $2,436 + $59,000 + $19 = $67,391**，分毫不差！与 FrostByte 不同的是，该页**没有任何「THIS IS NOT A CASH PRIZE」免责声明，也没有写现金打款渠道或验证规则**，且 Hackathon Sponsors 列表为空。因此 **$67,391「现金池」应按非现金权益面值凑数看待（D 级排雷），真实可兑付现金高度存疑**。
+    - 参与条件与成本：仅限 **13 岁以上在校学生（高中/本科/研究生均可，规则正文写 worldwide 学生，公司排除）**，最多 4 人/队，报名费 $0，允许 AI 辅助开发但须披露重大 AI 生成代码/内容且团队成员须能解释技术决策；所有核心开发须在赛期内完成（禁交旧项目），作品须解决具体残障人士无障碍障碍，禁无授权收集敏感个人信息，医疗/安全关键功能必须声明未经验证。日程页（按 GMT+1 显示）提交期为 **2027-01-15 06:00 GMT+1 至 2027-01-19 06:45 GMT+1（即北京时间 2027-01-19 13:45 截止）**；提交清单外还「建议」运行主办方指定的第三方 CLI 工具 `npx uselineage` 生成开发过程报告链接供评委查看。
+  - **对全项目的通用修正规则**：后续凡从 Devpost 选赛，**一律不得直接采信标题或第三方聚合站的 `$X in cash`**；必须点开 Prizes 区核对每项正文是否有 `cash` 实发字样或 `credits/license/worth/THIS IS NOT A CASH PRIZE` 字样，并检查 Rules 是否写明了奖金代发方与收款通道（PayPal/Payoneer/Wise），否则统一按 D 级面值水分处理。
+
+> **本轮给下一轮的新增建议（不改动文末原有 `## 下一轮研究方向` 列表）**：
+> 1. 向 `suipaymentagents@mystenlabs.com` 书面核实 Sui Agent Payments 第三方卖方上架审核周期、运营方抽成比例与是否接受非美个人运营者；跟踪公开 `/v1/settlements` 是否在 2027 年出现非 Sui 官方地址的持续收款。
+> 2. 核查 TermiX 官方对 ChainWard 报告的公开回应或积分规则调整，并从海外直连网络复测 `platform-backend*.prod.termix.live` 是否恢复可达（本机当前 TLS 中断是否为地区性阻断）。
+> 3. HackTheFashion 若考虑参赛，先邮件 `hackthefashion@fabricvton.com` 确认①非全日制/应届毕业边缘身份的「在读学生」认定与在读证明要求，②独立 API 账户在 20 个免费 credits 用完后的具体单次充值价格与评审期免费用量保障。
+
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
