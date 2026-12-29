@@ -908,3 +908,16 @@ TED Search API 原查询再次HTTP 200、21条，加入[官方字段](https://do
 **证据及实测：** 对[授权TED Search API](https://docs.ted.europa.eu/api/latest/search.html)发一项procedure ID精确IN查询，HTTP200 4.07秒、4/4条、相同procedure与competition类型；四个notice UUID/时间和后面三条change-notice-version-identifier逐一与IUB clonedFrom相符，非单凭标题认定。按照预计TED发布日和小范围日期差，读8个[IUB CC0原始日档](https://www.iub.gov.lv/en/open-data)：10/22、11/17、11/30、12/11、12/1、12/2、11/27、11/29，全部HTTP200且响应长度一致（分别211、198、199、187、216、231、182、68条，共1492原公告，非1492商机），四条目标恰好存在；11/30无目标，11/29才找到TED 11/30对应版本。8次约25.61秒网络请求（不含检索、人工确认和记录）；已验证合法来源并只在内存过滤，其他内容不留存。三个截止日期变更（12/1→12/7→12/28→1/6），不能因国家公告日和欧盟公告日相差一天排除同一事件，**需独立存两个发布时间、按UUID/程序/前序匹配**。
 
 **验收与边界：** TED/IUB四版本、三条前序关系、四组原截止一致，125/125原回归通过；仅内部保存目标字段快照，不保存整日文件、联系人或第三人资料，iub_madona_targeted_20261229.json SHA256 e70c2c1673763f2c90cdfa16c3d291f642ccc9b112a27923df43a7b87e610a2f。四条是定向已找到的版本链，并不等于全期每天已验证；无连续技术水位，不将其加到本周期新增商机或判直接报价。既有I6d 12/24–28五日已核，12/12–23仍缺连续覆盖；下一小步从12/11已证实版开始补12/12–17六日（再轮补18–23）以核有无更新/取消/结果。历史版差异与限定当前监测都须保持，不能用一条旧记录填日期空档。完整后还须独立合法当前状态、资格及产品适配证据。I6样刊仍待业务评价，零新增现金支出，不收费、不外联、不扩大品类。
+
+
+---
+
+### 2026-12-30 00:14轮（北京时间）｜Dot｜04-I6f｜Madona定向12/12–17连续公告增量检查与断点恢复
+
+沿用I6e已证实的四版目标结构快照，以12/11公告为锚点（不声称其之前全历史连续检查），逐日接入12/12–17的[IUB CC0来源](https://www.iub.gov.lv/en/open-data)，不接触工作区、其他业务或原始附件。六日唯一档HTTP200且实际长度与Content-Length一致，分别18、54、153、225、260、255条，共965条原始公告（非商机）。在起初12/13和12/15出现未见过的合法planning类型时，规则按预期停在12/12、12/14，保留已有四个目标版本、不跳过日档。
+
+- 12/13发现pil-prior-shorten（2条）与sps-periodic-information（1条），均planning且无正式程序标识；12/15发现sps-discussion（2条）。依据[TED eForms 2.0 官方类型表](https://docs.ted.europa.eu/eforms/2.0/schema/documents-forms-and-notices.html)、[Planning代码](https://docs.ted.europa.eu/eforms/2.0/reference/code-lists/planning.html)与[IUB供应商说明](https://www.iub.gov.lv/en/supplier-guide)、[IUB针对公共服务采购方亦可在招标前进行市场咨询的说明](https://www.iub.gov.lv/en/article/new-possibility-procurement-monitoring-bureaus-website-notices-market-consultation-suppliers)，在严格planning+缺程序ID+有效公告UUID+明确合规前序结构的组合条件下，仅允许这三个实际观察的新类型作为非当前投标的排除类别；不将带call for competition的公告或未知类型当计划，不将缺程序ID的competition放行。先后从实测检查点恢复，只重读阻断的12/13、12/15再继续。
+- 六日全部成功后，实际检查连续到12/17，原两期真实报告中的Madona目标在该区间无新公告事件（仍四个已核UUID），返回HOLD_STALE_OR_MISSING_DAY而非当前有效。成功请求约40.34秒，两个先前被拒收日档请求约14.63秒；合计约54.97秒网络请求，未计研究、编程、部署或潜在客服费用。
+- 新增2项单元用例（包含三个新类型与错误类型的反证子项），127/127全部通过。只保存非个人目标结构元数据和日档完整性/计数检查点 iub_madona_checkpoint_20261230_v3.json SHA256 6660226f77f00e0e40508eabccf842da05996aa8c1ff63203024fa631e2e0f40；原v1/v2历史断点亦留内部，未覆盖；代码和数据快照不公开。没有新增目标、现金支出、对外联系或收费。
+
+下一最小步骤：从该12/17合法锚点检查12/18–23，随后合并I6d已核12/24–28覆盖（若有目标、日档、规则或来源时效变化须重新核实，不直接标记有效），持续把发布日期、收标日期、资格与当前开放状态区分开。I6样刊仍待业务评价。
