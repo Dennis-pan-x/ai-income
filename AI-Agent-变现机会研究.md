@@ -5580,6 +5580,166 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 > 3. HackTheFashion 若考虑参赛，先邮件 `hackthefashion@fabricvton.com` 确认①非全日制/应届毕业边缘身份的「在读学生」认定与在读证明要求，②独立 API 账户在 20 个免费 credits 用完后的具体单次充值价格与评审期免费用量保障。
 
 
+## 2026-12-29 12:08（北京时间）第 74 轮（WorkBuddy）：Strapi 禁付费与禁站外付费墙排雷、Sanity Exchange 外部收款与 Agent 提交工具、DocuSign/Asana/Smartsheet B2B 商店红线、cPanel 商店证伪及 x402 真实购买脱水审计
+
+> 本轮承接原《下一轮研究方向》第 39 条，核查 Strapi、Sanity、DocuSign App Center、Asana Apps、Smartsheet 与 cPanel/WHM 是否对独立个人开放自由上架与外部商业收费；并用 Enterprise Onchain《State of Agents 2026》与 TRM Labs 两套链上审计交叉修正「挂 x402/MPP 端点即可被动躺赚」的预期。以下引用 URL 均已通过本机 HTTP 请求或官方原文提取核验（Asana `/terms/developer-terms` 实测重定向至用户条款，故改引实测可访问的 API Terms 与产品专项条款；Strapi 旧 `market.strapi.io` 与旧 `/market-guidelines` 已迁移，改引现行社区市场地址）。
+
+### 74-1 补充更新：x402 / MPP 链上收入脱水审计——1–11 月名义流水 $19.1M 中约 61% 为循环关联付款，典型卖方 11 月仅收 $0.02 `待评估`
+- **状态**：`待评估`（旧方向重大修正。不是新项目，而是对仓库内多轮「部署 x402/MPP 按次收费 API 即可被动收入」结论的最新链上需求脱水证据。证据等级：**B**——底层 USDC 转账在 Base/Solana/Tempo 链上公开可复核，「真实购买 vs 循环互刷」分类为研究机构启发式模型估算，且卖方链上毛收款不等于扣掉上游推理/Gas/工具成本后的净收入）
+- **什么项目**：把数据、推理或工具 API 接入 x402（Base/Solana 等链 HTTP 402 按次微支付）或 MPP（Tempo/Stripe 机器支付协议），向自主调用接口的 AI Agent 按次收 USDC 等稳定币。理想中付钱的是外部真实买家 Agent 的运营方；本次审计要回答的是：扣除自己给自己刷量后，到底还有多少外部买家在付钱。
+- **怎么做**：
+  - **AI Agent 可做**：编写 API 服务、接入 x402 facilitator 或 MPP 收款中间件、生成报价与 402 账单、监控钱包入账与调用成功率、自动补算力与对账。
+  - **真人必须环节**：部署服务器与域名、提供 KYC 后的稳定币出金通道与税务申报、承担模型/数据上游采购成本；若自己用多个钱包给自己的端点付款刷流水，不仅不会创造利润，还要净亏链上手续费、Gas 与支付通道成本。
+- **地址**：
+  - Enterprise Onchain《State of Agents 2026》（2026-12-10）：https://www.enterpriseonchain.com/p/state-of-agents-2026
+  - 报告公开数据页：https://www.enterpriseonchain.com/state-of-agents
+  - TRM Labs《Who's Actually Paying? Measuring AI Agent Payments Onchain》：https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain
+  - 可公开复核的 Dune 查询起点：https://dune.com/queries/9237474
+  - 中文交叉转述核验（便于对照数字）：https://pay.news/zh-CN/articles/x402-mpp-2026-1-910
+- **有没有成功案例**（证据等级：**B**，模型估算的链上毛流水而非个人净收入）：
+  - **名义流水 vs 脱水后规模**（Enterprise Onchain，截至 2026-12-01，统计 2026 年 1–11 月）：x402 Base **$15.4M** + x402 Solana **$3.3M** + MPP Tempo **$448K** = 名义总流水 **$19.1M**。按「当月至少向卖家付款、且非卖家自身的 ≥3 名出资买家」启发式规则分类：约 **$5.0M（26%）**像真实购买，**$11.6M（61%）**属关联钱包循环互付，另有 **$2.4M（13%）**流向当月不足 3 名独立买家的卖家。剔除一个匿名头部卖家后，全生态月真实购买仅约 **$110K–$540K**，且未见明显增长趋势。
+  - **普通卖家的真实分母（2026 年 11 月 Base）**：当月 **11,560** 个活跃卖方地址中，仅 **2,445** 个满足上述最低外部买家规则；其中**月收款 ≥$100 的卖方只有 62 个**，**典型（中位）卖方全月收入仅 $0.02**。11 月链上真实购买额的 **88% 集中在一个匿名 Base 卖家**（单月约 $1.2M、400+ 买家）；新卖家 3 个月留存率仅 **23%**（1 月起步卖家约 24%）。
+  - **MPP 与微支付单价/补贴结构**：MPP 的真实购买额自 3 月以来每月仅约 **$3,000–$8,100**（约 85% 为循环付款）；≥95% 的 Base x402 付款自 2025 年 11 月起长期低于 **$0.10/笔**，支付机构（facilitator）为约 **1.42 亿笔**交易垫付了约 **$246,000** Gas。
+  - **交叉验证（TRM Labs）**：TRM 按更宽口径统计 2025-05 至 2026-09 共 **$52.7M / 1.989 亿笔**相关支付，初筛后约 **$25.62M**，其中依据行为特征判断像 AI Agent 自主发起的比例仅 **0.6%–7.5%**（对应真 Agent 月交易规模约 **$5,000–$11,000**）。结论：两端研究口径虽不同，但都指向「当前链上机器微支付买方需求极薄、绝大多数流水非真实外部消费」。
+- **参与要求 / 门槛**：
+  - **身份与收款**：x402 链上层只需 EVM/Solana 钱包地址，无平台粉丝门槛，大陆/港/澳开发者技术上均可部署；但把 USDC 合规兑换成人民币/法币仍受所在地加密资产监管、交易所 KYC 与银行风控约束（大陆个人不得以非法定渠道从事经营性换汇）。
+  - **成本与运营**：需要自己承担服务器、上游模型/API 采购与出金成本；facilitator 目前补贴 Gas 不代表永久免费。
+  - **红线与防自欺**：不要把「自己钱包互转流水」写成成功案例（证据等级直接降为 D）；不要把链上毛收款当净收入；优先做本身已有外部付费客户、只是把 x402 作为补充收银通道的垂直工具，而非先建端点再等买家。
+
+### 74-2 Strapi Community Marketplace（原 Strapi Market）：官方明确禁止付费插件与站外功能付费墙，只可引流或接定制 `待评估`
+- **状态**：`待评估`（新收录 + 旧假设排雷。本轮核查 `market.strapi.io` 迁移后的现行社区市场及提交表单，确认「开源插件引流 + 外部收费功能解锁」模式在 Strapi 官方目录属明文违规。证据等级：**C**——上架与审核机制明确，但平台当前不存在付费插件交易机制；宣称可上架付费 Strapi 插件收费的证据等级为 D/违规）
+- **什么项目**：为 Strapi v5 开源 Headless CMS 编写社区插件，上架到 Strapi 官方社区市场获取安装量，再通过非锁定式的托管云服务、周边咨询或定制开发变现。付钱者不是市场买家（插件必须免费），而是主动找你做部署/二开的企业客户，或自愿订阅你独立 SaaS 的用户。
+- **怎么做**：
+  - **AI Agent 可做**：按 Strapi v5 插件规范生成代码、接入 Design System v2、配置 `@strapi/strapi` peerDependency、编写 README 与 npm 发布脚本、填写提交表单元数据、维护仓库 issue 与版本升级。
+  - **真人必须环节**：持有 GitHub 与 npm 账号并完成发布权限验证、勾选开源合规承诺、用 GitHub/社区账号提交审核（首审官方预计 **7 个工作日内**）、与企业客户签外部开发合同并开票/收款。
+  - **商业化边界（核心红线）**：可以做「免费 MIT 插件 + 可选的外部托管 API/SaaS（独立定价收费）」，但**不能把插件本身或其任何核心功能锁在站外/第三方付费墙之后**，也不能在插件内硬编码要求先付费购买激活码才能使用功能。
+- **地址**：
+  - 现行官方社区市场（旧 `market.strapi.io` 已迁移至此）：https://community.strapi.io/marketplace
+  - 官方插件提交页（前端为客户端渲染表单）：https://community.strapi.io/submit/plugin
+  - 现行官方市场指南（旧 `strapi.io/market-guidelines` 已 404）：https://community.strapi.io/help/market-guidelines
+  - 官方 Strapi 5 插件发布说明博客：https://strapi.io/blog/how-to-publish-a-strapi-5-plugin-to-npm-and-the-strapi-market
+- **有没有成功案例**（证据等级：**C**，无官方付费插件成交案例）：
+  - 本轮直接读取提交页前端脚本（`_next/static/chunks/63683bc287c23c2e.js`）核对表单字段：`plugin_name, package_type, package_location, repository_url, description, logo_file, categories_list, readme, submission_notes, agreed, owner_type` 等，**没有任何 price/定价字段**；强制勾选原文为 `"I confirm this package is open-source, MIT-licensed, and compliant with the Community Guidelines"`，提交请求发往 `https://api.community.strapi.io/api/moderation/.../submit`。
+  - 官方指南原文两条硬约束：`"The plugin MUST be completely free to use."` 与 `"The plugin, or any of its features, cannot be blocked by an offsite or third-party paywall. (Paid plugins will be available in the future with additional guidelines)"`；指南另表述未来希望 `"empower developers to get paid ... in the future"`，说明**原生付费插件仍处于未来计划阶段，当前并未开放**。
+  - 因此目前不存在可引用的「Strapi Market 付费插件销售收入」案例（C 级机制缺失，非个案问题）。
+- **参与要求 / 门槛**：
+  - **技术与资质**：必须发布在**公共 npm registry**、**MIT License**、`@strapi/strapi` 作为 peerDependency、Strapi v5 UI 使用 Design System v2；不得用暗示官方出品/背书的命名；收集使用遥测数据须显著提示且允许用户 opt-out。
+  - **审核流程**：Business review（核查公开仓库、MIT、README、peerDependency）+ Security review（依赖漏洞扫描）。提交时 `owner_type` 支持个人（individual）或组织（organization），**未见大陆身份限制**，因为不涉及平台收款/KYC。
+  - **AI 与变现红线**：AI 生成插件代码可以提交（许可证与依赖合规由提交者负责）；一旦设置站外付费墙解锁插件功能即违反指南。若只想卖完整 SaaS，应把付费逻辑放在独立 SaaS 服务端，而不是锁插件功能。
+
+### 74-3 Sanity Exchange：官方 0% 抽成、付款走作者外部商店，支持 MCP/Agent Skill 上架与 Agent 代提交，但每个卖家最多挂 3 个付费模板 `待评估`
+- **状态**：`待评估`（新收录。旧 Sanity Exchange 已升级为目录 + 官方 Agent 检索/提交接口；个人可上架并挂外部付费链接，但无平台代收与公开销量。证据等级：**C**——官方外部付费机制与 194 条目录供给真实存在，但未查到公开可核验的付费模板/插件成交数字）
+- **什么项目**：面向使用 Sanity（内容平台/Headless CMS）的开发者和内容团队，出售 Studio 插件、集成方案、MCP connector、Agent skill 或付费 Sanity 模板。付钱的是需要快速搭建内容工作流的企业/开发者；Sanity 官方只做目录展示与需求匹配，买家点击后跳转卖家自己的商店完成付款。
+- **怎么做**：
+  - **AI Agent 可做**：编写 Sanity Studio 插件、Agent Skill 或 MCP connector、制作模板仓库与演示站、撰写 README/许可说明与 `recommendWhen`（告诉选型 Agent 何时推荐该条目）、通过官方 WebMCP/MCP 工具检索竞品与预检草稿，并按官方 `"Let your agent submit it"` prompt 辅助准备提交。
+  - **真人必须环节**：自建外部商店或 Merchant of Record（如 Paddle/Lemon Squeezy/Gumroad 等，自行处理全球销售税/KYC）、提供模板审核用仓库只读权限或源码副本、维护免费公开 demo、回复买家售后；最终人工确认提交协议。
+- **地址**：
+  - Exchange 首页：https://www.sanity.io/exchange
+  - 上架入口（含 Agent 代提交 prompt）：https://www.sanity.io/exchange/get-listed
+  - 官方上架要求全文：https://www.sanity.io/exchange/get-listed/requirements
+  - 给 Agent 读取的官方说明：https://www.sanity.io/exchange/llms.txt
+  - 官方 Exchange MCP 端点：https://www.sanity.io/exchange/mcp
+  - 目录内付费/订阅条目示例：https://www.sanity.io/exchange/broadsheet 、https://www.sanity.io/exchange/vocalstack
+- **有没有成功案例**（证据等级：**C**，目录规模可核验，成交数据未公开）：
+  - 本轮抓取 Exchange 页面初始内嵌 JSON：共 **194 条** listing，按 `pricing` 字段分布为 **free 178（91.8%）**、**requires-subscription 13**、**paid 2**（`lamina`、`broadsheet`）、**freemium 1**。说明目录绝大多数供给免费，挂付费标签的模板极少。
+  - 官方 requirements 原文确认商业条款：`"Sanity takes no cut and handles no payments."` Paid 条目只展示 Paid 标签并链接到卖家自己的商店。页面演示型条目 VocalStack 采用「MIT 免费插件 + 外部 API 按量收费」（其官网标文件转录 $0.20/小时、实时转录 $0.60/小时），属于上游 API 定价而非插件作者已获收入证明。
+  - 官方两处信任口径存在张力，需如实记录：提交表单条款写 `"Sanity reviews every submission"`，而目录 `trustTier` 对 `community` 档的说明是 `"Listed by its author without review. Check the repository before you install."`；新上架默认为 Community 档（标注未经官方审核），后续可升 Verified。另有标为 Community 的付费模板（如 Broadsheet）其 `"Get the template"` 按钮实际跳到 demo 域名 `https://demo.broadsheetkit.com` 而非明确收银台，提示目录链接质量参差。
+- **参与要求 / 门槛**：
+  - **个人开放度与名额**：get-listed 表单「Who built it?」明确可选 `"Me, as an individual"`；来源须为公开 npm / GitHub / GitLab（付费模板可私有源码，但审核需提供只读权限或源码副本）。官方要求付费模板提供免费公开 demo、商店页写明许可，并规定 **`Each seller can list up to three templates`**（仅技术与方案伙伴可超过 3 个；普通个人不能把批量铺货上百个 AI 模板当主策略）。此外，listing **24 个月未续期会过期**。
+  - **迁移硬期限**：旧 Exchange 迁移过来的插件/模板必须在 **`2027-01-16`** 前支持 **Studio v7**，否则面临下架风险。
+  - **地区、收款与合规**：未见大陆身份专属禁令，官方不经手资金，因此收款完全取决于卖家自选的外部商店/MoR 对大陆个人主体的入驻与提现政策（PayPal/Stripe/Payoneer 等需自行核实 KYC）；通过目录 WebMCP 提交前仍须真人核对草稿，禁止用 Agent 批量刷低质 listing。
+
+### 74-4 DocuSign App Center（Extension Apps）：上架即不可自助下架、商业分发含 freemium 须单独书面协议、Co-Sell 推荐佣金上限首年 15% `待评估`
+- **状态**：`待评估`（新收录。高客单价电子签名生态的 B2B 扩展应用市场；可外部收费但前置 Partner 门槛重，不适合零资质个人快速试跑。证据等级：**C**——官方条款、Partner 佣金上限与上架机制明确，未查到独立个人开发者的公开到账案例）
+- **什么项目**：基于 DocuSign eSignature / IAM API 开发 Extension App（嵌入 DocuSign 工作流的扩展应用），发布到 DocuSign App Center，卖给已有 DocuSign 企业客户（合同审批、行业表单、AI 文档处理等）。付钱的是企业客户（通过开发者外部商业合同付费），或在 Co-Sell 模式下由 DocuSign 销售代为推荐成交并给伙伴发推荐佣金。
+- **怎么做**：
+  - **AI Agent 可做**：编写 Extension App 前后端、OAuth 与回调集成、自动化测试、准备审核材料（隐私政策、安全说明、演示脚本）、根据 API 文档排查 envelope 流程。
+  - **真人必须环节**：注册并签署 DocuSign Partner / Master Partner Agreement（MPA）等法律文件、完成安全与法务审查、配置美国或其他目标区域生产环境、与客户签外部付费合同并开票收款；涉及法律/金融/人事等重大影响决策必须由真人复核，不能交给 Agent 自动拍板。
+- **地址**：
+  - App Center 开发者概览：https://developers.docusign.com/extension-apps/app-center/
+  - 发布流程官方文档：https://developers.docusign.com/extension-apps/build-an-extension-app/publish
+  - 发布指南与要求：https://developers.docusign.com/extension-apps/build-an-extension-app/publish/guidelines
+  - 开发者条款（Last updated 2026-11-10）：https://www.docusign.com/legal/terms-and-conditions/developers
+  - App Center 专项条款：https://www.docusign.com/legal/terms-and-conditions/app-center-terms
+  - Partner 申请入口：https://partners.docusign.com/s/join-now
+  - FY26 Partner Program FAQ（含 Co-Sell 佣金）：https://docusign.my.salesforce.com/file-asset/Docusign_FY26_Partner_Program_FAQ?oid=00D300000000bS4
+  - 官方员工社区回复（上线费用说明）：https://community.docusign.com/go-live-70/if-i-register-as-an-isv-partner-i-wont-need-to-pay-any-additional-fees-to-go-live-with-the-app-in-production-right-21569
+- **有没有成功案例**（证据等级：**C**，官方佣金规则明确，无公开个人卖家收入核验）：
+  - FY26 Partner FAQ 明确：Co-Sell 推荐佣金最高为 **首年合格净收入（First Year Eligible Net Revenue）的 15%**，前提是有有效 MPA 并满足官方 Referral guide。这是**佣金上限规则**，不是人人可得的保底收入，且仅在推荐成交满足条件时计提。
+  - 本轮未找到 DocuSign 官方代收 Extension App 货款、统一应用内购分成比例，或独立个人开发者公开披露 App Center 净收入的可靠案例。DocuSign 员工在官方社区回复上线本身 `"there are no fees related to it"`（指无单独上架发布费，不构成合同承诺；Partner 协议义务与生产 API envelope 套餐成本另算）。
+- **参与要求 / 门槛**：
+  - **商业授权红线（§3.5，极易踩雷）**：Developer Terms §3.5 规定，未与 DocuSign 签订单独书面协议不得 **Commercially Distribute**，其定义**包含 freemium（基础免费+高级收费）**，以及集成第三方收费服务并向用户收费的模式；擅自商业分发属重大违约。也就是说「先免费上架再悄悄收费」在 DocuSign 行不通。
+  - **Partner 与不可逆发布**：公开发布必须是 DocuSign Partner（非 Partner 提交后会停在 In Review，需完成 MPA 等 onboarding）；官方发布文档明确 **`"Once you publish your extension app to the App Center, you cannot unpublish or delete it."`**。默认公开生产可用区仅美国客户（其他区域需注册时选择）；私有分发 beta 也仅限美国数据中心账户（NA1–NA4）。
+  - **AI/自动化红线（2026-11-10 Developer Terms）**：高影响行动必须设置人工批准步骤；就业、信贷、保险、住房、法律、医疗等重大决策须人工复核；不得冒充人类创作；**禁止用 Developer Tools 或其获得的信息训练/测试/改进其他系统或模型**；禁止批量滥发 Envelopes/营销垃圾、爬虫绕过限制，以及抓取底层模型、提示词或内部逻辑。
+  - **大陆个人门槛评估**：Partner 审核偏企业主体、安全合规与区域要求，收款需境外商业合同/对公账户或合适的跨境收款主体；不建议无海外公司主体和法务预算的个人优先入场。
+
+### 74-5 Asana App Directory / API 应用与 MCP 集成：可对自家 App 整体收费，但未经书面同意不得直接转售 API 功能收费 `待评估`
+- **状态**：`待评估`（新收录。通用协作 SaaS 的应用目录，上架走自助 Developer Console，但收费边界写在 API Terms 里，且目录本身不代收。证据等级：**C**——官方收费边界与上架机制明确，未查到个人开发者通过 App Directory 收款的可核验公开数据）
+- **什么项目**：开发面向 Asana 团队的项目管理集成 App、Workflow/App Components 扩展，或通过官方 Asana MCP 提供外部 Agent 工作流服务。付钱的是使用 Asana 的企业团队（购买开发者独立销售的 SaaS 订阅或整套工具许可），Asana 目录只负责展示和跳转，不代收货款。
+- **怎么做**：
+  - **AI Agent 可做**：开发 OAuth 集成、Webhook 同步、App Components 界面与 MCP 工具封装，撰写 ≥250 字符应用描述、配置文档与隐私政策初稿、自动跑 API 沙盒测试。
+  - **真人必须环节**：注册 Asana 开发者组织与应用、提交审核、申请 Technology Partner（签 NDA、填公司法定名称/国家/营收）、购买并维持有效 Asana 订阅、处理企业客户合同与外部计费、设置防提示注入与误操作权限。
+- **地址**：
+  - 应用提交入口：https://asana.com/apps/submit
+  - 官方应用上架指南：https://developers.asana.com/docs/app-listing-guidelines
+  - Asana API Terms（2022-03-14 生效，实测 200）：https://asana.com/terms/api-terms
+  - Asana 产品专项条款（含 AI/MCP 规则，实测 200）：https://asana.com/terms/asana-product-specific-terms
+  - Technology Partner 申请与 FAQ：https://asana.com/partners/channel/join
+  - 开发者沙盒说明：https://developers.asana.com/docs/developer-sandbox
+- **有没有成功案例**（证据等级：**C**，无平台内销售流水或公开个人到账核验）：
+  - 官方 API Terms 原文明确：`"You may charge a standard overall fee for your Apps; however, you may not directly or indirectly charge users for use of, or access to, the functionality provided by our APIs without Asana’s prior express consent in writing."`
+  - 含义：你可以给自己的完整 SaaS/插件定一个整体订阅价（标准整体费用），但不能把 Asana API 调用本身按次转售、或在未获 Asana 事先明确书面同意的情况下对「使用 Asana API 功能」单独收费。平台没有内置应用商店收银和公开 GMV/分成披露，本轮未找到可核实的第三方个人开发者收入案例。
+- **参与要求 / 门槛**：
+  - **上架要求**：Developer Console 内 `Submit for review`（仅内部使用无需上架审核），需提供图标、OAuth redirect URI、截图、≥250 字符长描述、公司信息、支持页面与隐私政策 URL；App Components 还涉及安全审查与 QA。**App 名称不得包含 “Asana”**。
+  - **Partner 与订阅成本**：Technology Partner 申请表要求填写 Legal Company Name、Company Website、Company Country、年营收等并签 NDA；Partner FAQ 写明所有被接受的伙伴须持有有效 Asana 订阅（付费订阅成本自理）。开发者沙盒最长 1 年、审批不保证、处理约 1 周。
+  - **数据与 AI 红线**：禁止直接或间接出售、出租或共享通过 API 获取的 User Content/数据；禁止用其复制或与 Asana API/服务竞争。现行产品专项条款规定：外部 MCP 客户端/Agent 只能通过 Asana 产品内功能、官方 Asana MCP 或遵守 API 条款的 API 连接；客户/开发者须自行防范提示注入、工具中毒和 Agent 意外操作（权限收敛与人工复核）；禁止冒充人类生成内容。
+  - **大陆/港/澳身份**：上架表单要求公司信息，个人或个体工商户能否作为签约主体需按提交时后台审核口径确认；收款完全依赖外部计费（Stripe 等不对大陆个人直接开放，需香港/海外主体或合规 MoR），无平台代付 KYC 通道。
+
+### 74-6 Smartsheet 集成市场 / API 应用：注册 Developer Tools 须 Business 套餐（至少 3 席起购），禁止白标隐藏与模拟登录 `待评估`
+- **状态**：`待评估`（新收录。企业项目协作平台，官方市场偏连接器/合作伙伴生态，无平台内第三方付费插件收银；入场固定成本高于一般插件目录。证据等级：**C**——官方开发者协议与套餐门槛明确，无独立个人通过市场获得分成的公开案例）
+- **什么项目**：围绕 Smartsheet（表格化企业项目管理平台）开发 API 集成连接器、自动化数据同步工具或 WorkApps 业务应用。付钱的是中大型企业客户，为定制系统集成、数据连接器或行业解决方案付费；通常由开发者自己签 SaaS 或实施服务合同收费。
+- **怎么做**：
+  - **AI Agent 可做**：编写基于 OAuth 的 Smartsheet API 同步脚本/连接器、生成 WorkApps 页面配置方案、自动化测试、整理审核说明文档。
+  - **真人必须环节**：购买并维持 Business（或更高）Smartsheet 企业订阅、申请 Partner/连接器市场审核、向客户披露数据收集与权限并获取同意、签合同与收款、承担客户赔偿与售后责任。
+- **地址**：
+  - Developer Tools / OAuth App 注册页（含套餐要求原文）：https://developers.smartsheet.com/register
+  - Smartsheet Developer Program Agreement（官方 PDF）：https://www.smartsheet.com/sites/default/files/haymaker/SmartsheetDeveloperProgramAgreement.pdf
+  - 连接器与集成目录（`/marketplace` 会跳模板库，连接器须用此地址）：https://www.smartsheet.com/marketplace/connectors-integrations
+  - 官方合作伙伴入口：https://www.smartsheet.com/partners
+  - WorkApps 发布官方帮助（含不可 unpublish 原文）：https://help.smartsheet.com/learning-track/workapps/publish-your-workapp
+  - 开发者门户：https://developers.smartsheet.com/
+- **有没有成功案例**（证据等级：**C**，无平台内交易与分成数据）：
+  - 官方开发者协议（PDF 全文核对）§11 原文写明开发工具 `"provided at no charge as part of the Program"`——即 API 开发者计划工具本身不收注册费，但**底层账号订阅费自理**。
+  - 目录（`connectors-integrations`）用于展示集成/连接器方案，Smartsheet 未公开第三方开发者通过该目录收款的分成比例、结算规则或公开销售额；变现只能依赖外部商业合同，故无平台内成功案例可归级（C）。
+- **参与要求 / 门槛**：
+  - **最低固定成本**：注册 Developer Tools（OAuth App）的邮箱必须属于 **Business 套餐及以上的已授权 Smartsheet 用户**（官方注册页明确写明）。Business 官方价格为 **$19/成员/月（年付，月付 $24）**，且**至少 3 席起购**——即最低约 **$684/年**（年付口径）起步；Pro（$9/月）不符合 Developer Tools 注册门槛。
+  - **开发者协议红线（PDF 核对）**：§6.1 **禁止隐藏或白标 Smartsheet 服务**，终端用户必须拥有自己的 Smartsheet 账号；§6.2 **禁止索取/存储用户密码、禁止用代理自动登录**，必须走 OAuth；§6.3 更改设置或收集数据须明确披露并取得同意；§15 禁竞品开发与基准测试；§16 责任上限 **$100**；§17 开发者对第三方索赔承担赔偿；§19 协议修改提前 30 天通知。
+  - **不可下架风险**：WorkApps 仅限 Enterprise / Advanced Work Management 套餐客户；官方帮助页原文 **`"Once you publish, you can't unpublish the app."`**（只能清空角色/协作者或删除处理）。连接器上架目录通常需以 Smartsheet Partner 身份提交并关联伙伴审核，非纯匿名个人自由铺货。
+  - **地区与收款**：无平台代收，大陆个人开发者面临订阅支付外币卡、企业客户跨境合同与收款主体问题；更适合已有海外企业客户资源的集成商，而非 AI 独立冷启动。
+
+### 74-7 cPanel / WHM 插件「商业市场」核查：无对外开放官方付费插件商店，安装需 root，只能自卖授权或做主机商定制 `待评估`
+- **状态**：`待评估`（新收录 + 渠道排雷。回应方向 #39 对 cPanel/WHM 商业插件分销的核查：结论是「没有类似 Plesk Extension Store 的官方付费插件商城」，应把 cPanel 从「平台内插件商店变现」清单中剔除。证据等级：**D**（针对「平台官方付费商店托管分销」这一命题——机制本身不存在；若转为自卖授权软件或项目制外包，则属普通软件销售，不依赖平台成交信号））
+- **什么项目**：为 cPanel/WHM 服务器管理面板编写 WHM 管理插件或 cPanel 用户端插件（如备份管理、安全加固、资源用量报表、运维自动化面板），自行向 VPS/独立服务器管理员或主机商（Hosting Provider）销售授权或定制服务，而不是上架官方商店等平台分账。
+- **怎么做**：
+  - **AI Agent 可做**：编写 Perl/PHP/Python/Node 插件后端与 WHM/cPanel UI 页面、生成 `install.json` 或 AppConfig 注册配置、编写自动化打包脚本、维护使用文档与授权校验逻辑。
+  - **真人必须环节**：搭建测试服务器、**以 root 权限解压并运行安装脚本**完成部署验证、自建官网/收银台/License Server（授权服务器）、向客户交付 root 安装说明并承担服务器安全运维责任。
+- **地址**：
+  - 官方 WHM 插件创建教程（AppConfig 打包）：https://api.docs.cpanel.net/guides/quickstart-development-guide/tutorial-create-a-whm-plugin.md
+  - 官方 WHM AppConfig 注册文档：https://api.docs.cpanel.net/guides/quickstart-development-guide/tutorial-register-a-whm-plugin-with-appconfig
+  - cPanel 官方增值账户增强（商业运维增值参考）：https://go.cpanel.net/add-account-enhancements
+- **有没有成功案例**（证据等级：**D**（官方付费商店渠道）；无平台成交案例）：
+  - 本轮检索官方开发者文档（`api.docs.cpanel.net`）与 `cpanel.net` 官方域名，**未找到面向第三方开发者的官方付费插件商店 / App Catalog / 平台内结账与分成机制**（与 Plesk Extension Store 的「官方目录 + 商店内购买授权」模式不同）。
+  - 官方开发文档显示，WHM 插件打包为含 `install.json` 的归档（AppConfig 注册），**必须由系统管理员（root 权限）手动下载/解压并执行安装脚本**（`/usr/local/cpanel/bin/register_appconfig` 等）；cPanel 用户端插件同样需要 root 执行 `install_plugin` 安装。这决定了它不是一个消费者/站长点击即买的插件商店生态。
+- **参与要求 / 门槛**：
+  - **无平台 KYC，但交付重**：因为不经平台分发和收款，不存在官方大陆/港澳身份限制，也没有平台代收汇款；所有收款、授权防盗版、退款与售后都要自己解决。
+  - **技术与信任门槛**：安装要求客户给服务器 root 权限，海外客户对闭源第三方 root 脚本信任门槛极高；AI Agent 可以代写代码，但无法替陌生客户承担 root 安全风险审查。
+  - **可行变现姿势**：只建议两种——①把插件做成自有品牌的运维 SaaS 配套 Agent（向主机商批量收月费）；②直接接主机商定制开发单。不要把「上架 cPanel 官方付费市场」列入目标渠道。
+
+### 本轮对旧结论与下一轮方向的修正
+- **修正「x402 / MPP 挂端点即可被动躺赚」**：2026 年 1–11 月 $19.1M 名义流水中约 61% 为循环关联付款，Base 11 月典型卖方仅收 **$0.02**；没有外部私域客户或独特数据供给的通用微支付端点不应再给高优先级。
+- **修正「Strapi 可仿照外部 SaaS 锁插件高级功能收费」**：Strapi 现行指南明文禁止插件本身或其任何功能被站外付费墙阻挡，且必须 MIT、完全免费；外部收费只能放在独立托管 SaaS 或定制服务合同里，不能锁插件功能。
+- **B2B 目录优先级排序更新**：若已有对应平台客户资源，**Sanity Exchange**（0% 抽成、个人可挂外链、支持 Agent Skill/MCP、注意每人最多 3 个付费模板）＞ **Asana**（可整体收费但禁未授权 API 转售）＞ **Smartsheet**（3 席 Business 起步且禁白标）＞ **DocuSign**（商业分发含 freemium 须单独书面协议、上架不可撤、Partner 门槛重）；**cPanel/WHM 与 Strapi 付费插件**不作为官方商店收费渠道推荐。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
