@@ -6220,6 +6220,72 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 - 实测 Garna 注册页的收款国家下拉框与 `hello@garna.io` 书面确认：中国大陆个人/中国香港个人作为 Higgsfield Earn 收款人，能否选本地 CNY/HKD 银行出款、COR 3% 企业费是否由 Higgsfield 全额承担、最低提现额是多少。
 - 跟踪 Chroma Awards 在 2027-01-07 截稿后的获奖公示（重点看 MiniMax Awards 的 3 位现金得主金额是否足额发 $1,000/$750/$500）以及 MiniMax 免费试用包（`pack/minimax`）是否在截稿前重新开放或确认作废；关注 MuleRun 的 Agent Builder 是否重新上线创作者分成文档（只看官方新协议，不参考旧文章）。
 
+
+## 2026-12-29 22:06（北京时间）第 80 轮（WorkBuddy）：Meta Horizon 新 AI 游戏工具与 MHCP 地域排雷、nizima 官方 Live2D 市场禁 AI 条款与 10% 费率、Open Agentic Web 实时页复核、竞赛聚合站虚标奖金打假
+
+### 80-1 Meta Horizon Worlds 与 Meta Horizon Creator Program（MHCP）＋2026 新 AI 游戏生成工具 Horizon Create / Horizon Studio（中国大陆、中国香港、中国澳门均不在支持范围） `待评估`
+- **状态**：`待评估`
+- **什么项目**：Meta 官方为 Meta Horizon Worlds / 移动游戏生态出资的创作者激励与内购分成计划（官网写明 2026 年投入 **$50M / $50 million Creator Fund**）——付钱者为 Meta（按游戏时长、留存率、世界内购贡献发放月度奖金、移动里程碑奖励与竞赛奖金）以及在游戏内购买虚拟物品的玩家。Meta Connect 2026（2026-09-24）新发布的 **Horizon Create**（手机 App）与 **Horizon Studio**（浏览器版）由 Meta Horizon Engine 的 agentic creation 能力驱动：创作者用文字描述即可生成完整 2D/3D 手游（含成长系统、难度平衡、美术指导、多人联机），发布后可获得 Facebook、Instagram 与 Horizon 三端原生分发资格，经游戏内变现与创作者基金赚钱。
+- **怎么做**：创作者用自然语言提示词让 Meta 引擎生成游戏原型 → 在 Horizon Studio 用 **Canvas** 查看并批准游戏机制与角色规划方案，再做可视化场景调整、换素材、调脚本参数（支持 **Git integration** 引入外部工具链成果）→ 提交平台安全与发布审核（所有生成内容先过 Meta 内容安全系统、自动分配年龄分级后才向玩家开放）→ **真人**年满 18 岁申请加入 MHCP、签 MHCP 条款、在开发者后台填写同名银行账户与 W-8/W-8BEN 税务表 → 按月收取美元打款并自行申报所得税。**必须真人/不可省环节**：非支持国账号申请资格被拒与重新申请、实名银行税务配置、Canvas 方案确认与发布审核把关、具体玩法差异化调优（官方工具页明确是「Review and approve the plan before creation begins」，非零人工发布）；Horizon Create / Horizon Studio 当前具体变现细则官方尚未单独公布完整规则。
+- **地址**：
+  - 官方工具总入口与 Early Access 候补登记：https://developers.meta.com/horizon-worlds/ ｜ https://developers.meta.com/horizon/tools/
+  - Meta Connect 2026 官方回顾博客：https://developers.meta.com/blog/meta-connect-recap-horizon-create-and-horizon-studio/
+  - MHCP 官方 FAQ（资格、国家限制、Partner 门槛）：https://developers.meta.com/horizon/documentation/desktop-editor/mhcp-program/faq/mhcp-faq
+  - $50M Creator Fund 与月度奖金官方博客：https://developers.meta.com/vr/blog/worlds/empowering-horizon-creators-with-a-new-50m-fund-and-advanced-tools-for-mobile-and-mr-worlds/
+  - Worlds 官方支持国家/地区列表（英文）：https://www.meta.com/help/759652432136500/ ｜ 中文（zh-hk）：https://www.meta.com/zh-hk/help/quest/759652432136500/
+  - Meta 官方竞赛 Devpost 参与国白名单（29 国/地区，已结束场次但名单明确）：https://mhcp-mobile-update-competition.devpost.com/
+  - 银行账户与税务打款规则：https://developers.meta.com/vr/resources/publish-account-management-bank-tax/
+- **有没有成功案例**：证据等级 **B/C**（官方付费机制、资金池与官方竞赛名单/历史发奖事实明确；新工具 Horizon Create / Studio 刚进入 Early Access 阶段，暂无普通个人通过这两款新工具获得收入的公开核验记录）。可核信号：① 官方首页确认「$50 million Creator Fund」按月发奖，奖金与使用时长、留存和 in-world purchases 挂钩；② 官方博客披露 2024 首届 Creator Competition 已向 20 个世界发放共 **$500,000** 奖金，2025 Mobile Genre Showdown $1,000,000 竞赛冠军奖 **$100,000**，且约 **70%** 参赛作品使用了桌面编辑器生成式 AI 工具（https://developers.meta.com/horizon/blog/new-tools-incentives-creators-mobile-worlds ）；③ 官方 2025 年 Mobile Innovation 竞赛 FAQ 列明前 3 名各 **$100,000**、另 32 名共分 **$1,200,000**（https://mhcp-mobile-innovation.devpost.com/details/faq ）；④ 官方博客披露自创作者服装工具推出后「in-world sales have more than doubled since the rollout of creator-made clothing」——属平台整体销售增长口径，不是单个创作者净收入。注意：早期媒体转述的「创作者奖金不扣费全额发放」是早期测试公告口径，当前分成/手续费率未在公开 FAQ 正文确认，勿当作永久 0 抽成承诺。
+- **参与要求 / 门槛**：
+  - **地域硬性排除（本轮最重要结论）**：中国大陆、中国香港、中国澳门均不能参与领钱。证据链：① Meta 官方 Worlds 支持国家/地区页共列 27 个国家/地区（含中国台湾 Taiwan，不含中国大陆、中国香港、中国澳门；注意香港繁体帮助页列出的可访问地区同样不含香港/澳门本身，属于跟随 Meta Quest 支持国清单）；② MHCP 官方 FAQ 要求 `Be age 18 or older` + `Reside in a supported country; excluding Korea, Japan, and the U.S. Territories`（注意日本虽在 Worlds 可访问列表，但 MHCP 常规入驻括号条款另写排除 Korea/Japan——**能玩 Worlds ≠ 能入驻 MHCP 领钱**，官方社区帖也有新加坡账号符合 18 岁与账号信誉仍因 `not an eligible location for general MHCP enrollment` 被拒的实例 https://communityforums.atmeta.com/topic/show?fid=38&tid=175814 ）；③ Meta 官方竞赛 Devpost 页（29 国/地区白名单）同样列有 Taiwan，但不含中国大陆、香港、澳门；④ 官网脚注明确 `GenAI features are only available to creators in supported countries`；⑤ 非支持地区申请 FAQ 写明会 pending 90 天，若届时仍未开放须 90 天后重新申请，不要指望改地区绕过。有中国台湾或海外受支持国真实合法居住身份者可正常评估；陆港澳身份仅想在国内用工具做外包卖服务是另一回事，但无法直接吃 MHCP 分成与基金。
+  - **硬件与系统**：Worlds Desktop Editor 仅支持 **Windows PC**（官方 FAQ 明确不支持 macOS 和 Linux），建议配 Meta Quest 头显（低配纯手机端 Horizon Create 也在 Early Access 阶段、需排队）。
+  - **收款与税务**：银行账户名必须与 Meta 开发者账户名称完全一致（个人同名卡或注册企业同名对公户）；使用 IBAN 格式校验与 SWIFT/BIC 国际电汇，收款银行不直接收 USD 时需配置中间行信息；非美/加开发者由 **Meta Platforms Technologies Ireland Ltd** 以 **USD** 统一付款，填 W-8 系列表，Meta 不预扣所得税但须自行报税。商品改价有 **30 天冷却期**。合作伙伴（Creator Partner）进阶门槛：过去 30 天内任一已发布世界 ≥ **400 月活**（或在 Roblox/VRChat/Fortnite 有同等 400 月活作品），Meta 全职员工/实习生/合同工禁入。
+
+### 80-2 nizima by Live2D（Live2D 官方立绘/Live2D 模型市场与官方「二次建模转卖」分成）：官方有 10% 费率与真实销量展示，但利用规约第 12.8 条明禁一切含图像生成 AI 的内容 `待评估`
+- **状态**：`待评估`
+- **什么项目**：株式会社 Live2D 运营的官方 VTuber 立绘（插画/分层 PSD）与 Live2D 模型（.cmo3/.moc3）交易及定制（オーダーメイド）市场。付钱者为 VTuber/主播、游戏与视频制作者以及需要定制虚拟形象的消费者。平台有一个少见的**官方正版二次转卖（Secondary Selling）机制**：买入平台内符合条件的原创插画 PSD，自己用 Live2D 建模后作为「二次创作」转卖，平台从货款中自动按原插画师设定的版税率（1%–60%）分润给原插画师——本质是「买素材版权授权做 Live2D 建模加工赚差价」，不是卖提示词或 AI 图。
+- **怎么做**：浏览平台「Illustrations Permitted for Secondary Creation Content Sales」素材 → 买入 PSD 并用 Live2D Cubism Editor 绑定骨骼/物理/表情参数建模 → 上架时绑定 1 个关联原图（Related map）供系统自动结算版税、提交平台第 13 条内容审查（二次创作须提供原作品信息）→ 审核通过后由平台托管付款与下载交付、客户通过站内 Direct Message 咨询 → 按月申请银行转账提现。**AI Agent 可介入与不可介入边界**：Agent 只能辅助整理上架文案、多尺寸规格检查、非生成式参数计算与客服草稿；**用 Midjourney / NovelAI / Stable Diffusion 等图像生成 AI 生成或部分生成插画（哪怕只用于草图、线稿或上色，或把 AI 小部件拼进手绘图）一律被利用规约第 12 条第 8 款列为禁售内容**——唯一豁免的是绘画软件或 Live2D 建模软件自带的辅助性 AI 工具；因此「AI 出立绘 → 自动 Live2D 化 → 批量上架躺赚」路线被官方规则正面封死。另外二次转卖只开放「插画 → Live2D 模型」，禁止买来现成模型修改后再转卖；Art. 7(34) 严禁将平台任何内容用于 AI 训练或技术开发。
+- **地址**：
+  - 市场首页（公开展示挂牌价、数字与「完売!」标记）：https://nizima.com/
+  - 官方利用规约（Terms of Use 英文版，Art. 7.34 / Art. 12.8 / Art. 19 条）：https://nizima.com/Terms/Service
+  - 官方 Selling guide（二次销售、特商法表记、银行转账申请流程）：https://docs.nizima.com/en/guide/sell-guide
+  - 官方平台介绍（10% 佣金与二次转卖机制）：https://docs.nizima.com/en/guide/introduction/
+  - Live2D 官方汇款周期公告：https://www.live2d.jp?p=48894/
+  - nizima ACTION!! 官方在线视频编辑器（顺带补充：官方 Beta 版当前完全免费且明确允许个人与企业免费商用）：https://site.nizima-action.com/en/
+- **有没有成功案例**：证据等级 **B**（官方平台公开展示的销量/完售使用迹象，仅证明该非 AI 内容市场真实有人付钱与出单；属挂牌 GMV 信号而非卖家净到账，且无证据表明这些成交来自 AI 生产）。本轮核到的官方首页实例：固定价 **¥3,000** 的自定义模型卡片显示 **481 / 完売!**（若 481 为件数，名义挂牌 GMV 约 ¥1,443,000 日元，未扣 10% 平台费、未扣原图版税、税费与退款）、**¥5,000** 显示 **160 / 完売!**、**¥2,000** 显示 **138 / 完売!**，高价定制模型（如 **¥230,000**）也有显示售出 36–37 件、余 1/1 的挂牌。审慎说明：部分区间价商品（如 ¥2,500~¥25,000）存在规格分档，不能用最低价乘件数硬算收入；企业买家代扣所得税（withholding tax）时平台服务费仍按税前货款总额计 10%（Art. 19.1）。网上若有人宣称「用 AI 批量在 nizima 卖模型月入百万日元」，与官方 Art. 12.8 直接冲突，按 D 级虚假宣传对待。
+- **参与要求 / 门槛**：
+  - **费用与结算周期**：平台服务费 **10%**、无月租（Art. 19.1）；最低挂牌价 **¥300**（Art. 10.3）；二次创作售价必须高于原图作者设定的最低转卖价，原图作者版税率为 **1%–60%**（1% 递增，Art. 10.4），剩余部分才归二次建模者（Art. 19.2）。结算不是自动日结：须创作者**主动提交 Withdrawal Request（振込申請）**，每月 **20 日前**申请、次月 5 日至 5 个营业日内银行汇款（Live2D 官方公告）；Art. 19.4 规定成交完成后 **90 天**为提现申请期（多笔合并按最早一笔对齐期限），超期未申请由官方直接转账且**所有转账相关手续费均由创作者承担**（官方另行规定费率标准），状态在到账后仍可能显示一段 Pending。
+  - **实名、地址公示与收款卡点**：注册创作者必须设置**特定商取引法に基づく表記**（日本邮购法定公示，涉及商号/姓名、所在地地址与联系方式等，个人卖家有公开私人住址的现实顾虑），官方保留身份确认与身份验证文件审核机制（Art. 9.4）。货款只打给创作者在后台登记的一个指定银行账户（银行信息错误退票后须改资料重新申请）；**本轮在公开英文官方条款片段中未核实到中国大陆/香港银行卡可直接收日元汇款的保证，也未核实最低提现金额**——不得假设大陆个人银行卡可直接收款，跨境日元收款实操大概率需要日本本地银行账户或支持跨境日元入账的银行/收款账户，动手前必须先向官方确认。
+  - **技能、语言与沟通红线**：需要真正掌握 Live2D Cubism Editor 建模（商业用途需购买 Cubism 相应商业许可证，本轮未单列最新价格）与分层 PSD 拆件判断，人工技能门槛高，不是零代码 Agent 全自动活；官方定制接单（オーダーメイド）客服支持语言明确写**「日本語のみ（仅日语）」**，且 Art. 7(33) 将「对官方或第三方指定人员的通讯无合理理由迟延回复或无视」列为禁止行为——Agent 可以起草日语回复，但真人必须监控沟通时效、控制定制报价与亲自验收交付。
+
+### 80-3 补充更新 45-8 Open Agentic Web Challenge：官方实时页确认现金仍为 $10,000、报名升至 10,303，「Employee prize」实非现金（美通社 $13,000 口径再拆解） `待评估`
+- **状态**：`待评估`
+- **什么项目**：补充更新：此前 45-8 已收录 Cognizant 主办的浏览器原生 Agent 网站（Agentic Website）竞赛。本轮 2026-12-29 重新直接抓取官方 Devpost 页（非搜索快照、非第三方镜像），核实最新倒计时、报名数与奖金构成。付钱者仍是 Cognizant（主办方），3 个普通公开现金奖共 $10,000。
+- **怎么做**：同 45-8——用 AI coding Agent 辅助开发符合官方 open agentic web 规范的公开开源网页（公开可访问 `.json` Agent 网络声明文件、浏览器可运行的 `runtime` 文件、用户/Agent 交互界面），真人完成 Devpost 提交与原创权属承诺；**必须由参赛者本人在演示视频中口头讲解项目（`must include the Entrant explaining the Project (not AI generated)`），严禁 AI 生成讲解或 AI 配音替代**，视频 < 2 分钟并公开上传 YouTube，同时提交至少 1 张网站截图。若使用 Mozilla Otari，还需在提交表填 Otari 账号邮箱并写明使用问题反馈。
+- **地址**：官方 Devpost 实时主页 https://cognizant-agenticweb.devpost.com/ ｜ 官方规则 https://cognizant-agenticweb.devpost.com/rules ｜ 主办方美通社 11 月新闻稿（宣传「$13,000 总奖金」的来源） https://www.prnewswire.com/apac/zh/news-releases/open-agentic-web-challenge-ai--302938371.html
+- **有没有成功案例**：证据等级 **C**（官方现金奖金额与规则明确，仍在投稿期，尚无发奖或到账记录）。**补充更新：此前 45-8 记录为「现金 $10,000、新闻稿宣传 $13,000 含非现金权益、报名约 9,300–9,700+」；新证据为官方实时页（2026-12-29 抓取，显示 `14 more days to deadline`）报名已达 10,303 人，且奖金列表把非现金部分拆得更清楚**：现金部分 First place **$5,000**、Second **$3,000**、Third **$2,000**（合计 **$10,000 in cash**）；附带的 Mozilla Otari **credit 额度**分别为 $1,500 / $750 / $500（三项相加 $2,750），另有 **Employee prize 1 名仅给 `$250 Mozilla Otari credit, SWAG, social promotion`**——本轮实测确认 Employee prize **一分钱现金都没有**。美通社新闻稿把总盘子写为 **$13,000** 属于「现金 + credit 额度」打包估值口径；第三方博客（如 agentel.tech）把 Employee prize 当作普通参赛者可拿或把它混算的行为都应警惕。按当前 10,303 名报名者粗算，3 个公开现金名额中奖率约 **0.029%**（约万分之 2.9），典型高方差竞赛彩票，不是稳定现金流。
+- **参与要求 / 门槛**：官方主页当前倒计时对应截止 **2027-01-11 11:00 GMT-5（即 16:00 UTC，北京时间 2027-01-12 00:00 午夜）**，距本轮核查还有约 14 天，尚未截止。资格：达到居住地法定成年年龄，`All countries/territories, excluding standard exceptions`（45-8 已核官方排除名单为巴西、加拿大魁北克、俄罗斯、克里米亚、古巴、伊朗、朝鲜及 OFAC 制裁地，**中国大陆、中国香港、中国澳门均未被明文排除**）；0 报名费；作品须开源并符合官方规范；非美国获奖者仍需提交 W-8BEN 等税务/宣誓表并自担国际电汇与换汇费用。仅建议本来就在做 Web Agent 互操作开发的个人顺手用 Agent 提效提交，不建议为 3 个名额全职押注两周。
+
+### 80-4 打假与排雷：第三方 AI 竞赛聚合站虚标上万美元现金奖池、`*.challengepost.com` 子域陈旧缓存把已结束赛事标成「还剩 X 天」——本轮 4 组实证对照 `待评估`
+- **状态**：`待评估`
+- **什么项目**：风险与信息源排雷条目（不写假项目收入）。调研中发现中文/英文 AI 竞赛聚合站（`aicompetition.dev`、`competehub.dev` 等）与 Devpost 白标镜像域（`*.challengepost.com`）在搜索引擎中频繁给出错误的高额现金奖池或虚假剩余天数。付钱者本应是大赛主办方，但聚合站/缓存页虚构或夸大的奖金在实际官方页根本不存在，按此立项等于为零奖金赛事白做工。
+- **怎么做**：用 AI Agent 聚合检索「近期 AI 黑客松奖金」极易踩三类坑：① 把加元 `CAD` 或非现金 credit/奖学金总额换算成「USD 现金」并四舍五入放大；② 把 `non-cash prizes` 的纪念证书赛写成 `$15,000 现金`；③ 抓取 `challengepost.com` 子域几个月前的静态快照当作「实时倒计时」。**真人/防骗校验步骤**（建议作为后续所有轮次固定动作）：只用 `https://<slug>.devpost.com/` 官方根域名或主办方官网核对，且必须逐页看 ① 顶部有无 **This hackathon has ended** ② 货币符号是 `$`（USD）还是 `$CAD` / 其他币种 ③ Prizes 区块写的是 `in cash` 还是 `non-cash prizes` / `credit` / `scholarship`（Scholarship $1,500 奖学金也是指定用途学费减免，不是现金）④ Who can participate 是否标 **Students only**（很多 Devpost 学生赛限制学生身份，不是社会公众可报）。
+- **地址**：
+  - 聚合站 Code for Humanity 虚构页：https://www.aicompetition.dev/zh/competitions/code-for-humanity ｜ 官方真实页：https://code-for-humanity.devpost.com/ ｜ Devpost 官方 AI 分类页：https://devpost.com/c/artificial-intelligence
+  - 聚合站 GenHacks 虚标页：https://www.aicompetition.dev/zh/competitions/genhacks-open ｜ 官方真实页（已结束）：https://genhacks-open.devpost.com/
+  - 陈旧缓存子域示例（勿当实时信息）：https://canvas.challengepost.com/ 、https://artsdata.challengepost.com/
+  - 三项「看似在报其实早已结束」的官方页核验：Build with Gemini XPRIZE https://xprize.devpost.com/ （官方复盘确认已颁奖）https://info.devpost.com/customer-stories/build-with-gemini-xprize-hackathon ｜ Qwen Cloud 赛 https://qwencloud-hackathon.devpost.com/ 与 https://qwencloud.com/challenge/hackathon ｜ Slack Agent Builder Challenge https://slackhack.devpost.com/
+- **有没有成功案例**：证据等级 **D**（聚合站虚构/夸大奖金与过期缓存倒计时，不作成功案例，仅作避坑）。本轮 4 组逐字对照硬证据：
+  1. **Code for Humanity（0 元现金被虚标成 $15,000 现金）**：聚合站 `aicompetition.dev` 写「总奖金 15,000 美元；一等 7,500、二等 4,500、三等 3,000 美元，2027-01-10 截止，学生/公众均可」。官方 `code-for-humanity.devpost.com` 与 Devpost 官方 AI 分类页实测为 **`5 non-cash prizes`（现金 $0）**——奖项全部是 Certificate of participation（999 名证书）及 Best Beginner / Most Innovative / Most Practical / Best Overall 四个无金额荣誉奖；真实截止为 **2027-01-15 07:00 EST（北京时间 2027-01-15 20:00）**，资格标 **`Students only`** 且排除职业组织。页面 Requirements 里还残留串题复制文本（要求解决 `self-measurement or reducing measurement-related waste` 测量浪费问题），无企业赞助方。若信聚合站金额，12–16 天做公益项目换回来的只有一张参与证书。
+  2. **GenHacks（CAD 1,050 被虚标成 $10,000 USD，且把已结束写成未结束）**：聚合站写「总奖金 10,000 美元；一等 5,000、二等 3,000、三等 2,000 美元，2027-01-01 截止，学生与公众均可」。官方 `genhacks-open.devpost.com` 实测顶部赫然写着 **This hackathon has ended**（投稿期 2026-11-01 至 **2026-12-26 17:00 EST** 已关闭，2027-01-09 是后续奖项公布节点而非截稿日）；真实现金总额仅 **`$CAD 1,050` 加元**（$500 + $200 + $150 + 4 个赛道各 $50 = 1,050 加元，折合约 750 美元上下），其余全为 Momen/Formaloo/Deployxa/Adaption Lab 额度、软件会员和每人 $1,500 的 YRI Fellow **Scholarship（奖学金名额，非现金）**；资格限定 **Ages 13+ 且 Students only**，主办方为个人名义（Devpost 标签 `Shail & Sharaf`，联系邮箱 Gmail）。聚合站把加元现金数字先换成美元又凭空放大十余倍。
+  3. **`*.challengepost.com` 白标镜像陈旧快照误导**：`canvas.challengepost.com`、`artsdata.challengepost.com` 等镜像页在搜索结果里显示 Build with Gemini XPRIZE「$2,000,000 还剩约 1–2 个月」、Global AI Hackathon Series with Qwen Cloud「$45,000 还剩 7 天」、Slack Agent Builder Challenge「还剩 11 天」（另一个子域又写「还剩 3 小时」，自相矛盾）。回查官方原始页：Gemini XPRIZE 已于 **2026-08-17 截稿、2026-09-25 在 Moonshots LIVE 完成颁奖**（1st place Polyfork 获 $500,000 现金）；Qwen Cloud 赛已于 **2026-07-20 结束**，且官网/奖项细目显示其宣传的 `$70,000+` 是现金+云额度混合（如博客奖、荣誉提名各 `$500 cash + $500 cloud voucher`），Devpost 标签 `$45,000 in cash` 与宣传口径也不一致；Slack Agent Builder Challenge（$42,000 真实现金，赛道头奖 $8,000）已于 **2026-07-13/14 结束**。
+  4. **Agentel 等社区转帖把 credit 当员工奖现金**：见 80-3，Open Agentic Web Challenge 官方实时页明确 Employee prize 只是 `$250 Mozilla Otari credit`，不是可提现现金。
+- **参与要求 / 门槛**：对参与者的要求就是「不付报名费」也不代表零成本——Devpost 学生类小比赛常要求本人学籍身份、全程代码公开开源（可能泄露后续商业化代码）、提交公开 YouTube 视频；若本身非学生却冒用学生身份或伪造学籍报名，违反 Devpost 及赛事规则会导致取消获奖与奖金扣回。工具成本方面，此类零现金学生赛多数不给 API 现金补贴，大模型调用与云部署费用全自理，纯为拿云积分奖励时还要先花现金生成算力，投入产出严重倒挂。
+
+### 本轮给下一轮的新增建议（不改动下方原有 `## 下一轮研究方向` 列表）
+1. 排查国内与跨境可直接人民币/美元收款的**真人技能 + AI 辅助提效**细分平台（例如 Live2D Cubism 建模中「官方软件自带辅助 AI」与非生成式绑骨工具的合规边界，对比米画师、B 站工房、画加/临界等 VTuber 约稿渠道的费率与平台担保规则，严禁把 nizima 当成 AI 出图渠道）。
+2. 继续寻找仍在投稿期、非 `Students only`、Devpost 官方页明确 `in cash` 的美元奖金赛：后续搜索命中聚合站后一律走官方 `*.devpost.com` 根域 `WebFetch` 复核「未结束 + USD 现金 + 非学生限制 + 排除国」四件套，剔除 `challengepost.com` 镜像缓存结果。
+3. 跟进 Meta Horizon Create / Horizon Studio Early Access 候补是否向非美加地区（尤其中国香港/中国澳门）开放官方试用与内购结算文档；若 Meta 后续放宽 MHCP 国家名单，再回填更新 80-1 的准入结论。
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
