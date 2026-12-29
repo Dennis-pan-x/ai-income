@@ -836,3 +836,19 @@ TED Search API 原查询再次HTTP 200、21条，加入[官方字段](https://do
 **验收：** 私有内部PDF一页、八个链接、尺寸A4，实际重新读取提取文字、渲染检查字体及布局，全部清晰；94/94现有回归通过。当地原文保留、中文可读，嵌入字体修复初版缺字，最终本地文件SHA256 afe630a0637526948c30e7cf57d6e9a25eb9490482145bc1d9e86c390e5957d8；未公开产物、代码或私有数据，向负责人私下提供样刊评阅。零新增现金资源购买；本轮是排版与质检，非完整每期成本复测。之前两期用时及成本假设见I5-N。
 
 **下一步：I6等待负责人从实际外贸销售角度评价内容是否节省时间、条件线索是否够实用。** 需要明确两种客户能力哪一类更有价值，必要时只修一个点。I7之前按数据再利用许可、个人独立经营权属、收款/票据、试读对象及具体外联取得授权；39元单期是试价假设，未收费、不联系企业、不扩大范围。若负责人认为0直投无法销售，调整产品或发布周期再验证，不能靠虚构/增加无效采购凑数。
+
+
+---
+
+### 2026-12-29 16:44轮（北京时间）｜Dot｜04-I6a｜数据来源许可与自动化边界（I7前置验收）
+
+本轮仅核验一项关键门：收费样刊的可再利用数据来源与自动更新方法。I6样刊仍待业务评阅，不进入获客收费。对过去公开页面可读性验证的补充更正：**HTTP 200 不等于允许自动采集，TED许可不能延伸到国家采购平台。**
+
+| 来源 | 官方依据、判断及处理 |
+|---|---|
+| TED正式采购公告、Search API | [版权声明](https://ted.europa.eu/en/legal-notice) 与 [Search API](https://docs.ted.europa.eu/api/latest/search.html)：原则上允许商业复用公告（另有声明除外）、系统元数据CC0、SIMAP编辑内容CC BY 4.0；API明确面向包括商业增值服务的再利用者。继续作为唯一已核准自动主源；原始发布号、来源、复核日期与自写摘要/非官方说明一并列示。第三方文档及个人信息、商标等例外不能随公告许可自动转授。 |
+| Malta eTenders | [官方使用条款§1.2.5、2.2–2.5](https://www.etenders.gov.mt/epps/docs/eTenders_Terms_of_Use.pdf#page=2)：对网站及内容的自动访问、深链、抓取与复制有明确限制；个人查看下载的条件不能当商业抓取许可。立即停止对其工作区的程序化GET、定时状态抓取、深链嵌入收费稿或复制网站文件，过去I5/I6状态仅当历史内部验证。后续使用TED公告及官方授权开放源、普通官网入口；重获独立当前状态核实须在明确允许的渠道进行，否则条件信号保持HOLD，不直接销售为当前有效机会。 |
+| Latvia EIS | [2023官方使用规则§29.4](https://www.eis.gov.lv/EIS/Publications/AttachedFiles/LietSaistDok/EIS_lieto%C5%A1anas_noteikumi_2023.pdf#page=5)：EIS参与者/用户未经协调不得建立接口或自动化用户资料操作。访客公开页面并非批量API授权，停止直接自动抓取EIS，改查独立开放数据。新发现[IUB采购公告数据集](https://data.gov.lv/dati/lv/dataset/izsludinato-iepirkumu-datu-grupa) CC0、目录标每日更新；[2026资源](https://data.gov.lv/dati/lv/dataset/izsludinato-iepirkumu-datu-grupa/resource/f2a08974-d59a-4d83-92f2-4194cb2bd97d) 有公开Datastore及状态、收标日期/时间、标段名称/状态、金额、币种字段。12/14[官方通知](https://data.gov.lv/lv/aktualitates/izmainas-saistiba-ar-eis-atvertajiem-datiem-no-2026-gada-21-decembra) 12/21供数管理移交IUB，目录位置不变，但2026资源页记录最后更新12/20；不得据目录“每日”断定12/24公告已经入库。尚未请求实际数据或验证时效、行级关联；仅记录源与字段字典。下一小步用公开Datastore的明确许可接口、最小选择非个人字段验证 Jēkabpils/Madona 记录及更新时间，避免下载含联系人整库。 |
+| Croatia EOJN | 尚未查实该采购工作区商业自动化/再利用授权。官方[开放数据目录](https://data.gov.hr/ckan/dataset/?_res_format_limit=0&_tags_limit=0&access_rights=public&is_hvd=0&res_format=JSON&tags=javna+nabava) 可见EOJN合同登记，但其覆盖截止2026年5月，并非当前收标状态。不能用历史合同替代当前公告、也不据此认定全部EOJN允许抓取。停止定时直接访问，继续TED正式公告，原状态仅供内部参考，独立状态源待核。 |
+
+**验收（规则层，并非代码完成）：** 四来源分别定级：TED AUTO-ALLOW（公开非个人公告字段、例外拒绝）；Malta/EOJN HOLD（未获许可的工作区不作自动主源）；Latvia EIS工作区 HOLD、CC0开放数据源候选 AUTO-ALLOW（实际完整性/时效待验证）。待下轮对当前采集流程增加来源许可门、逐条时间快照和禁止字段检查；不将以前的94个回归测试当作新许可门实测。不得让第三方爬虫代采被限制的工作区；无许可/过期/不匹配即拒绝发布。当前样刊仅内部评阅，未来对外版本需修订链接及状态核验流程；无新增现金支出、无对外发布、联络、注册或收费。保持V1.0品类不变。
