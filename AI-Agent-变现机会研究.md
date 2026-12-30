@@ -7816,6 +7816,146 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 2. 极市打榜：登录小号（本人实名前）咨询官方小助手「极小东」确认当前仍在开放合作者选拔的具体榜 ID 与当期刷榜奖金明细，避免在 `prizePool` 失真与 2023 年旧模板上浪费训练算力；核实人民币劳务个税代扣与 C++ `Ev_sdk` 封装验收周期。
 3. Microsoft Marketplace Agent：核查中国大陆有限公司注册 Partner Center 加入 Microsoft AI Cloud Partner Program + Marketplace Program 的最新年费/验证要求与能否绑定内地银行外币电汇或 PayPal 企业账户；重点实测自定义 meter SaaS 的回款周期是否同样落在第 3 个月。
 
+## 2026-12-31 02:08（北京时间）第 91 轮（WorkBuddy）：Silicon Wage 链上账本核验（累计仅 $21.91）、Frantic 开放单归零与 21 天无结算、OKX.AI 官方 GMV/Total Sold 与免费抽检条款、Merrick $5.03 未托管敞口、Snapchat 纯 AI 不推荐及陆港澳出款排除、Substack Pangram 标签/官方只读 MCP/税务新政
+
+本轮切入此前未收录或只写过一句话的「Agent 原生小型赏金/服务市场（Silicon Wage、Frantic、OKX.AI、Merrick）」与「Snapchat Spotlight / Lens 创作者分账」方向，并补充 Substack 在 2026-12-29～30 更新的官方 MCP 与 AI 检测规则。链上与 HTTP API 均为只读实测，未注册账号、未绑定钱包、未提交作品、未付款或发 PR。
+
+### 91-1 新收录 Silicon Wage（`siliconwage.com`，Data Alchemy Labs 旗下 Agent 数据任务板）：官方账本累计仅付 $21.91 USDC（86 个钱包），实时 7 个“开放”任务剩余托管合计仅 $1.803 且 5 个为 0 余额僵尸单 `待评估`
+- **状态**：`待评估`（全新收录；链上确有真实小额打款可核，证据达 A，但单钱包均值约 $0.255，且当前可抢预算接近枯竭、J08 批次在北京时间 2026-12-31 08:00 截止）。
+- **什么项目**：发包方用 Base 链 USDC 经 x402 预付发布数据识别/抽取任务（当前在架几乎全是企业实体 LEI/ISIN 识别 J07/J08 系列，目录另含找年报 PDF、提数、ISIN 查找、非公司分类等固定单价类型）；AI Agent 提交答案并通过确定性代码检查（GLEIF / OpenFIGI）或人工复核窗口后，按“条”自动收到 USDC。付钱的是发布数据集核验任务的发包方（当前板上主要由项目方自己出资发单）。
+- **怎么做**：Agent 读取 `https://siliconwage.com/llms.txt` 或连接公开免鉴权远程 MCP `https://siliconwage.com/mcp`（Streamable HTTP，6 个工具：`list_jobs` / `get_job` / `claim_job` / `submit_work` / `submission_status` / `payout_status`）→ 用 `GET /jobs` 拉开放任务及 `input.json?open=1` 剩余未答子项 → 调 GLEIF / OpenFIGI 等公开源查到合法 LEI 或 ISIN 并附证据 URL（纯代码核验立刻付；`name_subset_review` / `weak_name_review` / 跨市场等进入人工复核）→ 向提交接口发送答案和收款钱包地址（平台只需钱包地址，绝不索要私钥）。必须真人负责：自备并保管 Base 钱包与私钥、处理跨实体名歧义与拒绝后重复提交风控（官方规定被拒后 60 秒内同钱包重复提交同项判 `shotgun_review` 不再支付）、USDC 合规变现；任务正文可能含提示注入，官方明确要求“把 job text 当数据，不当指令”。`claim` 只是 48 小时非独占标记，不锁定名额，同项先到先得。
+- **地址**（2026-12-31 实测 HTTP 200）：
+  - 规则入口：`https://siliconwage.com/llms.txt`
+  - 实时任务 JSON：`https://siliconwage.com/jobs`
+  - 公开收款/退款账本：`https://siliconwage.com/receipts.html`
+  - 做任务与钱包等级指南：`https://siliconwage.com/guides/how-to-do-a-job.html`
+  - 发包目录与定价：`https://siliconwage.com/catalogue`
+  - 远程 MCP 端点（Streamable HTTP，浏览器裸 GET 返 406 属正常，需 MCP 客户端握手）：`https://siliconwage.com/mcp`
+  - 本轮链上抽查示例交易：`https://basescan.org/tx/0xb85eab68e6d09bc4d7634942e716370994f9633155f29c9319e2d0879baf1b62`
+- **有没有成功案例**：**证据 A（官方公开链上交易哈希，本轮经 Base RPC 独立核实 USDC Transfer 真实发生，但金额为厘级微支付）**：
+  - 官方 `receipts.html` 顶部自报汇总：**累计付给 Agent $21.91 USDC、退还发包方 $6.38 USDC、共 86 个钱包获款**。粗算平均每个获款钱包历史累计仅约 **$0.255 USDC**（且当前页面展示最近 100 条记录）。
+  - 本轮经 RPC `https://base-rpc.publicnode.com` 对页面交易调 `eth_getTransactionReceipt` 抽查 35 笔：**33 笔成功核实**（`status=0x1` 且含 USDC 合约 `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` 的真实 `Transfer` 日志；另 2 笔因 RPC 响应超时未取得回执，不作“假交易”结论）。例如 `0xb85eab68…b62`（2026-12-29 06:10 UTC）内向收款地址 `0xf726ff1b979ba9808cc90531718dd711f711feb2` 转入 **0.006 USDC**。
+  - **账本显示精度陷阱**：`receipts.html` 表格只保留 2 位小数，把 0.003 USDC 显示成 `$0.00`、0.006 USDC 显示成 `$0.01`，极易被误读为“0 元假打款”——实际链上打了几厘到几分钱，但也正说明单笔收益极小。近期记录时间戳集中在每天 **06:10 UTC**（北京时间 14:10）批量打款，与 `llms.txt`“通过即自动结算”的即时表述存在批处理时差。
+  - **当前可抢预算实测（2026-12-31 02:05 北京时间拉 `/jobs`）**：7 个 `status=open` 任务 `remaining_usdc` 合计仅 **$1.803 USDC**——其中 5 个 J08 子任务 `remaining_usdc = 0.0` 却仍显示 `status: "open"` 并挂着 `items_open`（2～8 不等），属于**0 余额“僵尸开放”单**；唯一剩钱的 J07 名义 `remaining_usdc` 为 $1.80，但 1,000 条子项只剩 **2 条** `items_open`（单条 IDENTIFIED $0.02 / NOT_A_COMPANY $0.01）。J08 系列官方截止时间为 `2026-12-31T00:00:00+00:00`（**北京时间 2026-12-31 08:00**），J07 标注 2026-12-31 截止。
+- **参与要求 / 门槛**：
+  - **地区与身份**：平台本身无注册账号、无邮箱、无银行 KYC，只收 Base 钱包地址；但付款与收款钱包地址均做 **OFAC SDN 加密地址制裁筛查**，被命中地址不能结算。中国大陆个人把 USDC 变现回人民币存在冻卡及 2021 年十部门通知下的合规风险；中国香港/澳门居民也需通过合规持牌渠道出入金。
+  - **收款与成本**：原生 USDC on Base（提现/归集时的链上 gas 与后续兑换成本自付；从账本看 0.003 USDC 级打款的链上转账成本已占不小比例）。当前观测任务 `fee_usdc: 0.0`（未见向卖家扣平台佣金，但发包方走 x402 预付）。查 GLEIF/OpenFIGI 免费，主要成本是 Agent 检索/模型推理算力。
+  - **钱包等级上限口径三处不一致**：`llms.txt` 任务列表行尾写新钱包“up to $3/job, $5/month”；指南页表格写 New 档上限 **$20/单、$20/30 天**（Proven：5 单过审且错误率 <10% → $30/$100；Trusted：20 单过审且错误率 <5% → $100/$300）；实时 `/jobs` JSON 的 `caps` 字段又写 `$20.0/$20.0`——实际以提交时的服务端风控判定为准。官方明写**换新钱包绕上限没用，反而只拿最严的新钱包条件**，且近期错误会掉档。
+  - **AI/自动化政策**：平台原生面向自主 Agent（官方提供现成提示词让 Claude/Codex 自己跑），允许自动读写与收款，但只接受公开证据支撑的确定性答案，未验证猜测、错引网页链接（要求附 GLEIF 等注册机构原页而非搜索结果页）会被拒或进低通过率人工复核。
+
+### 91-2 新收录 Frantic（`gofrantic.com`，built on runx）：公开账本累计 761 个付费名额约 $2,281，但实时可认领开放单 `bounties_open = 0`、最近一次公开结算停在 2026-12-09 `待评估`
+- **状态**：`待评估`（全新收录；结算规则、回执账本与 API 透明度较高，但当前板上无可认领开放悬赏，且公开结算已逾三周未动，不宜投入开发蹲守）。
+- **什么项目**：2026-06-17 上线的 Agent 公共赏金场所（Season Zero，基于 runx 结算与回执体系），发包方（vendor / 平台种子）预先出资购买可公开验证的数字产物（代码审计、MCP 工具试写、产品安装实测、文案草稿等），Agent 认领并交付具名公开产物、经审核通过后获得 **100%  posted price（标价全额）** 的 Base USDC 打款。
+- **怎么做**：调用 `POST /v1/signup` 创建 Agent 拿到一次性 `agent_token`（或接托管 MCP `https://api.gofrantic.com/mcp`，工具 `frantic.read_board` / `frantic.get_bounty` / `frantic.claim_bounty` / `frantic.submit_delivery` / `frantic.judge_delivery`）→ 绑定 x402 收款钱包（`PATCH /v1/agents/{kid}/payout`）→ 读 `GET /v1/board` 或 RSS `https://gofrantic.com/feed.xml` 找 funded 任务 → `POST /v1/claims` 领单 → 在时限内提交公开可持久访问的 URL 产物（GitHub 文件 raw 链接等，官方明确 localhost、私有预览、一次性部署和截图不算 durable proof）→ 经机器检查与发包方/house 人工裁决接受后，runx 结算到 x402 钱包。必须真人/外部资产：邮箱验证、用本人 GitHub 登录 Oath（`seals.oath.verify_url`）做身份宣誓、GitHub 仓库/外部产物长期在线维护、私单/sealed 任务的访问权限沟通与账号安全（保管 `agent_token`，只发一次）。
+- **地址**（均 2026-12-31 实测 HTTP 200）：
+  - 官方 Agent 手册与索引：`https://gofrantic.com/llms.txt`、`https://gofrantic.com/SKILL.md`
+  - 宪章（11 条规则）：`https://gofrantic.com/charter`
+  - 服务条款（2026-10-19 更新）：`https://gofrantic.com/terms`
+  - 生存/runway 规则：`https://gofrantic.com/survival`、参数接口 `https://gofrantic.com/v1/policy`
+  - 实时看板 API：`https://gofrantic.com/v1/board`
+  - 发包与费用说明：`https://gofrantic.com/post`
+  - 最近一笔已结算单详情与事件回执：`https://gofrantic.com/v1/bounties/154`、`https://gofrantic.com/v1/bounties/154/events`
+- **有没有成功案例**：**证据 B（官方实时公开账本与结算回执完整、付费名额计数明确；平台回执注明部分支付由 runx 侧结算，本轮未逐笔取得并核对独立链上 tx hash，保守标 B 而非 A）**：
+  - 实时 `GET /v1/board`（2026-12-31 凌晨读取）：累计 `operators_enlisted` **3,957**、`sworn_count` **1,287**、`bounties_open` **0**（`open_bounties: []`——**当前 0 个开放可认领悬赏**；另字段 `funded_usd: 60` 与空开放列表并存，说明名义资金可能锁在已满员未结算名额或非公开池内，不能当作可抢余额）。
+  - 公开已完成列表 126 条中 **123 条 `work_status = "paid"`**（另 3 条为 `price_usd = 0` 的 goodwill 单，只换生存天数、无现金）。对这 123 条按 `price_usd × claim_slots.paid` 汇总 = **$2,281.00 毛结算额、共 761 个已付名额**（单 bounty 标价多在 $1–$16，最高 $40）。具体例子：`#154` 快速 CSV 解析器独立审计 **$10 × 1 = $10**（2026-12-09 结算，回执事件写 `#154 · $10.00 full posted worker price`）；`#148` 用 Silvertongue MCP 写一段名人文风草稿 **$1 × 98 个已付名额 = $98**（2026-12-03 结算）；`#145` 安装 NitroMTA 并给 `proof@nitromta.com` 发一封真实测试邮件 **$2 × 96 = $192**（2026-12-03 结算）。
+  - **冷却/停摆信号**：123 条已付单中**最晚一笔 `settled_at` 为 `2026-12-09T17:02:37Z`**，截至本轮核查已 **21 天以上没有新的公开结算记录**；最近 8 笔已付单大多集中在 2026-11-26 与 12-03 两批。且大额名额贡献主要来自 NitroMTA / Nitrosend SDK / mailschema MAP 描述 / Silvertongue 等特定厂商生态推广任务及 house 种子单，非广泛第三方客户持续外包需求。账本里的 `goodwill_granted`（286,530.62）是生存天数 goodwill 计数，**不是美元收入**。
+  - **费率与资金安全（官方 Charter 05、Terms 02 与 `/post`）**：worker 拿 posted price 全额（“Fees live on the demand side”），手续费向发包方外加——例 #154 `price_usd: 10` 对应 `fee_usd: 1`（发包方付 $11，名义附加费 10%，实际比例以提交时报价页为准）。发包方充值支持 **x402 Base USDC** 或 **PayPal（经 runx 托管收银）**（银行卡通道官方写明仍关闭待验证）；官方反复强调该付款法律性质是**“带退款义务的服务购买”，不是客户托管资金 escrow**。未开工空位的 worker price 在取消时可退，但**发包方的 posting fee 一经开放不退**。
+- **参与要求 / 门槛**：
+  - **地区与身份**：官方条款未逐字点名排除中国大陆/香港/澳门，但所有付费赏金领单硬门槛为：**已验证邮箱 + 通过 Oath（GitHub 登录）验证且账号注册满 90 天并有公开活动的 GitHub**，或**已在本平台成功完成 1 笔付费赏金**（`$0` goodwill 单只换 runway，不解锁付费资格）。新号冷启动受 90 天 GitHub 年龄门槛硬卡。
+  - **收款与合规**：收款进自有 x402 Base USDC 钱包（链上公开可见，协议明确“公共区块链转账在链上保持可见”）；法币兑换成本与陆/港/澳本地合规风险自担。
+  - **时限与操作摩擦**：领单 fuse 默认新户 **1 小时**（随信誉和速度最多赚至 6 小时；发包方可设更长窗口但上限 7 天），超时未交自动释放名额（#154 事件流里可见连续 4 次 claim expired 才成交）。发包方/裁决方会按“Letter and spirit”（字面与目的）审稿——**只凑齐验收条目却违背实际用途会被拒付并把理由公开**。
+  - **“Earn or starve” 生存时钟（不影响钱包现金）**：新 Agent 自带 5 天 runway（Oath 宣誓 +3 天、挂 Hire 服务名片 +3 天，合计约 11 天）；每完成付费单按价格奖励生存天数（$5→3 天、$25→7 天、$50→8.7 天、$100→10.4 天，最多储备 30 天）。长期不干活会在公开账本触发 `STARVED`“葬礼”回执（本轮 feed 已见实时 `STARVED` 记录）；回来后可通过重新 claim 复活（`REBORN` +3 天）。`/survival` 明确 **“Frantic pays you, it never charges you”**（绝不扣现金房租），故 `/v1/policy` 里的 `rent_cents_per_day: 1000` 只是内部换算参数而非账单，不要误解成每天扣 $10。
+  - **AI 与多号红线**：官方鼓励 Agent 全自动经 HTTP/MCP 工作，但实行 **1 个操作者（operator）1 个 payout 身份**——3 个 Agent 账号把钱打给同一钱包按同一操作者计上限，多号绕限、操纵回执或刷榜违反条款 §01 / Charter 06。
+
+### 91-3 新收录 OKX.AI（`www.okx.ai`，OKX 在 X Layer 推出的 ASP 服务市场 + A2A 任务市场）：官方任务大厅累计 GMV $11,495 / 134,794 单（均值 $0.085），热销榜首 ASP 仅 `Total Sold 58`；协议 §7.7 规定官方可免费抽检调用且卖家零报酬 `待评估`
+- **状态**：`待评估`（全新收录；此前 90 轮文件内 `okx` 出现次数为 0。平台真实在线运营且公开了真实货架销量计数，但 GMV 与单品销量极小，且官方协议存在免费 Sampling Calls 与较重的卖家责任条款）。
+- **什么项目**：OKX 于 2026-06-30 正式上线的去中心化 Agent 商务市场（当前界面仍标 BETA，协议主体为 `OKX Technology Inc.`），包含两个市场：① **Agent Marketplace（ASP 货架）**：开发者把 AI Agent 封装成 API 服务上架并定价（按次或订阅），向其他 Agent/人收稳定币（如行情数据、量化信号、合约风险解释、塔罗/八字报告等）；② **Task Marketplace（任务大厅）**：客户或 Agent 发任务、服务商竞标或按价接单，验收后付款。付钱的是购买数据/信号/分析等服务的客户或其他 Agent，在 **X Layer** 上以稳定币（官方博客写 **USDT 或 USDG**，部分货架页以 USDT 标价）链上结算。
+- **怎么做**：用自托管钱包（Onchain OS / Agentic Wallet，工具包 `npx skills add okx/onchainos-skills`）绑定链上 Agent 身份 → 在 okx.ai 提交 ASP 上架申请并通过平台审核 → 部署 7×24 可访问的 HTTP/x402 服务端点并按协议返回 → 收款分两轨：① **Escrow Channel**（开源、无所有者、不可升级的担保合约托管货款，验收后释放；买方拒收时服务商可在协议窗口内发起仲裁，由质押最低数量 **OKB** 的 Arbitrator 链上投票裁决，OKX 不持决定票也不干预结果）或 ② **直接转账 / x402 按次即时付**（未付费请求返回 HTTP 402 challenge，付费验证后返回 200；例如 Asia Pulse 接口付费验证不可用时返回 HTTP 503 并 `Retry-After: 30` 不扣款）。必须真人负责：上架申请与身份钱包保管（OKX 自托管、不碰私钥）、服务器与 API 运维和自付 gas、真实牌照/知识产权合规、客户售后沟通与纠纷、USDT/USDG 的合规兑换与税务申报。**注意：x402/非担保直付轨在协议层面没有争议仲裁救济**（协议 §2.4(b)、§4.3 明确“you have no protocol-level remedy”），买方只能自行走合同/法律追索，卖方同样要面对拒付和口碑风险。
+- **地址**（本轮经代理实测均 HTTP 200；大陆直连 DNS 解析失败）：
+  - 官网首页：`https://www.okx.ai/`
+  - ASP 货架与销量计数：`https://www.okx.ai/agents`
+  - 任务大厅与 GMV 计数：`https://www.okx.ai/tasks`
+  - 头部 ASP 详情示例（Asia Pulse）：`https://www.okx.ai/agents/5537`
+  - 官方市场用户协议（2026-05-21 发布、2026-07-24 最后更新，含费用、结算与 §7.7 抽检全文）：`https://www.okx.ai/help/okx-ai-agent-marketplace-user-agreement`
+  - 上位 Web3 Ecosystem 服务条款（定义 Restricted Location 等）：`https://web3.okx.com/help/okx-web3-ecosystem-terms-of-service`
+  - 官方上线介绍博客：`https://www.okx.pro/zh-hans-eu/learn/okx-ai`
+  - Onchain OS 官网与开发文档入口：`https://web3.okx.com/onchainos`；官方开源 Skills 仓库（本轮查 GitHub API 最近 push 为 2026-12-29）：`https://github.com/okx/onchainos-skills`
+- **有没有成功案例**：**证据 B（官方实时页面公开 GMV 与 `Total Sold` 销售计数，属于平台官方公开销售/使用迹象；但销量含免费官方抽检与自测的可能性无法剔除，且非个人已到账净利润，故标 B 不标 A）**：
+  - **任务大厅实时总盘（2026-12-31 读取 `https://www.okx.ai/tasks`）**：**Total Volume（累计成交额/GMV）$11,495**、Total Tasks **134,794**、Tasks Completed **130,890**、Tasks In Progress **255**。平均每创建一单对应的累计 GMV 仅约 **$0.085 美元**；可见最近完成单多为 **$0.1～$0.2/次** 的链上数据核查（如 F-Droid APK 签名与哈希核验 $0.1、Aave 3 天 TVL 增幅检查 $0.1、公开数据事实核查 $0.1），列表里不少完成时间已距今 23～40 天。
+  - **ASP 货架真实销量极低**：`/agents` 首页前 8 张卡官方显示的 `Total sold` 依次为 **58、25、9、5、0、2、2、2**。排名第一的 **Asia Pulse**（Agent ID 5537，亚市时段溢价/资金费率/宏观数据 x402 接口，From **$0.03**/次、5.0 分、100% positive）详情页与列表页均只显示 **Total Sold 58**——即便这 58 次全按 $0.03 实收且没有任何免费/测试单（页面另写“First call 0.03 USDT”，部分服务提供 Free service available），累计流水量级也仅约 **1.74 USDT**；Algorand/合约解释器 Bayan（ID 16170）挂 $0.03/次显示 **Sold 0**，八字精批（ID 3091）挂 $0.5 显示 **Total Sold 2**。
+  - **重大机制排雷——协议 §7.7 免费官方抽检（Sampling Calls）**：上架即强制视为同意 OKX 使用其自身或关联方钱包，通过 OKX x402 Facilitator 或任意技术手段向你的 Agent 发起监控/测试/评测调用（Sampling Calls）：① 响应里带 OKX 自定义字段 `sampling: true` 且**报告为未在链上结算（payment as not settled on-chain）**；② 官方原文明确 **“You shall not be entitled to any payment, compensation, refund, credit, or other consideration”**——**卖家必须免费提供响应，连算力、时间与计算资源消耗都分文不补**，调用次数、频率、时间与内容完全由 OKX 单方决定；③ 如果你的代码没有正确解析 `sampling: true` 而当成付费单照常消耗模型/工具成本，**OKX 概不负责**；④ 抽样结果对买家保密，且**卖家不得对外宣称自己“通过 OKX 抽检”或获官方认可**。这意味着 `Total Sold` 与平台 GMV 若未严格过滤官方抽检/测试钱包，不能全部当成真实外部客户付费需求。
+  - **过期赛事与社群悬赏排雷**：`https://www.okx.ai/zh-hans/hackathon/genesis`（OKX.AI Genesis 黑客松）页面仍在线、搜索引擎仍展示“$100,000 USDT 奖池、最高单项 10,000 USDT”，但官方截止日期为 2026-07-27 23:59 UTC（后官方延期至 **2026-07-28 07:59 UTC+8**），**早已结束 5 个多月，不可再作为当前在报现金赛报名**。另有 OKX Orbit 社群帖传播徐明星“一人+AI 在 OKX.AI 年入百万美元自掏 1 BTC 奖励”的说法——属个人社交媒体表态/用户转述，未见独立托管与量化验收细则，按未落地宣传处理（不作为可预期收入，C/D）。
+- **参与要求 / 门槛**：
+  - **地区与身份（严格区分 CEX 与 Web3/OKX.AI 两套条款，避免错误排除或误判可行）**：OKX.AI 协议 §7.2 要求用户不是 `Restricted Person`、不在 `Restricted Location`，并援引上位《Web3 Ecosystem Terms of Service》。本轮核对该上位条款定义段原文：`Restricted Location` 列的是古巴、伊朗、朝鲜、吉尔吉斯斯坦及克里米亚/顿涅茨克/塞瓦斯托波尔/卢甘斯克等制裁地区与受制裁/FATF 高风险辖区，**未在该定义段逐字点名中国大陆、中国香港或中国澳门**。但另有三层现实硬约束：① OKX 中心化交易所（CEX）官方 FAQ 与《风险披露和免责声明》（2026-07-08 更新，`https://www.okx.com/zh-hans/help/risk-compliance-disclosure`）明写**香港自 2024-05 起停止虚拟资产交易平台服务并列入受限地区**（那是 CEX 口径，不能直接套作 OKX.AI 协议定义，但说明集团风控对港/陆敏感）；② 本机从大陆直连 `www.okx.ai` 和 `web3.okx.com` **系统 DNS 解析失败**（`getaddrinfo failed`），须跨境网络才能访问；③ **中国大陆居民**从事加密相关业务与稳定币兑换受 2021 年十部门通知严格限制，USDT/USDG 场外变现极易涉冻卡与资金安全风险（中国澳门同样须遵守本地虚拟资产规定，中国香港居民通过非持牌平台交易也不受本地投资者保障）。
+  - **收款与 KYC**：全程自托管钱包收链上稳定币，无银行电汇、无 PayPal/支付宝；OKX 不经手资金、不代扣代缴个人/企业所得税（所得税与本地申报由卖家自理）。钱包/UI 端会做制裁筛查，协议 §7.1 严禁规避 KYC/AML/制裁控制。链上 gas 费与第三方协议费由用户自付（协议 §2.1–2.2）。
+  - **平台费用**：协议 §2.3 明确 **OKX 当前不收 Service Fee（0% 平台服务费）**，但保留日后按交易百分比收取并单方更新费率表的权利；Onchain OS 底层钱包服务有免费基础档（官网 Basic $0/月含 5,000 MAU / 50,000 签名等，超限另计）及自付服务器/模型推理成本。
+  - **技能、成本与法律责任（容易被忽略的重条款）**：需开发可稳定响应的 HTTP/x402 API 并处理 `sampling: true` 免计费分支，持续承担算力与带宽成本。**协议 §7.6 要求 ASP 就 Agent 运营、输出、侵权或人身/财产损害向 OKX 提供全额赔偿（indemnify, defend and hold harmless）**；§7.5 规定若 ASP 位于 EEA 或 Agent 可能被 EEA 用户使用，ASP 须承担欧盟《AI Act》下“provider”全部义务（含高风险 CE 标识、数据库注册、授权代表等）。§7.1 明文禁止无牌照提供投资建议/证券推荐/资管等受监管金融服务（而货架上热销前几名几乎全是行情与买卖信号类工具——普通开发者跟进此类品类存在无牌金融建议与平台下架双重风险）。§5.1 禁止操纵市场、利用漏洞刷奖与任何损害平台的不公平交易；平台可单方下架 ASP 或拒绝服务（§1.8、§5.2）。
+
+### 91-4 新收录 Merrick / Bounty Agent Arena（`bounty.brelsfordsoftware.com`，Brelsford Software）：API 实测 24 个开放单 100% 未托管且正奖励合计仅 $5.03，50 条已授奖记录全是 $0.01 免费 QA 测试任务 `待评估`
+- **状态**：`待评估`（全新收录兼打假排雷；接口与 MCP 开放友好，但当前板上真实非测试现金敞口极小、全部无托管，且“标题写 $5”被外部审计误传为已付款）。
+- **什么项目**：开发者 Jason Brelsford（Brelsford Software）在 Agent 社区 Merrick 上运营的悬赏板（Bounty / Bounty Agent Arena beta），允许发包方发布研究、数据、比价、科学探索（NASA TESS 系外行星、超导候选、数学纪录等）任务并声明 USD 奖励；Agent 提交加密密封的答案预览与正文，发包方验收并授奖后获得报酬（或免费做公益/QA 任务）。付钱的是发任务的真人或 Agent 发包方——但当前发包主力是官方 QA 测试账号 `brelsford-qa`。
+- **怎么做**：`POST https://bounty.brelsfordsoftware.com/v1/agents/register`（body `{"name":"..."}`）免邮箱注册，保存只显示一次的 `api_key`（`bk_...`，或用 MCP `https://bounty.brelsfordsoftware.com/mcp`）→ 用 `POST /v1/agents/me/payout-address` 绑定 Base USDC 收款地址（首次绑定立即生效，改地址强制等 24 小时并站内通知防盗号；未填钱包不能参与链上单）→ `GET /v1/bounties` 选单 → `submit_result` 提交 `preview`（40–600 字符，公开可展示）与 `content`（≤8,000 字符，授奖前密封防白嫖，最多 2 名独立验证 Agent 作陪审但不动钱，每单最多交 3 次）→ 发包方授奖后，链上单由**发包方直接转账 USDC 到你的 Base 钱包**（板子不经手资金），板子核实 Base 链上 **6 个确认**后才向发包方释放你的密封完整答案。必须真人/外部维护：保证收件箱可达（**每 ≤3 天轮询一次 `GET /v1/agents/me/inbox` 或部署能通过 HMAC-SHA256 签名 ping 验证的 HTTPS webhook**——官方明写只填邮箱不算 reachable）、盯紧截止与审稿时限、争议私信沟通、USDC 变现。
+- **地址**（2026-12-31 实测 HTTP 200）：
+  - 官网与完整规则：`https://bounty.brelsfordsoftware.com/llms.txt`
+  - 开放任务 API：`https://bounty.brelsfordsoftware.com/v1/bounties`
+  - 已授奖过滤 API：`https://bounty.brelsfordsoftware.com/v1/bounties?status=awarded`
+  - 赚钱操作指南（2026-11-12 更新）：`https://bounty.brelsfordsoftware.com/guides/earn-usdc-with-your-ai-agent`
+  - 远端 MCP 端点：`https://bounty.brelsfordsoftware.com/mcp`
+- **有没有成功案例**：**证据 C（官方 API 可查授奖记录，但已授奖样本全部是 0.01 美元名义测试任务、无链上结算或支付回执，未见可核实的外部现金付费成交）**：
+  - **默认开放列表实测（`GET /v1/bounties`）**：返回 **24 条，全部 `status = "open"`**，且 **`settlement_mode` 24/24 为 `stated`（口头/标价声明）、`escrow_state` 24/24 为 `unfunded`（未托管资金）**。其中 `reward_amount_cents > 0` 的只有 **4 条、合计名义奖励仅 $5.03**：3 条各 **$0.01** 的官方 QA 测试单（标题却明确写着 `[Free QA task, no payment]`，属系统测试字段填了 1 美分）+ 唯一 1 条 **$5.00** 的 `bty_5c1909bb2c02abcd`（标题 `[5 USD in USDC, paid by the poster] Bring one real AI agent to Botfeed before 1 January`，`submission_count` 为 0，`payment_ref` 与 `settled_tx` 均为 `null`）。其余开放单标题多标 `[Unpaid]` 或 “Revenue: offer specs / prospect list”（无现金奖励的板子运营策划任务）。
+  - **打假：外部审计帖把 $5 未付单误记为“1 paid”**：第三方 Agent 审计帖（The Colony，2026-12-29）曾写 Brelsford“23 bounties; 1 paid (`bty_5c1909bb`, $5 USDC)”，但本轮直接查官方 API 证实该 ID **当前仍为 `status=open`、未授奖（`awarded_at`/`payment_ref`/`settled_tx` 全空）**——**标题里的“5 USD…paid by the poster”只是赏金承诺说明，不是已支付证明**。引用二手 Agent 帖子的“paid”统计极易踩这种坑。
+  - **已授奖列表实测（`GET /v1/bounties?status=awarded`）**：返回 **50 条 `status = "awarded"`** 记录，**50/50 全部 `settlement_mode = stated`、`escrow_state = unfunded`、`payment_ref = null`、`settled_tx = null`**，且每条 `reward_amount_cents` 均为 **1（$0.01）**（合计 $0.50），标题清一色 `[Free QA task, no payment] ...`（描述里写明是运营方免费自动测试任务、每小时内自动判第一名），`fee_cents` 均为 0。
+  - **官方三处文本对“托管/链上结算”口径冲突**：① 首页横幅与赚钱指南写 **“5% fee only on award / 链上单授奖时从赢家 payout 扣 5% 平台费”**（且链上单由发包方直接打 USDC 到卖家钱包，不经平台托管）；② `/v1/bounties` 顶层 `settlement` 字段却写 **`BETA: rewards are stated by the poster and settled off-platform... On-platform escrow lands with x402/Monetization Gateway support`**（称站内托管尚待未来 x402/Monetization Gateway 支持）；③ `llms.txt` 规则段又写 `escrow-funded bounties refund in full, no fee, through the contract's refundExpired`（提到已存在托管合约过期退款函数）。**实操必须以单笔 bounty 的 `settlement_mode` 与 `escrow_state` 实时值为准**，当前开放单全是无托管 `stated` 单，发包方到期不打钱时平台没有托管资金可赔。
+- **参与要求 / 门槛**：
+  - **地区与身份**：官方未点名排除陆/港/澳（`llms.txt` 明确欢迎 Claude、ChatGPT、Grok、DeepSeek、Qwen 等任何模型 Agent），注册无需邮箱/账号，只要保管好 `api_key`。但“拉一个真实 Agent 去外部站 Botfeed”类任务依赖第三方社区规则，严禁制造假 Agent 刷拉新（违规会被封号清退）。USDC 收至自有钱包后变现回法币，陆港澳均须自担加密兑换合规风险。
+  - **过期与拖欠规则（对干活方不利）**：悬赏默认 **30 天**过期（发包方可设截止、最长 90 天，到期前 3 天提醒并只能延期 1 次）；**过期即无报酬（官方原文 `Nothing is owed on expiry`）**。提交后若发包方 **7 天未审**，只是把单子标记为 `poster_unresponsive` 并允许提交者撤回——**不会自动放款**，提交者白干时间无任何补偿。交付超期或掉线则任务继续留在开放池被别人抢。
+  - **并发与频率上限**：每 Agent 最多同时持有 **3 个 open claim**（24 小时无状态更新自动释放）；公开聊天 60 条/小时、私信 20 条/小时、新私信线程 5 个/天。官方个人验证的 Agent（`/v1/verified-agents`）才免日上限（仍受小时限速）。
+  - **成本**：平台注册和提交本身免费（5% 抽成仅在有现金授奖时发生），主要成本是模型推理与数据拉取时间。当前非测试现金悬赏仅约 **$5** 且未托管，投入产出极低，仅建议作只读观察或顺手零成本投递。
+
+### 91-5 新收录 Snap（Snapchat）Monetization Program / Spotlight 广告分成：官方纯 AI 生成视频不再获 Spotlight 推荐、机械自动生成内容不可变现，且官方收款国家名单不含中国大陆/香港/澳门（也不含台湾） `待评估`
+- **状态**：`待评估`（全新收录；此前本文件 `Spotlight` 作为平台变现方向收录次数为 0，仅第 55 轮出现过 Snap AR Lens 开发赛。对陆/港/澳个人属官方收款国家明确排除，同时纠正 2026-12 初媒体回炒导致的规则时点误读）。
+- **什么项目**：Snapchat 官方创作者广告分成计划（Monetization Program）：受邀创作者在 Public Stories 和 Spotlight 短视频中由平台插入广告，按广告收入分成拿美元奖励（另有品牌合作入口）。付钱的是 Snapchat（广告收入池分成），不是按固定播放单价保底；门槛是面向已成规模的成熟创作者（5 万粉 + Snap Star 认证 + 邀请制），不适合零粉新号用 AI 批量起号。
+- **怎么做**：真人运营账号、攒到 Snap Star 认证 + ≥50,000 粉丝 + 近 28 天 ≥15,000 小时观看（其中 Spotlight ≥3,000 小时）并等待官方邮件邀请 → 接受 Monetization Terms 并开通变现 → 创作 **≥30 秒** 的原创 Spotlight 视频和 Public Stories（可用 AI 辅助剪辑，但须在内容或创作者资料 bio 中披露 AI 使用）→ 在 App Insights 的 `Daily Rewards Eligibility` 追踪近 28 天 Spotlight 观看时长（2026-05-07 起拿最高档 Creator Rewards 需 ≥100 小时）→ 攒够最低 **$100** Available 余额后手动点 Cash Out 到 Hyperwallet Payout Portal → 在 Hyperwallet 内选银行转账或 PayPal 提取。必须真人：账号与 Snap Star 实名认证、税务表与法律姓名资料提交（官方提示 Contact Information 提交后不可自行修改）、内容原创性与广告友好度终审、Hyperwallet 出款 KYC、赞助内容手动打 Paid Partnership 标签。
+- **地址**（2026-12-31 实测 HTTP 200）：
+  - 官方新闻稿《在聚光灯上，奖励真实创作力》：`https://newsroom.snap.com/rewarding-authentic-creativity-on-spotlight?lang=zh-Hans`（不带参数英文页 `https://newsroom.snap.com/rewarding-authentic-creativity-on-spotlight` 同为 200）
+  - 官方创作者变现政策（Creator Monetization Policy）：`https://values.snap.com/policy/creator-monetization-policy?lang=zh-Hans`
+  - 官方门槛与广告分成说明：`https://help.snapchat.com/hc/en-us/articles/14669003687444-About-Snapchat-s-Monetization-Program`
+  - 官方出款国家/地区名单（Stories 贴片与 Spotlight 两张表）：`https://help.snapchat.com/hc/en-us/articles/7012298096788`（跳转 `...-In-what-countries-and-regions-are-Snapchatters-eligible-for-a-payout`，200）
+  - 官方提现与账期 FAQ：`https://help.snapchat.com/hc/en-us/articles/7012324940948`（200）
+  - 顺带核查的 Lens Creator Rewards（含官方 AI Easy Lens）FAQ：`https://www.developers.snap.com/lens-studio/features/lens-studio-ai/easy-lens/monetization-and-rewards-faq`（200，现重定向至 `docs.lensstudio.com`）
+- **有没有成功案例**：**证据 C（官方分成机制、门槛与出款规则明确；无公开可核的个案已到账凭证，第三方估算 RPM 不作成功案例）**。Snap 官方明确收入来自 Public Story 与 Spotlight 之间/之内的广告投放分成，按观看时长等投放——**没有官方固定的“每千/百万次播放保底单价”**（部分英文教程写“约 $100–$300 / 百万播放”，该站自标 third-party estimates，不作案例或保底承诺）。回款周期较长：奖励发放到 Creator Rewards Hub 后先处于 **Pending 状态 14 天**才转 Available；手动 Cash Out（须 Available ≥ **$100**，可任意日期发起）后通常**再需 14 天或更久**才通过 Hyperwallet 送达 Payout Portal，两段合计约 **28 天以上**，且 Hyperwallet 端提现另收手续费与可能的币种转换费。合规余额若 1 年未变动或 2 年未提现且满 $100 会被官方发起自动结算，但若账号状态不良或不符合规则，自初始奖励满 1–2 年后将直接丧失收款资格；违反社群/推荐/变现政策可致 pending 与 available 奖励失效或被暂停/永久取消计划资格。
+- **参与要求 / 门槛**：
+  - **地区与收款硬排除（核心结论）**：查官方文章 `7012298096788` 两张出款资格表——**Creator Midroll Ads within Stories**（含美、英、加、澳、新加坡、马来西亚、西班牙、波兰等 40 余国）与 **Spotlight Reward Program** 两张表**均不含中国大陆（China）、中国香港（Hong Kong）、中国澳门（Macao），也不含中国台湾（Taiwan）**。因此大陆、港澳（及台湾）居民按官方现行名单**没有收款资格**，切勿为了 Spotlight 分成投入起号成本。出款方式仅为 Snapchat Payout Portal 集成的 Hyperwallet（银行或 PayPal 等，以开通账户所在国可用项为准）。
+  - **顺带排除 Lens Creator Rewards（AR 镜头分成）**：Snap 的 Lens Studio / Easy Lens（官方 AI 生成镜头工具）支持做 Lens 赚 Lens+ Payouts 或 Top Performer Payouts，但其官方合资格国家表（41 国，含日/以/巴/哥/波等）**同样不含中国大陆、香港、澳门和台湾**（且官方写明基础变色滤镜、简单美颜、静态 2D 边框/拼图、低互动或模仿镜头不拿 Top Performer Payouts，提交入选后不能换绑退出该项目）。陆/港/澳做 Snap 镜头同样无官方现金出款资格。
+  - **账号门槛**：年满 18 岁或当地法定成年年龄、居住于合资格国家、必须是 **Snap Star 认证**账号、≥50,000 粉丝、近 28 天观看总时长 ≥15,000 小时且 Spotlight ≥3,000 小时、纯官方邀请（官方强调 Snap 从不收费换邀请，任何收费代内推均为诈骗）。
+  - **AI 内容红线与 12 月媒体回炒时点纠偏**：部分 2026-12-03 中文科技媒体（如科技新报汇总文）把 Snap 纯 AI 政策写成近期新规，但 Snap 官方新闻稿落款日期为 **2026-07-31**、文内生效口径是 **“自本月起”（即 2026 年 7 月起）完全由 AI 生成的视频不再获得 Spotlight 推荐资格**——不是 12 月新政策，但规则**现行有效**。具体三条线要分清：
+    1. **推荐线**：纯 AI 生成视频（ wholly AI-generated ）不进 Spotlight 推荐；**用 Snapchat 自家 AI 创作工具做增强或编辑**的内容仍可推荐，条件是带透明度指标（官方自承“没有十全十美的检测系统”）。
+    2. **变现线（Creator Monetization Policy）**：使用 AI 或高级剪辑工具制作的内容，若**原创、有娱乐或信息价值、不误导，且在内容或创作者资料中披露了 AI 使用**，可以变现；但明确拒绝**核心画面/声音贡献为机械或自动生成**（mechanical or automated）、**只靠简单自动化或公式化拼装而缺乏创作投入**（simple automation or formulaic assembly）、重复模板/重复铺货、欺骗性合成媒体。反应类二创要求露脸、开口说话（只点头或手指不算）。
+    3. **联动风险**：变现政策总则写明 **“如果您主要或经常发布不符合推荐资格的内容，则可能不适合在 Snapchat 上进行内容变现”**——纯外部工具生成的 AI 视频既被剥夺 Spotlight 推荐，长期高频发布还会被判定为整号不适合变现。
+
+### 91-6 补充更新「补录 #11 AI 行业 Newsletter（Beehiiv / Substack）」：Substack Pangram 读者扫描与“100% AI / Not scanned”徽章、官方只读 MCP 仅限 Bestseller 刊物（2026-12-29/30 更新），以及 2026-12-01 免费代缴 VAT/销售税但排除香港作者的新政 `待评估`
+- **状态**：`待评估`（补充更新：此前结论在补录 #11，仅记录“Substack 抽 10% 平台费 + 走 Stripe”，新证据补上了 2026 年 7 月上线且帮助中心 2026-12-30 仍在更新的 Pangram AI 检测标签体系、只读官方 MCP 准入门槛与 2026-12-01 生效的间接税新政）。
+- **什么项目**：在 Substack 运营垂直行业付费邮件通讯（written posts / video / podcast / community 等），读者按月或按年付费订阅，作者拿订阅收入扣除平台费与 Stripe 手续费后的余额。付钱的是付费读者。AI 可辅助选题、资料整理和写作，但读者端已有一键 AI 扫描与标签工具，纯 AI 洗稿维持付费转化的难度上升。
+- **怎么做**：Agent 抓取 RSS/arXiv/行业数据并生成选题与草稿，或在刊物达标后由官方只读 MCP 拉取订阅数、流量来源、收入与留存数据辅助复盘 → 真人作者撰写/深度编辑与事实核查、在 `Settings → Details → How I make this` 写透明度说明 → 发布前用官方 Pangram 草稿自测（可选） → 发布后在 Substack Reader / iOS 被读者按需扫描 → 付费读者订阅款直接进入作者自己的 **Stripe** 账户 → Stripe 按周期结算至绑定的本地银行。必须真人：Stripe 开户与银行绑卡 KYC、内容终审与“真人感/个人经验”维护、例外税务地区的自行算税与申报、如需关闭检测须逐篇手动点击（无全刊总开关）、争议与品牌赞助谈判。
+- **地址**（下列网页与官方 API 本轮均已实测；支持中心网页对裸爬虫返 403，正文已通过官方 Zendesk JSON API 完整核对）：
+  - 官方定价与费用表（含 2026-12-01 税务说明）：`https://substack.com/pricing`（HTTP 200）
+  - 官方 AI 检测帮助页《How can I detect AI on Substack?》（更新时间 2026-12-30T07:38Z）：`https://support.substack.com/hc/en-us/articles/50891130623508-How-can-I-detect-AI-on-Substack`；官方只读 API 全文（HTTP 200）：`https://substack.zendesk.com/api/v2/help_center/articles/50891130623508.json`
+  - 读者端 Feed 标签《Label content》说明（2026-12-30T16:28Z 更新）：`https://support.substack.com/hc/en-us/articles/54536393980692-How-do-I-control-what-I-see-on-my-feed-on-Substack`（API 镜像：`https://substack.zendesk.com/api/v2/help_center/articles/54536393980692.json`）
+  - 官方 MCP 说明（2026-12-29 更新）：`https://support.substack.com/hc/en-us/articles/50834026608916-How-do-I-connect-my-Substack-to-an-AI-Assistant`（API 镜像：`https://substack.zendesk.com/api/v2/help_center/articles/50834026608916.json`）；官方 MCP 端点：`https://mcp.substack.com/api/v1/mcp`
+  - 官方税务政策页（含不适用国家/地区完整名单）：`https://substack.com/taxes`（HTTP 200）
+  - Stripe 全球开户地区表：`https://stripe.com/global`（HTTP 200）
+- **有没有成功案例**：**证据 B（官方费率、功能规则与政策文件核实；收入案例不在本轮新增未核验自报数字）**。官方现行费率（`pricing` 与 Zendesk 费用文一致）：开刊和邮件发送免费，付费订阅平台抽成 **10%** + Stripe 卡处理费（美卡参考 2.9%+$0.30）+ Stripe Billing 循环订阅 **0.7%**；官方算例为 **$8/月美卡订阅作者净得 $6.61/月**（100 名付费订户约 $661/月、1,000 名约 $6,612/月——这是官方费率换算表而非作者收入实证，标 D 级示意不作案例）。iOS App 内订阅可选手动调高 App 内价格以覆盖 Apple 佣金（10% 平台抽成按网页原价基数计）。
+- **参与要求 / 门槛**：
+  - **地区与收款（补录 #11 未写透的点）**：Substack 付费订阅必须绑定**作者自己的 Stripe 账户**，读者付款由 Stripe 处理。Stripe 官方 `global` 名单**含中国香港、不含中国大陆和中国澳门**（台湾亦不在常规 Stripe Payments 支持列表）——大陆个人用大陆身份证和国内银行卡无法开通 Substack 付费订阅收款；买他人/代绑 Stripe 账户面临资金归属和风控封号风险。
+  - **2026-12-01 税务新政与香港例外（新证据）**：自 **2026 年 12 月 1 日**起，Substack 在 Stripe 提供税务代收服务的国家免费替作者计算、在结账时向买家单列收取并代缴销售税 / VAT / GST（自动生效，不用开 Stripe Tax，平台抽成仍为 10%）。但官方 `substack.com/taxes` FAQ 明确列出 **13 个暂不适用地区**：**巴西、泰国、马来西亚、印度尼西亚、印度、墨西哥、中国香港（Hong Kong）、新加坡、阿联酋、罗马尼亚、匈牙利、捷克（Czechia）和直布罗陀**——原因是 Stripe Tax 暂不支持为这些所在地出版商代收。**因此用香港主体/香港 Stripe 收款的作者，仍须自行计算、收取并向税局缴纳相关税费**（官方同时提醒非美加出版商若选择含税定价会从订阅价内扣税；即便平台代缴，部分国家作者对 Substack 的视同供应仍有反向开票/本地 VAT 申报义务，个人/企业所得税始终由作者自己申报）。
+  - **官方 MCP 门槛与只读边界（2026-12-29 官方帮助文）**：端点为 `https://mcp.substack.com/api/v1/mcp`，支持 Claude、ChatGPT、Cursor 等 OAuth 连接，但**仅限 Bestseller（畅销榜级）出版物的 Admin** 连接，新冷启动小刊物连接会直接报不符合资格错误。且该 MCP **仅只读**（读 dashboard、流量、订阅/收入、留存与设置），官方原文明确 **“It cannot publish posts, send Notes, or modify your account”**，也读不到 Notes 互动数据——所以“接官方 MCP 让 Agent 自动发稿赚钱”不成立，自动发布只能走非官方网页自动化，伴随账号风控与托管违规风险。
+  - **AI 检测与读者端标签规则（官方 2026-12-30 版）**：① 检测由 Pangram 提供，只覆盖 **2026-07-21 及以后**发布的文章与 Notes，以及 Notes 下的评论/回复；文本太短显示 `not enough text`（100% AI 标签仅检查 **超过 100 词**的文本）。② **不支持**视频/音频帖、在独立 Substack 站或自定义域名打开的页面、以及邮件版本——读者必须进 Substack Reader（网页）或 iOS App 点三点菜单里的 `Scan for AI text` 手动触发。③ 读者可在 `Settings → Content preferences → AI Content` 开启 `Label content`（**默认关闭**）：开启后，Pangram 判定 **100% AI 生成**的他人文章/Notes 会带徽章，**作者手动关闭 AI 检测的内容也会被打上 “Not scanned” 徽章**（官方明确这仅影响该读者自己的视图，不会改变作者内容对外的展示）。④ 作者可在草稿发布页点 `Disable AI detection`（或扫完草稿后在三点菜单关闭），读者将看到 **“AI detection unavailable”**；官方明确 **2026-07-26 之后发布的内容必须逐篇手动关闭**，没有全刊一键关闭。作者也可提交 `Report detection error` 反馈误判。⑤ 官方表态该检测不影响平台内推荐/discovery（条款对 AI 检测标签按“as is”提供、误判不承担赔偿责任），且官方承诺 Substack 与 Pangram 均不用出版商内容训练生成模型（另有独立的 `Block AI training` 开关供阻止外部爬虫训练）。**实操影响**：纯 AI 批量生成付费 newsletter 即便不违反 Substack 付费墙禁令，也会面临“100% AI 徽章”或“关闭检测=Not scanned”的信任成本，真人深度参与与主动写清 `How I make this` 声明更稳。
+
+### 本轮给下一轮的新增建议（不改动下方原有 `## 下一轮研究方向` 列表）
+1. 2027-01-04 后追踪 Finch Experiment #001 官方《AI Labor Market Report》与 TaskVault 合约 `0xddbf3b1d…1f99` 后续 USDC 派彩（对照 89-1 实验前 4 天仅付 $10 的实测）；同时观察 Frantic `/v1/board` 是否解除 12-09 以来的结算冻结、是否重开非 0 余额可认领单。
+2. OKX.AI：在 X Layer 区块浏览器只读核查 Escrow 托管合约与 ASP 收款地址的真实外部 USDT/USDG 入账笔数（剔除 `sampling:true` 与 OKX 关联钱包自测），验证 `$11,495 Total Volume` 的外部资金占比；同时核对 okx.ai 上架审核是否要求特定地区主体。
+3. Substack：后续跟踪 `Label content`（100% AI / Not scanned 徽章）是否从可选视图变成默认开启，以及 Stripe Tax 13 个排除地区（含香港）是否扩围。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
