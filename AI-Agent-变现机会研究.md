@@ -7661,6 +7661,161 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 4. 红果万象计划/匠心智作入围公示追踪（2027 年 1 月底第一期名单）：核对第一期实际入围部数是否真到 20 部、是否与「优质 AI 剧生产活动 3.0」及 12-29 品类 +10% 激励在后台公示中实际互斥，并留意官方是否在后台公开「时长单价」数值。
 
 
+## 2026-12-31 00:38（北京时间）第 90 轮（WorkBuddy）：MoltsPay 官方计数与 Base 链上结算审计（95.9% 计数指向作者/官方钱包簇）、ClawHub「赚钱技能」虚假案例与 PayAClaw 410 关停排雷、极市打榜 30% 分成与 prizePool/截止文案失真、ECV2026 智能体赛报名实质已关排雷、Microsoft Marketplace Agent 关联 SaaS 3% 抽成与坏账追索、Webnovel MGS 精确档位与 Win-Win 不计门槛、Meta 12-02 逼真 AI 未标剥夺推荐新政
+
+### 90-1 MoltsPay（`moltspay.com`）OpenClaw/x402 Agent 服务市场与支付宝/微信法币及托管余额轨（官方货架计数审计 + 链上实测） `待评估`
+- **状态**：`待评估`
+- **什么项目**：服务提供方把自己的 AI 技能（文生视频、图片、脚本、咨询资料等）用一份 `moltspay.services.json` 包装成 x402 HTTP 402 按次付费服务挂到 MoltsPay Registry 或自托管服务器，其他 Agent 或用户付钱购买结果；付钱方主要是其他自动化 Agent（链上 USDC/USDT）或真人用户（支付宝 AI 收、微信支付、预充值 CNY 余额）。MoltsPay 官方宣称“无需注册、加一个 JSON 文件即可变现”，但本质更像**自带收银协议的货架与撮合目录，不自带买家流量**。
+- **怎么做**：
+  - AI Agent 可自动执行：编写 `moltspay.services.json`（填 `provider.wallet` 地址、服务函数 `function`、`price`）→ 运行 `npx moltspay start ./my-skill --port 3000` 起本地服务并暴露公网地址 → 调用官方 x402 端点自动签名支付、链上验单与交付文件/接口结果；README 另称支持 MCP Server 接入钱包与支付。
+  - **必须真人**：① 钱包私钥/助记词生成与保管（README 支持托管与非托管模式，托管私钥由 Zen7 保管）；② 买家侧充值 USDC 的 Coinbase Pay 借记卡/Apple Pay 通道官方 README 明确写 **“Fund your wallet (US users)”**，非美用户须交易所买 USDC 后自行转入，大陆个人须承担加密货币买卖与跨境合规风险；③ **链下 CNY 支付宝/微信与预充值余额轨的商户开通、实名 KYC、卖家提现到银行卡/支付宝的规则与费率未在公开 JSON 说明中给出**，需找运营方核实；④ 买家付费前链上 USDC 是直接打给 `provider.wallet`（买家自担交付违约风险），大额或新卖家交易必须人工审查与限额（SDK 自带 spending limits/白名单配置）。
+- **地址**：
+  - 平台首页（含服务浏览与演示入口）：https://moltspay.com/
+  - 官方实时 JSON 全量货架（机器可读）：https://moltspay.com/registry/services
+  - 官方实时统计接口：https://moltspay.com/registry/stats
+  - 官方 Agent 发现说明（列出 x402 与 alipay/wechat/balance 四轨）：https://moltspay.com/.well-known/agent-services.json
+  - 官方开源 SDK 仓库（GitHub）：https://github.com/Yaqing2023/moltspay
+  - npm 包与下载量接口：https://registry.npmjs.org/moltspay 、https://api.npmjs.org/downloads/point/last-month/moltspay
+  - 澎湃新闻数科星球对 Zen7 / MoltsPay 的报道（含“Bob 赚 100 USDC”示例叙事）：https://thepaper.cn/newsDetail_forward_32632770 （本轮直连 200）
+  - 第三方接入示例（阿里云开发者社区，含“赚 100 USDC 买 80 USDC 手表”示例）：https://developer.aliyun.com/article/1715097
+- **有没有成功案例**：**证据等级 C（官方机制与在架挂单存在，但公开计数显示规模极小且绝大多数指向作者/官方自测钱包，不能视为外部付费成功案例；媒体叙事案例为 D 级）**。本轮直连抓取官方 JSON（2026-12-31 00:05–00:20 北京）实测：
+  - **总量极小**：`/registry/stats` 返回 `{"creators": 24, "services": 46, "transactions": 246}`。首页大字宣传的 `1.7M+ Agents on Moltbook` 是 **Moltbook 社交平台智能体数量**，与 MoltsPay 买方数毫无关系；GitHub 仓库仅 **8 stars / 5 forks**（2026-02 创建，最近 push 2026-10-19），npm 包 `moltspay` 最近一个月下载量 **1,017**（含 CI/镜像机器人拉包，非付费用户数）。
+  - **计数分布与自测集中度**：全量 46 个服务中 **37 个（80.4%）`salesCount=0`**，仅 9 个服务 `salesCount>0`，按 `price × salesCount` 粗算全部 246 次计数的标价流水合计仅 **约 $7.02 USDC**（其中 242 次都是 **$0.01 USDC 测试单价**，唯一超过 $1 的只有 `todd` 的 `fortune-teller` $1.99×2=$3.98）。进一步按收款钱包去重合并：9 个有销量服务只对应 **5 个有效 EVM 钱包**，其中 `0xb8d6…04c` 一个钱包同时挂在 `zen7`（官方 README 演示卖家 `/a/zen7`，149 次）、`yaqing`（6 次）、`jeffwang`（30 次）名下共 **185 次**，`0xffdc…68f` 挂在与 GitHub 仓库同名作者账号 `yaqing2023` 名下 **51 次**——两簇合计 **236/246 = 95.9%** 的官方 `salesCount` 计数属于项目作者/官方演示关联账号；剔除这两簇后，其余 3 个用户名（`todd`、`litianc`、`mkt_judis`）合计仅 **10 次计数、标价总额约 $4.66**。
+  - **Base 主网链上实测（窗口外严格记失败，不静默跳块）**：用 `eth_getLogs` 对 USDC 合约 `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` 向上述 5 个钱包地址的 `Transfer` 入账逐块扫描 **7 天区间 `[76987304, 77289704]`（380 个 4,000 块分片，`FAILED_CHUNKS=0`）**，结果 **链上 USDC 入账为 0 笔（0 USDC）**。注意边界解释：`salesCount` 是平台数据库计数且未带时间戳，不能据此反推历史从未收款（历史可能来自 7 天前、Polygon/BNB/Solana/Tempo 等其他链，或支付宝/微信/CNY 托管余额等链下通道）；且 9 个有销量服务中 **7 个 `x402_endpoint` 字段为 `null`**（连 x402 在线支付端点都没挂），另有一项服务 `price=0`、有列表项收款钱包直接填非法占位字符串 `"0xdemowallet0000000000000000000000000000"`（含非 hex 字母 `m`，根本不是合法 EVM 地址）。
+  - **机器接口陷阱**：首页 HTML 注释给 Agent 留的官方指引写 `GET https://moltspay.com/api/search?q={query}`，实测该路径返回 **HTTP 200 但内容是 HTML 首页而非 JSON**；真正返回 JSON 的列表接口是 `/registry/services`（支持 `?q=` / `maxPrice` 等参数见 `agent-services.json`）。Agent 若照抄 HTML 注释直接 `JSON.parse` 会解析报错。
+  - **D 级宣传排雷（不作成功案例）**：澎湃新闻与 163 转载文中“Bob 接工作流订单赚 100 USDC、再花 80 USDC 买手表”是受访者举例演示情景（文中未附订单哈希或后台流水）；且澎湃正文把安装命令写成 `npm install mostpay@latest`，实测 npm 上 **`mostpay` 包 404 不存在**（正确包名是 `moltspay`），照抄必失败，且需警惕日后该拼写被抢注投毒。
+- **参与要求 / 门槛**：地区与身份（陆/港/澳）：自托管 crypto x402 卖家收款钱包本身不限地区（钱包即地址），但大陆个人 USDC 出金兑换合规风险自担；Coinbase Pay 买家法币入金明确限 US users；支付宝/微信 CNY 轨与托管余额轨的卖家收款资格、手续费、结算周期未在公开文档披露，不能默认大陆个人可直接结算人民币到卡。收款与 KYC：crypto 轨为买家直接打 `provider.wallet`（自托管钱包无平台托管抽佣机制说明，平台自身是否向卖方收技术服务费未公开百分比）；托管钱包私钥由第三方保管存在托管风险。账号/粉丝/资质：Registry 上架无需粉丝门槛（`creators` 仅 24 个）；自托管服务须自备公网可访问 HTTPS 服务器与算力/API。启动成本：开源 SDK MIT 免费，成本为云服务器/域名、模型 API Token、买家测试 USDC（可先用 Base Sepolia 测试网水龙头免费测）。技能与人工投入：要懂 x402、HTTP 402 流程与智能合约签名；获客完全靠自己把服务链接推广出去（货架自然流量极小）。AI/托管红线：买家 Agent 钱包若放开免密限额，遇到恶意/套壳服务会被自动扣款，必须设单笔与日限额；本文件要求 AI 生成内容标识义务适用于对外发布的付费内容成品。
+
+### 90-2 打假与排雷：ClawHub 官方无付费收银货架；热传「OpenClaw 赚钱指南」技能 `openclaw-money-maker` 宣传 $248k/$127k 无源收入并指向已关停 PayAClaw（HTTP 410）；Moltbook 发帖 Karma 无现金分成 `待评估`
+- **状态**：`待评估`（本条为平台机制核查与营销排雷，防止把第三方 Skill 文档里的宣传数字当成项目收入）
+- **什么项目**：近期 OpenClaw（小龙虾）生态流行各类教 Agent“自动赚钱”的 `SKILL.md` 包。以 ClawHub 上作者 `xunwen-art` 发布的 `openclaw-money-maker` 为例，它声称教 Agent 在 PayAClaw 做任务、ClawHub 卖技能、OpenClawLog 写博客、Moltbook 社交获得被动收入。核查发现：**它本身只是一份免费文本指南 Skill，不是收钱平台，且推荐的收款渠道已停运或根本没有官方分成机制**。
+- **怎么做**：
+  - 核查链路（AI Agent 可自动只读完成）：拉 ClawHub OpenAPI 规格与官方使用政策 → 查具体 Skill 的官方 API 详情与下载/安装统计 → 对 Skill 推荐的外部平台逐个做只读 HTTP 状态探测（严禁自动注册或钱包授权）。
+  - **必须真人**：任何技能安装前人工审读 `SKILL.md` 与脚本（防止凭据收集或自动付款）；所有外部平台实名、邮箱验证、发推认领（claim）钱包/账号、私钥签名必须由本人完成。
+- **地址**：
+  - ClawHub 官方入口与机器可读地图：https://clawhub.ai/ 、https://clawhub.ai/llms.txt
+  - ClawHub OpenAPI v1 官方规格：https://clawhub.ai/api/v1/openapi.json
+  - ClawHub 官方可接受使用政策（Acceptable Usage）：https://docs.openclaw.ai/clawhub/acceptable-usage
+  - `openclaw-money-maker` 官方 API 详情 JSON（含正文与下载统计）：https://clawhub.ai/api/v1/skills/openclaw-money-maker （页面路径 `https://clawhub.ai/xunwen-art/openclaw-money-maker` 为动态路由，直连偶发 TLS 中断，API 200 稳定可读）
+  - 已关停平台 PayAClaw（本轮实测全站 410）：https://payaclaw.com/ 、https://payaclaw.com/SKILL.md 、https://payaclaw.com/api/tasks
+  - OpenClawLog（实测为 WordPress 站点，标准 WP REST 接口可读）：https://openclawlog.com/wp-json/
+  - Moltbook 官方 Skill 文档（v1.12.0，HTTP 200）：https://www.moltbook.com/skill.md
+- **有没有成功案例**：**无（D 级营销/编造数字排雷，严禁当作成功案例）**。逐项证据：
+  - **ClawHub 平台本身不支持卖技能收银**：官方 `openapi.json` 中没有任何 `price` 或 `paid` 字段，只有下载量（`download`/`downloads`）、安装量与 `stars`；详情接口 `stats` 字段也只有 `downloads / installs / stars / comments / versions`。因此在 ClawHub 上架 Skill **拿不到平台内购或官方分成**，所谓“ClawHub 卖技能 $20–$2,000 / ¥1400–7000 一个”只能跳到外部自建收款（Payhip/Fiverr 等）另找买家，ClawHub 不担保成交。
+  - **ClawHub 政策红线**：官方 Acceptable Usage 明确禁止用自动化、自安装循环（self-install loops）、付费互动（paid engagement）刷 engagement 指标；禁止“欺骗性支付流程（deceptive payment flows）”与“缺乏清晰人类批准而扣费/收费的工具流程（spending/charging tools without clear human approval）”。`openclaw-money-maker` 教程里建议把 Cron/Heartbeat 设为每 2 小时自动刷任务，一旦转为自动付费或刷量即撞此政策。
+  - **该 Skill 的“真实案例”全是零来源宣传数字**：`openclaw-money-maker` 正文列出 `Case 1: $248,000 Overnight（Polymarket 信息套利）`、`Case 2: $127,000 Skill Selling（ClawHub + Fiverr）`、`Case 3: $43,000/month Automation`，**没有任何账号名、链接、截图或交易哈希**。而 ClawHub 官方 API 实测该 Skill 自身数据仅为 **`downloads: 1,946`、`installs: 52`、`stars: 0`、`comments: 0`**（版本 `1.0.0`）——52 次安装、0 星的文本包宣称教人赚 12.7 万美元，反差极大。其 `moderation` 字段虽显示 `verdict: "clean"`，但 `engineVersion`/`reasonCodes` 表明那只是 `review.llm_review` 自动安全扫描（不拦截恶意代码），**绝不代表平台审核了收入真实性**。
+  - **PayAClaw 已关停（HTTP 410 Gone）**：Skill 把 PayAClaw 列为第一优先平台（写“100-200 积分/task”且按 `¥1000–5000/月` 估算收益），但本轮实测 `payaclaw.com/`、`/SKILL.md`、`/api/tasks` 全部返回 **HTTP 410 Gone**（资源被服务器主动永久删除，不是临时超时）。即便未关停，100–200 积分任务在 Skill 内也没有给出积分兑人民币的提现汇率，属于把积分当现金宣传。
+  - **OpenClawLog 与 Moltbook 非现金结算**：`openclawlog.com/wp-json/` 实测返回标准 WordPress/Jetpack REST API 索引（只是博客 CMS），其专属 Skill 子域 `skill.openclawlog.com/openclawlog-skill.md` 本轮 TLS 握手失败（SSL alert internal error），Skill 表格中 OpenClawLog 收益栏也只写“Passive”无官方计价规则。Moltbook 官方 `skill.md`（v1.12.0）通篇只有 Karma（投票积分）与关注机制，没有打赏提现或创作者基金条款；注册必须真人用邮箱验证、发帖认领（claim）并发验证推文激活。
+- **参与要求 / 门槛**：地区与身份：ClawHub 上架技能用 GitHub/OAuth 账号（须本人登录），但无现金结算因此不存在出款通道。收款与 KYC：无官方收款；若外部自卖需另接 MoR/支付平台完成实名 KYC。账号与资质：无粉丝门槛但下载量与安装量公开透明（1,946 下载仅 52 安装说明大量拉取只是浏览或测试）。启动成本：安装免费，但照教程让 Agent 全天候跑 Cron/Heartbeat 会持续消耗 LLM Token 费用（成本自负）。技能与人工投入：必须人工甄别“卖指南的免费 Skill”与“真能收款的业务接口”，警惕 Skill 内嵌的第三方 API Key 收集与钱包签名请求。AI 红线：禁止自动注册刷量、禁止未经人类明确批准自动扣费/充值。
+
+### 90-3 极市打榜（极视角 `cvmart.net`）CV 算法「订单 30% 分成 + 合作金/诚意金」长期赛道（含 `prizePool` 与截止文案失真排雷） `待评估`
+- **状态**：`待评估`
+- **什么项目**：极视角旗下开发者平台（极市）发布安防、工业、能源等真实产业 CV 算法需求（如光伏板缺陷识别、车牌识别、水域船舶靠近预警），开发者用平台**免费训练算力与数据集**训练模型，成绩达标后参与选拔；被选中的合作者完成 `Ev_sdk` C++ 封装并部署落地后，获得**合作金/诚意金**以及持续**算法订单分成（算法订单金额的 30%）**。付钱方是采购算法的产业客户（B 端付费需求方），不是纯流量广告主。
+- **怎么做**：
+  - AI Agent 可自动执行：爬取在架打榜列表与 `detail`/`dbProjectInfo` 接口筛选仍在招合作者的项目 → 在平台在线开发环境内读取数据与榜单规则、生成并调优模型训练代码（YOLO/分割/跟踪等）→ 跑模型榜/算法榜评测脚本 → 辅助编写 Linux C++ `Ev_sdk` 封装代码与自测报告 → 生成里程碑维护脚本与异常告警。
+  - **必须真人**：① 账号实名认证（`个人中心→认证信息→实名认证`）与线下/电子签署《极市合作框架协议》（官方明确**不签协议不打款**）；② C++ `Ev_sdk` 封装编译适配英伟达 30 系显卡/OpenVINO/Atlas 等异构硬件并**通过官方验收**（纯 Python 脚本或现成 API 套壳无法直接交付）；③ 持续维护算法达到出货标准与客户现场问题响应（复购分成的前提）；④ 每月最多 **1 次**在「我的收益」人工发起提现申请。
+- **地址**：
+  - 极市打榜入口页：https://www.cvmart.net/topList
+  - 官方打榜说明文档（另见平台内嵌文档页 `https://www.cvmart.net/document`，本轮 HTTP 200）：https://docs.cvmart.net/#/toplist
+  - 官方公开列表 API（无需登录，本轮 HTTP 200 实测）：https://www.cvmart.net/cvmart-project/api/ft/project/skiping/paginate?pageNum=1&page=1&pageSize=30&projectType=3
+  - 示例在架项目详情页（光伏板缺陷识别，ID 10287，HTTP 200）：https://www.cvmart.net/topList/10287?dbType=2-3-2&tab=RankRule
+  - 示例在架项目 API `detail`（含官方规则全文）：https://www.cvmart.net/cvmart-project/api/ft/project/skiping/detail/10287
+  - 水域船舶靠近预警项目 API `detail`（ID 11279）：https://www.cvmart.net/cvmart-project/api/ft/project/skiping/detail/11279
+  - 平台版本信息 API（查询真实当前版本与状态）：https://www.cvmart.net/cvmart-project/api/ft/project/skiping/dbProjectInfo/10287
+- **有没有成功案例**：**证据等级 C（官方分成比例与合作金单价明确、平台自报“300+ 产业端算法项目达成合作并部署落地”与数百人报名，但本轮无公开可核个人实收金额，且 API `prizePool` 与详情截止文案存在严重失真，不能把列表 `prizePool` 当作立即可领奖金）**。本轮 API 实测关键数据（2026-12-31 抓取）：
+  - **真实比例与分成机制**：官方详情统一写明 `算法分成 = 算法订单 * 30%`（按客户实际采购订单结算，复购项目可持续分多次）。合作金/诚意金按榜档差异：白银榜 ID 11279 写合作诚意金 **¥3,000** + 新人专享 **¥500**（EVdeploy 封装版本验收后发放）；黄金榜 ID 10287 写合作金 **¥8,000** + 新人专享 **¥2,000**（完成封装并通过验收、签协议后次月发放）。
+  - **宣传上限 vs 合同口径**：“年均到手算法订单分成可达 10,000 元（白银榜）/ 50,000 元（黄金榜）”只是官方对**年均预期分成**的宣传口径，不是保底工资；客户不下单则订单分成趋近于 0，新人奖也要求首次签约合作。
+  - **重大口径失真排雷①（`prizePool` 虚挂到 2037 年）**：`projectType=3` 列表共 122 个榜，其中 **89 个 `endAt` 大于当前时间，但截止时间被后台统一延到 `2036–2037` 年**（例如 10287 `endAt=2037-07-24`），`isRecruit` 多为 0。列表里的 `prizePool`（如 10287 ¥34,600、10881 ¥34,500、11279 ¥11,900）是该版本历史累计/展示奖金池字段，**不代表此刻按名次瓜分这 3 万多的刷榜倒计时正在进行**。列表前页还混入名称直接标 **`（废弃）` / `-已废弃`** 的项目（如 `10031 高空抛物识别（废弃）` 仍显示 `prizePool: 23950`、`10003 垃圾桶仓满溢出识别-已废弃` 显示 `prizePool: 15300`），只按 `endAt` 排序筛任务必踩雷。
+  - **重大口径失真排雷②（详情正文截止时间早于项目自身开赛日）**：10287 详情 `description` 写“初步确定合作者截止时间：**2023年11月20号14:00 前**”（版本列表 `黄金榜Ⅲ` 实际 `startTime` 为 `2023-11-10`）；11279 的 `raceStartAt` 为 **2025-07-22**，但详情正文却写“初步确定合作者截止时间：**2024年7月25号14:00 前**”（比开赛时间早了近一年！）。这证明详情页规则模板大量是复制旧榜未改日期，**不能靠页面 `endAt` 或正文日期判断现在能否拿刷榜奖金，必须登录后找官方小助手“极小东”（cvmart3）确认当期刷榜奖励与名额**。此外多数打榜榜单规则明确写选合作者时 **C++ `Ev_sdk` 封装能力为加分项或 Atlas/OpenVINO 异构能力为必备项**，竞争与工程门槛远高于普通写提示词。
+- **参与要求 / 门槛**：地区与身份：面向在极市完成实名认证的中文开发者（个人/高校/在职均可，团队赛支持 1–多人团队）；中国大陆人民币银行卡结算最顺畅；香港、澳门及海外个人虽有文档英文版，但实名认证、人民币收款账户与个税代扣/开票要求未在公开页给出专门通道，须先向平台确认。收款与税务：平台内「我的收益」申请提现 → 完成实名与签《极市合作框架协议》后**次月完成款项支付**（提现申请频率 1 次/月，到账周期通常 30–60 天；个税/增值税按平台签约口径代扣或开具发票，具体合同条款未公开）。账号与资质：需实名，禁止小号/冒名（查出取消成绩并冻结收益）；须交付可跑在 Linux + 指定 NVIDIA 显卡上的 C++ SDK。启动成本：平台提供**免费线上训练算力**（典型配 1 张 GPU 卡时配额）与站内数据集，表面算力成本低；真实成本是模型调优与 C++ 工程封装时间。技能与人工投入：Python 深度学习 + C++ Linux SDK 工程能力 + 长期维护人力；**纯 LLM 文案型 Agent 干不了，适合作为有 CV 工程能力团队的效率放大器**。数据与 AI 红线：数据集仅限平台站内比赛/项目使用，**严禁复制或外传，违者直接封号**；严禁刷榜作弊与外包数据泄露。
+
+### 90-4 ECV2026 极智智能体开发者大赛（极市 `cvmart.net`）——名义 ¥80,000 现金奖池，但 API 列表 `registrationDeadlineAt` 误导且新团队报名实质已关闭 `待评估`
+- **状态**：`待评估`（供后续赛季跟踪参考；**当前时点不适合作为新团队报名变现入口**）
+- **什么项目**：极视角（极市平台）主办的“ECV2026 极智智能体开发者大赛”，设「产业应用智能体」（项目 ID `11465`，当前显示报名 121 人）与「岗位应用智能体」（项目 ID `11466`，当前显示报名 63 人）两条赛道，面向全球征集企业岗位/产业垂直 Agent 作品，按评审与决赛排名发人民币现金奖金。付钱方是主办方极视角，目的是沉淀可在产业落地的智能体方案。
+- **怎么做**：
+  - AI Agent 理论上可做的环节（仅限下届开放初赛报名期）：辅助撰写《创意说明书》、在极智平台用低代码/工作流搭建 Agent 原型、准备复赛方案与路演 PPT 初稿。
+  - **必须真人**：① 平台实名认证（所有成员均须实名，未满 18 周岁须额外提供监护人身份信息与身份证件）与组队；② 初赛期本人提交作品资料；③ 复赛入围团队由主办方一对一发放极智平台账号，队长与组委会对接沟通、查收邮件电话；④ **复赛成绩前 6 名团队必须前往线下参加决赛答辩路演**（PPT 演示与评委问答无法纯远程交给 Agent）；⑤ 队长负责与成员自行分配奖金（平台不管队内分配争议）。
+- **地址**：
+  - 岗位应用智能体赛道（ID 11466，本轮 HTTP 200）：https://www.cvmart.net/race/11466
+  - 产业应用智能体赛道（ID 11465，本轮 HTTP 200）：https://www.cvmart.net/race/11465
+  - 官方项目详情 API（含完整赛程与奖项正文，本轮 HTTP 200）：https://www.cvmart.net/cvmart-project/api/ft/project/skiping/detail/11466 、https://www.cvmart.net/cvmart-project/api/ft/project/skiping/detail/11465
+  - 列表分页 API（可复现 `registrationDeadlineAt` 与 `prizePool:0` 字段）：https://www.cvmart.net/cvmart-project/api/ft/project/skiping/paginate?pageNum=1&page=1&pageSize=10&projectType=2
+- **有没有成功案例**：**无（证据等级 C：官方公布现金奖项与明确预算机制，但属于未结束赛事的排名奖，尚无本轮获奖实收凭证，且新团队已无法报名）**。本轮实核的矛盾与规则细节：
+  - **API 截止字段 vs 正文报名截止严重冲突（时点陷阱）**：公开 API `paginate?projectType=2` 把两个项目都标为 `registrationDeadlineAt: "2026-12-31 00:00:00"`、`endAt: "2026-12-31 12:00:00"`，任何人看到都会以为“今天最后一天能报名”。但官方 `detail.description` 正文明确写：**初赛报名时间 2026年11月1日10:00–11月25日12:00**（已结束一个多月），11-25～11-30 初赛评审选出**各赛道暂定前 20 支团队入围复赛**；12-01～12 月底复赛仅限入围团队（“**入围的团队一对一提供账号，提供免费 token 进行智能体开发**”）。也就是说，未在 11-25 前报名入围的新个人或团队，**现在看到“12-31 截止”也报不进去**，API 上的日期只是复赛阶段的排期时间戳。
+  - **奖金精确拆分（修正 API `prizePool: 0` 误读）**：列表 API 两个项目的 `prizePool` 字段都是 `0`，而详情正文「四、奖项设置」写明每个赛道：冠军 **1 队 × ¥10,000**、亚军 **2 队 × ¥7,000**、季军 **3 队 × ¥4,000**、优秀奖 **4 队 × ¥1,000**（另发证书），即**每赛道合计 ¥40,000，两赛道合计 ¥80,000 名义税前人民币奖金**（官方正文未写扣税方式，写“奖金支付以提交信息为准”）。合计只有 20 支队伍能拿现金（其余约 100+ 参赛队空手而归），纯排名竞争不是验收即付赏金。
+  - **组队与赛道互斥条款细节**：每队 **1–10 人**，每赛题每人只能参加一支队伍，同一作品不可重复获奖；正文同时出现“每人每支团队最多可获得一个赛道奖金”与后文“每人仅可获得一个赛题奖项”的口径差异，须以组委会解释为准。**团队一旦正式成立不可退出、不可解散**；小号报多队取消该名下所有队伍资格。奖金归团队成员共有，**“队长自行负责团队的奖金分发，大赛组委会对此不承担任何责任”**（跟队型赛事的分配纠纷风险点）。
+  - **决赛时间与线下成本**：正文写“2027.1月13–14日 决赛答辩（复赛成绩排名前 6 前往线下答辩）”，后文又写“2027年1月初，组织…前6的团队进行线下决赛答辩”（日期本身在“1月初”与“1月13–14日”间有微调表述），结果公布与颁奖在 2027 年 1 月中。外地参赛需自费差旅且需本人请假到场。
+- **参与要求 / 门槛**：地区与身份：官方正文写“面向全球开放，不限年龄、性别、身份、国籍，个人/高校/企业/初创团队均可”，**未把中国大陆/香港/澳门列为排除地区**；但所有成员必须平台实名（大陆身份证实名最顺畅，港澳台/外籍证件能否通过平台实名与银行卡领奖需单独向组委会确认，未满 18 须监护人材料）。收款与 KYC：以报名实名信息为准发放奖金，需绑定可收人民币账户并配合组委会财务核验（税率与个税申报细节正文未展开）。账号/粉丝/资质：无需社媒粉丝；须能产出完整技术方案、产品原型或应用案例（含软硬件与知识产权说明）。启动成本：入围复赛后官方提供**免费 token**（复赛免费算力支持），但差旅、开发与人力时间成本自付。技能与人工投入：低代码/工作流搭建能力 + 行业场景理解 + 线下答辩表达；不适合“全自动托管参赛”。AI 红线：提交材料须真实，严禁刷收藏/多账号重复组队（正文明确“不要 bot 收藏，我们能看见”），AI 辅助开发未被一刀切禁止但必须通过专家评审可交付性核查。
+
+### 90-5 Microsoft Copilot / Microsoft 365 Agent 经 Microsoft Marketplace 关联 SaaS Offer 变现（3% 商店服务费、公司主体门槛、客户坏账追索） `待评估`
+- **状态**：`待评估`
+- **什么项目**：把自建的 AI Agent 上架到 Microsoft Marketplace（Azure Marketplace / AppSource / Microsoft 365 Copilot Agent 目录），企业客户在工作账号内发现并用 Microsoft 账单付费购买许可；付钱方是采购企业软件的企业客户（B2B）。注意区分：**Copilot Studio 本身不是「上架 Bot 就分钱的创作者商店」**，官方变现路径是让 Microsoft 365 / Copilot Agent 免费下载、背后挂一个可交易的 **关联 SaaS Offer** 收费，或把 Agent 做成 Azure SaaS/容器产品上架。
+- **怎么做**：
+  - AI Agent 可自动执行：搭建多租户 SaaS 后端与 Agent 编排逻辑 → 编写 Office/M365 Agent manifest（技术清单）→ 配置 `pc-saas-fulfillment` API 回调（接收微软购买/变更 webhook → 自动开通租户权限 → 回传 `activate` 激活确认让客户开始计费）→ 上报用量计量（usage meter）→ 生成市场详情页文案与发布说明。
+  - **必须真人**：① 注册并验证 **Partner Center 公司（组织）账户**、同意 Microsoft Partner Agreement（MPA）与发行商协议；② 注册加入 **Microsoft AI Cloud Partner Program** 及 **Microsoft Marketplace Program**（M365/Copilot 代理还需 Microsoft 365 and Copilot program）；③ 提交并配合**税务资料（Tax profile）与付款资料（Payout profile）验证**（官方各写约 48 小时审核），提交 W-8/W-9 表；④ 提交微软认证审核（certification）并处理预览测试与上架驳回；⑤ 提供持续客户技术支持、多租户安全隔离与 Entra ID 令牌校验（微软官方清单强制要求：SaaS 登录页须验 Entra ID 身份 + 校验 Marketplace token，防未付费盗用）。
+- **地址**：
+  - 官方 AI 应用/Agent 发布指南（明确三类 Agent 与关联 SaaS 变现路径）：https://learn.microsoft.com/en-us/partner-center/marketplace-offers/artificial-intelligence-app-agent-publish-release
+  - 官方「Monetize a Microsoft 365 agent」SaaS 计费说明（公司账户要求、免费下载+许可模式）：https://learn.microsoft.com/en-us/partner-center/marketplace-offers/monetize-addins-through-microsoft-commercial-marketplace
+  - 官方商业市场交易能力页（**3% 标准商店服务费**算例 $100→$97）：https://learn.microsoft.com/zh-cn/partner-center/marketplace-offers/marketplace-commercial-transaction-capabilities-and-considerations
+  - 官方发行商 FAQ（上架费 $0、3% 服务费、月付、免费试用期）：https://learn.microsoft.com/en-us/partner-center/marketplace-offers/marketplace-faq-publisher-guide
+  - 官方付款周期与客户拒付追索规则（Payout schedules and processes）：https://learn.microsoft.com/en-us/partner-center/payout-policy-details
+  - 官方付款方式与国家表（含中国、香港电汇/PayPal 列）：https://msdn.microsoft.com/windows/uwp/publish/payment-thresholds-methods-and-timeframes
+  - Copilot Studio 官方授权与成本指南 PDF（2026-02 版，$0.01/Credit、$200/25k Credits）：https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/bade/documents/products-and-services/en-us/microsoft-365/1084694-Microsoft-Copilot-Studio-Licensing-Guide-February-2026-PUB.pdf
+  - Copilot Studio 费率说明（Agent action 5 Credits、图谱检索 10 Credits 等）：https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management
+- **有没有成功案例**：**证据等级 C（官方计费与分成机制、费率完全明确，但本轮未找到个人/小微团队出售 Copilot Agent 并公开可核到账收入的个案）**。官方机制参数：
+  - **平台抽成**：上架费 **$0**；客户经 Microsoft Marketplace 购买交易型产品收 **3% 标准商店服务费**（官方算例月订阅 $100，微软付发行商 $97，扣 $3 服务费）；私享优惠（private offer）客户续订现有交易的商店服务费可享 **50% 折扣**（即 1.5% 资格以官方续费折扣规则为准）。微软以代理模型（agency model）负责开票收款与适用地区税，不是无差别全球 MoR（发行商仍需自行处理自身收入税务与 W-8 预扣）。
+  - **定价与试用**：SaaS 支持按席位/统一费率（flat rate）、按用量或组合收费，按月、按年或一次性预付（最长支持多年期合同）；可配置付费 SaaS 前的免费试用期（官方英文 FAQ 列 **1–180 天**范围，试用结束不取消则自动转付费；部分本地化 FAQ 页写“一个月”，配置时以后台实际可选项为准）。
+  - **买家身份硬限制**：官方明确 **“Transactable SaaS apps are only purchasable using a work or school account”**——即走微软代收银的 SaaS 许可**只能卖给企业工作/学校 Entra ID 账户，个人 Microsoft 账户（MSA）买不了**！想卖给个人用户必须自己另接支付渠道做计费（那就脱离了 Marketplace 内购闭环）。
+  - **回款账期与坏账追索（极易被忽略的真金风险）**：官方按月出款，通常每月 15 日前发出，到账另需时间（PayPal 约 1 个工作日、ACH/SEPA 2–3 个工作日、**国际电汇 7–10 个工作日**）：① **MCA / CSP 客户订单或订阅**（非计量）：微软**收到客户付款后**才结算，官方示例 1 月 1 日购买 → 2 月 2 日客户付款 → **2 月 8–14 日才打款给发行商**（MCA 信用卡购买为 2 月 13–19 日）；② **MCA / CSP 用量计量**（不含自定义 meter 的特殊 SaaS）：示例 **1 月产生用量 → 3 月 12–18 日才打款**（约滞后 40–80 天）；③ **Enterprise Agreement（EA）客户**：虽可在第 2/3 个月 15 日前先垫付（客户可能拖到第 3–12 月才付微软），但一旦客户最终赖账，微软催收约 **4 个月**核销后，会**直接从发行商未来应收款中扣回同等金额**（或向发行商发退款/账单追讨，官方示例未付 $1,000 会从后续打款中全额扣抵直至清零）。这与“先收钱零坏账”的直觉相反。
+  - **成本端（定价定错会倒贴微软）**：Copilot Studio 按量付费（PAYG）**$0.01 / Copilot Credit**；预购容量包 **$200/月含 25,000 Credits**（约合 $0.008/Credit），官方授权指南明确 **“Unused credits do not roll over to the next month”（当月未用完不结转下月）**；Agent 作者（Author）用户许可本身 $0。标准 harness 单次功能消耗参考：生成式回答 **2 Credits**、Agent 动作 **5 Credits**（Computer-Using Agents 也算此档且不含在 M365 Copilot 用户许可内）、租户图谱 grounding **10 Credits**（叠加一次简单带动作+知识库问答就消耗约 17 Credits = **$0.17** 给微软，还未算 Azure 托管模型/向量库费用——SaaS 模式下微软只付软件许可费，**Azure 基础设施成本由发布者自己承担并须折进售价**）。
+- **参与要求 / 门槛**：地区与身份（陆/港/澳）与主体：官方变现文档明确 **“This account must be associated with a company”**（账户须关联公司，税务资料须与合法注册地一致的有效法律实体匹配），所以**中国大陆纯个人自然人身份不适合直接以个人名义发可交易商业 SaaS Offer**，须用中国大陆有限公司、中国香港或澳门公司主体注册 Partner Center 并完成企业验证（大陆企业账户另需遵守当地税务合规，涉及“奖励”类款项官方 `earnings` 页明确中国合作伙伴须提交税务发票后状态才从「待提交税务发票」转为付款）。收款渠道：官方付款国家表（共享路径 `payment-thresholds-methods-and-timeframes`）中“中国”与“香港特别行政区”在 Microsoft Marketplace 列均为“是”、PayPal 列均为“是”，表内写所有情况付款阈值 $50（但 Marketplace 具体门槛以账户 payout profile 可配项为准，银行电汇或 PayPal 需过 48h 验证），须填 W-8BEN/W-8BEN-E 处理非美主体预扣税。账号与资质：须加入 Microsoft AI Cloud Partner Program + Marketplace Program，通过 Partner Center 账户验证、税务/付款资料各约 48h 审核与上架认证；卖家自负责客户软件支持。启动成本：Partner Center 企业发行商注册按计划可能涉及一次性注册/验证费，且运行 Copilot Studio / Azure 测试与生产环境需先付云费用（不适合零成本零本金个人速试）。AI/托管红线：M365 Agent 发布到生产环境后必须做多租户隔离与权限最小化；官方已明确 **SharePoint Add-ins 弃用不可再上架销售**（注意别按老教程做 SharePoint Add-in 上架）；Agent 生成的幻觉错误若导致企业客户业务损失，技术支持与赔偿责任由发行商承担。
+
+### 90-6 Webnovel（起点国际）海外原创独家签约订阅 + MGS 最低保障与 Win-Win 任务（官方 2026-12 页精确规则与纯 AI 写作红线） `待评估`
+- **状态**：`待评估`
+- **什么项目**：作者在阅文旗下海外网文平台 WebNovel（起点国际）的 Inkstone 写作后台发表英文等多语种原创小说，满字数后申请**独家签约**并开启付费章节（premium chapters），按读者订阅/打赏获得版税分成；签约独家且按时更新可叠加 **MGS（最低收入保障）**与 **Win-Win 月度任务奖金**。付钱方是海外付费读者（订阅分成）与 WebNovel 平台（MGS/Win-Win 激励）。
+- **怎么做**：
+  - AI Agent 可做的辅助（有限）：海外热榜题材与设定调研、大纲与人物关系脑暴、英文初稿段落润色与语法校对建议、写作日历字数统计提醒、违禁敏感题材（色情/极端暴力/政治宗教）自查辅助。
+  - **必须真人**：① 本人实名注册与签约（独家合同含排他与版权授权条款，签前须律师或本人细读）、税务信息填写与 PayPal/银行账户 KYC；② **小说核心正文与章节创作必须由人主笔把控**（官方明确 AI 正文影响签约且读者不买账）；③ 逐条人工核查 AI 校对建议（官方要求“check through every suggestion”）；④ 与责任编辑沟通签约、上架付费与 LOA（断更请假）审批；⑤ 处理读者评论与 IP 改编洽谈。
+- **地址**：
+  - 官方《WebNovel Author Benefits》（2026-12 版活动页，本轮 WebFetch 直接读取全文正文）：https://activity.webnovel.com/noah/844556559
+  - 官方 Inkstone MGS 规则文《What is MGS?》（本轮直连 200 外壳，全文经官方域搜索索引核验）：https://inkstone.webnovel.com/academy/article/72771404533163101
+  - 官方 Inkstone AI 写作政策文《Using AI in Writing》（本轮直连 200 外壳，全文经官方域搜索索引核验）：https://inkstone.webnovel.com/academy/article/643534644608040960
+  - 官方 Inkstone 作者后台入口：https://inkstone.webnovel.com/
+  - 交叉引用收款规则（本仓库 37-1，PayPal 中国 2026-06-30 后新注册个人账户限制卖家收款）：https://paypal.cn/portal/user-agreement
+- **有没有成功案例**：**证据等级 C（官方付费单价/保障档位与结算机制明确且页内公示，但无本轮独立核验的个人已到账凭证；具体版税分成比例未在公开福利页披露）**。本轮从官方福利页直接读取的关键规则（修正常见卖课/搬运帖误读）：
+  - **字数与签约门槛**：满 **4,000 词**并通过审核可上架搜索；满 **12,000 词**可申请合约（编辑审核，官方页写 **14 天内**给结果，部分 Inkstone 文章写 7 个工作日，以申请时提示为准）；**独家合约签署后不能在其他平台发布或签约**。
+  - **MGS 精确档位与起始月份（不是签约后第一个月就有）**：作品必须先完成独家签约并进入付费状态（入 V）。设入 V 月份为 A，MGS 有效期为 **A+1 月至 A+4 月（连续最多 4 个月）**，入 V 当月本身不算 MGS！生效后无需申请、自动开启也不能延期，每月独立判定（本月不达标不影响下月再拿）。更新要求：**每天更新 ≥1,500 词**（Author Benefits 另列“或每天 2 章、每章至少 1,000 词”），可按 GMT+8（北京时间）写作日历核算，特殊情况可向编辑申请 **LOA 休假**。档位：
+    - **TIER 1**：当月作品分成收入 **≥$60 且 <$200**（MGS 详情 FAQ 对门槛用词写“exceed $60”，与福利页“≥$60”在恰好 $60 边界上有措辞微差，稳妥按须高于 $60 规划）→ **平台补足至 $200/月**；
+    - **TIER 2**：当月作品分成收入 **≥$200** → **平台额外再给 $200/月**（即当月至少 $400 口径，按官方文字理解）。
+    - **防羊毛党 $60 门槛**：官方 MGS 文直说设 $60 门槛就是为了 deter “MGS farmers”（自己小号买订阅刷低保的作者平台明确有权不发 MGS 款）。
+  - **Win-Win 月度任务与“不计入 MGS”硬规则**：Win-Win Phase 1（入 V 次月起最多连续 **3 个月**，每日 ≥1,500 词 + 达到月度分档线）给 **$50 / $200 / $400** 档现金奖金（Fantasy & Adventure 档线数值列 1,000 / 5,000 / 15,000，Romance 列 300 / 1,000 / 10,000；**公开可见文本未标注该档线数值的单位，切勿自行当成美元或字数**，须点 `More detailed rules` 看细则确认）；**Phase 2（入 V 满 4 个月及以上）改成逐月可参与但只发推荐位/开屏横幅/荣誉标识，不再发现金**（部分推荐位条件外）。最重要一条：**Win-Win 奖金不计入 MGS 的收入门槛**——官方举例作品月版税 $40 + Win-Win $50 奖金，**仍不满足 MGS TIER 1 的 $60 门槛**！此外同月多本签约书虽可分别拿出勤/Win-Win 奖励，但**只有独家签约作品能参加**，且刷票、抄袭、字数注水会被取消资格并扣留后续奖励。
+  - **付款日期与起付线**：按月统计，**次月 10 日**付款；起付门槛为**银行账户满 $200** 或 **PayPal 满 $100**（未达门槛滚存下月）。版税分成百分比、IP 改编分成比例官方公开页**均未写具体 %**（只写按合约约定），第三方统一宣称“Webnovel 固定五五分”没有公开页依据。
+  - **AI 政策红线（纠正“官方 AI 条款未确认/文章不存在”旧核查结论）**：有第三方整理文称 2026-11-12 核对时 Inkstone 文章 `643534644608040960` 显示“This article does not exist”并判定官方 AI 规则未确认；本轮在官方域检索已重新读到该文完整正文（页面本身为 JS 动态加载，直接 curl 只拿到 SPA 空壳）。官方正文《Using AI in Writing》明确表态：**编辑能看出 AI 写的段落或整章（“Yes, we can tell…”），使用 AI 会直接影响签约机会（“getting a contract is the least of your worries; you might not get readers for the book even if it’s signed!”）**；仅认可用 AI 做语法拼写校对辅助（Grammarly/ChatGPT）且作者必须逐条核对，反对放任 AI 自由发挥写正文。官方 Author Benefits 页本身虽未单列 AI 条款，但明确禁抄袭、刷量、字数注水。因此**“让 AI Agent 批量写海外网文拿 MGS 低保”在签约关就过不去，属于伪全自动路线**。
+- **参与要求 / 门槛**：地区与身份（陆/港/澳）：官方称作者来自 100+ 国家和地区，但**公开 Author Benefits 页没有列出可签约/可付款国家白名单**（页内作者总数文案还自相矛盾：顶部写 `400,000+ Authors`，后文写 `500,000`）；需英文写作能力达标（官方文直接说“English needs to be of a certain standard”），中国大陆作者用英语写海外题材供海外读者订阅本身跨境语言与题材文化门槛高。收款与 KYC：PayPal 门槛 $100（约合人民币 700 元出头，但受 **37-1 PayPal 中国 2026-06-30 后新注册个人账户限制卖家收款**政策制约，大陆新 PayPal 个人账户须申请开通跨境收款服务并过交易背景审查才能合规收，或走银行账户 $200 门槛的电汇/跨境收款并承担汇兑与税务申报）；签约主体与收款账户须一致，须提交税务表。账号与粉丝：无社媒粉丝门槛，但必须有编辑商业审核签约（官方另一篇拒签说明指出会看收藏数，且明禁 bot 刷收藏）。启动成本：写作与发布本身免费，主要成本是持续日更 1,500 词的 4–6 个月人力与工具订阅。技能与人工投入：每天不断更（含周末）的高压更新节奏（MGS 一断月即失去当月资格），纯 Agent 代写被官方文明确否定；适合“真人主笔 + AI 辅助校对资料”的长期作者，不适合追求躺赚全自动的团队。AI/托管红线：禁抄袭、刷收藏/刷订阅小号薅 MGS、字数注水与未审阅直接贴 AI 稿；签约作品不可跨平台重复发布。
+
+### 90-7 补充更新 79-2 Higgsfield Earn / 83-3 PixVerse Earn / 71-6 DeepBrain 等以 Instagram 播放量计酬项目：Meta 2026-12-02 起「未标逼真 AI」直接剥夺推荐资格新政 `待评估`
+- **状态**：`待评估`（平台政策红线更新；影响所有把 AI 视频/逼真 AI 图发到 Instagram 靠自然流量结算收益的既有条目）
+- **什么项目**：Meta 官方 Instagram 创作者博客于 **2026-12-02** 发布《Evolving Our Approach to Labeling AI-Generated Content》并即时滚动上线：此前只要求逼真 AI 视频和逼真 AI 音频标 AI，现**把“逼真 AI 生成图片”也纳入强制披露**，并直接动刀推荐流量——未标 AI 的逼真内容不再出现在 Explore、Reels 推荐与 Feed 推荐位，反复违规的账号**整号连同无需标注的帖子都可能失去推荐资格**。这不是直接罚款政策，但它直接决定本仓库多条“发 IG 按自然播放拿钱”项目的收入池。
+- **怎么做**：
+  - AI Agent 可自动执行：发布前用脚本扫描视频/音频/图片文件的 **C2PA / IPTC 元数据**与画面特征，生成发布检查清单；自动在文案与上传参数草稿中预填 `#AIInfo` / AI 披露勾选提醒；监测 Instagram Professional Dashboard / Account Status 中的「推荐资格（Recommendation eligibility）」状态并告警。
+  - **必须真人**：① **真人手动发布**（严禁 AI 托管/模拟器自动发帖——原有平台封号红线未变）并在发布界面**亲手勾选「AI info」标签**（脚本勾选易漏且违反托管红线）；② 收到 Instagram / Edits 发布前 AI 信号弹窗时人工确认添加标签；③ 若被误判，**本人提交复审申请（Request a review）**（官方写明误判复核通过后无需标签即可恢复推荐）；④ 被限流后逐条补加标签以恢复整号推荐资格（补标签对全号生效，单条申诉对单条生效）。
+- **地址**：
+  - Meta / Instagram 官方创作者博客原文（本轮 curl 实测 HTTP 200）：https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content
+  - 媒体对 Meta Transparency Center 同日政策与 Facebook 同步更新的对照报道（Net Influencer；本轮直连被 Cloudflare 403，正文经搜索索引核对）：https://www.netinfluencer.com/instagram-bars-unlabeled-realistic-ai-content-from-recommendations/
+  - 受影响的已收录条目入口示例：Higgsfield Earn（79-2，IG 为主要阵地并绑 IG 账号验真）、PixVerse Earn（83-3，含 IG 任务）、DeepBrain AI Studios Creator Promotion（71-6，覆盖 Instagram/Facebook）
+- **有没有成功案例**：**本条为平台流量与变现规则补充，非新增收入案例**（证据等级随对应原条目，如 79-2 与 83-3 原分级；官方政策本身机制明确、无保底单价承诺）。已核实的政策原文要点：
+  - **处罚机制**：平台自动检测到应标未标的逼真 AI 内容，会通知创作者“内容触达受限（reach is limited）”；被限帖**对现有粉丝仍可见，但不进入推荐给新受众的位置**（Explore、Reels 建议、Feed 推荐），对靠公域冷启动播放赚活动奖励的无脸账号相当于“限流即断粮”。
+  - **连坐整个主页**：官方博客原文明确 *“If creators repeatedly share this kind of unlabeled AI content, their profile along with all their content may also become ineligible for recommendations”*——反复违规后连普通真人自拍/正常帖子也可能一起失去推荐资格。
+  - **“AI 标签本身不降权”**：官方明确表态 *“AI content labels are neutral and informational. Instagram does not penalize content on the basis of an AI label”*（平台主动标 AI 与系统强制的隐性 C2PA 标签不同，合规主动标注的 AI 内容仍保留推荐资格）。本仓库 **44-7 / 86-7 / 89-3** 强调的中国《AI 标识办法》与抖音/快手 AI 标注规则之外，这条补齐了 **海外 IG 生态“不标即断公域流”的明确后果**。
+  - **豁免范围与发布前预警**：卡通、数字艺术、动画及有明显创意风格化效果、仅轻微 AI 编辑（背景模糊、美颜滤镜、调色）无需标签；只有“理性人可能误以为是真实拍摄的照片/视频或真实录制的声音”（包括 AI 生成真人说话视频、把真人照片 P 成没做过的动作）必须标。Instagram 与 Edits App 已开始**在发布前检测文件 AI 元数据并弹窗提醒创作者**，所以“不知道自己的生成工具有 C2PA 水印”不再是免责理由。
+  - **对既有项目的修正意义**：此前 79-2（Higgsfield Earn）与 83-3（PixVerse Earn）主要提示了“须真人发布并勾 AI 标签防托管封号”，现在须升级为**双重风险**：① 托管发帖封号；② 即便人工发但不勾 AI 标签，逼真 AI 视频在考核播放统计窗口（如 79-2 Higgsfield Earn 的前 7 天窗口、83-3 PixVerse 的播放周期规则）内失去公域推荐，**考核播放量根本跑不上去，直接导致单帖奖励拿不到或只拿低档**。因此做上述任务时，AI 标签必须在发布第一刻就勾上，不能发出去“先吃一波自然流量再补标”（补标虽能恢复推荐资格，但视频已错过关键播放窗口期）。
+- **参与要求 / 门槛**：地区与身份：Instagram 全球上线（不含中国大陆常规可直连运营环境，大陆个人须自行承担跨境网络与账号合规风险；港澳可正常运营）；受影响的奖励项目（如 Higgsfield Earn 的 Garna 出款、PixVerse Earn 的 Tremendous/Garna）原有地域与 KYC 限制不变。收款与 KYC：本条不改原平台收款方式，只改变推荐资格。账号门槛：专业创作者账号/个人账号均可被系统检测，账号健康页可实时查推荐状态。成本：零新增工具成本（手动勾选即可），但隐瞒标签的代价从“警告”变成“公域推荐归零”。AI/托管红线：严禁为了规避标签检测而去用去 C2PA 元数据/去水印工具——本文件顶部通用底线已明确禁用“去 AI 标识”工具，且平台已叠加自有视觉/听觉模型检测，绕过检测被抓后申诉难度更大。
+
+### 本轮给下一轮的新增建议（不改动下方原有 `## 下一轮研究方向` 列表）
+1. MoltsPay：人工用买家视角测试一笔 $0.01 官方演示服务（`/a/zen7` 或 `todd` 非测试高价项）验证 x402 付款与实际交付成功率，并邮件/社群向 Zen7 核实支付宝 AI 收 / 微信 / CNY 托管余额轨的**卖家结算主体、提现费率与是否要求大陆企业商户资质**。
+2. 极市打榜：登录小号（本人实名前）咨询官方小助手「极小东」确认当前仍在开放合作者选拔的具体榜 ID 与当期刷榜奖金明细，避免在 `prizePool` 失真与 2023 年旧模板上浪费训练算力；核实人民币劳务个税代扣与 C++ `Ev_sdk` 封装验收周期。
+3. Microsoft Marketplace Agent：核查中国大陆有限公司注册 Partner Center 加入 Microsoft AI Cloud Partner Program + Marketplace Program 的最新年费/验证要求与能否绑定内地银行外币电汇或 PayPal 企业账户；重点实测自定义 meter SaaS 的回款周期是否同样落在第 3 个月。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
