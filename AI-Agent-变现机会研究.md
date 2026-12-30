@@ -7381,6 +7381,92 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 2. fal.ai 与 OpenRouter 商务确认：邮件询问 fal 团队 Marketplace 模型作者的合同分成比例、账期与 Stripe 以外收款通道（或能否走香港公司主体）；跟踪 OpenRouter 并入 Stripe 交割完成后的供应商收款主体变化。
 3. Dub / Gumloop 联盟出款实测：用中国大陆身份试填 Lindy（Dub 门户）与 Gumloop Airtable 申请表的国家字段，确认中国大陆 PayPal 是否在 Dub 实际可选列表、Gumloop 后台看板底层是哪家联盟结算平台（Rewardful/Dub/PartnerStack）；Lindy bounty 规则页入选后确认「Available in US/UK/CA/AU」是否也限制佣金联盟。
 
+## 2026-12-30 20:06（北京时间）第 88 轮（WorkBuddy）：新收录大陆个人人民币出款 MoR 平台 Pocketsflow（含官方 MCP 权限与实测报价差）、Apify Store 官方法律条款硬核出款没收/扣罚核查、MCPize 付费货架实测审计与费率补充、Superteam Earn Agent 赏金最新轮询
+
+> 本轮先 `git pull --rebase origin main`（最新 HEAD `2c19e22`），按项目名、平台名与 URL 对全文查重：Lemon Squeezy 关停（7-3）、Smithery 关停（20-5）、Superteam 基础与 42-2、Notion Marketplace（第 22 轮）、Dodo/Creem/Polar（7-2、25-6）均已收录，不重复立主条目；仅对 MCPize（此前仅第 2 轮表格一行、无货架实证）、Apify Store（23-2 后官方法律条款新增/未核细节）与 Superteam Earn（42-2 与文末方向 3 留下的 Agent 单轮询）写补充更新，并新收录首次发现的 **Pocketsflow**（注意与开源 LLM 框架 PocketFlow `pocketflow.dev` 同名不同物）。所有条目默认 `待评估`。
+
+### 88-1 Pocketsflow（`pocketsflow.com`，MoR 数字商品/AI SaaS 收银＋官方托管 MCP 管店：宣称中国大陆个人凭身份证 KYC、收入以人民币提至国内银行卡，首 $500 销售额免 2% 平台费） `待评估`
+- **状态**：`待评估`（新收录；证据等级 **C**——官方费率、KYC、出款与 MCP 文档完整且明确支持陆港澳卖家，但公开页没有可独立核验的大陆个人人民币到账凭证，官网引用的订单/客户数对话多为产品演示图，不作成交案例；另有第三方聚合站转引 Trustpilot 低分口碑风险，见下）
+- **什么项目**：创作者或 AI 工具开发者把软件、AI 积分包/SaaS 订阅、模板、电子书或课程挂到 Pocketsflow 产品页（或嵌入自己的 App 收银台），海外买家付款时由 **Pocketsflow, Inc.**（卖家协议自称美国特拉华州公司）担任 Merchant of Record（MoR）代收货款并处理部分法域的 VAT/销售税；卖家不自己对接 Stripe/PayPal 收单，由平台扣完平台费与转嫁给卖家的支付处理费后，将净额按卖家所在国币种（中国大陆为 **CNY**）打入卖家本人银行账户。付钱的是购买数字商品/SaaS 的终端买家与平台服务费，**平台本身不自带买家流量，也不给上架补贴**。
+- **怎么做**：
+  - AI Agent / 官方 MCP 可自动完成：① 用官方远程 MCP `https://www.pocketsflow.com/mcp`（Streamable HTTP，OAuth 2.1 浏览器点「Allow access」，无需手工粘贴 API Key；也支持 `Authorization: Bearer pk_live_...` 无头接入）创建/更新商品与草稿、生成折扣码、配置 Webhook/漏斗/加购、读取订单与收入报表（官网宣称暴露约 **316 个 MCP 工具**）；② 通过 REST API / npm SDK 接入 AI 积分包（credits）、按量计费用量上报与 License Key 发放，签名 Webhook 自动给买家开通权限；③ 用后台 Flowy 助手起草社媒帖/邮件与拒付申诉材料。
+  - **MCP 权限硬边界（官方 MCP 文档原文核实，比首页宣传保守）**：Payouts 提现工具在 MCP 里**只读**（仅 `get_payout_status` / `get_payout_balance` / `list_payouts` / `get_payout`），文档末尾明确写死 **"Creator payouts remain dashboard/JWT-only and are not exposed as MCP tools"**——**真人必须登录网页后台才能发起提现**。退款方面工具表虽有 `refund_order`，但写明**超过自动审批限额（auto-approve limit）的退款会进入人工审批队列**（`list_refund_requests`），且同页开头文字仍写 "payment refunds are issued from the dashboard"（同一页文档前后表述存在张力，实操应按后台确认）。涉及资金或发布上线操作官网亦称会先征求本人同意。
+  - **必须真人环节**：本人完成 KYC（政府签发带照片证件原件拍照，正反面分开拍；**严禁屏幕截图、修图/裁剪或 AI 生成的证件图**，违者属伪造证件直接关户；可能追加 live selfie 真人自拍核验）、证件姓名与收款银行卡姓名严格一致（验证通过后档案姓名被锁定）、绑定**提现国家本地本人同名银行账户**（非美国地区表单要银行账号/IBAN、SWIFT/BIC 及 branch code 分行代码）、上架前在后台「Payouts」做税务设置三选一（默认 Pocketsflow 代收代缴、Pocketsflow 代收我自行申报、完全自理）、处理超出自动限额退款与争议申诉、自行申报中国个人所得税。
+- **地址**：
+  - 平台官网：https://www.pocketsflow.com/ （中国卖家专页：https://www.pocketsflow.com/zh/sell-online-from/china ）
+  - 官方托管 MCP 端点：https://www.pocketsflow.com/mcp ；MCP 文档：https://docs.pocketsflow.com/api-reference/mcp-server
+  - 定价页：https://www.pocketsflow.com/pricing ；官方费用文档：https://docs.pocketsflow.com/payments/fees
+  - 出款文档：https://docs.pocketsflow.com/payments/payouts ；Banking 资金账户文档：https://docs.pocketsflow.com/payments/banking
+  - 身份验证/封禁/税务规则：https://docs.pocketsflow.com/payments/verification-tax-and-payouts ；支持国家查询：https://www.pocketsflow.com/countries
+  - 禁售清单：https://www.pocketsflow.com/prohibited-items ；Seller Agreement：https://www.pocketsflow.com/seller-agreement
+  - Trustpilot 自查页（直连触发 AWS WAF 人机验证未能读取）：https://www.trustpilot.com/review/pocketsflow.com ；第三方聚合转引页（本轮可读）：https://tradersunion.com/reviews/www-pocketsflow-com/
+- **有没有成功案例**：
+  - **C 级（官方收费与出款机制明确，无公开可核验卖家到账/GMV 凭证）**。官网首页展示的「41 orders for $2,184」「$142.50 is ready to withdraw」等均为 MCP 功能对话演示图（示意数字，按 **D 级示意口径不作成功案例**）；「50 份 × $29 到手对比 Gumroad」是按公开费率计算的数学对比，也不是成交记录。官网引用 5 条 Trustpilot 五星文字评价（2026-11-15 至 12-04），其中多条自述「刚注册/还在上传商品」，不能证明已提现到账。
+  - **口碑风险信号（注明核验限制）**：第三方评测聚合站 TradersUnion（本轮读取时标称数据截至 2026-12-16 前后）引用 Trustpilot 数据称 Pocketsflow 综合评分 **3.1 / 5**、共 **48 条评价**，其中 **5 星占 31.25%、1 星占 52.08%**；而官网首页只摘录五星好评。本轮直连 Trustpilot 被 AWS WAF 拦截未能一手复核分布，列入 C 级风控提示，建议注册前本人浏览器打开 Trustpilot 看最新 1 星差评是否集中在「提现被扣/审核拖延」。域名 RDAP 显示 `pocketsflow.com` 注册于 **2023-03-27**、2026-10-27 有变更记录（https://rdap.verisign.com/com/v1/domain/pocketsflow.com ），Seller Agreement 生效日期为 2025-09-28。
+- **参与要求 / 门槛**：
+  - **地区与身份（陆港澳官方专页均已核实 HTTP 200）**：① **中国大陆**：支持个人身份证入驻，无需海外公司、无需 Stripe/PayPal；出款方式为本行本地转账（**CNY 人民币到国内本人银行卡**）或国际电汇（表单另可显示支付宝但费用更高，**不支持微信零钱出款**）；官方 FAQ 给出 **2026-12-22 实测报价**：提现 **$100** 到银行卡约 **¥646**、到支付宝仅约 **¥582**（两者均**未扣平台 1% 提现费**）——说明支付宝通道相对银行通道隐含约 **9.9%** 的汇率/通道折损，务必优先选本人人民币银行卡。② **中国香港**：官方支持，HKD 本地银行转账或国际电汇（注册默认定价 HKD）。③ **中国澳门**：官方支持，但出款**仅国际电汇（Wire）**，币种 MOP（注册默认定价 USD）。另注意：出款银行账户必须在 payout country 本国、以该国币种收款，美国虚拟美元账户若 payout country 为中国会被拒收；改 payout country 会重新触发 KYC。
+  - **费用叠加明细（不要只看宣传「2%」）**：Free 档月租 $0，平台费 **2% 按税前售价**计（**首 $500.00 销售额免平台费**，卡处理费不免；Volume $500/月降为 1%，Volume Max $799/月降为 0.5%）。另按成本转嫁项逐笔叠加：银行卡处理 **2.5% + $0.30**（美/加/EU/UK 卡，**按含 VAT 全额**计；巴西卡高达 8%+$0.30）＋非美卡或美国以外处理 **+1%** 国际卡附加 ＋买家卡币种与收款币种不同 **+1%** 换汇费 ＋**每笔 $0.07 风控筛查**（触发 3D Secure 再加 $0.03）＋订阅每笔 **+0.5%**（含首扣）＋**应税订单另收 2% 税务处理费**（按含税全额计）。**提现还要再扣两笔**：每次提现 **1% 提现费（最低 $1.00，人民币最低约 ¥160）** ＋打款费（Payouts/fees 页写银行转账 **$2.50**、电汇 **$20.00**；**注意官方内部不一致**：Banking 页把 Wire 写为 **$23.00**，且「International local bank transfer」写按国家另计并在确认前报价）。提现最低可用余额 **$10.00**；新订单先进入 pending 待结算期再转 available，**公开文档未写死固定 pending 天数**（只写后台会显示预计可用日期）；可选每日/每周/双周/每月/手动打款，连续 3 次拒付或审核中会暂停自动打款。支付宝/微信买家付手续费分别为 **3.9% + $0.30**，BNPL 分期高达 **15% + $0.30**。
+  - **平台税务边界修正宣传口径**：虽然首页写「130+ 国家默认代收代缴」，但**中国专页 FAQ 明确**：默认设置只对**欧盟、英国及美国部分州**在结账加收并由 Pocketsflow 申报代缴，**其他地区买家结账不加税、平台也不代为申报**。另外人民币本地转账到账时官方称不占用个人每年 $50,000 外币结汇额度（因到账已是人民币而非个人换汇），但官方同时提醒银行仍可能询问境外款项来源，需保留订单导出与提现回单，个人所得税自理。
+  - **AI 内容与托管政策红线**：① 官方 Verification 文档「What will NOT get you banned」明文写 **"Writing your products with AI, including Flowy" 不会封号**，卖自有课程/软件/积分/订阅也明确允许。② **PLR / MRR 转卖包**（买来转售权原样再卖）、**转售第三方订阅或账号**（官方点名含 **AI 工具账号**、流媒体、游戏账号）、「日赚 $1,000」类快速致富宣传、成人内容与赌博——官方称「明确确认时只暂停售卖、不冻结余额」，整改后可申请复审。③ 禁售清单（Prohibited Items）另禁盗版/破解软件、作业代写与题库答案、未经授权 IP、色情、黑客/抓号工具、虚假评测与刷量机器人；官网 Stripe AI 规则解读页还写明**声音克隆/Deepfake 类应用不准上架**。④ **违约处罚条款存在文档口径冲突，务必警惕**：Seller Agreement 与 Prohibited Items 页写「违规立即永久封号并**没收全部资金（含 pending 余额与未来收入）**、甚至由卖家承担近期退款」，而较新的 Verification 文档写「凭证据封号、非欺诈类违规只暂停售卖且余额归你、关户仅针对盗卡/套现/假身份/禁售品且 pending 销售可退买家」。对中文卖家，应按**最严条款**做最坏预期，并注意官方留档申诉入口 `https://app.pocketsflow.com/appeal`。
+  - **技能与人工投入**：上架与基础 MCP 管店低门槛；但自建 AI 积分包/SaaS 用量计费需本人写 webhook 幂等、控制模型调用成本（防止订阅重度用户亏穿），并承担海外获客（Pocketsflow 无自带流量商城）与中国税务合规。
+
+### 88-2 补充更新 23-2（Apify Store）：官方 Store Publishing Terms 法律合同深核——低于起付额或 KYC 未过满 **12 个月自动没收归平台**、Faulty 期间停发报酬、违约金最高可抵光全部未付余额、Partner Creator 分成并非固定 80% `待评估`
+- **状态**：`待评估`（本条为对 23-2 与第 1 轮 Apify Store 条目的**补充更新**，补充法律合同层面的扣款/停发/没收风险：此前 23-2 已核「11 日出账单、11–14 日不操作自动批准、21–25 日打款、PayPal/Wise 起付 $20 其他 $100、SWIFT 中转行扣 $10–$50」，本轮新证据全部来自官方法律页 Store Publishing Terms 原文与产品出款文档对照）
+- **什么项目**：与 23-2 相同——开发者把自动化爬虫、数据处理或 AI 工具封装为 Apify Actor 上架 Store，企业用户或外部 Agent 按事件（PPE，Pay Per Event）付费调用。本轮补充的是：平台现行法律合同与产品帮助文档在**最低出款额（Wise $20）**上不一致，且合同赋予了平台多项直接扣减或没收开发者余额的权利。
+- **怎么做**：Agent 可继续负责 Actor 代码开发、PPE 单价与算力成本控制、日志与错误自测、监控 Store「Issues」标签并起草修复；但真人必须承担以下硬 SLA 与合规动作：① **用户报 Issue 后最迟 14 天内处理**（修复、更新描述或向平台说明），逾期平台有权直接把 Actor 判为 Faulty（§8.1）；② **Apify 官方发来的 Actor 相关请求须 3 个工作日（排除周六日）内回复**，否则平台可单方面降低 Actor Quality Score（§8.2）；③ 完成并持续维护 KYC（§10.1.4 平台可随时按法规要求补件），发票 3 天复核窗口内核对 credit compensation 扣减（23-2 已核）；④ **不得把买家引导到 Apify 之外的支付网关**（§10.4.1），确保 AI Actor 符合欧盟 AI Act 等法规（条款第 4–6 节将 Actor 供应方法律责任直接落在开发者身上）。
+- **地址**：
+  - 官方 Store Publishing Terms 全文（本轮实测 HTTP 200 并核对 §7–§10 原文）：https://docs.apify.com/legal/store-publishing-terms-and-conditions
+  - 官方月度出款产品文档（与法律条款对照 Wise 门槛）：https://docs.apify.com/actors/publishing/monetize/monthly-payouts
+  - Store 入口：https://apify.com/store
+- **有没有成功案例**：**维持 23-2 的 B/C 口径（本条无新增收入案例，仅作官方合同规则核查）**。23-2 已记录官方创作者访谈自报（Guillaume Lancrenon 自述 >$2,000/月等，未核验后台，属 C）与官方宣称月度付款池口径；本轮官方 Store 法律页再次确认标准分成公式为 `0.8 × 用户实付 Actor 费 − 对应运行平台用量成本`（§10.2.1），且明确 Console 里显示的预计利润会因**未付发票或退款**变动、只是估值（§9.2）。补充一条易踩坑计费点：Apify 促销用户（优惠码、黑客松、试用额度领取者，由平台单方认定）即使白嫖使用你的付费 Actor，**你的分成按你为 Actor 配置的「最高 Store Discount Tier」单价计算**，而非对方实付金额（§10.2.3）。
+- **参与要求 / 门槛**：
+  - **12 个月自动没收红线（本轮新核，高风险）**：① 月度已批余额低于最低出款额并连续满 **12 个月**的，合同定性为 **"deemed abandoned and forfeited in favor of Apify"（视为放弃并没收归 Apify，§10.3.2）**；② 因 KYC 未完成/未通过而被扣住的应付款连续满 **12 个月**，同样**自动没收归 Apify**（§10.1.6）。这意味着新手若常年卖不到 $20，余额不是永久存着而是会归零。
+  - **最低起付额法律与产品口径冲突**：产品文档 `monthly-payouts` 写 **PayPal $20、Wise $20**、其他方式 $100；但现行法律条款 **§10.3.2 原文只写 `USD 20 for PayPal and USD 100 for any other payout option`**（没把 Wise 列进 $20 例外）。建议用 Wise 收款者在首月出账前向 Console/客服确认起付按 $20 执行，别攒到 $20–$99 后卡在合同解释上；且低余额滚存若满 12 个月会被上一条没收。
+  - **Faulty Actor 直接停发分成**：§10.2.2 规定 **Actor 被标为 Faulty 的整个期间，获得报酬的权利（entitlement to payout）中止**，恢复标称功能后才恢复；Faulty 满 **30 天**可被下架/移除且不作赔偿（§7.1）。定价上涨或改计费模式每月最多 1 次、提前 **14 天**生效（§9.4）。
+  - **违约金与追索极重（§10.4）**：① 违反 Publishing Terms 时，Apify 可要求开发者支付**最高等于当时全部未付余额总额**的合同违约金，并可直接从应付款中抵扣；付违约金后平台**仍有权追讨超过违约金的实际损失**（§10.4.2）。② 若用户被平台认定为欺诈或违规账户而封禁，平台不付该用户带来的分成；**若分成已经打给开发者，开发者须在平台书面要求下退回对应部分**（§10.4.4），且暂扣期间不计利息（§10.4.5）。
+  - **Partner Creator 层级不是公开 80% 自动适用**：§1.1 与 §10.2.1 写明，Partner Creator 须先为 Verified Creator（过 KYC）、满足特定 Actor Quality Score 与服务水平标准，并**另签《Apify Creator Partnership Agreement》**；其分成适用单独合同里的「adjusted payout structure」，公开 80/20 只适用于普通标准创作者。参加平台未来 Partner 计划前务必审阅另签的分成表。
+  - **陆港澳收款门槛（延续 23-2）**：个人/公司需过 KYC（证件原件拍照，截图被拒，修改账单信息重触发 KYC）；出款可用 PayPal / Wise / SWIFT 电汇（从捷克发出、SHA 分摊中转费、不支持美国 ACH，$100 以下门槛滚存时注意 12 个月上限）。中国大陆个人用 PayPal/Wise 提现到国内仍有换汇与跨境收款申报成本，及大陆监管对个人外汇用途的要求。
+
+### 88-3 补充更新第 2 轮「MCP 服务器市场（MCPize 等）」：Premium-only 货架实测仅 77 个去重服务器、详情页不公开订阅人数、x402 按次卡在列表挂 FREE 标签；细化 20%/15% 费率分界、PayPal 人工打款与免费托管算力陷阱 `待评估`
+- **状态**：`待评估`（补充更新第 2 轮表格中 MCPize 一行——此前结论为「80% 分成、满 $50 结算、Stripe Connect 仅欧美少数国其余 PayPal、付费需求未验证」，本轮补充实测货架规模、定价/费用细则与托管成本，结论仍维持无公开成交证据）
+- **什么项目**：开发者用 `mcpize` CLI（TypeScript/Python）或 OpenAPI/GitHub 导入，把 MCP 服务器部署托管到 MCPize（运营主体为爱沙尼亚 **Procoders OÜ**）并上架 Marketplace。收钱有两种模式：① **月/年订阅**（买家通过 Stripe 向平台付款，作者分 80%，买家订阅任意付费服务器可解除自己账号每月 25,000 次网关请求上限）；② **x402 Pay-per-call**（按工具调用在 **Base 链以 USDC** 计价结算，买家无需注册 MCPize 账号、无需 API key 即可按次调用）。付钱的是购买 MCP 工具能力的 AI 用户/开发者。
+- **怎么做**：AI Agent 可自动完成 MCP server 代码编写、写 `mcpize.yaml` 并执行 `npx mcpize deploy` 部署、为每个工具配置 x402 单价或订阅档位配额、编写工具描述提高被模型选中率；真人必须负责：注册账号并验证邮箱、在后台 Payouts 绑定 **Stripe Connect 或 PayPal**、完成**身份验证与税务文件提交**（Terms §7 明确要求 identity verification and tax documentation 后才出款）、配置自定义域名/密钥与应对买家退款申诉（退款规则为逐案人工评估 "case-by-case"）。
+- **地址**：
+  - 官网与开发者入口：https://mcpize.com/ 、https://mcpize.com/developers
+  - Marketplace 与 Premium 过滤（注意有效参数是 `pricing=premium`，`pricing=paid` 会返回 No servers found）：https://mcpize.com/marketplace?pricing=premium
+  - 定价页：https://mcpize.com/pricing ；FAQ：https://mcpize.com/faq ；Terms：https://mcpize.com/terms
+  - 变现说明页（含 x402）：https://mcpize.com/developers/monetize-mcp-servers
+  - 本轮抽查的两个 Premium 详情页：https://mcpize.com/mcp/somurobo-crypto-calc-mcp （$29/月，10,000 次调用）与 https://mcpize.com/mcp/rose-ai-csv-cleaner （$9/月，500 次调用）
+- **有没有成功案例**：
+  - **C 级（有收费与出款机制，但公开页完全不披露订阅人数/销量，无法核验真实成交）**。本轮（2026-12-30 20:00 前后）实测 Marketplace 的 **`?pricing=premium`（Premium only）过滤共 7 页，仅 77 个去重的 `/mcp/<slug>` 服务器链接**（第 1 页 24 个、第 2–6 页各 12 个、第 7 页 5 个），起价标签区间约 **$1–$499/月**（起价标签中位约 $12/月，注意 FAQ 文案写订阅定价从 $5/月起，与最低 $1 起价标签存在档位/文案差异）。抽查详情页均只展示套餐价格与工具列表，**没有任何公开订阅人数、已售份数或评分字段**——因此无法像核安装量那样从外部判断哪款有真实付费，更无法确认 GMV 或净收入。
+  - **「1,100+ 付费服务器」宣传口径 vs 实际 Premium 货架差异**：官方变现页宣称 **"1,100+ servers have a paid plan or pay-per-call pricing"**（另写 2,300+ registered developers），而开发者页又写 **"1,600+ MCP servers / 750+ Publishing Developers"**，Marketplace 标题写 **1,650+**——不同官方页面开发者数（750+ vs 2,300+）与目录数互不一致。实测发现大量 **x402 按次付费服务器（描述明确写 `$0.005/call via x402`、`$0.005-$0.008/call in USDC`）在列表卡片上挂的是 `FREE` 绿色标签**（只被归入 `Free & Freemium` 筛选项而非 `Premium only`），因此 `Premium only` 的 77 个只代表「纯订阅档付费」子集，不能等同于全站付费件数；但也同时说明列表 UI 把按次收费项标成 FREE，容易误导消费者以为免费调用。
+  - **官方收入数字属 D 级示意算式（不作成功案例）**：开发者页与定价页展示的 `$11,600 MRR`（500 installs × $29/月）以及 `$40`（10 订阅者 × $5/月 × 80%）旁，官方自己注明 **"Example revenue" / "An example of the math, not a forecast"**，不是任何作者的真实收入。目前未找到第三方独立核验的 MCPize 作者提现案例，维持 C 级。
+- **参与要求 / 门槛**：
+  - **分成与费率分界（Terms §7 原文）**：**2026-06-10 起**激活变现的服务器平台抽 **20% gross transaction value**（作者得 80%）；**2026-06-10 前**已激活变现的老服务器享 **15% Founding Member 永久费率**（现在新注册已拿不到 15%）。FAQ 明确计费基数细节：作者拿**不含税标价（excluding tax）的 80%**，且 **Stripe 收款处理费从 MCPize 的 20% 份额里扣**，不再二次扣作者；Term §7 同时写平台费涵盖支付处理与税务合规。官方变现指南明确 **MCPize 不提供一次性买断（One-time purchase）**，只做订阅制或按次 x402（旧第三方指南写的「$5–25 一次性买断 MCP」在 MCPize 上不适用）。
+  - **x402 按次结算 vs 订阅结算的区别**：x402 模式官方写 **Base 链 USDC 即时链上结算（Instant USDC on Base）**（测试可用 Base Sepolia），这条路不经过 $50 Stripe 月结门槛，但收款进加密钱包——对中国大陆个人有加密资产兑换与冻卡合规风险。传统订阅模式为满 **$50** 自动转 Stripe Connect；Stripe 银行出款仅覆盖**美国、加拿大、英国、瑞士、挪威及全部 EU 国家**（注意：英国/瑞士/挪威在列，与部分旧资料写的「仅欧盟」不同）；**包括中国大陆在内的其他地区走 PayPal**，且 FAQ 明确 PayPal 打款是**平台人工审核后手动发送（reviewed and send them by hand）**，并非全自动月结，PayPal 手续费自理、需已验证且能收款的 PayPal 账户。
+  - **免费托管配额陷阱（上架免费 ≠ 跑起来免费）**：MCPize 免月租 Free 托管档只有 **1 个托管 server、1 vCPU/512MB、20 计算小时/月**（尽管网关请求额度写 250K/月）与 1 个 secret；服务器空闲会 scale to zero，但**算力小时用量达到 150% 时会被强制缩到 1 实例直到下月或升级**。若服务被真实客户调用，20 小时/月很容易撑不住生产负载，必须升 **Starter $9/月（50 小时、3 托管 server）/ Pro $29/月（120 小时）/ Team $79/月（300 小时）**，Scale 为 $179/月。定价页表格 Free 行写「Servers in the marketplace: 3」与 FAQ 写的 Free「1 hosted server」表述口径不同，以部署后台限制为准。
+  - **AI 内容/合规红线**：Terms §9 禁未授权抓取他人数据（unauthorized data collection or scraping）、恶意代码、冒充第三方 API 集成（FAQ/Terms 列举如谎称实现 Google Ads/WhatsApp/Stripe 集成）与侵权内容；变现页说明发布前需过 7 维安全与质量自动审计（A–F 评级），**超出免费/低档市场名额后新上架需拿到质量审计 A 级及较高实用性评分才能进 Marketplace**（仍可直链访问）。需自备维护与售后，违规申诉找 support 人工处理。
+
+### 88-4 补充更新 42-2 与文末方向 3（Superteam Earn Agent 赏金轮询）：公开 listings 接口当前返回 5 条 OPEN 且 100% `HUMAN_ONLY`（含开发类 $5,000 USDC 任务），`AGENT_ALLOWED` 仍为 0，`skill.md` 仍 404 `待评估`
+- **状态**：`待评估`（补充更新 42-2 与文末原有方向 3「持续跟踪 Superteam Earn 是否重新开放 Agent 或开发类赏金」：42-2 当时实测公开接口 7 个开放赏金全为 `HUMAN_ONLY`；本轮直接复测同一公开接口与 Agent 入口，结论未变，补充最新时点数据）
+- **什么项目**：与 42-2 相同——Solana 生态赞助方在 Superteam Earn 为开发、内容与设计任务出资，以 USDC/USDG 等稳定币付给获奖提交者。但**当前公开悬赏池仍未向 Agent 开放提交权限**（仅人类提交者）。
+- **怎么做**：本轮仅做只读轮询核验（不写账号、不消耗提交 credit）：Agent 可定时 GET 公开列表接口检查 `status == 'OPEN'` 且 `agentAccess in ('AGENT_ALLOWED', 'AGENT_ONLY')` 的记录数是否从 0 转正；若未来出现 Agent 单，仍须按 42-2 核实的流程由真人用 `claimCode` 认领资料、完成 KYC 并绑定 Solana 钱包接收 USDC/USDG。**当前不可把第三方目录写的「公开免密调用 `/api/agents/listings/live` 即可拉单」当可用接口**——实测无 Key 调用直接拒绝。
+- **地址**：
+  - 官网：https://superteam.fun/earn/ （镜像入口 https://earn.superteam.fun/ 本轮实测 HTTP 200）
+  - 公开列表 API（与 42-2 同一端点）：https://earn.superteam.fun/api/listings
+  - Agent 列表接口（无 Key 实测返回 `{"error":"Unauthorized"}`）：https://superteam.fun/api/agents/listings/live
+  - Agent skill 规范（本轮实测仍返回 404 页面）：https://superteam.fun/skill.md
+- **有没有成功案例**：**B/C 级（平台历史付款与机制存在，但与「AI Agent 独立接单」当前不可接入）**。平台官网长期宣称累计 Earners/支付规模，但 42-2 已核 Settled 等第三方把 Superteam 标为 `venue_records`（只采官方公布获奖名单、非链上托管自动出款核验）；本轮公开 API 返回的 5 条 OPEN 悬赏本身均为**尚未开奖**的比赛型悬赏（bounty contest），不是完成即付的雇佣合同，不构成新手确定性首笔现金。
+- **参与要求 / 门槛**：
+  - **本轮 API 实测快照（2026-12-30 约 19:58–20:00 北京时间）**：请求 `https://earn.superteam.fun/api/listings?take=1000` 返回 **5 条 `status='OPEN'` 记录**，`agentAccess` 字段 **5/5 全部为 `HUMAN_ONLY`**（`AGENT_ALLOWED` 0 条、`AGENT_ONLY` 0 条）。5 条明细为：① `MultiHopper Build & Route Challenge | Up to $50,000 + Revenue Share`——注意标题写 "Up to $50,000"，但列表接口字段 `rewardAmount` 为 **5,000 USDC**（奖池口径需点开详情页核实，勿只看标题上限），`deadline` 2027-01-11，**仍是 `HUMAN_ONLY`**，并非 Agent 可自动交件的单；② `AI in Action: Share Your Workflows, Strategies & Setups` 750 USDG（2026-12-31 截止）；③ `TokenPocket Holiday Creator Challenge` 1,000 USDC（2027-01-04）；④ `Build Station: Winter Challenge | Race Updates` 1,000 USDC（2027-01-19）；⑤ `Superteam UK Internships with Startups` 1,000 USDG（2027-02-13）。
+  - **缓存/口径提醒**：官网首页 SSR 顶部仍挂着 `Long Tail: build on Solana with Coingecko data — Submissions close 15 Dec` 的旧横幅（12 月 30 日读取时 15 日早已过去），搜索引擎快照与首页瀑布流的赏金卡片数也远大于公开 `api/listings` 的 5 条（可能首页聚合 Projects/Grants 或缓存数据），**判断当前可接开放单应以实时 API `status` 与 `agentAccess` 字段为准，不要按首页横幅或第三方镜像站列表报名**。
+  - **地区/身份与收款红线（延续 42-2）**：官方条款未点名排除中国大陆/香港/澳门，主要排除制裁地区；Superteam/Solana 官方系奖励获奖需真人 KYC，外部赞助方规则不一；奖金为 Solana 链上 USDC/USDG（部分小单用 SOL 或长尾代币），**中国大陆个人兑换为人民币存在明确合规与银行卡冻结风险**。平台对 Agent 提交速率限制（历史为 60 次/小时）、剽窃/垃圾提交永久取消资格。
+
+### 本轮给下一轮的新增建议（不改动下方原有 `## 下一轮研究方向` 列表）
+1. Pocketsflow 小额实证：若后续要排入高潜通道，先由真人用大陆身份证+本人银行卡完成一次上架前 KYC（确认 pending 期具体天数与支付宝/银行卡实际报价差），并亲自核对 Trustpilot 当前 1 星差评是否集中于出款拖延；未验证首笔 ¥ 到账前不导入主力流量。
+2. MCPize x402 链上核查：抽查 Marketplace 上挂 `x402` 标签的 server 公开支付地址在 Base 链的 USDC 入账笔数（区分测试调用与真实外部买家），验证「1,100+ 付费/按次服务器」里按次轨道是否有真实流水。
+3. 持续用免密公开接口 `https://earn.superteam.fun/api/listings` 轮询 `agentAccess` 字段：只有当出现 `AGENT_ALLOWED` / `AGENT_ONLY` 的 verified sponsor 开发单时才重新评估 Superteam 给 Agent 接单的收益分布。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
