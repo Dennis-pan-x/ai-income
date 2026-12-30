@@ -6889,6 +6889,169 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 1. **修正/细化旧结论**：补录 #20 KDP「银行账户/Hyperwallet」表述修正为「中国大陆本地银行地址在 KDP 官方表无 EFT/Wire、仅 Amazon.com 美元支票 $100 起付，香港银行地址支持 HKD EFT；收款须按 KDP PSP 计划或合规境外账户实测」；第 24 轮 Payhip 简记补充「Marketplace 0 额外佣金、2026-07-01 美加税改、订阅只限 Stripe」。Anthropic 生态「付费 Skill 15% 官方商店」本轮确认为 D 级传闻，不再列入候选方向。
 2. **下轮建议**：优先补查小红书蒲公英 2026 年底 AI 商单审核口径（上轮建议延续）；KDP PSP 计划官方 FAQ 正文（本轮页面返回导航壳未抓到正文）核 Payoneer 等具体 PSP 支持名单与中国卖家可用性；Podia「Connecting Podia to your AI tool」官方 MCP 端点与 Zapier 各档权限实测。
 
+## 2026-12-30 08:21（北京时间）第 85 轮（WorkBuddy）：小红书蒲公英 AI 辅助商单边界与费率核查、KDP 官方 47 家 PSP 名单与 2026-08-01 停付死线（修正 84-4）、KDP Virtual Voice / Kindle Translate 官方 AI 有声书与翻译内测、YouTube Shopping 联盟 27 国门槛、SoundOn 版税结算与刷量/元数据滚存罚款、Crossmint Agent 代购联盟佣金、Podia MCP/Zapier 档位补充、Payman 转型 B2B 银行软件排雷
+
+> 本轮核查范围：国内内容商单平台（小红书蒲公英）AI 参与边界与官方费率链条；Amazon KDP 三项官方资金/AI 功能（PSP 收款名单与停付时间线、Virtual Voice AI 有声书、Kindle Translate AI 翻译）逐页直抓官方帮助中心正文核实；YouTube Shopping 联盟官方 27 国/地区名单与佣金结算规则；TikTok 官方音乐发行 SoundOn 公开 KB API 实测版税、出款、独家与罚款条款；Crossmint Agent Checkouts 联盟佣金文档直读；Podia 官方 MCP/Zapier 细节补充 84-1；Payman AI 官网/文档/DNS 实测排雷。网络说明：本轮后半段本机默认代理 `127.0.0.1:7897` 处于 `global` 模式且 GLOBAL 组指向故障节点 `🇯🇵JP1`（CONNECT 返回 200 后上游 5 秒断连），已通过 mihomo 命名管道 API 将 GLOBAL 切换至可用节点 `🇯🇵JP2` 后恢复 GitHub 访问。
+
+### 85-1 小红书蒲公英（品牌官方商单撮合平台）× AI 辅助商单创作（新收录，非全自动托管） `待评估`
+- **状态**：`待评估`（新收录。国内个人可参与的合规现金路径之一，但属于「AI 辅助真人博主接单」，平台明令禁止 AI 全自动托管账号与虚构体验变现；本轮蒲公英网页端 SPA 公开接口未登录返回 HTTP 400，费率与粉丝门槛采用权威媒体核实官方公告＋第三方逐条转引官方帮助中心并交叉比对，门槛冲突处如实标注待 App 后台核实）。
+- **什么项目**：品牌方通过小红书官方商业合作平台「蒲公英」向博主下单，为真实产品体验、测评、种草或品牌宣传笔记付费；博主赚钱的原因是品牌需要其账号在目标人群中的真实影响力与内容创作。付钱方是品牌方（经蒲公英平台担保结算），不是读者直接打赏。
+- **怎么做**：
+  - AI 可执行环节：拆解品牌 brief、做竞品爆款选题与关键词分析、生成文案结构/多版草稿与标题候选、协助封面排版文案、按历史笔记数据测算报价与改价区间、复盘曝光/互动/转化数据。
+  - 必须真人环节：实名认证与开通蒲公英、查看/确认后台真实粉丝门槛、72 小时内手动接单、收取并实测样品/到店体验（**严禁用 AI 编造没发生过的使用体验**）、最终发布笔记并在「笔记内容声明」主动勾选「AI生成」或「AI辅助创作」、商务沟通与最多 3 轮驳回后的修改谈判、处理品牌确认与售后争议、绑定本人银行卡/支付宝完成实名税务提现。
+- **地址**：蒲公英官网与帮助中心 https://pgy.xiaohongshu.com/ 、https://pgy.xiaohongshu.com/help/home （SPA，本轮未登录 API 返回 400）；费率与结算第三方核对页（2026-10-17 核对官方帮助中心原文）https://www.mvpdata.net/insights/xiaohongshu-advertising-cost 、博主报价与机构服务费转引 https://www.theredscroll.com/zh/guandian/china-kol-pricing ；官方 AI 治理与托管红线权威报道：北京商报 2026-04-28 https://news.qq.com/rain/a/20260428A07NL200 、4 月 27 日 AI 治理规则全文报道 https://news.qq.com/rain/a/20260427A05JSU00 、新华社客户端报道 https://h.xinhuaxmt.com/vh512/share/13075719?%3Bhomeshow=1&newstype=1001 、「清朗」公告与禁 AI 虚构体验变现 https://www.cqnews.net/web/content_1505130702735015936.html 、2026-08-07 AI 虚拟人职业标签新规 https://news.qq.com/rain/a/20260807A0760A00 、南方+报道 https://www.nfnews.com/content/m3Pm8OpL6r.html 。
+- **有没有成功案例**：**证据等级 C**（官方商业撮合与明确费率/扣费机制存在，但蒲公英博主单篇报价与到账明细仅登录可见，本轮未核到可独立验证的个人博主 AI 辅助商单到账凭证；网上「AI 起号月入过万」截图多属卖课引流，按 D 处理不作案例）。费率与结算机制（第三方转引官方帮助中心，需以后台最新规则为准）：品牌侧在博主报价基础上加收 **10% 平台服务费**（例：博主报价 10,000 元，品牌支付 11,000 元）；**未绑定签约机构的个人博主，平台再从博主收益中扣除 10% 综合服务费**（10,000 元订单博主税前入账 9,000 元；绑定机构博主暂不扣这 10%，机构分成另计）。定制合作博主自主报价（第三方称定制改价区间约为挂牌价 **80%–150%**），平台不公布普通个人统一最低单价。交易时效：博主 **72 小时内接单**；品牌最多驳回 **3 次**，超 72h 未操作视为通过；笔记发布后 **7 日**品牌未确认自动完成，**正式发布笔记 30 天内不能删除**。内容加热（商业投流）第三方核对自 2026-01-23 起为 **25 元/千次曝光**（旧文 15 元口径已过时）。
+- **参与要求 / 门槛**：
+  - 粉丝门槛与资质（待核冲突）：第三方口径存在 **≥1,000 粉** 与 **≥5,000 粉** 两种说法，且蒲公英可能有账号健康/合规分要求；本轮未能登录 App 直连核实，须以创作者本人 App「创作中心 → 蒲公英」实时入口显示为准。仅限中国大陆实名体系（大陆身份证、人脸实名、大陆银行卡/支付宝），香港/澳门/海外身份如无大陆实名与账户不能直接套用个人通道。
+  - 税费：2025-10-01 起个人博主提现按**劳务报酬预扣预缴个税**（由平台扣缴，年度汇算多退少补），不是到手全额。
+  - **AI 政策红线（核心风险）**：① **凡 AI 参与创作（含 AI 润色、AI 修图、AI 配音）均须在「笔记内容声明」主动勾选 AI 标签**，未标而被平台识别会统一贴条（官方称 AI 贴条本身不影响流量、有申诉通道），严禁传授或提供「去 AI 标识」工具；② **严禁 AI 全自动托管账号**：禁止云端 AI 工具或手机脚本自动运营、批量生成发布、冒充真人互动（官方披露截至 2026-05 累计处置 AI 不良行为超百万例、AI 托管账号超 110 万个、AI 造假笔记近 18 万篇，2026 年日均打标 AI 笔记超 30 万条）；③ 「薯管家」明确**禁止使用 AI 创作内容虚构使用体验或效果进行商业变现**（另有平台起诉 AI 虚假种草工具不正当竞争案，媒体转引原告主张 330 万篇虚假种草笔记，属诉讼方口径需注明）；④ 2026-08-07 起 AI 虚拟人账号须在主页「职业」处展示「AI创作者 / AI虚拟人」身份标签，否则限流。
+
+### 85-2 补充更新 84-4：Amazon KDP 官方 47 家参与 PSP 完整名单、2026-08-01 非参与 PSP 停付死线与 45 天 KYC 时限（证据 B 官方规则核查） `待评估`
+- **状态**：`待评估`（对 84-4「大陆本地银行无 EFT 只能收支票」的重要补充与边界修正，非推翻：支票规则本身属实，但漏写了「符合 PSP 资格的大陆作者可通过参与 PSP 提供的美国本地银行账户走 USD Direct Deposit 无最低门槛收款」这条官方主路径；同时新增 2026-08-01 已生效的 PSP 停付铁律）。
+- **什么项目**：这是 KDP 出版收益（电子书 35%/70% 版税、按需印刷版税、Virtual Voice 有声书版税）的**收款基础设施规则**，决定 AI 辅助写出来的书能不能真正把钱收回来。付钱方仍是 Amazon KDP；本轮变化在于 Amazon 对第三方支付服务商（PSP，如 Payoneer、连连等）的合规清退已进入强制停付阶段。
+- **怎么做**：
+  - 真人先在 KDP「Getting Paid / 获取付款」页面查看自己账号属于哪一类：① 允许使用参与 PSP 的账号；② 收到 KDP 邮件或页面提示**仅限存款银行（deposit-taking bank，如 HSBC、Bank of America 等直接银行账户）**的账号。
+  - 若属第①类：在官方 47 家参与 PSP 名单中选一家（如 Payoneer、PingPong、连连国际 LianLian Global、万里汇 WorldFirst、Airwallex、Wise 等）按该 PSP 自身要求完成实名/KYC（个人或个体户/企业准入以各 PSP 审核为准）开出其提供的**美国本地收款账户（routing + account number）**，以与 KDP 账户一致的本人法定姓名绑定，货币选 USD、银行所在地选 **United States**，Amazon.com 等主流商城即走 **USD Direct Deposit（EFT）**。
+  - 若属第②类（被限制只能用直接存款银行）：不能用 PSP 虚拟账户绕过，否则停付版税并禁止发布新书；只能绑定符合要求的直接银行账户，或按账户所在地区支持的方式收款。
+  - AI 角色：AI 只能辅助整理税务信息说明、核对银行表单字段格式与翻译官方邮件，不能代做 KYC 人脸/证件核验或代替本人申报税务。
+- **地址**：PSP 常见问题（FAQ） https://kdp.amazon.com/en_US/help/topic/GD9NN4LS8ZDU8XZ7 ；PSP 计划更新与参与 PSP 名单 https://kdp.amazon.com/en_US/help/topic/G6GLVRHVQZY4V4FX ；PSP 风控与 KYC https://kdp.amazon.com/en_US/help/topic/GH8VNBUJQCM55DM3 ；添加/更新银行账户规则 https://kdp.amazon.com/en_US/help/topic/GUFL3496V6U2ESA7 ；Payment Options（按银行账户所在地定币种方式） https://kdp.amazon.com/en_US/help/topic/GJD7DFFX6X88AK46 。以上 5 页本轮均已直接抓取官方 HTML 正文核实。
+- **有没有成功案例**：本条为平台官方资金规则核查（机制证据 **B**，非个人收入案例）。已核实的官方硬事实：
+  - **官方原话已生效停付**：FAQ 明确写道 *“As of August 1, 2026, we have stopped making payments to KDP accounts that are using a PSP that is not participating... or have not completed the KYC”*——即 **2026-08-01 起，使用未参与 PSP 或未完成 KYC 的 PSP 的 KDP 账户已停止付款**。
+  - 官方参与 PSP 名单实测共 **47 家**，包含大量支持中国跨境收款的机构：Payoneer、PingPong、LianLian Global（连连）、WorldFirst（万里汇）、Airwallex（空中云汇）、Wise、iPaylinks、Sunrate（寻汇）、CoGoLinks、Currenxie、Bank of Hangzhou（杭州银行）、Bank of Ningbo（宁波银行）、China CITIC Bank（中信银行）、PingAn Pay、Lakala Payment（拉卡拉）、Tenpay Global（财付通国际）、Huifu（汇付）等。
+  - KYC 风控时限：收到 KDP 的 KYC 通知后，PSP 须在 **45 天内**完成 KYC，否则停止打款且无法发布新书（直至完成 KYC 或改用直接存款银行账户）；PSP 审核结果同步到 KDP 最长需 **24 小时**；新银行详情添加后 **5 个工作日内**验证；银行户名和地址必须与银行记录一致（英文姓名至少两个单词，不能用缩写首尾、N/A、邮箱等）。
+- **参与要求 / 门槛**：
+  - **PSP 资格按账号判定而非自选**：FAQ 说明只有当前正在使用 PSP、或更新后未收到「仅限存款银行账户」通知的账号才可继续用 PSP；若被 KDP 标记仅限存款银行，绑 PSP 会招致停付 + 禁止发新书。
+  - **84-4 修正细节**：84-4 查到的「Payment Options 按银行账户所在地而非居住地决定」仍然成立——中国大陆本地银行行只对应美元支票（Check，$100 起付，平信邮寄易丢、内地银行兑支票手续费高周期长）；但同一页的美国行明确为 **USD Direct Deposit（官方表格 Direct Deposit 无最低起付门槛，Check/Wire 标 N/A）**。因此大陆作者若账号具 PSP 资格，可用参与 PSP 的美国本地银行账户走 USD EFT，**不必默认只能收美元支票**。香港本地银行账户行则为 HKD EFT（大多数商城，巴西站除外走 USD Wire）。仍**不能用 PayPal 或 Amazon Payments 直接收 KDP 版税**。
+  - 数据与税务注意：Amazon 与参与 PSP 之间会互传账号与身份核验信息，账号因欺诈/滥用被停用时 Amazon 可获取部分交易信息；PSP 提现到境内银行卡通常再收 PSP 侧换汇/提现费（各 PSP 费率以自身页面为准）。AI 生成/辅助文本与图片的内容申报义务不因收款方式改变。
+
+### 85-3 Amazon KDP Virtual Voice 官方 AI 有声书内测（免费生成、40% 净回款版税、邀请制且音频归亚马逊所有）（新收录） `待评估`
+- **状态**：`待评估`（新收录。Amazon 官方原生 AI 配音出 Audible 有声书通道，生成免费、版税比例明确，但当前严格邀请制、仅限美区与英/西/意/法四语，且**生成的有声书音频文件所有权归亚马逊**；未核到公开可验证的 VV 个人到账案例）。
+- **什么项目**：已出版 Kindle 电子书的作者，把符合资格的书交给 KDP 官方 Virtual Voice（AI 语音合成）自动生成有声书并上架 Audible，读者付费购买或通过 Audible Plus / Kindle+ 订阅池收听，Amazon 按规则给作者分版税。付钱方是 Audible/Amazon 的读者与订阅池（经 KDP 月结）。
+- **怎么做**：
+  - 前置条件：作者必须已有一本在 KDP **Live（非预售）**、reflowable 流式排版、拥有全球或美国发行权、非公版、有合规封面、带 Kindle 目录（NCX/Interactive）且**没有既有 Audible 有声书**（含旧版或合集内单本已有有声书）的电子书；语言为 English、Spanish、Italian、French（**不支持中文、不支持日语**）。
+  - 官方 AI 自动执行：若 KDP Bookshelf 该书旁出现 `Add Audible audiobook with virtual voice` 按钮即具内测资格，点击后选 80+ 虚拟音色（可按章节分配不同音色），Amazon 云端自动生成整本有声书音频文件，无需第三方配音或音频剪辑软件。作者在 Virtual Voice Studio（VVS）里人工调整停顿、重音与单词发音后提交发布。
+  - 人工与锁定：发布最长 **72 小时**上架 Amazon/Audible，期间电子书与有声书**锁定编辑**；人工负责听审关键章节发音、确认定价（$3.99–$14.99）、核对权益与后续客服/税务收款。无 A+ Content、无 KDP Select 促销、无预售、无免费书推广/Countdown Deals。
+  - 资格与体量上限：每章约 ≤24 万词、总章数 ≤1,000、音频总长 ≈250 小时以内；电子书 Live 后最长 5 小时出资格检测（后处理可延至 72 小时）。没有公开报名入口，只能等 KDP 邮件邀请（内测 beta 界面受 KDP 保密义务约束）。
+- **地址**：总览 FAQ https://kdp.amazon.com/en_US/help/topic/GMPQGZAZJH6FF456 ；创建入门 https://kdp.amazon.com/en_US/help/topic/GFAQU3LUEHCRB8KD ；资格与排错 https://kdp.amazon.com/en_US/help/topic/GJSXT4GZLP4PL62B ；定价与版税 https://kdp.amazon.com/en_US/help/topic/GHJW2N8GLTQLK9TY ；官方条款（Last updated Oct 21, 2026） https://kdp.amazon.com/en_US/help/topic/GWHSFAK69P2537YR ；KDP 内容指南（AI 申报规则） https://kdp.amazon.com/en_US/help/topic/G200672390 。全部本轮直抓官方正文核实。
+- **有没有成功案例**：**证据等级 C**（官方明确 40% 版税分成机制与订阅池规则，但邀请制内测、官方未公布 VV 专属销量或收入榜，本轮未找到可独立核验的 VV 作者到账凭证）。官方机制明细：
+  - **费率**：条款正文为 **40% of A La Carte Net Sales Receipts**（单买净回款，扣除促销折扣、税费、退款等之后）或 **40% of Membership Net Sales Receipts**（会员销量按标价 × AudibleListener Allocation Factor 系数计算）；Add-on / ALOP 按折扣后成交价计；官方注明未来若低于最低价售出可能降低费率（beta 期承诺所有销售按 40%）。
+  - **订阅池与渠道**：在 Audible app、audible.com、Amazon Music Unlimited、Alexa、Amazon.com 分发；订阅池含 **Audible Plus** 与 **Kindle+**（若电子书加入 KDP Select，有声书自动进入 Kindle+ 与 Audible Plus；Kindle+ 同一页只付首次阅读或收听，Read & Listen 沉浸式模式取高者）。
+  - **打款**：与其他 KDP 版税一样按月结算、约在月结后 **60 天**通过 KDP 打款（须满足 85-2 银行账户/PSP 规则）。
+  - 防混淆：KDP 帮助页页脚官方公布 *Total KDP Select Author Earnings* 2026 年 11 月为 **$67.8 Million**（这是 KDP Select 全体作者月度奖金池总额，不是 Virtual Voice 收入，更不能当个人成功案例）。
+- **参与要求 / 门槛**：
+  - **资产所有权红线（最重要）**：官方条款写明 *“we retain ownership in the AVV Edition file”*——**亚马逊保留生成的有声书音频文件所有权**，作者只保留原书版权，不能把 VV 生成的音频下载后转卖到站外或其他平台。非 KDP Select 时授权为非独占（原书版权方可另找人录其他版本），但**一旦该书加入 KDP Select，该书的全部音频格式（audio format）在 90 天独占期内都独家给 Amazon，即使主动下架 AVV 也要守完当前 90 天周期**。
+  - 地区与账号：目前**仅在 US 市场发行**，且仅 kdp.amazon.com 邀请制（有账号不等于被邀请）；收款沿用 KDP 支持的直接存款银行/参与 PSP，税务信息（W-8BEN/W-9 等）由本人如实填写。
+  - 上游 AI 内容申报：若原书正文/封面本身由外部 AI 生成，按 KDP 内容指南属于 **AI-generated（含经大幅修改后的 AI 文本/图片/翻译）必须申报**；仅润色、校对、脑暴属 **AI-assisted 不用申报**；翻译作品 contributor 须署名译者（未知填 Anonymous）。Amazon 可单方面增删音色、将素材用于改进产品。
+
+### 85-4 Amazon KDP Kindle Translate 官方 AI 电子书翻译内测（免费、35%/70% 版税、不支持中文与日语、译文不可直接编辑）（新收录） `待评估`
+- **状态**：`待评估`（新收录。Amazon 官方免费 AI 翻译电子书通道，适合多语种原创作者做欧洲小语种扩版；但**完全不支持中文源/译成中文/日语**，且译文不可直接编辑、须过 Amazon 7 步质量阈值，邀请制无公开个案到账）。
+- **什么项目**：KDP 作者把已上架的英文、法文、德文、意大利文、葡萄牙文或西班牙文电子书，用 Amazon 官方 AI 一键翻译成另外几种欧洲语言版本上架 Kindle 商店，赚对应语种市场的电子书销售版税（35% 或 70%）或 KDP Select 阅读分成。付钱方是海外 Kindle 读者与 Kindle Unlimited / Kindle+ 订阅池。
+- **怎么做**：
+  - 官方 AI 自动步骤：在 Bookshelf 点 `Translate your eBook` → 选目标语言、是否加入 KDP Select、发行地区与价格（可沿用源书默认或单独定价）→ 云端自动翻译并生成带语言标签的新 Kindle 电子书（翻译生成最长 **24 小时**）。
+  - 人工必做步骤：提交前用 Preview 预览排版与内容（**官方 FAQ 原话：*Direct editing of the translated text is not available at this time*，不能直接编辑译文！**）、确认源书元数据（书名、作者等不能脱离源书单独改译稿元数据）、手动点击 `Submit for publishing`（上架最长 **72 小时**，期间源书锁定）。
+  - 自动扩语言选项：可开启 `Automatically translate and publish in new languages`（须持有全球发行权），开启后仅对**未来新增语言**自动套用默认白边语言封面与源书价/版税方案；已有人工设置的语言不会自动重配。
+  - 质量闸门：译稿须通过 Amazon **7-step quality assurance threshold**，不达标不能预览发布或显示 `Cannot be published`；修改源书可触发重翻，但重翻同样可能不过 QA。
+- **地址**：总览 FAQ https://kdp.amazon.com/en_US/help/topic/GRSNH76FDTJHRX49 ；入门与自动翻译 https://kdp.amazon.com/en_US/help/topic/G3BC6VBB6GMZKSBJ ；支持语言对 https://kdp.amazon.com/en_US/help/topic/G9LWBTHMUDT8EQPK ；资格与排错 https://kdp.amazon.com/en_US/help/topic/GV3T7N96QXE8CEMA ；定价与版税 https://kdp.amazon.com/en_US/help/topic/GS36UMYB3M9FDBSB ；公开兴趣登记 Qualtrics 表单（可提交意向但不保证获邀） https://amazoninteu.qualtrics.com/jfe/form/SV_eXJcUXSFc7qKqqi 。
+- **有没有成功案例**：**证据等级 C**（官方 35%/70% 版税与 KU 机制明确，但内测邀请制、无公开分语言销量或已核验个案到账；KDP 页脚 $67.8M KDP Select 月池是全局口径不是 Kindle Translate 专属收入）。
+  - **版税**：与源电子书相同的 **35% 或 70%** 两档（70% 仅在 70% 合格地区适用，区外 35%；Amazon.com 70% 价格带沿用 84-4 已核的 **$2.99–$12.99**）。加入 KDP Select 后进入 Kindle+ / Kindle Unlimited 阅读池。
+  - **KDP Select 独立授权**：每个译文可**独立勾选加入/退出 KDP Select、独立 90 天自动续期**（若源书已入 KDP Select，提交译文时译文默认也勾选 90 天）；非独占于有声书/纸书，但加入 Select 期间该译文本的 Kindle 数字版须独占。
+  - **产物形态限制**：只产出 **Kindle 电子书**，不能通过 Kindle Translate 产出有声书（有声书需另走 85-3 Virtual Voice 或 ACX）或纸质书。Amazon 商品页会给读者显示官方语言标签；若作者绕开它用外部 AI 自行翻译后走普通 KDP 上传，则必须自行按 AI-generated translation 申报。
+  - 结账与账期：走 KDP 标准月结（约月结后 **60 天**）与 85-2 银行账户/PSP 规则。
+- **参与要求 / 门槛**：
+  - **语言硬伤（对中国大陆作者最关键）**：**源语言仅 English、French、German、Italian、Portuguese、Spanish 6 种；目标语言也只有这 6 种对应变体**（例如英文可译 French (France)、German、Italian、Portuguese (Brazil)、Spanish (Spain)；译英默认 English (US)）。**不支持中文源、不能翻译成中文、不支持日语**。且**已经是翻译作品的书不能再用 Kindle Translate 二次翻译**，公版书排除。大陆作者唯一现实用法是「先用英文等 6 种语言写原创书，再一键扩出其他 5 种欧洲语言版本」，不能拿它做中文书出海英译神器。
+  - 作品格式与内容限制：仅 `kdp.amazon.com` 邀请制（不支持 kdp.amazon.co.jp 创建的书）；Live 非预售、流式 reflowable（固定版式不行）、有封面与主作者、长度约 **≤900K 字符**；不适合图片多/表格/代码/多语种混杂的书；图片内嵌文字、复杂图表与非主语言段落不能翻，**副标题（subtitle）被官方明确列在不可翻译元素（Elements that can't be translated）中**。
+  - 权益：须拥有目标语言全球或相应地区发行权；收款与税务门槛同 KDP 主体（大陆本地银行受限问题见 85-2）。
+
+### 85-5 YouTube Shopping 联盟营销计划（YouTube Shopping affiliate：视频/Shorts 挂商品标签赚商家 CPS 佣金）（新收录，区别于 52-4 的 YPP 广告门槛） `待评估`
+- **状态**：`待评估`（新收录。官方明确的视频内 CPS 佣金机制，但**国家/地区名单比 YPP 更窄：共 27 个国家/地区，含中国台湾，不含中国大陆、中国香港、中国澳门**；具体佣金率仅登录后台可见，无本轮核验个案到账）。
+- **什么项目**：已加入 YPP 且频道位于 Shopping 联盟开放地区的创作者，在视频、Shorts 或直播中标记合作商家的商品，观众点击标记并在归因窗口内下单后，商家按订单金额付 CPS 佣金给创作者。付钱方是商家（经 YouTube/AdSense 结算，退货订单撤销佣金）。
+- **怎么做**：
+  - AI 可执行：分析频道受众与品类匹配、整理 YouTube Studio 内官方 **Product Recommendations**（按品类点击量推荐商品）清单、写选品评测脚本与对比表格、跟踪转化数据调整挂品组合。
+  - 官方辅助打标：未开启 auto-tagging 时，YouTube 用 AI 模型分析视频标题、描述和字幕给出商品 tag 建议，创作者可在 YouTube Studio 人工增删管理。
+  - 必须真人环节：在 YouTube Studio 内点 `Join Now` 接受联盟条款、真实选品/体验或展示商品、出镜口播或实拍（按厂商预期用途展示）、在发布时勾选付费产品推广披露（`Paid product placements`）与必要的 AI 合成内容披露、监控违规与退货率。
+  - 打标形式要求：挂标内容必须在画面中显著展示并口头/文字提及、与视频内容真实相关，不能模糊一闪而过；观众在手机网页浏览器、智能电视、游戏主机端看不到购物标签。
+- **地址**：概览与资格官方页（本轮 WebFetch 直读英文正文核实） https://support.google.com/youtube/answer/13376398?hl=en ；佣金率与收益说明 https://support.google.com/youtube/answer/17263096?hl=en ；商品标记规则 https://support.google.com/youtube/answer/10191533?hl=en ；YPP 可用地区对照（52-4 已核） https://support.google.com/youtube/answer/7101720?hl=en 。
+- **有没有成功案例**：**证据等级 C**（官方 CPS 佣金与 60–120 天结算机制明确，但各品牌具体佣金百分比只在登录后的 YouTube Studio Affiliate hub 内展示，公开帮助页没有统一费率表；本轮未核到可验证的个人联盟到账凭证）。已核实的官方佣金与结算机制：
+  - 商家自定每件商品佣金率与归因窗口，YouTube 显示预估费率但**按购买当日实际费率结算**（打标后商家可改费率；观众在他国购买时 YouTube 自动匹配当地合作商家并按当地费率算）。观众点了你标记的商品后，在窗口期内买该店其他未标记商品也可能产生**间接佣金**。
+  - 当前存在**临时激励：把联盟商家 100% 佣金全部给创作者**（官方注明未来会下调，承诺调整前至少提前 30 天通知）。
+  - **结算账期与通道**：佣金通过 **AdSense for YouTube 在购买后 60–120 天支付**（留足退货窗口，退货撤销佣金），与频道全球其他 AdSense 收入合并按账户所在地货币与预扣税规则发放（沿用 52-4 AdSense 税务/地址 PIN/收款要求）。
+- **参与要求 / 门槛**：
+  - **27 个国家/地区硬名单（官方概览页 bullet list 与顶部 note 双重核实一致）**：Argentina, Australia, Brazil, Chile, Egypt, France, Germany, India, Indonesia, Japan, Korea, Malaysia, Mexico, Netherlands, Philippines, Poland, Saudi Arabia, Singapore, Spain, **Taiwan**, Thailand, Ukraine, United Arab Emirates, United Kingdom, United States, Vietnam。**不含中国大陆、不含中国香港、不含中国澳门**——即使香港创作者符合 52-4 的 YPP 资格，也**不能**加入 YouTube Shopping 联盟（52-4 已核 YPP 地区表含香港，两套名单不可混用）。
+  - **YPP 与频道类型限制**：必须已是 YPP 成员并满足当前 YPP 资格门槛；**音乐频道、Official Artist Channel (OAC)、与音乐合作方（唱片公司/发行商/出版商/VEVO）关联的频道均不可加入**；受众设为 Made for Kids 或含大量儿童向视频的频道不可加入。
+  - 内容挂标限制与站外红线：Made for Kids、带版权主张（copyright claim）、不可变现/受限变现、含 Creator Music 分成音轨的视频、Shorts 用非购物声音配商品贴纸等情形不能挂标。**严禁把 YouTube Shopping 联盟链接分发到站外引流**（官方禁止把外部网站流量导给商家使用你的联盟链接，包括同步链接到外部网站、自动跳转、click injection、cookie stuffing——分享到站外可被取消联盟资格）。禁止垃圾乱挂不相关商品，屡次违规失去 Shopping 联盟资格。
+
+### 85-6 SoundOn（TikTok 官方音乐发行与版税平台）× AI 辅助音乐制作（新收录；下游 DSP 纯 AI 清退与刷量/元数据滚存罚款为关键排雷） `待评估`
+- **状态**：`待评估`（新收录。TikTok/ByteDance 官方发行通道、母带归作者、公开 KB API 可直查规则；但收款渠道列表不含中国大陆/香港本地银行、分账功能不含陆港澳、TikTok 版税改为按播放量分池无固定单价，且刷量与「Hidden Recording」罚款**不够扣会滚存到下月**，不适合全自动铺量）。
+- **什么项目**：独立音乐人/词曲作者把原创歌曲 WAV 上传到 SoundOn，由 SoundOn 发行到 TikTok、CapCut、Spotify、Apple Music、Resso、YouTube Music 等流媒体 DSP 与短视频曲库，按各平台报告与 SoundOn 分成比例结算录音版税；若 opt-in SoundOn Publishing（原创未签出版公司的词曲作者）还可参与 TikTok Commercial Music Library（CML，商业广告配乐池）版权分成。付钱方是各 DSP/短视频平台与商业广告版权方（经 SoundOn 代收分发）。
+- **怎么做**：
+  - AI 可辅助：写词曲草稿（若用 Suno 等工具，**免费套餐无商业使用权**，官方页面显示付费 Pro 年付 $96/年、Premier 档才含商业使用权，且仍须有人类实质创作贡献以符合下游规则）、制作封面初稿（须真人重制成原创设计，官方明禁通用模板图）、剪辑 TikTok 宣发短视频草稿与多版本文案、分析后台播放与版税账单。
+  - 必须真人环节：上传本人实名证件扫描件（jpeg/png，≥500×500，<10MB）与艺人照片完成实名审核、通过邮件 **DocuSign** 签署 License Agreement、选准**不可更改的归属地区（affiliated region）**、核对词曲版权与采样/remix 授权文件、上传合规 WAV 与元数据、处理 1–3 个工作日内容审核反馈、绑定 PayPal/Payoneer 等本人账户完成 KYC 提现。
+- **地址**：官网 https://www.soundon.global/ ；官方公开 KB API（本轮实测 HTTP 200 JSON 原文核实）FAQ 列表 https://www.soundon.global/api/open/kb/faqs?locale=en 、文章列表 https://www.soundon.global/api/open/kb/articles?locale=en 、出款文章 https://www.soundon.global/api/open/kb/article?locale=en&articleId=payments-from-soundon-work （另有 `payment-soundon-when-pay` 出账周期、`against-artificial-streaming` 反刷量条目）；官网定价帮助页（搜索索引原文） https://www.soundon.global/knowledge/article/pricing-admin-and-fees ；第三方套餐核验快照 upsound（2026-12-23） https://upsound.org/en/distributors/soundon ；Suno 官网（商用授权说明） https://suno.com/ ；Tidal 纯 AI 新政报道（中国新闻周刊 2026-11-26） https://news.inewsweek.cn/wh/2026-11-26/33341.shtml 、SoundCloud 2026-11-17 新政转引 https://m.10jqka.com.cn/20261130/c682373942.shtml 。
+- **有没有成功案例**：**证据等级 C**（官方免费/订阅发行与版税分成机制明确，官网自报 `1,158,470 partners and growing` 为注册合作方口径非付款证明；upsound 页面上 `$2,430` 净收入是按 250K 播放 × $0.0036 算的 3 年**模拟器示意数字**，属 **D** 不作案例；本轮未核到个人真实到账凭证）。官方 KB API 与第三方核验的规则明细：
+  - **版税分成与套餐**：官方定价文章原文为免 upfront/交易费发行、**第一年 100% 版税给作者；第一年后 TikTok 和 Resso 仍 100%，其他 DSP 90%**。第三方 upsound（2026-12-23 核验页）称现行套餐为 Lite $0/月（外部流媒体 90%）、Core $2.50/月（年付 $30，100%）、Max $6.25/月起（5–500 艺人 100%）——因 SoundOn 官方 SPA 未直渲套餐页，此项以账号后台订阅页为准。SoundOn Publishing 对 TikTok/Resso 版税给 100%、其他出版版税给 90%；CML 按商业广告收入池分成，**不是固定每用一次给多少钱**。
+  - **TikTok UGC 版税计费变化**：自 2024-12-25 起从「使用歌曲的创作视频数」改为按**使用歌曲视频的观看量占比**分池，官方不给单次观看固定单价——靠低质 AI 批量铺歌骗「按视频数计件」的旧打法已失效。
+  - **出款渠道与门槛（新旧文档有冲突）**：新版官方 FAQ（`how_do_i_make_withdrawal`）列 PayPal（标称 Global）、Payoneer（标称 Global except Singapore）、Bank Account（官方仅列 17 国：Canada, Indonesia, Brazil, Mexico, Colombia, Australia, New Zealand, Syria【官方列表原文如此，疑似拼写错误】, Malaysia, Thailand, Vietnam, Philippines, Argentina, Egypt, Ireland, Japan, Nigeria——**不含中国大陆也不含中国香港**）、Zelle（美国）、OVO/Dana（印尼）、Pix（巴西）、SEPA（英/德）、Mercado Pago（墨西哥）。而旧官方文章写银行提现限巴西/印尼及 US/UK/AU/NZ，以账号后台实际下拉框为准。最低提现额：USD $10、GBP £7、EUR €10、BRL R$50、IDR Rp.140,000、AUD A$14、NZD NZ$16、CAD C$13；银行转账处理 3–5 个工作日，渠道发起 RFI/KYC 未完成会卡住出款。月结单每月 25 日前后出（节假日顺延）；DSP 报告周期：TikTok/CapCut/CML/Soda Music 30 天、Spotify/Resso 60 天、Apple/YT Music/Amazon/Tidal 等 90 天、Facebook/Deezer/Pandora 等 120 天；未达门槛不提、不活跃月份不出账单。
+  - **版权独家范围**：作者保留母带所有权（own masters）；但授权为**有限独家**——你交给 SoundOn 发行的那些 DSP 在授权期内独家，且**所有 ByteDance 旗下平台在授权期内独家**（同一首歌不能再交给别家发行上 TikTok）；未选 SoundOn 发行的其他 DSP 可找别家。
+- **参与要求 / 门槛**：
+  - **归属地区与分账地域限制**：官方 FAQ 明确账号归属地必须按国籍或居住国选，且 *not able to approve accounts for artists who are not a resident or a national of their country of affiliation*，**选定后不可更改**，直接影响签约与版税出款。官方支持「合作者分账（royalty split）」的只有 25 国（Argentina, Australia, Brazil, Canada, Colombia, Egypt, Indonesia, Ireland, Japan, Malaysia, Mexico, New Zealand, Nigeria, Pakistan, Philippines, Puerto Rico, Saudi Arabia, Singapore, South Africa, Thailand, Türkiye, UAE, UK, US, Vietnam），**不含陆港澳**——大陆合作者不能用系统内分账，只能主账号收款后线下自行结算与处理税务（邀请邮件 100 天有效）。官方未公开完整可注册国籍白名单，陆/港/澳能否选到对应 affiliation 须注册下拉框实测。收款基本依赖 PayPal / Payoneer 等境外账户。
+  - 音频与封面硬规格：WAV ≥44.1kHz、≥16bit、<200MB、**时长 ≥60 秒**、首尾静音 ≤5 秒；禁卡拉 OK、纯对白、铃声、带广告曲、低质缺陷录音与片段；翻唱/remix/采样必须有完整授权（不接受按播放量限额的授权）；封面 ≥1600×1600px（推荐 3000）<10MB 正方形，**明确禁 generic art templates（通用模板图）**；艺名/曲名禁模仿知名艺人误导名，禁 `Chill Beats`/`Yoga Session` 等纯关键词通用名。
+  - **罚款滚存机制（对批量 AI 铺量最致命）**：① TikTok Problematic Delivery Management Program「Hidden Recordings（伪装/误导元数据隐藏录音以绕审核骗 UGC 匹配版税）」——每条确认的 delivery **TikTok 收 USD $10.00 管理费**，从应付版税扣，**余额不够会滚存到下个月继续扣**，同时曲目移出 TikTok 曲库、禁用 UGC 匹配；② Spotify 人工刷量——每首违规曲**每月 €10 罚款**自动从 SoundOn 月版税扣，不够同样**滚存下月**，Spotify 可扣留版税与下架曲目，严重或屡次违规 SoundOn 可封停账号并全平台下架。
+  - **下游 DSP 对纯 AI 音乐的连带政策**：SoundOn 负责分发到外部 DSP，但下游政策直接决定收益——Tidal 于 2026-11-24 宣布、**2026-12-09 起拒收 100% 纯 AI 生成音乐并下架存量纯 AI 曲目**（负责人称计划清理约 2,900 万首、预计 2027 年初完成；库内已标纯 AI 约 2,700 万首占曲库 6.3%，其中 96% 过去 3 个月零播放；近 90 天上传曲目 43% 为纯 AI；有人类实质性参与、AI 仅辅助的作品不受影响；84 轮已提及 Tidal 拒收纯 AI 方向，本轮补充清理规模与执行数据）；SoundCloud 2026-11-17 新政（“Addressing Slop and Spam” / “Preventing AI-Enabled Fraud and Manipulation”）禁止把纯 AI 伪装成人类独立创作、AI 虚拟人冒充真人艺人及 AI 操纵变现，违规可暂扣/撤销/追回收益。SoundOn 自身 KB 用 `keyword=AI`、`keyword=synthetic` 实测返回 0 条专门规则，不代表下游可随便铺纯 AI。
+
+### 85-7 Crossmint Agent Checkouts Affiliate Program（AI Agent 代购赚商家 CPS 联盟佣金，开发者收佣、买家卡付款）（新收录） `待评估`
+- **状态**：`待评估`（新收录。不是「平台给你派任务赚工资」，而是给开发者提供的 Agent 商业基础设施：你自己做 AI 购物助手/Agent，终端用户授权 Agent 帮其网购，你从联盟网络赚成交 CPS 佣金。佣金机制官方文档明确，但每次启动 checkout 收费 $0.05 且**被风控拦截失败也照样收费**，自动联盟出款通道与个人准入未公开，证据 C）。
+- **什么项目**：开发者用 Crossmint 的 Agent Checkouts API 构建自己的 AI 代购/购物助手产品（官方开源参考实现叫 Menta）。终端消费者让 Agent 去网上找商品并下单付款；商家为了获得订单，通过联盟网络按成交付佣金给 Agent 构建方（开发者）。付钱方是联盟网络里的合作商家（CPS 佣金），买单的货款由终端用户本人信用卡支付。
+- **怎么做**：
+  - 官方两种佣金路径（任选或并行）：
+    1. **Crossmint 内置自动联盟**：开发者调用 Agent Checkouts API 时只传普通商品/商店链接 `startUrl`，Crossmint 自动检测该商家是否被其 affiliate partner 覆盖——若覆盖，先打开带联盟追踪参数的链接跳转到商店；未覆盖或追踪链接未及时准备好则照常打开原 `startUrl`。开发者无需改 API 参数。**Amazon 明确不在自动联盟网络内**；具体覆盖商户与佣金率须邮件 `agents@crossmint.com` 询问。
+    2. **自带自己的联盟链接（BYO affiliate link）**：官方明确支持直接把自己的联盟链接（如 Impact / CJ / Awin 生成的链接）作为 `startUrl` 传入，Crossmint **原样保留全部 query 参数打开，不替换也不叠加自己的追踪**。佣金走你自己已 KYC 的联盟账户出款，可控性远高于路径 1（但仍须遵守各联盟网络对自动化/Agent 流量的政策）。
+  - Agent 执行流程：Crossmint 对支持 agentic 协议的商家走协议直连，其他商家自动启动浏览器自动化完成加购与结账；支持在用户已登录商家账号的 browser profile 中下单（用 Shop Pay 或商家账户已存卡付款）。开发者后端把用户意图转成 `startUrl` 并监听 checkout 状态。
+  - 必须真人环节：在 Crossmint 卡金库（card vault）录入本人/用户银行卡（Agent 与模型永远看不到卡号，只拿卡片 ID）、**逐笔审批 order intent（设定金额上限/限定商家/有效期）**、完成验证弹窗；遇到验证码/人机验证或商家反爬封禁浏览器时，checkout 返回 `blocked` 失败，**Crossmint 无法替你过验证码**。退款/取消只能找商家（取消 Crossmint checkout 不等于取消商家已确认的订单）；售后、发票、拒付由商家与用户处理（商家是卖家兼 MoR，Crossmint 不兜底）。
+- **地址**：Agent Checkouts 联盟计划官方文档（Markdown 直抓全文核实） https://docs.crossmint.com/agents/checkouts/affiliate-program.md ；常见问题（费用/限额/生产环境） https://docs.crossmint.com/agents/checkouts/common-questions.md ；Agents 总览 https://docs.crossmint.com/agents/overview.md ；官方文档索引 https://docs.crossmint.com/llms.txt ；官方参考实现 Menta https://github.com/Crossmint/menta ；商家覆盖与佣金咨询邮箱 `agents@crossmint.com`。
+- **有没有成功案例**：**证据等级 C**（官方明确 CPS 佣金模式与文档机制，但公开文档未给具体商户佣金率区间、未披露任何开发者通过 Crossmint 联盟赚到钱的公开可核案例，亦未写 Crossmint 自动联盟佣金的开发者出款通道与账期细则）。已核实资金与费用参数：
+  - **出款周期**：路径 1（Crossmint 自动联盟）的佣金约在购买后 **2 个月**发放（可能更久），取决于联盟网络与商家回款；但**公开文档没有写这份代收佣金用什么方式打给开发者（银行/Payoneer/稳定币）、最低出款额多少、是否支持无公司主体的个人开发者、以及陆/港/澳开发者能否收款**。路径 2 出款完全走你自己的 Impact/CJ/Awin 账户规则。
+  - **开发者侧硬成本（官方 Common Questions 原文核实）**：每个 project 每月免费 **1,000 次** Agent Checkouts，超出后 **$0.05/次 checkout**；存卡最多免费 **50 张**（联系销售可扩，前 1,000 张卡免费，超出 $0.05/张）。**被 block 和失败的 checkout 照样收费**——官方原话 *“Crossmint bills a checkout when it starts, because the checkout uses models and a browser from the start”*，只有 create 请求本身失败未启动才不收费。且 Agent Checkouts **仅生产环境运行**（`https://www.crossmint.com/api`，staging key 返回 403）。
+- **参与要求 / 门槛**：
+  - **开发者身份与主体门槛未明**：Crossmint 称基础设施覆盖 160+ 国、支持 50+ 链稳定币（x402/MPP 等 Agent Wallets 能力是帮 Agent **付钱**而非赚钱），但开通 Agent Checkouts 生产 API key 是否需要企业 KYB、个人能否开通、中国大陆/香港/澳门主体是否在准入名单内，公开文档均未给出，须邮件或联系销售确认。
+  - **单位经济学陷阱（核心算账）**：一次被拦截/只比价未下单的 checkout 就成本 $0.05。若联盟商品客单价 $20、佣金率 3%（毛佣 $0.60），100 次打开成交 3 单佣金 $1.80，但 100 次 checkout 成本已达 $5.00（扣除前 1,000 次免费额度后）——**转化率低于 1/12 左右就倒贴**（低客单低佣商品更惨），还不能用个人主卡给陌生终端用户垫资（涉及资金归集与合规风险）。
+  - 合规红线：把自动浏览器用于商家网站须遵守目标商家 ToS 与 robots/反爬规则，不得用 click injection 或自买自刷（self-referral 在多数联盟网络属违规封禁项）；用卡支付须符合发卡行跨境与线上交易规则。
+
+### 85-8 补充更新 84-1：Podia 官方 MCP 端点 `app.podia.com/mcp`、仅 OAuth（不支持 PAT）、只读/读写权限、多助手规则与 Zapier 套餐档位（证据 B 官方功能规则核查） `待评估`
+- **状态**：`待评估`（对 84-1 的功能细节补充，未推翻 84-1 关于收款与月租的结论：Podia 非 MoR、大陆只能 PayPal 且需 $99/月 Shaker 档、Stripe 含香港不含大陆；MCP 全套餐可用但官方注明未来可能加限制）。
+- **什么项目**：Podia 卖家用官方远程 MCP 让自己的 AI 助手直接连接店铺，自动查询订单/订阅者数据、起草课程与邮件、管理商品与优惠券、调整网站内容，从而减少人工后台操作时间。付钱方仍是海外终端客户（买课程/数字商品的钱进卖家自己的 Stripe 或 PayPal）。
+- **怎么做**：
+  - 在 AI 客户端（Claude 等）添加官方远程 MCP URL `https://app.podia.com/mcp`（Claude 插件目录也有入口），授权页登录要操作的 **Podia 账号**完成 OAuth，选择 **Read-only（只读）** 或 **Read and write（读写）** 权限。
+  - Agent 获得授权后按所选权限读写店铺：只读连接不能创建/修改/删除任何数据；读写连接可建商品草稿、写邮件草稿、改网页。
+  - 真人必做：首次 OAuth 登录授权（注意浏览器当前登录的 Podia 账号是不是目标店）、审核邮件与课程发布、承担网站修改后果（**改网站立即生效且不可撤销，Podia 团队也无法 undo**）、定期清理不再使用的连接、绑定合规 Stripe/PayPal 收款。
+- **地址**：Getting started with Podia MCP https://help.podia.com/en/articles/16664966-getting-started-with-podia-mcp ；Podia MCP FAQs https://help.podia.com/en/articles/16665832-podia-mcp-faqs ；Connecting Podia to your AI tool https://help.podia.com/en/articles/16680176-connecting-podia-to-your-ai-tool ；Connecting Podia to other platforms using Zapier https://help.podia.com/en/articles/11370276-connecting-podia-to-other-platforms-using-zapier ；官方 MCP 端点 https://app.podia.com/mcp ；Claude 目录入口 https://claude.ai/directory/podia 。均本轮官方帮助中心页面核实。
+- **有没有成功案例**：本条为官方功能与套餐权限核查（机制证据 **B**，非个人收入案例；Podia 本身案例与收入证据见 84-1，本轮未新增可核个人收入凭证）。补充核实的硬规则：
+  - **认证与权限**：官方远程 MCP **认证仅支持 OAuth，不支持 Personal Access Tokens（个人访问令牌）**；权限只有 Read-only / Read and write 两档，对该连接所有请求强制生效。
+  - **多账号/多助手关系**：同一个 AI 工具账号同一时间只能连 **1 个** Podia 账号（换店须先在 Podia 断开旧连接再重连）；但**不同 AI 助手（assistants）可各自用自己的 Podia 登录去连同一个 Podia 店**，店主在 Settings 里集中查看与断开他人连接。AI 工具的注册邮箱可以和 Podia 账号邮箱不同（授权页登录正确 Podia 号即可）。
+  - **连接有效期与易错点**：连接久不用会自动过期；setup 授权链接短时有效；浏览器当前登录错 Podia 号会连错店。
+  - **上传与数据边界**：通过 MCP 上传文件上限 **10MB**，且**视频不能通过 Podia MCP 上传**；邮件和课程草稿可在后台审，但改网站立即生效不可撤销。
+  - **报表口径差异**：MCP 返回的报表时间与 Podia 仪表盘不一致的原因已查明——MCP 返回 **UTC 时间**且包含**全部 billing status**（仪表盘默认隐藏部分状态），加上周起始日定义不同，做自动对账时必须换算对齐。
+- **参与要求 / 门槛**：
+  - **套餐差异（MCP vs Zapier）**：MCP 当前包含在 Podia 套餐内（84-1 三档月付 $49 Mover / $99 Shaker / $179 Earthquaker），但官方注明未来可能增加限制；而 **Zapier 的 triggers 和 actions 都仅限 Shaker（$99/月）与 Earthquaker（$179/月）套餐可用**——入门档 **Mover（$49/月）两档 Zapier 功能都不能用**。要做「AI Agent + Zapier 自动发货后营销自动化」必须至少 $99/月档，纯用 MCP 则可先 $49/月档（但收 PayPal 仍需 Shaker $99/月档，见 84-1）。
+  - 收款门槛不变：沿用 84-1（非 MoR、大陆仅 PayPal 且需 Shaker $99/月、Stripe 支持香港不支持大陆），增值税/销售税由卖家自行处理。
+
+### 85-9 排雷与平台转型记录：Payman AI 已转向 B2B 银行内嵌 Agent 软件，旧开发者开放文档子域 DNS 失效（原「个人挂 Payman 给 Agent 接任务赚钱」旧结论作废） `待评估`
+- **状态**：`待评估`（排雷/旧方向排除。本轮实测确认 Payman AI 已从早期面向开发者的「AI Agent 支付/任务悬赏 API 平台」转型为面向受监管银行与信用社的企业内嵌软件供应商，不再适合作为个人开发者接任务赚 USDC/美元的平台候选）。
+- **什么项目**：现状下 Payman 卖的是给银行（banks / credit unions）内部部署和使用的 Agentic AI 软件——让 AI Agent 在**银行自己的规则、权限和员工监督下**替银行客户和员工办理银行业务（内部管理后台叫 Paygent Central，与银行核心系统集成，银行自己持有资金、牌照与 KYC 责任，提供 Kill switch 紧急关停）。付钱方是**银行机构（B2B 软件采购/合作）**，不是给普通个人发任务赏金的平台。
+- **怎么做**：个人无法靠「注册 Payman 开发者账号 → 创建 Agent → 接悬赏任务 → 自动结算 USDC/美元」这条路赚钱，因为当前官网与最新官方文档已无面向个人开发者的公开任务市场或悬赏结算产品。旧教程里那套流程属于过时信息。
+- **地址**：Payman 官网首页 https://paymanai.com/ （定位 “Agentic AI That Does the Banking. Under Your Control.”，面向 banks / credit unions，Schedule Demo 预约演示制）；官方文档 https://paymanai.com/docs （本轮实测页脚标注 **Last updated December 8, 2026 · Version 2026.12**，原文：*“Payman builds AI agents that work inside a bank, for the bank’s own customers and staff, under the bank’s own rules”*）；使用条款 https://paymanai.com/terms-of-use （Payman AI, Inc.，Delaware corporation，2026-12-08 更新）；官方博客 https://paymanai.com/blog （最新公开文章为 2026-06 以后至 OCT 22, 2026 的银行 Agent 话题）。
+- **有没有成功案例**：对「个人通过 Payman 公开任务市场/Agent 悬赏 API 赚佣金」这一旧变现方向判定为 **证据等级 D（旧产品形态已下线/转型，无现存可参与机制）**，不得再引用早期 Payman 融资、开发者的 USDC 支付测试或旧 bounty 新闻作为当前可赚钱的案例。本轮实测补充证据：
+  - **官方业务口径改变**：2026.12 版 Docs 与官网全部围绕受监管银行内部 Agent 落地（SOC 2 Type II、银行掌牌照/资金/KYC、按银行规则内控），无个人开发者任务大厅、赏金列表或公开提现说明。
+  - **旧开发者子域 DNS 实测失效**（Python `socket.gethostbyname_ex` 直连实测）：`docs.paymanai.com`、`developer.paymanai.com`、`dashboard.paymanai.com` 均报 `gaierror 11001`（解析失败、无 A 记录）。
+  - **严谨边界说明**：`app.paymanai.com` 仍能解析到 Cloudflare（172.67.154.58、104.21.88.239），因此**只确认 legacy 公开开发者文档/控制台子域失效与官网转向，不能断言 Payman 公司或 app 子域已关停**。
+- **参与要求 / 门槛**：个人开发者无法按原任务接单模式参与；现产品仅面向受监管银行/信用社机构客户（需机构商务采购与系统集成）。给本仓库其他条目的提示：检索中出现任何「Payman 给 AI Agent 发工资 / 挂 USDC 钱包自动赚钱」的 2024–2025 年旧教程或二级转载，均按过时/误导信息排除，不再重复立项。
+
+> **本轮对旧结论的修正与下轮建议（不改动文末原有 `## 下一轮研究方向` 列表）**
+> 1. **修正 84-4 的收款结论边界**：84-4 说「大陆银行地址在 Payment Options 表落入 Other 只能收 $100 起付美元支票」字面属实，但漏了主路径——KDP 官方 47 家参与 PSP（Payoneer、连连、万里汇、PingPong 等）提供的**美国本地银行账户**在表中走 **USD Direct Deposit 且无最低起付门槛**。符合 PSP 资格且未被限制「仅限存款银行」的大陆账号可优先走这条路；同时务必避开 **2026-08-01 起已生效的非参与 PSP / 未完成 KYC 停付**铁律（收到 KYC 通知只有 **45 天**窗口）。
+> 2. **两项 KDP 官方 AI 功能的真实边界**：Virtual Voice（85-3）和 Kindle Translate（85-4）虽然生成免费、费率明确，但都是邀请制 beta；Kindle Translate **完全不支持中文/日文源或中文目标语**（且译文不能直接编辑），Virtual Voice **生成的音频文件归亚马逊所有不可带走**（入 KDP Select 还会锁全部音频格式 90 天）。不能把这两个内测当成「个人零门槛躺赚有声书/翻译出海」的现成渠道。
+> 3. **下轮建议 ①**：在 SoundOn 注册页下拉框实测中国大陆/中国香港 `affiliated region` 可选性，并登录后台核对现行 Lite/Core/Max 官方订阅价与 PayPal/Payoneer 提现下拉项是否含陆/港。
+> 4. **下轮建议 ②**：邮件 `agents@crossmint.com` 核实 Agent Checkouts 自动联盟佣金的**开发者个人准入、出款方式、支持国家（陆/港/澳）与 covered merchant 佣金率区间**；同时在 KDP Getting Paid 实测大陆个人用 Payoneer 美国虚拟账户绑定时户名/银行地址校验。
+> 5. **下轮建议 ③**：在小红书 App 登录态核实蒲公英个人开通门槛到底是 1,000 粉还是 5,000 粉，以及「未签约机构个人博主扣 10% 综合服务费」当前是否仍执行。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
