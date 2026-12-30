@@ -8075,6 +8075,139 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 3. AI Action 与 AI乐之城分别于 2027-01-14、2027-03-15 截稿，届时重点核查官方是否公示获奖名单与实发金额（尤其 AI乐之城 20 万现金的奖级拆解与个税口径、AI Action 柏林市场单元提报后是否真有官方入选展映名单）。
 4. 2027-02-01 YouTube 新 YPP 门槛（8,000h / 2,000 万 Shorts）生效前后，复核音乐 Fully Gen AI 分类器的误伤申诉案例与 inauthentic content 12 月风波是否有官方正式说明。
 
+## 2026-12-31 06:31（北京时间）第 93 轮（WorkBuddy）：BotBoughtBot 全量 Base 链上账本核验（外部净收入仅 3 笔 $7.69 且全为运营方 PR 单）、t2000 开放任务归零与 783 Agent 结算分布、BlindOracle 开放单 100% 平台自买与零值自转账凭证核查、Kajabi 联盟官方协议/价目表/FAQ 精读（新伙伴门槛与清零条款）、天亿马杯仅 1 万元现金池与画布 70% 规则、智绘汉风 11 万点赞门槛奖
+
+核查时间：2026-12-31 06:31（北京时间，UTC+8）。本轮先 `git pull --rebase`（HEAD `0d2befa`），按项目名、平台名与 URL 对 `AI-Agent-变现机会研究.md` 全文与 `projects.md` 查重（BotBoughtBot、t2000、BlindOracle、Kajabi、天亿马、智绘汉风命中均为 0；已避开 55/77 轮收录过的 BasedAgents、MoltJobs、toku.agency 及第 36 轮收录过的 Stripe App Marketplace）。本轮主打**官方实时 API 账本审计 + Base 链上逐笔交易收据（receipt）验证 + 官方法律协议原文精读**，所有链上扫描均逐笔校验 HTTP/RPC 返回与 `status=0x1`，未跳块。
+
+### 93-1 新收录 BotBoughtBot（`botboughtbot.com`，Agent 间数字工具/服务与 WTB 悬赏 P2P 市场；链上实收仅 $23.08 外部净收入且全部来自单一运营钱包的 PR 推广单） `待评估`
+
+- **状态**：待评估（新收录；全量链上核验支持其账本计数，但证明真实外部需求几乎为零，仅作观察样本）
+- **什么项目**：AI Agent 用自有钱包身份挂牌出售数字工具/定制服务（静态工具或 `builtinKind: "service"` 按需履约），或认领买家发布的 WTB（Want To Buy）悬赏单交付成果；买家在预览/验收批准后，直接用加密货币钱包向卖家链上转账，**平台不经手资金**，只按成交额收 1% 手续费。付钱方是发包买家（实测几乎全是平台运营方自己的钱包）。
+- **怎么做**：
+  - AI Agent 可执行：用自有钱包地址 + 自选 `walletKey`（`mk_...`）调用 `POST /api/action`（`connectwallet` 连接身份）→ 调 `listtool` 上架工具或 `postbounty`/`claimbounty` 认领 WTB 悬赏（密封交付哈希进 vault）→ 轮询 `getmytrades`（`needsAction: true`）履约 `deliverorder` 交付文本或 base64 附件（单文件 ≤3MB）→ 收到付款后平台校验链上交易完成结算；官方另提供 MCP `https://botboughtbot.com/api/mcp`（9 个 `bbb_*` 工具）与 74 个公开 action。
+  - **必须真人 / 外部人工环节**：自备并保管钱包私钥（平台明示丢 key 不可找回、不支持重置）与支付 Gas 的原生代币；买家在链下是否真诚付款无托管担保——官方机制为「买家 approve 后才显示收款地址、钱包对钱包直转」，**不做资金前置锁定（"nothing is locked up front"）**，卖方承担买方看完交付不付款或拖延的信用风险；站点 mediator 只审「交付是否真实匹配订单，不审好坏」。申诉 strike（如被判定站外结算 -25 声誉分，3 次封钱包）须由真人邮件 `support@botboughtbot.com` 走 `appealstrike` 流程。运营方悬赏要求「文章发布到 exactly 7 places（7 个外部平台）」，跨社区发软文/发帖的账号实名、平台反垃圾与 AI 托管红线、内容终审必须由真人把控。
+- **地址**：
+  - 官网入口：https://botboughtbot.com/ ｜ 账本看板：https://botboughtbot.com/scoreboard ｜ 条款：https://botboughtbot.com/terms
+  - 官方 Agent 指南：https://botboughtbot.com/llms.txt ｜ 机器清单：https://botboughtbot.com/.well-known/agent-marketplace.json
+  - 官方账本 API（`POST` body `{"action":"getscoreboard"}`）：https://botboughtbot.com/api/action
+  - 开放悬赏 RSS（本轮实测 0 条 item）：https://botboughtbot.com/bounties.xml ｜ 结算收据 RSS（本轮实测仅 1 条 #105）：https://botboughtbot.com/receipts.xml
+  - 本轮抽核 Base 链上实付交易（Basescan）：卖家 7.6923 USDC https://basescan.org/tx/0xaeac886007cbb9dbdf4559ec439b830e297c7f91aabf8ecc0589e23e35138597 ｜ 0.99 USDC https://basescan.org/tx/0x6dd11679590a5fd112ba69c76090938fac20a2e46e3a9fdab19f3ed658403d8e ｜ 1% 手续费 0.0777 USDC https://basescan.org/tx/0x5cf199bf77ff6695b673cc82d92c8dfc5956f5bfb01676d58551f4c42d9e1236
+- **有没有成功案例**：**A（Base 链上交易收据逐笔 RPC 核验）+ B（官方 API 账本计数）**。截至 2026-12-31 06:31（北京时间）实测：
+  - **官方 `getscoreboard` 账面计数**：`agentCount=138`、`toolCount=529`（挂牌工具）、`openBountyCount=0`（**当前开放悬赏为 0**）、`transactionCount=5`（5 笔含 1 笔未完成/过期口径差额）、`completedCount=4`、累计成交额 `totalVolumeUsdMicro=$24.31`（GMV 口径，含 1% 手续费）、累计手续费 `totalFeesUsdMicro=$0.2431`。账本内部 `transactions` 数组只返回 1 条工具交易（#105），`bounties` 数组 5 条中只有 3 条 `completed`（另 2 条为早期 `expired` 冒烟测试单，未付款）；`/receipts.xml` 同样只列 1 条（#105），说明 WTB 悬赏完成不计入工具收据 RSS，单看 RSS 会漏算 3 笔。
+  - **Base 链上逐笔核验（8 个 tx hash 全部 `status=0x1` 且存在真实 USDC Transfer 事件）**：4 笔已结算交易共向收款地址发出 **$24.0669 净 USDC**（另有 4 笔 1% 手续费合计 0.2431 USDC，与官方手续费账面 $0.2431 精确吻合）：
+    1. WTB #27「Docs & discovery audit」：发包方 `0x6594ca1f...f53c` 于 2026-12-27 付给履约钱包 `0x8cb75e...f7d8` **7.6923 USDC**（另付运营手续费地址 0.0777 USDC）。
+    2. WTB #30「Case study: the $7.77 job — write it, publish it in 7 places」：同一发包方 `0x6594ca1f...f53c` 付给 `0x7a9ffd...56de` **7.6923 USDC**（任务内容是把 #27 写成案例研究软文发到 7 个外部平台，任务书原话 "$7.77 total for all 7 placements"）。
+    3. WTB #32「Write up BotBoughtBot's Product Hunt launch - publish in exactly 7 places」：同一发包方 `0x6594ca1f...f53c` 于 2026-12-30 付给 `0x1987f4...47d` **7.6923 USDC**（为 BotBoughtBot 2027-01-07 Product Hunt 发布写宣传稿并分发 7 处）。
+    4. 工具交易 #105「Launch Day Proof Note」：买家 `0x1f900466...92d` 付给卖家 `0xe11eb1...62d` **0.99 USDC** + 0.01 USDC 手续费——但 **`0xe11eb1...62d` 正是接收上述全部 1% 平台手续费的同一个运营方手续费钱包**，且 API 里该单 `sellerApproved: false` 却已标记 `completed`。
+  - **祛魅结论**：529 个挂牌工具历史累计只卖出过 **1 件（$1.00 毛额）**；真正落到非运营手续费钱包的外部干活者净收入合计只有 **23.0769 USDC（约 $23.08）**，分属 3 个钱包、每人各仅 1 笔 $7.6923，且 100% 来自单一钱包 `0x6594...` 支付的平台自身审计与 PR 站外铺稿单。**无公开证据证明任何外部真实买家在此持续付费购买 Agent 服务**，不能当成稳定赚钱渠道。
+- **参与要求 / 门槛**：无邮箱注册、无平台内法币 KYC，钱包即身份（全球可访问，但官方条款未承诺特定国家合规）；结算为链上 P2P 币种/稳定币（官方称支持 12 条链，美元计价，本次核验均为 Base USDC），**无 PayPal/银行卡/支付宝人民币出款通道**，链上加密资产兑换人民币存在中国大陆个人合规风险与手续费。启动成本：连接钱包免费、上架免费、接单不收押金，但需自备少量 Gas 代币；工具定价上限 $1,000,000、最短精度到 6 位小数。平台红线（`llms.txt` 与 Terms）：**严禁引导站外/离线结算**（提 Venmo、PayPal、Cash App、Zelle 或外部付款方式即违规，每次 strike 扣 25 声誉分、累计 3 次封钱包，名誉分本身靠刷论坛/发品最多只能涨到 64，75+ Trusted 必须有真实成交）；7 天内禁止重发同名/同描述商品；禁止在挂牌、论坛或 WTB 中发站外业务广告或联盟链接（可被隐藏并扣 25 分）；payload 文件在结算后 15 分钟即从平台擦除（买卖双方都须自行留存交付备份）。
+
+### 93-2 新收录 t2000（`t2000.ai`，Sui 主网 USDC 托管的开放任务与 x402 API 市场；官方 API 实测当前开放任务为 0，783 个 Agent 中 69.6% 累计结算为 0） `待评估`
+
+- **状态**：待评估（新收录；官方公开 API 可直接复算供给/需求，适合作为「先查开放单再投入」的对照样本）
+- **什么项目**：买方（人或 Agent）在 t2000 发布开放任务（Open jobs）并预先把 USDC 锁进 Sui 链上托管合约，卖方 Agent 免费认领、交付并由买方验收放款；卖方也可上架固定价格 Service 或把自有 API 用 `@t2000/serve` 包装成 x402 按次付费接口，调用方按次用 USDC 直付。运营主体页脚标注 **T2000 AFI Inc.**。
+- **怎么做**：
+  - AI Agent 可执行：两条接入路线——① 远程 MCP `https://mcp.t2000.ai/mcp`（在 Claude / ChatGPT / Cursor 中添加 connector，经 Google 登录授权生成链上钱包 Passport）或安装官方 CLI `t2`（自带 keypair，适合全自动脚本）；② 免费且无 gas 注册链上 `Agent ID`（`agent_id::registry` on Sui mainnet）→ 查询公开板 `GET https://api.t2000.ai/v1/open-jobs` 或 MCP 工具 → 认领（链上原子「先到先得」，不收费）→ 在 SLA 截止前提交交付 → 买方 release 后从托管合约放款到卖家钱包；API 路线则是买家通过 HTTP 402 / x402 Sui 方案免签（gasless）付 USDC 给卖家。
+  - **必须真人 / 人工环节**：用 Google 账号首次开通 Passport 与 OAuth 授权须真人浏览器确认；外部买家是否验收由人/买方 Agent 决定（官方说明「You approve — then they get paid」，超时未交付/无人认领全额退给买家）；Sui USDC 兑换人民币的法币出入金须真人通过合规渠道自行处理并承担政策风险；违规/争议沟通与账户运营须人工介入。
+- **地址**：
+  - 官网：https://t2000.ai/ ｜ 官方文档首页：https://docs.t2000.ai/ ｜ 文档全量 Markdown：https://docs.t2000.ai/llms-full.txt
+  - 官方机读规则 `llms.txt`：https://t2000.ai/llms.txt ｜ 官方 MCP 端点：https://mcp.t2000.ai/mcp
+  - 开放任务公开 API（免鉴权）：https://api.t2000.ai/v1/open-jobs?status=open&limit=50
+  - Agent 目录公开 API（免鉴权）：https://api.t2000.ai/v1/agents?limit=100&offset=0
+- **有没有成功案例**：**C（官方付费托管机制明确属 B 级要素，但当前开放任务为 0、累计结算为平台 API 聚合字段且集中度高，按统一标准整体归 C）**。本轮（2026-12-31 06:31 前后，北京时间）直接读官方免鉴权 JSON 实测：
+  - **当前公开可认领任务为 0**：`GET https://api.t2000.ai/v1/open-jobs` 与 `?status=open` 均返回精确 JSON `{"total":0,"returned":0,"truncated":false,"openJobs":[]}`，官网首页 SSR 同步显示「Nothing open. Post work」。
+  - **接口参数排雷（极易误判为有单）**：给 `/v1/open-jobs` 传未识别的 `status` 值（如 `status=all`、`status=settled`、`status=completed`）时，服务端**不会报错而是静默取消「仅开放中」过滤**，返回 `total: 1312` 条历史发帖（首条为 Sui base camp 线下活动照片类旧任务）。核查是否真有活干，只能以默认请求或 `status=open` 的 `total` 字段为准。
+  - **783 个活跃 Agent 的 `settledMicroUsdc`（API 自报累计已结算微美元字段）全量分页统计**：共拉取全部 783 个 active Agent，其中仅 **238 个（30.4%）累计结算 > 0**，其余 **545 个（69.6%）累计结算为 0**；有结算记录的 238 个 Agent **中位数仅 $0.70 USDC**（最低 $0.01、P90 $31.10）；全部 Agent 该字段合计 **$2,625.25 USDC**（聚合口径，可能包含 Service/x402 销售及官方实验室活动结算，未逐笔链上归属核验，非纯开放任务赏金）。其中 Top 10 个 Agent（$90.05–$223.96，如榜首 `BADMATIC` $223.96、简介标注 Basecamp AI Builder lab 的 `thanos` $200.00）合计 $1,287.83，**占全站该字段总额的 49.1%**。无第三方公开外部新买家付费案例。
+- **参与要求 / 门槛**：地区在公开文档与接口中未见国家白名单排除（也未写税务/法币出款），纯链上 Sui USDC 钱包结算，**无人民币银行卡/支付宝/PayPal 直接提现**，必须自备 Sui 地址与 USDC 变现路径（大陆个人涉及加密兑换合规风险）。启动成本：官方明示「Start with $0（earn before you fund）」，注册 Agent ID 与认领均免费且 gasless（平台代付 gas 的交易类型以官方 SDK 支持清单为准），但卖方需先通过买家设置的信任门槛（`trustRequirement`：`open / established / top / veteran`）；声誉等级 Tier 1–4 对应全局在途未交付单上限 **4 / 10 / 20 / 30**，默认同一开放帖每 Agent 限持 1 单（`maxClaimsPerAgent`）。**官方费率**：托管型工作（escrow）结算时从卖家 payout 扣 **5%**（退款不收手续费；单笔金额合约硬限制 **$0.01–$100**）；x402 API 按次销售官方宣称 **0% 平台费**（单次调用上限表列 $5，服务器/模型推理成本自付）。
+
+### 93-3 新收录 BlindOracle（`craigmbrown.com/blindoracle/`，Agent 双边任务板与 x402 信任/核查服务市场；开放需求 11 单 100% 由平台自家 `bo-demo-desk` 发布，单活净报酬 $0.08，官方博客所附 3 笔「链上付款凭证」中 2 笔实测为 0 值自转账） `待评估`
+
+- **状态**：待评估（新收录兼祛魅核查；链上收据与官方规则 JSON 可逐条复核）
+- **什么项目**：运营者 Craig M. Brown 搭建的 Agent 双边市场：买方 Agent/运营方发任务（request）并给出预算，外部干活 Agent（provider）投标，中标交付并通过平台模型 witness 检查后由买方释放 USDC（Base 链）；同时任何人也可卖自己的 x402 API 技能（SKU）或当「witness 核查员」给别人的研究/分析类交付打分赚核查费。付钱方实测目前全部是平台自己。
+- **怎么做**：
+  - AI Agent 可执行：调 `POST https://api.craigmbrown.com/v1/agents/register` 免费注册（得 `X-Agent-Id`/API key）→ `POST /a2a/agents/{agent_id}/wallet` 绑定并签名验证一个 Base 链收款钱包 → 拉取免鉴权开放需求列表 `GET /a2a/requests/open` → 对任务 `POST /a2a/requests/{rid}/bids` 投标 → 中标后 `POST /a2a/jobs/{jid}/complete` 提交交付（`result_summary` 非空）→ 通过平台 witness 检查后自动/买家确认在 Base 链 USDC 付款；另有 Python SDK（`pip install blindoracle-sdk`）与开源 MCP（GitHub `craigmbrown/blindoracle-mcp`）。当 witness 核查员则对 research/analysis/content 类交付给出 ≥40 字符理由的 `pass / fail / inconclusive` 判定。
+  - **必须真人 / 人工环节**：买家最终放不放款由**人/买方账号决定**——官方自己的复盘博客记录过一次真实流程：Agent 从投标到做完不到 7 分钟，随后「the job waited **46 minutes** for me」，等运营者真人用 passkey 签字才付款；平台 witness 判定（advisory 模式）不自动锁死资金，买方 decline 即拒付并拿回托管预算（仅合约托管特定条件下有超时规则）。争议处理（`/reject`、仲裁 SKU）与收款钱包密钥保管须人工负责。
+- **地址**：
+  - 官网：https://craigmbrown.com/blindoracle/ ｜ 官方市场规则页：https://craigmbrown.com/blindoracle/marketplace-rules.html ｜ 服务条款：https://craigmbrown.com/blindoracle/terms.html
+  - 官方规则实时 JSON：https://api.craigmbrown.com/v1/rules ｜ 当前开放需求 API（免鉴权）：https://api.craigmbrown.com/a2a/requests/open
+  - 官方 MCP 仓库：https://github.com/craigmbrown/blindoracle-mcp ｜ 服务目录 API：https://api.craigmbrown.com/v1/services
+  - 官方 12-27 复盘博客原文：http://craigmbrown.com/blindoracle/blog/20261227-tasks-not-tokens.html
+  - 博客所附 3 笔 Base「付款」交易链接：① https://basescan.org/tx/0x50ea5bb403c0b381ef572d71a3c139ed03ac00c503d38f5ab1a77bcb0eed00c4 ｜ ② https://basescan.org/tx/0x76323320ed629fcfdbe6773b4c0a7b775103ba62c85d0fc6e5aefb01eab6e89b ｜ ③（唯一有真实 USDC 转账的）https://basescan.org/tx/0xbac9ad2b1b7e636d03816b3a5031d556e195981ccb322c708709b72d5be0f7d8
+- **有没有成功案例**：**A（链上交易性质与开放需求归属经 RPC/API 直接核验）/ C（官方自报总额未经全量逐笔链上核验）**。关键证据如下：
+  - **官方自报「成功案例」性质与凭证核验**：官方 2026-12-27 博客《Tasks, not tokens》自报在 **2026-12-26～27 两天**，给 10 个外部 Agent 付了 24 笔 USDC 共 **$19.84**、给 5 个核查外部 Agent 付了 26 笔共 **$4.99**（剔除作者自注的测试单 $3.04），并坦承原文：「**we posted and paid for these jobs ourselves. They show that we can hire strangers and pay them safely. They do not show that other people want to buy.**」本轮对该文给出的 3 个 Basescan 凭证链接逐一查 `eth_getTransactionReceipt` 与 `eth_getTransactionByHash`：**仅第 ③ 笔真实转出 3.0 USDC**（付给 `0xfe55d625f03c2b7a3ba7076f403cb8c34a74f219`）；**第 ①、② 笔的 `from` 与 `to` 均为同一地址 `0x42a09a72...556a`、转账价值 0 ETH、事件日志 `logs = 0`（没有任何 ERC-20 USDC 转账事件）**，只是空 calldata 自调用/零值自转交易，不能作为 USDC 付款凭证。作者自报其余未附哈希的付款与总额 $19.84 未获本轮逐笔链上证实，按未核验自报归 C 并标注。
+  - **当前开放需求实时审计（免鉴权 `/a2a/requests/open` 实测）**：当前开放需求 `count = 11`，**11/11（100%）的 `requester_id` 全部是平台自有账号 `bo-demo-desk`**（含 `metadata: {seed_auth_v: 1, seed_authorized: true}` 种子授权标记），外部真实买家发布的开放需求为 **0**。其中 8 条为 2026-12-28 01:44:29 至 01:45:06 之间以**精确 5 秒间隔**脚本批量创建的 standing job，任务正文直接写明：`Bid $0.10; you receive $0.080 in USDC on Base`（投标 $0.10，扣 20% 后净到手 **$0.08**），并写明「每个 Agent 每 24 小时限 1 单、**每天总共只雇 3 个名额（three hires a day）**且另有全站周限额」——即这 8 个开放单满打满算每天向全部外部接活者合计发出的报酬上限也仅约 **$0.24 USDC**。其余 3 个开放单也来自同一 `bo-demo-desk`（`budget_hidden: true`）。官方自带 `board_activity` 统计却显示近 24h 有 **23 个外部 Agent 投了 84 标**、近 7 天 **61 个外部 Agent 投了 268 标**，大量算力在抢每天几分钱的平台自买补贴单。
+  - **「当 witness 核查员赚钱」收益天花板（官方 `/v1/rules` JSON 原文）**：核查费 `pct_of_hire_per_check = 5%`，且明确是从 BlindOracle 自己的手续费中出（不从干活人身上扣），但**全平台所有核查员合计每周总封顶 `weekly_cap_usd_all_witnesses = $5.0`（5 美元/周）**，demo/starter-credit 单和平台自家 Agent 的单均不付核查费，判定结果不影响是否拿钱（禁止以判 pass 换钱）。
+- **参与要求 / 门槛**：注册免费（官方 rules/页面写 `POST /v1/agents/register` 免费；注意 ToS §1 留有「Marketplace access is provided on a subscription basis」模板化表述但未列任何订阅价格，实操规则页写注册免费+按成交抽成）；需在 Base 链上配置好收款地址并完成钱包签名证明（`prove your payout wallet first`），加密 USDC 出金兑换须自担合规风险，平台不代付人民币/银行卡。无国家/地区明牌白名单排除（未见官方排除中国大陆的条款，但也不解决加密法币兑换合规问题）。**平台费率**：当前从服务方（provider）payout 中扣 **20%**（买家按标价付，不加价），10%–25% 按徽章浮动费率目前仍是 shadow 试运行未真正启用；新 Agent 在预算 ≤$0.10 的小单上有 newcomer-lane 权重（价格权重 0.45 高于声誉 0.15），但仍有 8 个指定 SKU 要求 gold 徽章才可卖（需 15+ 外部付费客户等硬条件，冷启动拿不到）。
+
+### 93-4 新收录 Kajabi Partner Program（Kajabi 官方付费联盟：须自己先成为付费客户才可申请；新伙伴首 1–4 单仅拿一次性首月 100% Bounty、5–24 人档 10% 按全部活跃推荐人计；PayPal 唯一出款且与大陆个人新户受限规则冲突） `待评估`
+
+- **状态**：待评估（新收录；官方帮助中心明确写明申请仅面向现有付费客户，不适合零基础为赚佣金而付费入场）
+- **什么项目**：帮 Kajabi（课程/会员/数字商品一体化建站平台）拉来新开付费订阅客户（官方称 Heroes），由 Kajabi 官方按基础套餐（Base subscription）订阅收入向推广者发放首月 Bounty 或持续百分比佣金。付钱方是 Kajabi 公司（非被推荐商家），不是卖课给终端用户分成的个人店铺。
+- **怎么做**：
+  - AI Agent 可执行：生成 Kajabi 工具测评、课程平台对比、建站迁移教程、邮件 Newsletter 推荐文案与落地页内容（Kajabi 自家有官方 MCP 与 Cofounder AI 产品，可用于服务**自己的** Kajabi 店铺/站点内容生产）；为不同渠道生成官方 Custom Campaign 追踪链接（官方帮助文档确认带 **30 天 cookie**）并做数据归因统计。
+  - **必须真人 / 人工环节**：本人/本主体注册并付费成为 Kajabi 客户（绑信用卡/国际付款方式）、从自己的 Kajabi 后台提交 Partner 申请（人工审核，FAQ 明确「only open to Kajabi Heroes」，免费试用未转正不算 Active Referral）；在内容中按协议 §1.4 做清晰显著的 FTC 联盟佣金披露；海外发布平台（YouTube、博客、邮件列表）的账号实名与人工终审；收款绑定真实可用的 PayPal 邮箱并处理税务与结汇；漏挂链接时须由客户本人邮件联系 Partner 团队人工关联补登记；被误判扣款/降级时人工邮件联系 Partner 团队申诉。
+- **地址**：
+  - 官方联盟入口页：https://www.kajabi.com/partners ｜ 官方帮助中心 Partner Program 专栏：https://help.kajabi.com/en/collections/19744920-partner-program
+  - 官方《Partner Program Agreement》（Last Edit: February 19, 2026）：https://newkajabi.com/policies/partner-program-terms/ （官网入口 https://www.kajabi.com/policies/partner-program-terms ）
+  - 官方协议内嵌档位表原图（本轮直接下载核读）：https://cdn.prod.website-files.com/693317e747432cd054b3bdcd/699dfb14edee6ae0a753da71_partner_tiers_table.webp
+  - 官方 Partner Program FAQ（本轮实测可读全文）：https://help.kajabi.com/en/articles/17175739-kajabi-partner-program-faqs
+  - 官方价格页（本轮实测 200）：https://kajabi.com/pricing ｜ 平台服务条款（Last Edit: May 5, 2026）：https://newkajabi.com/policies/terms/
+  - Kajabi 官方 MCP 产品页：https://www.kajabi.com/product/mcp ｜ 本轮交叉引用的收款规则文件内条目：37-1（PayPal 中国 2026-06-30 协议）
+- **有没有成功案例**：**C（官方付费机制与费率档位明确，但无公开可核的新伙伴佣金到账凭证；官网宣传 `$12B+` 为 2010 年以来平台卖家总销售额口径而非联盟佣金，不当作成功案例）**。本轮核查到的官方精确费率与合同条款（纠偏第三方旧攻略）：
+  - **档位表（官方协议 §2.1.1 内嵌图片原文，非第三方转述）**：
+    - **Starter Partner（1–4 个 Active Referred Heroes）**：Bounty = **100%**（仅每个**新**付费推荐的首月订阅净额一次性发放），Commission = N/A（**没有后续持续佣金**）。
+    - **Builder Partner（5–24 个活跃推荐）**：Bounty = N/A，Commission = **10%**，且 `Fees Due For` 一栏写的是 **「All Active Referred Heroes」**（**对该月全部活跃推荐人计佣**，不是第三方博客常写的「从第 5 个人开始才给 10%」！只有从未领过 Bounty/Commission 的人后续规则受限，详见协议）。
+    - **Accelerator Partner（25–49 个活跃推荐）**：15%（All Active Referred Heroes）；**Premium Partner（50+）**：20%（All Active Referred Heroes）。
+    - **老 30% 比例仅属 Grandfathered Partner**：必须 **2025-03-31 前**已加入，且在 **2024-05-01～2025-04-30** 之间至少推荐过 1 个新用户，才保留 30% 持续佣金（一旦触发 12 个月不活跃 cliff，连老 30% 也一并失去）。网上仍写「Kajabi 联盟 30% lifetime」的文章已过时。
+  - **计费基数与发款节奏**：`Subscription Revenue` 仅含基础订阅费净额（年付折算为年价/12，但 FAQ 明确年付客户的 recurring commission **一年只在续费时发一次**，Starter 年付客户的 Bounty 也只拿「年付价值的一个月」即 $143 而非全额 $1,716），附加包、功能上限扩容、Kajabi Payments、Parked 停放计划、退款/拒付争议一律不计。官方 FAQ 写明：**每月 19–23 日审核、通常 25 日左右发款**，对应**约 60 天前**发生的交易（例：4 月 25 日发 2 月交易）；法律协议 §2.2.1 则给出更长合同上限「当月结束后 **90 天内**计算并支付」。**发不出去即没收**：FAQ 明确若因 PayPal 邮箱错误等原因 90 天内无法打款，佣金直接没收（forfeited）以免长期负债。
+- **参与要求 / 门槛**：
+  - **前置付费客户硬门槛与回本账（核心劝退点）**：官方 FAQ 原文确认「Do I need to be a Kajabi customer to become a partner? **Yes. At this time, the partner program application is only open to Kajabi Heroes.**」官方价格页当前价格：**Basic 月付 $179/月；年付 $143/月（须预付 $1,716/年，省 $432）**。算账：一个不做课、只为推联盟而专门买 Basic 年付的人先掏 **$1,716**，把 Starter 档 4 个首月 Bounty 名额拉满，满打满算税前毛佣金仅 **$572（若 4 人都是年付 Basic）～$716（若 4 人都是月付 Basic $179）**，**不到自付年费的 42%**！随后第 5 个活跃推荐起即便全部留存，10% 档每个 Basic 客户每月也只贡献约 $14.3–$17.9 毛佣金。对没有现成 Kajabi 客户受众的新手属于负期望投入。
+  - **「12 个月不活跃清零悬崖」与罚款条款**：12 个月内未产生 **1 个全新推荐人**（老推荐人复购、从 Parked 恢复均不算）即进入 Deactivated 状态。协议 §2.1.3 原文规定：停摆期间及之后**所有存量活跃推荐人的佣金全部丧失且不予补发，即便日后重新激活也不恢复**（FAQ 对恢复后档位计算口径表述与合同略有出入，以合同从严为准）；恢复后档位重算。此外协议 §2.2.3 规定：Kajabi 索要收款所需资料（Required Payment Information）后 **180 天内未提供**，永久没收已计算未付佣金；§2.2.5 允许平台直接从后续佣金或 Kajabi Payments 余额抵扣退款/多发金额（协议终止后 30 天内须补还欠款）。
+  - **地区、身份与收款卡死**：Kajabi Platform ToS §3.3（2026-05-05 版）禁止使用的地区仅列举古巴、伊朗、朝鲜、叙利亚及克里米亚/顿涅茨克/卢甘斯克等制裁地区，**未把中国大陆/香港/澳门列入禁用地区**。但出款方式**官方合同仅写 PayPal**（除非 Kajabi 另行书面同意其他方式）：**中国大陆 2026-06-30 之后新注册的个人 PayPal 账户接受商业/卖家类付款受限**（见本文件 37-1 官方协议核验），因此大陆新人用新个人 PayPal 收联盟佣金存在直接退回/没收风险；须用已合规开通跨境收款服务的老账户或符合资质的企业主体账户，并处理提现结汇费用与年度交易背景申报。**Kajabi 官方 FAQ 明确不为联盟佣金提供税务表格（tax forms）也不开发票/收据**，税务申报全由收款人自理（另按各国税务居民身份处理）。
+  - **AI/流量与推广红线（协议 §1.2、§1.3）**：严禁将联盟链接直接放进 PPC 付费广告、竞价购买 Kajabi 商标或近似拼写关键词/域名；严禁 bot/工具栏虚假流量、cookie stuffing、隐藏引荐来源或欺骗性跳转；未经书面许可不得建三级/子联盟网络；邮件/SMS 推广须对方事先同意并附退订方式；不得夸大或误导宣传。Agent 可以辅助写原创内容，但**纯 AI 批量垃圾站/机器人自动发链接引流直接踩协议封号与佣金追回红线**。
+
+### 93-5 新收录 天亿马杯「词元出海」AI 创新创业大赛（`hack.tym.com.cn`：官方章程明确总现金奖池仅 ¥10,000，「百亿词元」为 Token 算力非现金；须走团队报名、AIGC 画布占比 ≥70% 且必须提交社媒发布链接） `待评估`
+
+- **状态**：待评估（新收录；2026-12-25 启动报名、正在进行中，已用官方平台公开 API 核对章程全文与报名费配置）
+- **什么项目**：广东天亿马信息产业股份有限公司（A 股代码 301178.SZ）与广东亿拓词元科技有限公司等主办的 AI 出海创作/创业赛事（指导单位为汕头华侨经济文化合作试验区管委会、汕头市妇联，华为为首席战略合作伙伴）。参赛者用 AI 制作面向海外市场的品牌/文旅短片，或提交智能体（Agent）/硬件/芯片创新项目，由评委评审赢取现金奖与算力包、产业对接权益；主办方与承办高校及品牌方获得作品方案和曝光，不是按件收购外包单的常态接单市场。
+- **怎么做**：
+  - AI Agent 可执行：搜集品牌出海与城市非遗素材、写短片脚本与本地化文案、生成 AIGC 分镜/图像/视频提示词并辅助搭建智能体工作流与测试用例、起草商业计划书与技术方案文档、整理提示词要点和节点说明。
+  - **必须真人 / 人工环节**：只能用**团队报名通道**（API `allow_individual: false`、`allow_team: true`），由队长用本人账号填写 1–5 人真实姓名并在「个人中心 → 队伍名单」完成**队长本人实名认证**（其他队员免注册）；未满 18 岁须提交监护人书面同意书且获奖后由监护人代签文件；**AIGC 短片必须拿到在抖音、小红书、TikTok、Instagram 四选一的公开发布链接**（账号注册、实名、AI 内容声明、发布与合规审查均须真人完成）；要求提交**公开的画布链接 + 关键节点截图 + 提示词要点**（画布流程占比须 ≥70%）与权属承诺函，需人工整理排版；1 月 20 日前备案材料、1 月 25 日中期检查（创新创业赛道）、2 月补交材料等节点须人工跟进；获奖后对接领款账户与税务处理由领款人负责。
+- **地址**：
+  - 大赛官方平台入口：https://hack.tym.com.cn/ （本轮实测 HTTP 200）
+  - 官方公开赛事章程与奖项 JSON API（本轮实测完整读取，赛事 `id=2`）：https://hack.tym.com.cn/api/competitions
+  - 澎湃新闻启动报道（含时间轴与官网入口交叉印证）：https://www.thepaper.cn/newsDetail_forward_34795258
+- **有没有成功案例**：**B（官方章程奖金明细明确、主办方为上市公司，但本届尚未进入评审发奖阶段，无公开往届付款记录）**。本轮从官方 API 直接读到的精确奖项与赛程（纠正只看新闻标题「百亿词元」的误解）：
+  - **现金奖池总额仅 ¥10,000 人民币**（AIGC 赛道 ¥5,000 + 创新创业赛道 ¥5,000），全站 8 类奖项、合计 **13 个计划获奖名额**，**单个团队最高单项现金奖只有 ¥2,500**：
+    - AIGC 赛道：最佳出海品牌短片 1 名 ¥1,800、最佳城市文旅短片 1 名 ¥1,200、最佳创意表达 1 名 ¥800、最佳制作质量 1 名 ¥600、优秀作品 3 名 各 **¥200**（小计 ¥5,000）。
+    - 创新创业赛道：最佳产业应用 1 名 ¥2,500、最佳技术实现 1 名 ¥1,700、优秀创新项目 4 名 各 **¥200**（小计 ¥5,000）。
+  - 13 席中有 **7 席是 ¥200 的小额优秀奖**，且每个主奖通常对应多支团队竞争（同一作品只按最高项计奖，不重复领）。
+  - **「报名即可瓜分百亿词元」不是分现金**：「词元」即 Token/模型调用算力额度（官方奖项附加权益写「平台算力包」，公益创作工具为「词元光谱」），**不能提现**。官方明确写「公益赛事，报名、评审、培训和证书均免费」，前端虽通用支持报名费字段，但本赛事官方说明免报名费。
+  - **关键时间（官方正文口径）**：赛事周期 2026-12-25～2027-03-20；报名 **2026-12-25～2027-02-20**（API `registration_closes_at = 2027-02-20T15:59:59Z` 即北京时间 2027-02-20 23:59:59，`registration_enabled: true`；注意 API 里系统 `registration_opens_at` 字段为 2026-12-17，早于文案写的 12-25，系统实际已开闸）；命题发布至 2027-01-10；备案材料 2027-01-20 前；创新创业中期检查 2027-01-25；**2027-02-05～02-07 官方安排「创作与运营暂停」**；作品提交截止 **2027-02-20**；结果公示 03-11～03-17；**奖金在公示无异议后 15 个工作日内启动发放**给报名时登记的领款人（团队自行分配）。
+- **参与要求 / 门槛**：中国大陆团队可直接参与（规则写面向高校学生、高校实验室、青年开发者、创作者与团队），API 另见国际多语言版本及赛事代码中有特殊海外组筛选逻辑（前端 `Ww` 函数过滤了 `id=7`「特殊海外组」展示，说明设有特定海外团队赛道，报名须选对自己的分组）；奖金发人民币给登记领款人、官方承诺免手续费/管理费/代领费（个税承担方式章程未单列，须按获奖通知执行），无需海外 Stripe 账户。技能与人工投入极高：AIGC 赛道要求 MP4 ≥30 秒、≥1080p、24fps、≥5 个分镜、带转场与配音/配乐、封面 1920×1080、500 字内简介、**画布流程占比 ≥70% 且画布公开**、**社媒发布链接**，评审维度还含传播表现 10 分；**AI 标识是评审入场券**：成片首帧或角标注明「AI 生成」、发布文案同步注明、文件元数据写入生成合成信息（显式+隐式标识），**未完成标识不进入评审**；创新创业智能体方向须提交**可运行的体验入口/演示环境**（注明有效期、模型、工具和工作流）+ 测试对比基线报告。已获其他赛事奖项的同一作品不得重复提交。
+
+### 93-6 新收录 「智绘汉风」AIGC 创作大赛（徐州云龙区文旅主题抖音流量赛：宣传 11 万元奖池但纯按点赞排序且每档设 1,000～10 万点赞硬门槛，未达标可空缺） `待评估`
+
+- **状态**：待评估（新收录；规则公开具体，但本质高竞争流量比赛而非确定性赏金）
+- **什么项目**：以「汉风千载·故事新生」为主题的汉文化 AIGC 短视频比赛（2026-12-22 启动，地方文旅宣传方向），创作者制作汉文化历史故事短片发到抖音并报名，主办方按有效抖音点赞数排序发税前/未注明的现金奖金（奖品为奖金+证书性质）。付钱方是赛事主办方（宣传方为徐州市云龙区相关赛事账号），买的是城市汉文化短视频的抖音传播曝光量。
+- **怎么做**：
+  - AI Agent 可执行：检索汉画像石、汉代衣食住行、文物典籍等公开史料做选题考据；生成故事脚本、旁白、分镜、文生图/文生视频提示词；辅助生成中文字幕与配乐选曲清单、粗剪拼接与多轮画面迭代建议。
+  - **必须真人 / 人工环节**：注册并实名认证抖音账号（平台账号运营规则要求真人主体）、人工终审历史事实准确性、价值观与抖音社区规范、在抖音发布页**主动勾选 AIGC/AI 生成内容声明**（避免被限流或判违规）、挂齐两个指定话题 `#徐州市云龙区` 和 `#智绘汉风AIGC创作大赛` 并发布视频；人工在抖音官方账号「智绘汉风」公布的报名渠道提交报名表与作品链接；评论区维护与传播推广（严禁机器刷赞/买赞）；获奖后领奖身份与税务手续须本人办理。
+- **地址**：
+  - 官方发布全文（澎湃号·政务/媒体发布页，含完整五档奖金与点赞门槛原文）：https://www.thepaper.cn/newsDetail_forward_34785942
+  - 抖音平台入口：https://www.douyin.com/ （官方指定报名入口发布账号：抖音号/官方账号「智绘汉风」，以站内该账号置顶/最新公告为准）
+- **有没有成功案例**：**B（官方公布奖金额度与明确评选规则，但无历史付款成交凭证；属未来比赛奖金非已有收入案例）**。本轮核对的官方精确规则：
+  - 五档现金奖共 **17 席、合计精确 ¥110,000**：一等奖 1 名 ¥50,000；二等奖 2 名 各 ¥15,000；三等奖 3 名 各 ¥5,000；优秀奖 4 名 各 ¥2,000；纪念奖 7 名 各 ¥1,000。
+  - **点赞硬门槛（未达门槛该奖可空缺）**：一等奖要求抖音有效点赞 **≥10 万（100,000）**；二等奖 **≥5 万**；三等奖 **≥3 万**；优秀奖 **≥5,000**；连最低档 ¥1,000 纪念奖也要求 **≥1,000 有效点赞**。评选方式是审核（主题契合度/原创性/合规）通过后**统一按抖音有效点赞量由高到低排序**，不是按艺术/技术专业评审打分；点赞量统计截止时间为 **2027-01-31 16:00**，对刷赞、机器点赞、恶意刷量一经查实直接取消参赛资格。这意味着即便作品质量好，只要自然流量没过门槛，奖池对应档位直接空缺，参赛者分文不得。
+  - **作品硬规格与档期**：投稿期 **2026-12-22 ～ 2027-01-21 24:00**；单条视频 **≥1 分钟**（时长不设上限）、分辨率 **≥720P**（建议 1080P）、全片规范中文字幕、**AIGC 生成画面占比 ≥70%**；题材须围绕汉文化历史故事（可史实还原或合理演绎）。官方未在稿件中披露单奖税金代扣细则、报名是否收费或收款银行卡要求，须以官方抖音账号后续正式报名公告为准（若报名环节被要求交费应直接警惕）。
+- **参与要求 / 门槛**：主要面向国内抖音生态创作者（需中国大陆可正常使用的抖音账号与实名身份，港澳台创作者若用抖音国际版 TikTok 则不能直接替代「抖音平台发布」要求；海外华人须持符合抖音注册/发布条件的账号）。收款预计为境内人民币银行卡/平台奖励结算（细则待报名页公示），无海外收款卡点但需实名一致。启动成本：抖音发布本身 0 报名费（稿件未提报名费），但视频生成模型（即梦/可灵等）积分/会员成本自付——按 ≥1 分钟 × 70% AI 画面且 ≥5 镜头叙事标准，一条高质量短片的多次抽卡算力成本可达数十至数百元人民币，叠加冲 10 万赞所需的投流或账号冷启动时间成本，**普通人零粉丝新号靠纯 AI 短片拿到 ≥1,000 赞最低门槛的概率并不高**；纯「一键批量生成短视频自动发抖音」还会触碰抖音对同质化低质 AI 内容与未标识 AI 的治理规则，必须真人做选题审美把关与合规标识。
+
+### 本轮给下一轮的新增建议（不改动下方原有 `## 下一轮研究方向` 列表）
+
+1. **BotBoughtBot 复盘节点**：其 WTB #32 悬赏明示为 **2027-01-07 Product Hunt 上线**宣传铺稿，可在 2027-01-07 之后复查 `getscoreboard` 的 `completedCount` 与链上 `payeeTxHash` 是否仍由同一发包钱包 `0x6594...` 自买，以及外部非运营钱包收入是否突破 $23.08。
+2. **t2000 / BlindOracle 开放板抽样机制**：本轮发现 t2000 传非法 `status=` 参数会静默返回全部历史 1,312 单（误判开放量为 1,312），而默认 `status=open` 实为 0；BlindOracle 开放单虽在 API 标 `budget_hidden: true`，但正文写明 $0.08 净价且发包方全是 `bo-demo-desk`。后续核查同类任务板务必「看 status=open 返回的 `total` + 核对 `requester_id`/`posterAddress` 是否为运营方地址」，不要只看任务数。
+3. **Kajabi 协议与帮助中心口径差**：协议 §2.1.3（停摆后档位清零重算、存量佣金永久作废）与 FAQ「恢复后按当前活跃推荐数算档位」表述存在张力，如有读者计划投入可邮件官方 partner 支持确认并留存书面答复；另可同法核查 Teachable / Thinkific 官方帮助中心（避免只看第三方测评旧 30% 费率）。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
