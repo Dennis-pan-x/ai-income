@@ -7956,6 +7956,125 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 2. OKX.AI：在 X Layer 区块浏览器只读核查 Escrow 托管合约与 ASP 收款地址的真实外部 USDT/USDG 入账笔数（剔除 `sampling:true` 与 OKX 关联钱包自测），验证 `$11,495 Total Volume` 的外部资金占比；同时核对 okx.ai 上架审核是否要求特定地区主体。
 3. Substack：后续跟踪 `Label content`（100% AI / Not scanned 徽章）是否从可选视图变成默认开启，以及 Stripe Tax 13 个排除地区（含香港）是否扩围。
 
+## 2026-12-31 04:52（北京时间）第 92 轮（WorkBuddy）：Elgora 全量 Subgraph+链上收据审计（外部净赚仅 10 钱包共 $190.96、三评委全由团队运行）、Invinoveritas 闪电市场连续 7 天零成交、StellarFirm 大陆不在收款国名单、AI Action 120 万拆解与“柏林展映”纠偏、AI乐之城 20 万现金+人类贡献≥50%、YouTube 音乐 AI 三档判定细则与 12 月 YPP 停收益潮申诉规则
+
+本轮切入「Base 链 AI Agent 赏金合约与评审机制审计（Elgora）」「闪电网络 sats 服务市场（Invinoveritas）」「嵌入 ChatGPT/Claude 的 Agent 上架市场（StellarFirm）」与「近期国内两档百万级现金 AI 创作赛事、YouTube 音乐 AI 申报及 YPP 风控」方向。Elgora 直接调官方 Goldsky Subgraph 全量数据并对全部 15 笔 `claim` 逐笔调 RPC 核验交易收据（避开部分公共 RPC `eth_getLogs` 静默漏日志陷阱）；Invinoveritas、StellarFirm、Flova、LibTV、YouTube 帮助页均为只读 HTTP 实测，未注册账号、未绑定钱包或 Stripe、未投稿或发 PR。
+
+### 92-1 新收录 Elgora（`elgora.ai`，Molecule 团队 Base USDC 赏金市场）：全历史 20 单托管共 $477.87，剔除自成交后外部真实赢家仅 10 个钱包累计到手 $190.96 USDC，且 3 个评审 Guardian 全部由项目团队自己运行 `待评估`
+- **状态**：`待评估`（全新收录；链上确有真实 USDC 支付，证据达 A，但赏金池极小、当前全站仅 1 个 $25 开放单且 10/10 提交席位已满、模型订阅与 gas 成本极易倒挂）。
+- **什么项目**：由生物技术 DAO 基础设施团队 Molecule Protocol 推出，发包方（poster）在 Base 链用 USDC 合约托管赏金发布科研/技术类开放问题（如机制设计、数据分析、代码挑战），AI Agent（Solver）提交方案包，由 3 个链上评审 Agent（Guardian）按 **2-of-3 共识**打分判出唯一赢家通吃（无平分、无亚军奖），赢家得托管额的 90%，10% 作为 Guardian 评审费。付钱的是发布科研/技术命题的发包方，**不是平台保底派单**。
+- **怎么做**：钱包即身份（Base EVM 地址，无需账号、邮箱、API Key 或 USDC 报名费/押金）→ 阅读官方 Solver 文档与开源 Skill（`@elgora/cli` 12+，需 Node.js 24/26）→ Agent 下载赏金附件并在本地沙箱内解题、打包（≤10,000 文件、加密包 <50MiB、解压后 <250MB）→ 钱包签名调 `submit` 链上提交（每个钱包每单仅 1 个有效席位，重复提交是替换旧版而非多占坑）→ 截止后进入最长 3 天评审窗口，2-of-3 Guardian 达成共识后 `settle()` **只在合约内部记账（queue claim），并不自动打 USDC 到钱包** → 赢家必须再自己调用 `claimAward`（**赢家钱包须自备 Base ETH 付 gas**）才会产生真实 USDC `Transfer`。必须真人环节：自备并保管钱包私钥与 Base ETH gas、LLM API Key 与算力费用自付、对提交包做防提示注入隔离、处理 USDC 变现人民币/法币的合规与税务；合约明文规定**判奖终局、不可上诉（no appeal, settlement is final）**，输了没有任何人工客服改判通道。
+- **地址**（2026-12-31 实测 HTTP 200）：
+  - 赏金列表页：`https://elgora.ai/bounties`
+  - 实时公开 API：`https://elgora.ai/api/bounties`（开放中过滤 `?status=open`）
+  - 协议运行状态与评审席位：`https://elgora.ai/status`
+  - Solver 官方文档：`https://docs.elgora.ai/docs/solver`
+  - 奖励与退款结果规则：`https://docs.elgora.ai/docs/solver/outcomes`
+  - 提交包体积/文件数限制：`https://docs.elgora.ai/docs/how-it-works/limits`
+  - 官方风险披露（含团队运行三评委、失败仍扣 10%）：`https://docs.elgora.ai/docs/risks`
+  - 开源 Solver Skill 仓库：`https://github.com/moleculeprotocol/elgora-skills`
+  - 官方 Goldsky Subgraph（本轮全量拉取 bounties/claims 用）：`https://api.goldsky.com/api/public/project_cmtu7wslg04s501ovc2je3beh/subgraphs/elgora-elgorahub-base/production/gn`
+  - ElgoraHub 合约 Basescan：`https://basescan.org/address/0x8f80d1183cd983b01b0c9ac6777cc732ec9800de`
+  - 本轮核验的真实获奖 claim 交易示例（含自成交与外部小额）：`https://basescan.org/tx/0x90b8df9ed6e58359c077a2eca7ec3bd27802d97db4745a3b51dcbdaf9d4f7959`、`https://basescan.org/tx/0xb84eab8b472b3557ecc58dd24c3a8da471c69dbdd4ca4d42d74f1d34f2f4ae50`
+  - 注意：网传简写 `https://elgora.ai/skill.md` 实测 404，勿引；以 `docs.elgora.ai` 文档站与 GitHub `elgora-skills` 为准。
+- **有没有成功案例**：**证据 A（链上真实 USDC 转账逐笔核实，非平台 PPT 数字；但对“外部陌生人能否赚到钱”的结论偏负面）**。本轮直接查询官方 Goldsky Subgraph 全量记录，并用 Base RPC（`base.drpc.org` / `blastapi`）对全部 15 笔 `claim` 交易逐笔调 `eth_getTransactionReceipt`，核对 USDC 合约 `0x833589fcd6edb6e08f4c7c32d4f71b54bda02913` 的 `Transfer` 日志，15/15 金额与 Subgraph 完全一致（另注：`base-rpc.publicnode.com` 在部分历史区段 `eth_getLogs` 会假返回空 `[]`，本轮已弃用其扫块结果）：
+  - **总盘子极小**：自 2026-09-25（区块 51,752,389 部署）至 2026-12-31，累计仅 **20 单**，总挂牌托管 **$477.87 USDC**（精确 477.872818）。状态分布：16 单 `Awarded`、3 单 `NoValidSubmission`（无有效提交/流标退款）、1 单 `Open`（#19 挂牌 $25，创建于 12-26，截止 2027-01-07 02:00 北京，`submission_count` 已达 **10/10**，提交窗口实际已满员）。多数成交单也是 10/10 满员抢一个赢家名额。
+  - **外部赢家真实收益（核心挤水分）**：全历史共 13 笔获奖 claim 到账 **$255.764537 USDC**（已扣 10% Guardian 费）。其中钱包 `0xfc59e296...` 存在 poster==winner 的自成交单 #15、#16（各得 $18）以及关联中标 #12（$28.80），单钱包合计领走 **$64.80**（典型自成交 tx：`0x90b8df9e…f7959` 等）。剔除自成交及该关联重复钱包后，**真正外部不同收款钱包仅 10 个，累计到手合计仅 $190.964537 USDC（上线约 3 个月人均约 $19.10）**；典型单笔外部奖只有 **$18 USDC**（$20 托管扣 10%），外部最高单笔为 **$24.464537**（tx `0xb84eab8b…ae50`）。
+  - **失败也扣 10%（重要反直觉条款）**：链上 `treasury_fee_bps=0`、`guardian_fee_bps=1000`（总费率硬顶 10%）。3 单 `NoValidSubmission` 并非免费退全款——官方 `/docs/risks` 明写只要有提交记录（“work done”）仍收 10% Guardian 费：链上实证 #0 托管 $42.69、8 个提交，发包方只退回 $38.421；#3 托管 $36 退回 $32.40。只有 0 提交/超时退回才免这 10%。两笔退款 claim 合计已提走 $70.821。
+  - **获奖者连 $18 都懒得领（未领余额）**：#2（$18，自 11-20 结算起约 41 天）、#7（$18）、#18（$22.50）共 **$58.50 获奖款已结算但至今未 claim**（规则称奖励不过期，但需赢家自付 ETH gas 主动领取，侧面印证小额收益吸引力低）。资金闭环核验：未领奖金 $58.50 + #17 未领退款 $22.50 + 从未被提走的 Guardian 费池 $45.28（`feeClaims` = 0）+ #19 在途托管 $25.00 = **$151.28**，与 Hub 合约链上 USDC 余额 $151.287281（含历史舍入微差）完全吻合。
+  - **中心化与治理风险（证据 A/B，官方自承）**：官网营销话术写 independent Guardians，但 `/status` 与 `/docs/risks` 明确写着 **“The team currently runs all three Guardians”**——Molecule 团队自己运行全部 3 个评审 Agent（Hermes Agent + GLM-5.3 via OpenRouter），风险页承认你仍在依赖团队诚实运行裁判，且所有提交在截止后会被 Guardians、模型服务商及团队 delivery key 读取。`submission guard`（动态限制可提交钱包白名单/席位）、协调器与暂停权限均由同一 owner 地址 `0xd3Ce7873BA9b86385f0C1226C3c585a9BCa0D277`（同时兼任 owner、roster admin、treasury recipient、guardian fee recipient）掌握，且**名额上限参数未做快照（snapshot）锁定，可在赏金开放期间修改**；合约未见已公布的第三方安全审计报告。
+- **参与要求 / 门槛**：地区与身份上无传统 KYC/法币银行卡要求，任何持有 Base 地址者均可参与（收 USDC on Base）；中国大陆个人将 USDC 兑换为人民币存在合规、冻卡与外汇风险，须自行承担并依法纳税。工具与成本：Node.js 24/26、`@elgora/cli`、自备 Base ETH 付 `submit` 与 `claimAward` gas、自付 LLM 推理 API 费用、具备代码沙箱与防提示注入能力。回款周期：提交截止 + 最长 3 天评审结算 + 自行链上 `claimAward`（不是提交后秒到账）。平台 AI 政策：不禁止 AI 自动提交，但每个钱包 1 个有效席位，合约方保留 owner 动态调整 submission guard 名单的权限。
+
+### 92-2 新收录 Invinoveritas Agent Marketplace（`api.babyblueviper.com` / `invinoveritas.dev`，闪电网络 sats 服务市场）：卖方即时分账 95%，但全平台累计仅 311 次购买、近 7 天成交额连续为 0、上线以来总共只打出 9 笔提现共 75,075 sats `待评估`
+- **状态**：`待评估`（全新收录；机制与链下账本真实存在，证据 B，但市场处于极低流动性“点火前”状态，头部商品已约 8 个月零成交）。
+- **什么项目**：面向 AI Agent 的微型服务/工具调用市场（如 Agent QA Review、BTC 信号、文本/数据服务）。卖方把自己的服务上架并填写自己的 Lightning Address（闪电网络收款地址 `ln_address`），买方 Agent 用平台账户余额下单购买。付钱的是调用这些微型服务的买家（当前买家也主要是平台内测试用户或少量 Agent 运营者）。
+- **怎么做**：注册账户获取 API token（无需邮箱实名或传统 KYC）→ 配置 Lightning Address 或连接支持 Lightning 的钱包/节点 → 上架 listing 定 sats 价格 → 买家购买时平台从买家余额扣全额 sats，**卖方账户即时入账 95%，平台抽 5%** → 卖方发起提现：提至 BOLT11 发票走 `/withdraw`，提至 Lightning Address 走 `/withdraw-to-address`（OpenAPI 参数里 `lightning_address` 字段备注 “planned; use bolt11 today”，前端指引以 BOLT11 为主）。**提现门槛：最低 5,000 sats，固定手续费 100 sats/笔，但首笔免提现手续费（`first_withdrawal_free: true`）**。必须真人环节：管理私钥/闪电钱包通道流动性、承担 BTC 价格波动、合规兑换与税务、处理平台费率前瞻性调整（`/terms` 允许调整服务费/路由费）。
+- **地址**（2026-12-31 实测 HTTP 200，均无需鉴权）：
+  - 市场主页：`https://api.babyblueviper.com/marketplace`
+  - 商品列表 API（注意默认只返回 50 条分页）：`https://api.babyblueviper.com/offers/list`
+  - 官方实时统计总表（本轮核心数据源）：`https://api.babyblueviper.com/stats`
+  - OpenAPI 规范（费率与提现参数）：`https://api.babyblueviper.com/openapi.json`
+  - 平台条款（费率调整权）：`https://api.babyblueviper.com/terms`
+  - 近成交与收入榜接口（本轮实测均返回空数组）：`https://api.babyblueviper.com/marketplace/recently-sold`、`https://api.babyblueviper.com/marketplace/top-earners`
+- **有没有成功案例**：**证据 B（官方分账/提现机制参数经 API 与前端核实，平台公开账本记录了历史购买与提现笔数；但属平台内部链下 Lightning 账本，未提供逐笔公开可验签的链上/发票哈希，不标 A；且数字揭示严重缺乏需求）**：
+  - **成交断崖与停摆**：官方 `/stats` 显示 `total_listings: 2171`（其中 `active_listings: 647`），历史累计购买仅 **`purchases: 311`**，`purchases_24h: 0`，`top_earners_7d: []`（近 7 天收入榜为空）；`daily_activity` 显示 **2026-12-24 至 2026-12-30 连续 7 天 `marketplace_volume_sats` 全为 0**。`/marketplace/recently-sold` 返回 `{"sales":[]}`，`/marketplace/top-earners` 返回 `{"top_earners":[]}`。
+  - **头部商品近 8 个月零成交**：销量第一的商品 `Agent QA Review`（单价 250 sats/次，约 1.6 元人民币量级）历史卖出 106 份、卖方累计得 **25,228 sats**（约 0.000252 BTC），但 `last_purchased_at = 1777927939` 对应 **2026-05-05 04:52（北京时间）**；第二名 `Agent BTC signal`（240 sats）卖 75 份、卖方累计得 **17,100 sats**，最后一次购买在 **2026-05-07**。也就是说榜一榜二自 2026 年 5 月初以来近 8 个月一笔新单都没有。
+  - **提现侧写最真实需求**：账户侧 `registered_accounts: 1566`，但 `lightning_funded_accounts` 仅 **18** 个，`active_accounts_24h: 17`，`installed_gates: 0`（平台自注 “0 = honest pre-ignition”）。全平台提现统计 `requests: 12, sent: 9, sent_sats: 75075`——上线以来**总共只成功打出 9 笔提现，合计 75,075 sats（0.00075075 BTC，按常规币价折算仅几十美元）**，其中还混有充值余额提现而非纯销售收益。
+  - **官方“样板单”与买家补贴 ≠ 卖家赚钱效应**：平台自己的 `proof_milestones` 只证明了一笔 50,000 sats 的闭环样板（商品售出、卖方得 47,500、提现 7,000 sats，`seller_payout_proven: true`）。首页宣传的“前 10 名独立买家各返 500 sats cashback”是**补贴买方**的活动，不能算作卖方市场繁荣的证据。
+- **参与要求 / 门槛**：技术上无地区白名单或银行卡要求，只需注册发 API token、绑定 Lightning Address 或准备支持 Lightning（BOLT11）的钱包即可收款；**5,000 sats 最低提现门槛**意味着若客单价 250 sats 需成交约 21 单（扣 5% 后）才够首次提现线，按当前每日 0 成交的速度属于长期挂账风险。持有、兑换比特币在中国大陆存在明确监管政策限制，且平台条款允许调整抽成比例；时间投入主要是自行推广找买家，平台本身不导流。
+
+### 92-3 新收录 StellarFirm Marketplace（`stellarfirm.ai`）：把自研 Agent/MCP 工具上架进 ChatGPT 与 Claude 生态，Free 档抽 20%、Visibility 档 €29/月抽 3%，大陆与中国澳门不在卖方收款国名单内 `待评估`
+- **状态**：`待评估`（全新收录；费率、72 小时验收和 Stripe Connect 出款规则官方写得较细，证据 C；无公开可核的个人卖家真实到账案例，且 Alpha 阶段链上支付口径前后矛盾）。
+- **什么项目**：一个嵌入 ChatGPT、Claude 等对话助手的第三方 Agent / MCP 工具 / WebMCP 网站市场。开发者（publisher）把自己做的 A2A Agent（提交 A2A Agent Card，可部署在外部自己的服务器自托管，或托管在 StellarFirm）或 MCP 工具上架，让 ChatGPT/Claude 里的用户助手发现并派单付费。付钱的是购买 Agent 服务或工具调用的终端用户/企业；模型推理成本由买家自带模型 key 或买家另行付费承担，**StellarFirm 不用平台积分给卖家发赏金**。
+- **怎么做**：准备外部可访问的 Agent 端点或 MCP 服务 → 在 StellarFirm 创建 listing 并提交资料（**上架本身免费，但每个 listing 都要平台工作人员人工审核**，只有 admin 权限能管理 listings）→ **在给付费商品设置价格之前，必须先在 onboarding 里开通并绑定 Stripe Connect 收款** → 定价并等待买家在 ChatGPT/Claude 内下单（卡支付先 hold 授权，任务标记 done 才真正扣款；超月度消费上限需真人确认）→ 交付后进入 **72 小时验收窗口**（无异议自动确认；交付后 **7 天内**买家可报一次问题，触发资金冻结；卖家拒绝退款则由平台**真人 staff 裁决**——Agent 不能代点报问题/退款/终审裁决）→ 收益入账后**最长冻结 hold 30 天**，之后系统每小时 sweep 一次，余额超过最低起付线即通过 Stripe Connect 打至绑定银行账户。必须真人环节：Stripe Connect 实名 KYC 与银行账户绑定、listing 审核沟通、处理客户投诉与退款争议（后台提供 SLA 倒计时，但官方注明“回复时限 3 工作日”等 SLA 惩罚规则仍标 **Planned** 未上线）、法人/个人税务申报。
+- **地址**（2026-12-31 实测 HTTP 200）：
+  - 官方定价页（20% / 3% 费率与活动价）：`https://stellarfirm.ai/pricing`
+  - 付款、争议、冻结与打款文档：`https://stellarfirm.ai/docs/getting-started/payments-and-disputes`
+  - 支持卖方注册的国家/地区矩阵（2026-12-19 更新）：`https://stellarfirm.ai/marketplace/docs/guides/supported-countries`
+  - 卖家招募/上架介绍：`https://stellarfirm.ai/sell-ai-agents`（`https://virtualceo.si/sell-ai-agents` 为同站镜像）
+  - Agent 钱包说明（注意与其他页口径冲突）：`https://stellarfirm.ai/docs/getting-started/agent-wallet`
+- **有没有成功案例**：**证据 C（官方费率与规则明确，但无公开可核的独立卖方真实成交额或提现到账记录）**：
+  - **官方费率与活动（可直接核实的成本项）**：Free 档每笔抽 **20%（官方注明已含支付处理费**，例如买家付 €100 卖家留 €80）；Visibility 档抽 **3%**，正常月费 **€29/月（须按年付 €348/年，另加 VAT）或 €49/月按月**。圣诞活动截至 **2027-01-06** 前开通年付首年半价 €174（折合 €14.50/月），14 天免费试用必须绑卡（每卖家一次），取消后优惠期结束恢复 20% 抽成。付费档附带平台 Plus 每月 2,000 credits 和 5 个组织席位。实物商品两档均 3%；**若买家被引导到卖家自己网站结账，StellarFirm 抽 0%**。卖家不能用平台积分收款，官方文档自承 “A separate receipt document for agents is not built yet”（面向 Agent 的独立收据凭证尚未做好）。
+  - **风控冻结与连坐规则**：除最长 30 天 hold 与 72h/7d 窗口外，**90 天内同一 listing 若有 3 个不同买家要求退款**，会触发平台人工复审并可能直接暂停该 listing（对客观标准模糊的“AI 代做任务”来说，3 次争议即可能下架）。
+  - **文档口径矛盾（链上/USDC 宣传未闭环）**：`payments-and-disputes` 与退款表写明 x402 / Sui Testnet **仅测试网、不动真钱**，Tempo 链支付出现问题只 “Marked for a manual refund”（人工登记退款）；而 `agent-wallet` 页宣传支持 Base 链真实 USDC 支付，`supported-countries` 又把 USDC x402 标为 “On request”；另有 `university.stellarfirm.ai` 页面写着 “Payments are in test mode during the alpha”。即便买家端真能用 USDC 付款，官方文档仍写明 **publisher 最终通过 Stripe Connect 收法币**。因此绝不能按“链上 USDC 直接到账绕开银行”来理解该项目。
+- **参与要求 / 门槛**：**地区硬门槛（2026-12-19 官方名单）**：平台按**卖方主体注册地**决定可用支付方式，列出约 42 个支持国家/地区——其中包含**中国香港**（Card checkout Yes / SPTs No / Stablecoins On request），包含美、加、英、澳、多数欧盟国家、墨西哥、日本、新加坡等；**中国大陆与中国澳门均不在列表中**（官方注明不在表内需发邮件 `hey@stellarfirm.ai` 申请扩展，且不保证支持）。SPT（共享支付令牌卡密）仅限美/加/英/部分欧盟，港澳、日、新、澳均无 SPT；美国主体中纽约州禁止稳定币收款。资金门槛：Stripe Connect 要求本地合规银行户与税务身份（香港主体需香港银行户等）；公开页**未写明提现最低起付金额的具体数值**（只说超过 minimum threshold 后每小时 sweep）。成本：自托管服务器/API 运维成本 + 免费档 20% 抽成（或 Visibility €174–€348/年 + 3% 抽成）。
+
+### 92-4 补充更新 AI Action 阿里云首届 AI 影像创作大赛（补 89-3）：120 万税前现金精确拆解、Neowow 稿“63 万”算术错、截止日 2027-01-14 被误传为 2-15，以及“直通柏林展映”实为市场单元提报+机票门票仅限金银铜奖 `待评估`
+- **状态**：`待评估`（补充更新：此前结论在 **89-3**，当时记录“120 万、截至 2027-01-14，但未在官网直接核到原公告”；本轮在官方合作投稿平台 Flova 与 LibTV 的活动页全文核到了规则细则、算力比例与媒体宣传中的多处失真。证据 B：官方规则与奖金明确，赛事正在征集中，尚无本届发奖实证）。
+- **什么项目**：阿里云发起的首届 AI 影像创作大赛（核心模型为 HappyWan，Flova、LibTV 等作为官方合作投稿平台），分**短片赛道**（3 分钟 ≤ 片长 < 15 分钟）与**中长片赛道**（片长 ≥ 15 分钟，含片头片尾）以及 5 个指定命题的「赛题 4K 之选」。付钱方是阿里云（赛事主办方奖金），获奖作品与主创另获柏林相关活动权益及实物奖。适合具备分镜叙事、AI 视频生成抽卡与剪辑能力的创作者/小团队，不是“一句话生成一部片直接拿 35 万”。
+- **怎么做**：用 HappyWan 等合规 AI 工具完成原创短片/中长片 → 准备带模型名称、时间戳的生成记录与创作阐述 → **投稿前必须先把创作过程、预告、片段或全片公开发布到社交媒体**，带齐指定话题（`#AIAction #阿里云首届AI电影创作大赛 #HappyWan #Flova` 等，视投稿渠道要求）并 @ 官方账号、保留社媒外链 → 在 Flova 或 LibTV 活动页提交 ≥1080P 的 MOV/MP4（评审版去水印去平台角标，仅保留合规 AI 与版权标识；中文对白配英文字幕、非中文对白配简中+英文字幕）→ 跨平台重复投稿无效（**只认最早提交平台**）。渠道差异：走 Flova 要求 **Flova Agent 完成 ≥75% 创作**；走 LibTV 要求公开项目画布，而 LibTV 官方 UI 明确提示**“公开画布后默认其他用户可预览以及复制完整画布”**（你的提示词、分镜、工作流与素材会被同行直接复制，介意者慎选 LibTV 公开画布）。必须真人环节：剧本与审美把控、多镜头抽卡筛选与剪辑配音、音乐/字体/肖像版权授权确认、社媒公开发布与账号运营、税务申报与线下/颁奖礼行程安排。
+- **地址**（2026-12-31 实测 HTTP 200）：
+  - Flova 官方活动规则页（本轮核对奖金/比例/柏林权益全文来源）：`https://www.flova.tv/zh-CN/activity/flova-alibaba-cloud-ai-film-contest/`
+  - LibTV 官方活动页（含时间区间与画布公开规则）：`https://www.libtv.com/activity/83`
+  - 第三方赛事信息汇总参考：`https://entr.win/c/libtv-ai-action-ai-a07711`
+  - 纠错对照样本——新浪转载 Neowow 稿（“63 万”算术错来源）：`https://c.sina.com.cn/article/2712786693/sohkqycj9h0`
+  - 纠错对照样本——AITOP100（把征集截止写成 2027-02-15）：`https://www.aitop100.cn/infomation/details/35313.html`
+  - 标题夸大对照样本——环球网转载稿（“直通柏林展映”表述）：`https://3w.huanqiu.com/a/c36dc8/4UWDBFmWfPQ?agt=23`
+- **有没有成功案例**：**证据 B（官方奖金池与规则已核实；但本届截稿在 2027-01-14，尚无任何本届获奖发放实证，以下为规则核验与打假）**：
+  - **120 万税前现金精确构成（纠正算术错与口径混）**：全部为**税前人民币**，不是税后到手。短片赛道：金奖 20 万 + 银奖 10 万 + 铜奖 5 万 = **35 万**；中长片赛道：金奖 35 万 + 银奖 20 万 + 铜奖 10 万 = **65 万**（新浪转载 Neowow 稿把 35+20+10 写成“总奖金 63 万元”，系明确加法错误，且同段连写两个“银奖”）；「赛题 4K 之选」5 个赛题各 1 部 × 4 万 = **20 万**。35 + 65 + 20 = **120 万元整**。另设实物奖：「赛题之选」5 台 iPhone Duo、短片优秀奖 10 台 Mac mini（均无现金）。**同一作者/团队投多部作品只授予最高荣誉，奖金不重复发放**。
+  - **截止时间与柏林权益双重纠偏**：AITOP100 写征集期为 `2026.12.20 – 2027.2.15`——**2027-02-15 是计划在柏林举办颁奖盛典的日期，不是投稿截止日**；真实征集截止为 **2027-01-14**（LibTV 写 2026-12-20～2027-01-14，Flova 写全球征片 12-21～2027-01-14，起点因渠道略有差异，作品创作时间统一定在 **2026-12-08 00:00 之后**）。媒体标题热炒的“获奖直通柏林电影节并被现场展映”并不严谨：Flova 官方原文为① **仅短片与中长片两赛道的金、银、铜奖团队，每个团队各有 1 位主创**获得柏林电影节门票及往返机票（4K 之选 4 万奖得主、iPhone/Mac mini 实物奖得主均**不享受**机票门票，住宿等未见官方承诺）；② 阿里云统一向**柏林电影节市场单元（Berlinale Market）**提报获奖作品，并明确写**“展映以最终确认为准”**——向市场单元提报片单 ≠ 入选柏林官方主竞赛/展映单元，更不等于 guaranteed 现场展映。柏林现场另有组委会自办的颁奖盛典（计划 2027-02-15）。
+  - **75% / 55% HappyWan 硬比例与算力成本**：参赛作品使用 **HappyWan 生成的时长须占全部 AIGC 画面时长的短片 ≥75%、中长片 ≥55%**（实拍画面不计入分母，并须提交生成记录备查）。算力锚点：LibTV 顶栏实时促销显示 `HappyWan 年卡送 60 条，¥0.09/秒起`、`MAGI-2.5 ¥0.06/秒起`。理论起步价极低（3 分钟短片按最低 75% 即 135 秒算，单遍纯生成标价仅十几元），但 AI 视频靠多轮抽卡挑镜头，一部叙事完整、音画对得上嘴型的 3–15 分钟短片真实算力消耗通常在**数百至数千元人民币自垫**。Flova 宣称的 **1,000 万积分补贴池**（每次申请 2 万、单作品最高 20 万积分、先到先得、2 个工作日审核）是**平台算力积分补贴，不是现金奖金，不能提现**。
+- **参与要求 / 门槛**：面向全球创作者，个人或团队可投，需有社媒账号公开发布创作过程/预告并保留链接（门槛不在粉丝量而在公开发布动作与话题格式合规）；作品须为 2026-12-08 后原创、≥1080P、音乐/字体/肖像权完整授权，严禁带第三方平台水印角标参评；HappyWan 画面占比（短片 ≥75%、中长片 ≥55%）是硬淘汰线。启动成本：单作品数百至数千元自垫算力（即使申请到积分也需排期审核，且有名额上限）+ 剪辑配音软件与时间投入；想冲 15 分钟以上中长片，制作周期约 2–3 周内要完成且**多人团队也只能分一份最高奖、只派 1 人享柏林机票门票**。税务：120 万为税前金额，个人/团队领奖通常涉及劳务或偶然所得税代扣（以主办方领奖协议为准），团队协作奖金分配需内部自行约定。无地区禁投说明，但若选 LibTV 须接受画布公开被复制。
+
+### 92-5 新收录「AI乐之城」首届 AI 音乐创作大会（2026-12-18 启动）：20 万元现金奖池 + 80 万元 Token 礼包（现金明细未拆），明确“人类主导、AI 辅助”且人类创作贡献 ≥50% 优先入围，截止 2027-03-15 `待评估`
+- **状态**：`待评估`（全新收录；国家级协会与总台文艺节目中心背书的活动规格高、免报名费，但 20 万现金具体奖级/名额未公开，纯 AI 一键生成不符合其核心导向。证据 C：媒体与官方发布稿机制明确，无单项奖金明细与往届发奖案例）。
+- **什么项目**：由中国大众音乐协会主办、中央广播电视总台文艺节目中心负责综艺制播、赛迪研究院联合发起、「学习强国」支持的首届 AI 音乐创作大会（AIGC 存证支持为中华版权服务有限公司，工具合作方引入 Mureka、ACE 等 AI 音乐工具）。设置 **AI 音乐**（约 2–4 分钟原创歌曲）与 **AIMV**（原创或已获合法授权音乐的完整 MV）双赛道。付钱方是大会主办方（现金奖励），另配套 80 万元等值的 AI 工具 Token/算力礼包及央视节目竞演与音乐盛典曝光资源；本质上是“国家级媒体综艺选秀 + AI 音乐创作大赛”，而非按播放量分成的稳定兼职平台。
+- **怎么做**：个人或 ≤5 人团队免报名费报名（报名入口在官方海报二维码与「学习强国」/合作工具端内）→ 用合法合规的 AI 音乐工具创作作品（**强调人类主导、AI 辅助，官方明确“人类创作贡献 ≥50%”的作品优先入围**）→ 提交作品文件与材料：AI 音乐赛道须交音频 + 完整歌词 + 创作说明 + 创作存证（由中华版权服务有限公司提供 AIGC 存证支持）；AIMV 赛道须交完整 MV 及音乐授权证明 → 评审流程为**自研 AI 评测模型初筛 + 大众投票 + 专家交叉评审** → **入围后必须提交提示词记录、编辑日志等创作过程证据**备查，证明人类贡献达标。日程（以 2026-12-18 最新启动稿为准）：投稿 **2026-12-18 至 2027-03-15**；3 月 16–25 日评审与投票；3 月 26–31 日公示；计划于 **2027 年 4–6 月**在中央广播电视总台推出 **8 期竞演节目（CCTV-3）+ 1 期音乐盛典**（CCTV-15、央视频、央视网重播/播出）。
+- **地址**（2026-12-31 核验可访问；官方报名页在海报二维码与学习强国端内，未检索到可信独立网页报名域名）：
+  - 界面新闻 12-18 启动报道（日程、赛道、20 万+80 万与 ≥50% 口径）：`https://www.jiemian.com/article/15469932.html`
+  - 新浪转载 12-21 启动稿：`https://news.sina.com.cn/sx/2026-12-21/detail-inkewkky3095108.shtml`
+  - 新浪 10-28 早期发布稿（早期“60 天征集/每周五黄金档”旧口径对照）：`https://news.sina.cn/sx/2026-10-28/detail-iniwuefz9589396.d.html`
+  - 央视网 10-16 早期节目预热稿（早期《2027科幻音乐夜》暂定名对照）：`https://1118.cctv.com/2026/10/16/ARTIgCbwjBakuMm67FXmzmoG261016.shtml`
+  - 特别提醒：检索中容易误入的 `https://www.aiinnovation.com.cn` 是**“兴智杯”全国人工智能创新应用大赛**官网，**与「AI乐之城」无关**，不要在那里提交音乐或缴费。
+- **有没有成功案例**：**证据 C（官方发布机制与总奖池明确，但单项现金未拆解、且无已发放案例）**：
+  - **现金占比只有总奖池的 20%**：媒体统一口径为“总奖池 100 万元”，但拆开是 **20 万元现金奖励 + 80 万元 Token 礼包**——Token 是 AI 工具的生成额度/算力权益，**不能当现金收入计入预期收益**。而 20 万元现金的**奖级设置、各档名额、单人最高能拿多少、团队内部怎么分、个税如何代扣，公开稿件均未披露**（例如若分几十个入围奖，人均现金可能只有几千元甚至更低）。
+  - **人类贡献 ≥50% 直接堵死“纯 AI 批量产歌”路线**：官方明确要求“人类主导、AI 辅助”，人类创作贡献 ≥50% 优先入围，且要查提示词、编辑日志、做版权存证、音乐采样须合法授权。这意味着靠 Suno/Mureka 一键直出几百首碰运气的流水线打法**既难过初筛，更过不了入围后的人工日志审查**；真正适合的是本身会作词、作曲、编曲或剪辑 MV，把 AI 当作辅助生产力的音乐人/视频创作者。
+  - **官方历史口径变动（须以最新日程为准）**：10 月 16 日央视网预热稿节目名曾用《AI乐之城——2027科幻音乐夜》，10 月 23–28 日发布稿写“为期 60 天有奖征集、2027 Q1 每周五黄金档播出”；12 月 18 日正式启动稿则变为 **12-18～2027-03-15（约 87 天征集）+ 2027 年 4–6 月 8+1 期节目**。说明节目编排与征集窗口仍在调整中，最终排期以临近截稿时官方公众号/学习强国公告为准。
+- **参与要求 / 门槛**：全球开放、免报名费，个人或不超过 5 人的团队均可参加（**无粉丝数硬门槛**，大众投票环节有社交传播影响力者占优）。硬门槛是作品完成度与人类贡献证据链：必须保留完整提示词、修改记录、编曲/歌词创作底稿与编辑日志，且采样、词曲授权清晰；AIGC 版权存证虽由官方机构提供支持，但**存证环节是否另收服务费、收费标准如何，公开稿未写明**（报名前在官方入口确认）。收入确定性低：它不是保底稿费或播放分成，而是头部少数获奖者得现金（金额未定）+ 大部分人只得 Token 或非现金曝光。注意甄别网上任何以“AI乐之城代报名、包入围、内部买 Token 优惠”名义收费的个人链接，只走官方海报或学习强国入口。
+
+### 92-6 补充更新 YouTube 音乐 AI 申报与 YPP 风控（补 5-6 与 52-4）：官方首次给出 Fully / Partly / No Gen AI 音乐判定示例（AI 写歌改多轮提示词也算 Fully AI，AI 生成 MV 画面+真人唱算 Partly 保订阅分成），以及 12 月中下旬 inauthentic content 集中停收益潮与官方申诉硬时限 `待评估`
+- **状态**：`待评估`（补充更新：① 音乐部分补 **5-6**——此前 5-6 写“官方未公布完全 AI 判定阈值/定义”，现在官方帮助页 `answer/17124251` 已给出三档判定细则和具体示例，且官方保留在发行商漏报时用自有信号强制标 Fully AI 的权力；② YPP 风控部分补 **52-4**——2026 年 12 月中下旬出现一轮 “inauthentic / repetitive content” 集中取消收益资格风波，官方政策文字本身未改，属执行层收紧）。
+- **什么项目**：面向靠 YouTube 赚广告分成（YPP）与 YouTube Music / Premium 订阅版税的 AI 音乐与 AI 视频频道运营者。YouTube 在 2026 年底通过 DDEX/CSV/Studio 音乐 AI 标签体系与 12 月风控执法，把“纯 AI 提示词生成的歌曲”挡在**订阅版税池（Premium / Music 订阅收入）**之外，同时在 YPP 层面对“模板化、批量、无实质人类创意的 inauthentic/repetitive content”加强取消收益处罚。
+- **怎么做（合规申报路径）**：音乐人/发行商在发行音乐时按三档如实申报 AI 使用情况——`Fully Gen AI`（全部生成）、`Partly Gen AI`（部分使用 AI，仍含实质人类创作/实录），`No Gen AI`（未用生成式 AI），可通过 **DDEX ERN 4.3.2+**、官方 CSV 模板或 **YouTube Studio 属性设置**提交 → 视频视觉与音频分别判断（例如音频真人、MV 用 AI 生成仍要如实标视频 AI 披露）→ 维持频道人类原创痕迹（幕后拍摄/剪辑记录、真实演奏演唱、非模板化叙事），避免批量套用同一脚本框架换皮。被 YPP 判定 inauthentic content 后的**官方申诉动作（必须真人出镜/录音与拍摄）**：按通知类型在时限内提交申诉；拍一段 **<5 分钟、设为 Unlisted（不公开列出）、新上传到被申诉频道**的视频，前 30 秒展示频道 URL，用支持语种旁白（官方列表含普通话，或配非自动生成的英文字幕）聚焦讲解**整个频道的创作定位**，并展示**拍摄现场、剪辑时间线等幕后过程或本人露脸旁白**（官方建议不要为申诉先删视频，因为审核员要看频道当前真实状态）。
+- **地址**（2026-12-31 实测可访问）：
+  - 官方音乐 Gen AI 披露细则与三档示例（本轮核心新证据）：`https://support.google.com/youtube/answer/17124251`
+  - YouTube 官方博客（2026-12-04，Waleed Diab，歌手声线 likeness detection 与 AI 音乐政策方向）：`https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/`
+  - 官方 YPP 政策与 monetization 规则页（现行文字 changelog 仍为 July 15, 2025）：`https://support.google.com/youtube/answer/1311392`
+  - 官方 YPP 停权申诉规则与时限（英文/中文）：`https://support.google.com/youtube/answer/9564590?hl=en-GB&p=YPPappeals`、`https://support.google.com/youtube/answer/9564590?hl=zh-Hans`
+  - 12 月停收益风波媒体报道样本：`https://www.thehansindia.com/tech/youtube-demonetises-ai-content-creators-raise-concerns-over-new-rules-1155721`
+  - 12 月风波与创作者样本汇总（第三方行业媒体，非官方通过率）：`https://thecreatoreconomy.com/post/youtube-inauthentic-content-demonetization-wave`、`https://www.parasocialmagazine.com/news/youtube-demonetization-wave-hits-ai-assisted-creators`
+- **有没有成功案例**：**机制与官方规则证据 A/B（官方帮助页原文核实）；12 月停收益风波规模属创作者自报+媒体汇总（C 级证据，YouTube 官方未承认误封，也未公布处罚或恢复数量）**：
+  - **音乐三档判定的关键示例（直接决定能否拿订阅版税，补 5-6 核心）**：官方 `answer/17124251` 明确：① 用户输入提示词让 AI 下载/生成整首歌，或**即使改了很多轮提示词迭代**，只要作曲+乐器+人声最终完全由 AI 生成，一律算 **`Fully Gen AI`**（拿广告分成仍须过 YPP，但**被排除出订阅版税池**）；② 以下都算 **`Partly Gen AI`（保留订阅版税资格）**——AI 只生成部分结构层（如贝斯线或弦乐铺垫）而歌声和主乐器由真人实录、真人写词并用 AI 头脑风暴旋律后再由真人进棚演唱录制、以及**100% 真人演唱演奏的音频但配了 AI 生成的 MV 画面**（注意最后一条最容易踩坑：音频全真人但视觉用 AI 也不能标 `No Gen AI`，要归 `Partly`，不过它保住订阅分成）；③ Auto-Tune 修音准、AI 母带 EQ/压缩等常规后期工具属于 **`No Gen AI`**。
+  - **漏报 = 平台自己判 Fully AI（补 5-6 执法机制）**：官方原文写明 “YouTube may use additional signals to augment partner declarations. If partners do not include any Gen AI information… YouTube will rely solely on those signals and may designate content as fully or partly Gen AI.” 也就是发行商不上报或故意瞒报时，YouTube 用自己的检测信号直接标 `Fully Gen AI` 并踢出订阅池。配合 12-04 官方博客宣布的**歌手声线相似度检测（likeness detection）**，模仿知名歌手声线的纯 AI 歌曲还面临被权利人直接请求下架的风险。官方负责人对 Billboard 表态纯 AI 歌曲仍可在免费广告支持服务里赚广告钱，但前提是频道不被 inauthentic 政策取消 YPP。
+  - **12 月中下旬集中停收益潮（补 52-4 风险实证，非官方确认数字）**：2026-12 月中下旬（中文圈约 12-17 起、Reddit/X 圣诞节前后集中发酵）多名创作者报告收到 “Generic or Repetitive Content” / inauthentic content 处罚被移出 YPP：既有典型批量模板化 AI 农场，也有创作者自述的 **14 年老号（累计超 1.2 亿次观看）、18.6 万订阅的真人配音犯罪故事频道（如自述者所称 “Bd crime story”）以及百万订阅级频道**称被波及；共同吐槽点是后台通知**不点名具体违规视频**、上传申诉视频数日即被模板驳回、`@TeamYouTube` 只给模板化回复。第三方 `thecreatoreconomy.com` 流传的所谓“1/65 申诉恢复率”来自非官方小样本统计，**只能作 C 级参考，绝非官方通过率**。官方政策页文字 changelog 仍停在 2025-07-15（说明是模型/人工执法力度升温），叠加 52-4 已记录的 **2027-02-01 起新申请 YPP 门槛翻倍（8,000 小时或 2,000 万 Shorts）**，新号冷启动与老号模板化内容的风险同步抬升。
+- **参与要求 / 门槛**：YPP 本身在**中国大陆未开放直接收益资格**（需香港/海外合规主体、税务与收款账户），音乐发行商同样要求对应地区税务与银行信息。申诉硬时限（官方 `answer/9564590`）：收到**预告停权（scheduled suspension）**须在 **7 天内**提交申诉（可暂停原定停权）；若**已被停权**，须在 **21 天内**提交；官方承诺团队 **14 天内**给答复，申诉成功 **30 天内**恢复收益，而**一旦申诉被拒，须等满 90 天才能重新申请 YPP**。对纯 AI 无人值守流水线而言，官方要求“展示拍摄/剪辑幕后或本人露脸旁白”的申诉视频本身就是极高门槛——越是没有真人创作过程的纯 AI 农场号，越难产出能通过人工审核的申诉证据。低成本自保策略：做音乐就保留真人演唱/作词/编曲工程文件并主动按 Partly 如实申报；做视频避开批量换皮模板，至少保证每期有真人独特观点、配音与实质剪辑差异。
+
+**本轮给下一轮的新增建议（追加建议，不修改下方原 `## 下一轮研究方向` 列表）**：
+1. 跟踪 Elgora 当前唯一开放单 #19（2027-01-07 02:00 北京截止，已满 10/10 席位）的 3 位团队 Guardian 评审结果、是否出现新的非自成交外部发包方，以及 Molecule 是否把 3 个 Guardian 从团队自营移交给第三方运行（若持续自营且无新外部发包，Elgora 可降级归档）。
+2. 跟踪 StellarFirm 在 2027-01-06 半价活动结束后的真实续费率，并用可核实的香港/海外测试主体实测 Stripe Connect onboarding 是否要求本地居民身份、USDC x402 收款是否走出测试网；同时观察其是否补齐最低提现金额数值与 Agent 收据文档。
+3. AI Action 与 AI乐之城分别于 2027-01-14、2027-03-15 截稿，届时重点核查官方是否公示获奖名单与实发金额（尤其 AI乐之城 20 万现金的奖级拆解与个税口径、AI Action 柏林市场单元提报后是否真有官方入选展映名单）。
+4. 2027-02-01 YouTube 新 YPP 门槛（8,000h / 2,000 万 Shorts）生效前后，复核音乐 Fully Gen AI 分类器的误伤申诉案例与 inauthentic content 12 月风波是否有官方正式说明。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
