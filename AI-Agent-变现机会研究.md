@@ -7198,6 +7198,189 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 > 5. **下轮建议 ③**：跟进阿里 Agent 攻防挑战赛 2027-01-11 开放调试后的《接入手册》、计分细则与「特别奖（若干）」具体名额（解开决赛 81 万与总池 100 万/+15 万的口径歧义），以及首届「智赋香江」在 2027-01-03 截止后确认邮件补交流程是否放宽；扣子付费技能与快手灵境分成一旦出现可核个人税后提现截图/官方公示榜，可将对应条目证据由 C/B 升级至 A/B。
 
 
+## __TS__（北京时间）第 87 轮（WorkBuddy）：CrunchDAO 竞赛 USDC 奖池与 20 次幂集中度实测、Handshake AI 明禁 LLM 代写与陆港澳排除、OpenRouter 企业供应商月结与 HF 上传模型版税纠偏、fal.ai Marketplace 白名单定价黑盒、Lindy 联盟 JSON 规则与 Dub 出款风险转移协议、Gumloop 仅新客户 20% 佣金、即梦成长计划纯平台激励案例与到期核查
+
+> 本轮核查范围：量化/数据科学竞赛现金池（CrunchDAO 官方 Hub RSC `initialCompetition` 数据、现行奖励公式数学集中度测算、ToS 制裁国清单与 Solana/Privy 出款文档）；AI 训练数据专家平台（Handshake AI 官方 Contractor Agreement §7 与 LLM 禁令政策页、工作许可与 8 国列表）；模型/推理层卖方变现（OpenRouter Provider 官方申请硬门槛与月开发票结算、OpenRouter 加入 Stripe 官方公告、Hugging Face Inference Providers 现行路由由 OpenRouter 驱动对「上传模型赚推理版税」的证伪、fal.ai Marketplace `shared` 模式官方文档实测）；Agent 工作流联盟营销（Lindy 在 Dub Partners 实时 RSC/JSON 奖励与 bounty 对象解析、Dub Partner ToS 出款渠道与风险转移条款；Gumloop 现行 Creator 申请页与旧博客口径差异）；国内 AI 视频平台激励补充更新（即梦成长计划新京报原报道 5.66 万元自报案例、官方活动页 SSR 空数据实测）。去重说明：文心智能体停服（`55-1`）、腾讯元器停服（`39-4`）、扣子更名 TRAE（`54-8`）、AI 萌宠泛商单与 Nicole 案例（「补录 #05」）均不重复立项；即梦仅作注明旧结论的补充更新。
+
+### 87-1 CrunchDAO（数据科学 / 量化与生物 ML 竞赛平台，USDC 现金奖励） `待评估`
+- **状态**：`待评估`（新收录，本文件与 `projects.md` 此前均未收录。官方竞赛与 USDC 出款机制真实存在且有明确奖池分配表，但奖金几乎全部集中于极头部排名，且只发链上 USDC 不提供银行转账）。
+- **什么项目**：机构客户（如 DataCrunch / Crunch Capital 量化基金、ADIA Lab、Broad Institute / Schmidt Center 等）出钱悬赏预测模型或预测结果，数据科学参赛者提交模型代码（或允许时的预测文件）按测试集表现排名赢取 USDC 奖金；付钱方是悬赏机构（奖金池托管/承诺经 Crunch 平台发放），原因是购买社区众包量化 alpha 与科研预测模型。
+- **怎么做**：
+  - AI 可执行环节：读取公开 quickstarter 与数据说明 → 特征工程与模型训练/调参（如 LightGBM、时序模型、U-Net/视觉骨干网络）→ 编写符合平台接口的 `train()` / `infer()` 代码并用本地测试集自测 → 在配额内提交云端运行与迭代 → 起草方法说明（Method Description）初稿。
+  - 必须真人环节：注册账号并接受每场比赛规则、实名 KYC 与税务文件提交（大型赛事如 Structural Break 获奖后按官方邮件完成 KYC，**拒 KYC 等于放弃奖金**）、管理 Privy.io 托管钱包私钥与 2FA、把 USDC 转到个人支持 Solana USDC 的交易所并自行兑换法币/承担税务申报、防范假冒 KYC 钓鱼（官方明确提示：私信或要求你在钱包里额外做 KYC/交押金、承诺空投的 **100% 是诈骗**）、核对提交是否触犯外部数据再分发许可。
+  - **现行在赛与已结束项目甄别（2026-12-30 官方页面实测）**：
+    - **DataCrunch Equity Market Neutral #2**（`https://hub.crunchdao.com/competitions/datacrunch-2`，官方 Hub RSC `initialCompetition` 实测 `id:16`、`status:"OPEN"`、`type:"CODE"`、`allowPredictions:false`、`prizePoolText:"1,000 $USDC/week"`、`prizePoolUsd:52000`（年化折算））：预测 Russell 3000 中最流动约 3,000 只美股的横截面收益（1,150 个匿名特征）。官方 Hub 公开统计为 `entrants:2,565`（注册）、`participants:1,306`（有模型上榜人数）、`projects:3,473`、`submissions:17,931`；只能提交代码，须先跑通约 300 期历史 OOS 私有测试集；每周配额 **15 小时** GPU/CPU 算力（周日 12:00 UTC 重置）；目标收益需 **1 天 + 4 周（4 个 embargo 期）** 才完全揭晓，第 1 周提交的模型第 **6 周** 才出分数（滞后约 5 周）。
+    - **ADIA Lab Structural Break: Real-Time Edition**（`https://docs.crunchdao.com/competitions/competitions/structural-break-real-time`）：Hub 卡片仍显示「100,000 USDC」且状态为 Late Submissions，但官方文档明确正式提交已于 **2026-10-01 16:00 UTC 截止**、10 月 26–28 日 ADIA Lab 研讨会公布获奖名单；现在重开的 Late Submissions **永不跑 Out-of-Sample、只做实验对比、不发主赛奖金**，切勿被 Hub 10 万美元卡片误导去冲榜。
+    - **Broad Liver（Broad Institute 肝脏荧光通道预测，2026-12-21 新开赛）**：总奖池 **$50,000（等值 USDC）**；Part 1 两个榜单各 $3,500（共 $7,000），Parts 2/3 各三个榜单各 $3,500（每 Part $10,500）。Crunch 1（`.../broad-liver/crunch-1`）提交截止 **2027-03-01 16:00 UTC**（选 run 截止 03-03，约 03-17 出测试集终评；之后至 2027-07-15 的迟到提交**无奖金**）。限制：每个指标榜单**只有得分优于官方 baseline（U-Net quickstarter 默认参数）的名次才发钱**，且私有测试集最终排名才决定奖金；每次提交须附 `Method description.md`（`# Method Description`、`# Rationale`、`# Data and Resources Used` 三节，每节至少 5 句话，Schmidt Center 人工复核，占位符敷衍文本可直接取消资格）。数据量较大：完整训练集 local large 约 **110 GB 下载**（143,607 个待推断细胞，提交文件上限 12 GiB，每天最多 5 次提交、每周 10 次成功提交），但代码模式云端有全量数据、本地用约 4–6 GB `small` 集即可调试。
+- **地址**：
+  - 平台竞赛入口：https://hub.crunchdao.com/competitions ；DataCrunch #2 直达：https://hub.crunchdao.com/competitions/datacrunch-2
+  - 现行奖金领取（Solana USDC / Privy 钱包 / KYC）官方文档：https://docs.crunchdao.com/competitions/faqs/prize-winners （旧 Ethereum USDC 变更历史快照 `https://docs.crunchdao.com/~/changes/206/competitions/faqs/prize-winners` 与现行规则冲突，已过时）
+  - 官方 Terms of Use（含 Eligibility and Sanctions 条款）：https://hub.crunchdao.com/legal/terms
+  - DataCrunch #2 奖励公式：https://docs.crunchdao.com/competitions/competitions/datacrunch-2 ；论坛官方 staff 确认旧 DataCrunch v1（年度 $60k USDC 宣传页）已关闭：https://forum.crunchdao.com/t/docs-two-live-pages-give-conflicting-datacrunch-reward-schemes-yearly-targets-vs-1-000-usdc-weekly/1248
+  - Broad Liver 奖池与规则：https://docs.crunchdao.com/competitions/competitions/broad-liver ；Crunch 1 细则：https://docs.crunchdao.com/competitions/competitions/broad-liver/crunch-1 ；Structural Break Real-Time 状态：https://docs.crunchdao.com/competitions/competitions/structural-break-real-time
+  - 公开收益/参与佐证页面（Hub 自展示）：普通用户示例 https://hub.crunchdao.com/users/vai292929 ；中国高校机构页 https://hub.crunchdao.com/institutions/university.shanghaitech-university 、https://hub.crunchdao.com/institutions/university.xiamen-university
+- **有没有成功案例**：
+  - 证据等级 **B**（官方付费机制明确 + 已公布逐名次奖金分配表与实际扣发记录 + 平台公开用户收益记录；本轮未逐笔核验 Solana 链上交易哈希，不作 A 级承诺）：
+    - **官方文档公开的历史分配实例（非目标年化 GMV，是实际按指标分配奖金）**：Broad Obesity 赛（`https://docs.crunchdao.com/competitions/competitions/broad-obesity`）文档列出 Crunch 1 三指标各 4,000 USDC（部分名次因未超 baseline 被扣发，例如 L1 Distance 第 8/9/10 名未发）、Crunch 2 三指标各 4,000 USDC、Crunch 3 总池 26,000 USDC（其中 Evaluation 1 因多人并列第 2 平分后每个提案实得 **205 USDC**，并注明「Only users who received at least two 3/3 are eligible」）——直接证明「奖金随实际排名/并列/超 baseline 情况浮动，宣传池≠个人所得」。
+    - **普通参与者收益极低的平台公开实例**：Hub 公开用户页 `vai292929`（2026-07 加入，参与 7 项竞赛、提交 43 次）公开 `Earned` 累计仅 **$3.17（last 12 months +$3.17）**，币种 USDC 等值——说明长尾参与者累计收入往往只有几美元。
+    - **官方公式数学集中度实测（对 DataCrunch #2 官方 Python 伪代码按 N=1,306 名上榜者测算，属公式推算非实际到账）**：官方规则后 50% 名次奖励为 **0**；上半区权重为 `e**20`（`e = 2*(percentile_rank - 0.5)`，20 次幂极端头部集中）。按 1,306 人计算：第 1 名约得当周 1,000 USDC 的 **3.16%（≈$31.65）**，前 3 名合计 **9.21%**，前 10 名合计 **27.66%**；排第 65 名（前 5%）每周仅约 **$4.02**，排第 130 名（前 10%）每周约 **$0.39**，排第 326 名处金额已小于 $0.0005 四舍五入归零。若当周有效竞争人数只有几十人（Hub 部分高校子页显示 DataCrunch #2 参与成员数为 76–83 人量级），头部 1 人可拿走约 **40%–42.5%**、前 10 名分走 **99.6%+**。每周宣传「1,000 USDC/week」绝不等于普通参赛者能分到的月收入。
+- **参与要求 / 门槛**：
+  - **地区与身份**：官方 Terms「Eligibility and Sanctions」写明面向全球居民开放，按美国 OFAC 等综合制裁排除俄罗斯、克里米亚、DPR/LPR、古巴、伊朗、叙利亚、朝鲜等全面制裁国/地区；**未把中国大陆、中国香港、中国澳门列入明文排除**，Hub 公开机构页可见上海科技大学（2026-02 加入，DataCrunch #2 最佳排名 #2 成员记录）、厦门大学等中国大陆机构成员在赛记录。但注意：① 部分专项赛可另设国籍/地域/年龄限制；② 奖励 **100% 为 Solana 链上 USDC（Privy.io 托管钱包发放，官方承担从 Privy 钱包转出时的链上手续费）**，官方明文「任何情况下均不提供银行转账或法币等值替代」；换成人民币须自行走支持 Solana USDC 的境外合规交易所出金，涉及中国大陆个人参与境外加密资产交易与跨境兑换的监管合规与银行卡风控风险（中国香港须使用合规持牌渠道，美国合规交易所对非美居民/中国大陆居民的账户政策亦需自行核实）；③ 协议要求不得违反 KYC/AML/制裁与税法，获奖可要求提供税务文件。
+  - **收款 / KYC**：在 Hub 钱包页（`https://hub.crunchdao.com/account/wallet`）管理 Privy 钱包、需先开 2FA 才能导出私钥（首次导出官方会发邮件提示「该钱包视为不再安全」）；官方建议先转 **1 USDC 测试笔** 并确认交易所支持 Solana 网络 USDC 与最低入账/兑换限额（文档举例 Kraken 有最低额政策），交易所问询来源时官方给的说明是 `Company Name: Crunch Lab, Inc.` / `Exchange Name: Bitstamp`。导出私钥后资产安全完全自负；链上转账一旦发出不可撤销。
+  - **账号 / 技能 / 成本**：须达到法定成年签约年龄（或按平台未成年人条款处理），禁止一人多号（官方 KYC 重点打击多账号）；团队参赛只有队长上榜，团队内部自行分奖。技能门槛高（数据科学/机器学习/金融时序或生物图像建模经验，非提示词零代码活）。启动报名费为 **0**，平台提供每周 15 小时云端配额；若本地训练完整模型（尤其 Broad Liver 需下载约 110 GB 数据）需自备 GPU/存储算力或 Colab 等付费算力。文档中存在旧页冲突（旧 Ethereum 页面、旧 DataCrunch v1 年奖页未标删除线仍在 docs 索引里可搜到），一切以带现行日期的竞赛页和 staff 论坛回复为准。
+
+### 87-2 Handshake AI Fellowship（AI 训练数据专家平台：大陆/港/澳常规不可参加，且官方严禁用 LLM 代做交付物） `待评估`
+- **状态**：`待评估`（新收录，本文件此前 `Handshake` 0 次提及。作为「AI 独立完成工作」选题属于**典型反向排除样本**：它有官方真实付费与周结机制，但明禁 AI 代写工作成果，且常规入口把中国大陆、中国香港、中国澳门全部排除在常住国名单之外）。
+- **什么项目**：雇主是大模型实验室/AI 公司（通过 Handshake AI Solutions, LLC 发包），付钱给具备学历/专业背景的独立承包者（Fellow / Contractor）撰写专业 Prompt、评估比较模型回答、按学术引用纠错等专业人类数据标注与评测任务；付钱原因是训练和提升大模型需要人类专业领域知识而非 AI 自生成数据。
+- **怎么做**：
+  - AI 可执行环节：**极其有限**——AI 只能用于任务之外的「找活」辅助，例如整理个人专业履历、翻译理解项目公开说明、梳理投递时间表；**绝不能用 LLM 生成或修改提交给平台的 Prompt 点子、答案内容、纠错文本，甚至不能用 LLM 语法/写作工具做润色、语法修正或排版**（除非 Handshake 事先书面明确授权，或仅在平台自己内置的授权工具内操作）。
+  - 必须真人环节：全程纯人工构思与撰写任务交付物；本人实名身份验证（ID 核验）、提供 **SSN 或 ITIN** 与美国支持的工作许可（部分项目另需背景调查）、完成约 2 小时 Canvas 课程+知识测验+带评审反馈的现场练习任务（官方/第三方核查称培训评估通过有薪，以项目书面条款为准）、**自行保留全部创作草稿/笔记等准备材料至少 90 天**（Handshake 可随时要求提供审查）、处理项目周结账单与税务申报（1099 独立承包者口径，非雇员）。
+  - **AI 违规处罚（官方 Contractor Agreement §7 与政策页原文核实）**：一旦平台认为你使用了 LLM 生成交付物，**该工作期间所有付款立即暂停审查**；若确认违规，**该工作被拒付（包括你花在生成它上面的全部工时费一分不付）**，并可被移出该项目或直接终止整个项目资格。
+- **地址**：
+  - 官方主页（含 8 国常住地区说明与公开岗位最高时薪）：https://joinhandshake.com/ai ；https://joinhandshake.com/expert-ai/
+  - 官方 Contractor Agreement（§7 LLM Usage 原文）：https://joinhandshake.com/legal/contractor-agreement
+  - 官方「Original Work and Prohibition on Usage of LLMs Policy」：https://ai-support.joinhandshake.com/articles/37148280550295
+  - 官方工作许可与 SSN/ITIN 说明（Zendesk 帮助中心，裸脚本直连有 403 反爬、正文经搜索快照核对）：https://support.joinhandshake.com/hc/en-us/articles/32245223383703-Fellowship-Work-Authorization-Eligibility
+  - 第三方平台追踪（出款周期/频率/在招追踪，仅供参考非官方）：https://aitrainer.work/platforms/handshake
+- **有没有成功案例**：
+  - 证据等级 **B**（官方付费机制与公开时薪档位明确 + 平台自报累计出款总额，非个人独立到账凭证核验）：
+    - 官方主页 `https://joinhandshake.com/ai` 顶部自报累计口径 **`$500M+ payouts made`**、声称 `1 million fellows`（另有部分子页快照写 750k+ / 188,000+ fellows，属不同时期口径）——这是**平台整体累计支出宣传口径，非个人净收入中位数，也未拆时间区间**。
+    - 官方公开岗位标价均为「Up to（最高可达）」税前时薪而非保底：**AI Evaluation Specialist（通才评测岗）最高仅 $17/hr**；垂直专家岗 CPA（注册会计师）最高 **$125/hr**、Game Developer **$125/hr**、PCB Tool Specialist **$125/hr**、Philosophy Expert **$120/hr**、Energy Professional 与 FP&A Analyst 最高 **$80/hr**。第三方 help center 汇总常见区间为 $30–$125/hr。
+    - 付款周期与渠道（官方与第三方一致）：美国承包者走 **Stripe** 周结——结算周期为周一 07:00 UTC 至下周一 06:59 UTC，通常在**周三下午前发出**上一周款项，银行到账另需约 48 小时至 3 天；按任务计酬项目须通过完整审核后才计酬。非官方第三方 `aitrainer.work` 记录 2026 年 7 月有一宗待审的独立承包者误分类诉讼（指控无偿入职培训、工时上限与强制工具要求，尚未审结，仅作风险提示）。
+- **参与要求 / 门槛**：
+  - **地区与身份限制（陆港澳明确排除常规申请）**：官方主站现行星号条款原文为「open to people based in **the U.S., Canada, Guatemala, India, Mexico, Puerto Rico, Spain, and the UK**, and some projects are open in other countries too」——常规 8 国/地区**不包含中国大陆、中国香港、中国澳门，也不包含中国台湾**；美国以外地区目前官方帮助中心写明「International Fellows: Participation is currently invite-only（仅限邀请）」。美区申请须是 IRS 定义的 US person（公民/居民等）并持有平台支持的美国工作许可：**明确不支持** STEM OPT、J-1、H-1B、TN、无 EAD 的 H-4（官方解释：Handshake AI 采用 contractor 承包模式而非 employer-employee 雇佣关系，多数此类签证要求雇主-雇员关系，故无法支持；注意旧版 2026-06 介绍页曾把 J-1/H-1B 写进示例，应以现行 9 月版资格条款为准）。
+  - **收款 / KYC**：入项和收款硬门槛是 **SSN 或 ITIN**（没有 SSN/ITIN 不能完成 onboarding 和领款）+ Stripe 收款账户 + 身份核验；银行退汇（Returned payment）只能改正确收款方式等下一周周期重发。中国大陆居民即便收到声称「国际邀请」的邮件，也极可能是假冒钓鱼：官方帮助中心专门挂出识别假冒国际邀请通信的指南，提醒勿向非官方渠道提交护照/银行资料或付费买邀请。
+  - **平台 AI 政策红线（核心避坑）**：这是**「用 AI 帮 AI 训练打标签」的典型禁区**——任务本身是测试人类专业判断，任何外部 AI 代做（含写 prompt 草稿、改语法、调格式）均违反 §7 合同条款；不能用爬虫或自动化脚本批量抢任务/代交任务，账号共享或代考也属 Code of Conduct 明禁行为（可被清退）。
+
+### 87-3 OpenRouter Provider（推理算力/模型供应商入驻 OpenRouter 赚推理调用费，企业月结发票制） `待评估`
+- **状态**：`待评估`（新收录。此前本文件仅在买方视角提到 OpenRouter 2 次，未收录「作为供应商向 OpenRouter 卖推理算力」通道。官方付费机制与合同流程清晰，但本质上是企业级 B2B 推理供应商招标，不适合个人零成本上架模型赚被动收入）。
+- **什么项目**：拥有自有推理基础设施与模型 API 的模型实验室或算力服务商，通过 OpenRouter 网关向开发者提供 `/chat/completions` 推理服务；付钱方是终端开发者（向 OpenRouter 充值），OpenRouter 按实际路由到该供应商的 token 用量，按月与供应商对账并由供应商向 OpenRouter 开具发票付款；付费原因是供应商自定价的每 token 推理服务被平台分发。注意：OpenRouter 本身赚的是买方充值时的手续费（PayGo 卡充值 **5.5%（最低 $0.80）**、加密币充值 **5%**），不按推理价格向买方加价。
+- **怎么做**：
+  - AI 可执行环节：协助搭建兼容 OpenAI API 的推理服务网关（支持流式 `/chat/completions` 与非流式 `usage` token 统计、返回各模型 `pricing`/`context_length`/特性/数据中心位置的 `/models` 端点）、压测延迟与吞吐（TTFT/throughput）、监控端点可用率、生成月度对账 token 明细与发票底稿。
+  - 必须真人环节：用**公司域名邮箱**提交申请（约 15 分钟表单，填基础设施、端点、模型和数据保留/训练政策）→ 商务与技术评审（双方签**互保密协议 NDA**，开视频会议 Intro call）→ 签署正式供应商协议（**MPA、DPA**）并在线回答安全问卷、上传安全资质文件 → 双方联合联调并跑测试流量 → 上线后按月向 OpenRouter 开商业发票（Monthly invoicing）走对公收款与跨境税务/外汇申报。**平台不做全自动个人分账结算，只接受月度发票（"We don't onboard providers on other payment terms"）**。
+- **地址**：
+  - 官方供应商申请与要求页：https://openrouter.ai/providers/apply
+  - OpenRouter 官方宣布加入 Stripe（官方博客）：https://openrouter.ai/blog/announcements/openrouter-is-joining-stripe/
+  - OpenRouter 官方 FAQ（买方充值费率、BYOK 5% 超额费等）：https://openrouter.ai/docs/faq ；Stripe 官方合作新闻稿：https://www.stripe.com/newsroom/news/openrouter-and-stripe
+- **有没有成功案例**：
+  - 证据等级 **C**（官方月结发票与定价机制明确，但无公开个人/中小供应商月度回款流水凭证；15M+ 开发者、100+ providers 为平台官方规模口径）：
+  - 收入计算逻辑明确：自行用 USD 设定每个模型每百万 token 价格（支持长上下文分段定价），OpenRouter 按实际路由 token 量月度对账付款（自动核对 token 计数）。无保底流量、无保底收入；平台公开写明当前申请积压严重（"large backlog of applications"），**优先评审拥有专有自研模型（proprietary models）的供应商**，并优先补齐平台稀缺能力。
+- **参与要求 / 门槛**：
+  - **主体与资质（个人基本不可行）**：必须有公司主体与**公司域名工作邮箱**——官方明确写「We can't accept applications from personal addresses such as Gmail or Outlook」；须签 NDA/MPA/DPA 并通过安全审查（SOC 2 与零数据保留 Zero Data Retention 有帮助但官方注明非强制必需）。
+  - **技术与可用率硬门槛**：OpenAI 兼容流式端点、准确返回 token `usage`、`/models` 元数据接口；上线后可用率 **≥95% 才有标准路由优先级**，80%–94% 会被降流，**<80% 只会作为 fallback 备用兜底**。默认按延迟、吞吐、在线率和价格表现动态分配流量，无流量保护。
+  - **地区与收款（中国大陆 / 中国香港 / 中国澳门）**：官方公开页未列国家黑白名单，收款细节在 onboarding 阶段商定（非 Stripe Connect 个人即时钱包，而是企业月结发票付款）。中国香港公司凭商业登记与对公外币账户相对适配国际 B2B 月结；中国大陆公司则涉及向境外（美国）主体提供技术服务开具发票、增值税/企业所得税合规与银行跨境收汇审核，且国际支付/制裁合规审查会影响准入，需商务阶段与开户行提前确认，不能套用个人 Stripe 收款经验。
+  - **重大生态变动**：OpenRouter 官方博客已发布《OpenRouter is Joining Stripe》，宣布加入 Stripe，目前状态为**「交易仍须满足惯常交割条件，预计数周内交割」**（公告承诺产品名、路线图与供应商中立路由不变）——后续供应商合同主体与付款条款可能随交割调整，需持续跟踪。
+
+### 87-4 Hugging Face Inference Providers（纠偏核查：上传开源权重到 Hub 并不能自动赚推理版税） `待评估`
+- **状态**：`待评估`（新收录排雷/机制纠偏。本文件此前未收录 Hugging Face 相关变现条目。核查目的是纠正网上流传的「把微调模型上传到 Hugging Face，接入 Inference Providers 就能躺赚推理分成」说法）。
+- **什么项目**：Hugging Face Inference Providers 是面向模型调用者的统一推理代理网关（买方按 token 或按量付费给 HF/算力供应商），并不是给 Hub 开源模型上传者分成的应用商店。**对模型作者而言，仅上传权重文件本身不存在官方付费分账机制**；真正收钱的是实际托管运行推理的算力供应商（Together、Fireworks、Novita、fal、Replicate 等）。
+- **怎么做**：
+  - 如果只是想靠模型作者身份赚钱：把模型权重传到 HF Hub **不能自动获得推理收入**——现行官方文档明确 LLM/视觉/语音/嵌入等对话类请求由 **OpenRouter 负责路由**（"Routing is powered by OpenRouter"），再分发给各推理算力商，钱付给实际出算力的 provider（Hub API 的 `/v1/models` 返回里专门用 `is_model_author: true/false` 区分该 provider 是否本身就是模型作者）。
+  - 想收这部分推理钱只有两条真实路径：① 自己成为推理供应商（有 GPU 集群、按 OpenRouter Provider 或 HF 企业供应商标准签 B2B 合同、自建高可用 API，即上一条 87-3 的企业门槛）；② 把模型上架到有明确模型作者分成规则的平台（如下一条 87-5 的 fal.ai Marketplace `shared` 模式，但需审批）。上传模型在 HF Hub 的直接价值是品牌曝光、作品集与社区下载量，不是被动现金版税。
+  - 必须真人环节：若走企业供应商路线需公司主体签约、税务与对公结算；若走微调模型自营服务收费则需自己部署 Inference Endpoints（自费租 GPU）再向终端客户收费，属于「自己先付算力成本再卖服务」，不是平台付版税。
+- **地址**：
+  - Inference Providers 官方文档首页（含 OpenRouter 路由声明）：https://huggingface.co/docs/inference-providers
+  - 官方定价与免费额度文档：https://huggingface.co/docs/inference-providers/pricing
+  - 官方 Hub API（`/v1/models` 中 provider 与 `is_model_author` 字段说明）：https://huggingface.co/docs/inference-providers/hub-api
+- **有没有成功案例**：
+  - **不适用 / 作为模型上传者靠 Inference Providers 自动分成属无此付费机制（D 级传闻，不作成功案例）**：官方定价页显示钱流方向是**用户向 HF/供应商付钱买推理额度**——免费用户每月送 $0.10 额度、PRO 用户每月送 $2.00 额度（团队/企业每席位 $2.00），超出后按量充值，HF 对供应商费率不加价（按原价透传）。
+  - 文档中的高消费数字（如截图示例某账号单日推理成本 $148,632.81）是**买方消费账单示例**，不是作者收入！任何拿这类 Inference Providers 消费截图包装成「上传模型赚了多少版税」的课程宣传均属 D 级误导，应直接排除。
+- **参与要求 / 门槛**：模型上传 HF Hub 本身免费，但无权要求第三方推理商替你免费部署并倒给你钱；若使用 `hf-inference` 自建推理端点或 Inference Endpoints 专属部署，GPU 费用（按运行时长计费）由部署者账户承担，没客户调用闲置也要扣费（部分按量类型有 scale-to-zero，但冷启动与流量获取自理）。中国用户访问 HF 与充值卡支付的连通性另受网络与支付渠道限制。唯一与「模型作者身份」有关的正向信号是：若你自研专有模型并自己部署推理集群，可通过 `is_model_author` 标识参与官方或 OpenRouter 路由竞争，但门槛回到 87-3 的企业供应商审核。
+
+### 87-5 fal.ai Marketplace 模型作者上架（`shared` 模式按调用计费；白名单审批 + 定价与分成比例黑盒） `待评估`
+- **状态**：`待评估`（新收录，本文件此前 `fal.ai` 0 次提及。官方确有让第三方模型上架 Marketplace 供其他用户付费调用的通道，但上架权限、单价、公开展示与作者分成比例均不公开透明，属于审批制 B2B 合作而非自助应用商店）。
+- **什么项目**：开发者/模型团队用 Python `fal.App` 把生成式模型（图像、视频、语音、3D 或微调变体）部署到 fal 无服务器 GPU 云，申请以 `shared` 计费模式公开上架到 fal Marketplace（`fal.ai/models`）；其他 fal 用户用自己的 API key 调用并按次/按单元付费，平台与模型作者分享调用收入（文档首页称 "broader distribution and revenue"）。
+- **怎么做**：
+  - AI 可执行环节：封装模型推理代码为 `fal.App`（编写 `setup()` 加载权重与 `@fal.endpoint` 推理函数）、写单元计费逻辑（按图片数/百万像素/视频秒数/文本块数计算 `units`）、在本地跑通健康检查与推理自测、生成模型卡介绍文案。
+  - 必须真人环节：① 普通部署先用 `fal deploy` 私有发布并稳定压测；② **联系 fal 团队申请开启 `shared` auth 权限**（官方原文："Shared mode requires admin enablement on your account. Contact the fal team to get it enabled before deploying"）——未经开白名单无法自助部署 `shared`；③ 再次**联系 fal 团队申请上架 Marketplace**，由 fal 团队人工配置模型卡（名称、描述、分类、示例输入输出）、**配置每计费单元价格（"The fal team sets the price per unit for your endpoint"）** 和公开可见性（Visibility）；④ 注意官方明确「Until then [单价配置前]，fal 按机器时长费率计费，与 `x-fal-billable-units` 上报数量无关」；⑤ 自行核对基础模型/LoRA 商用许可证（非商用许可证模型或侵权衍生品有下架风险）。
+  - 计费回传技术细节（AI Agent 可做但规则硬）：在 HTTP 响应头写 `x-fal-billable-units` 上报单元数；流式任务（如实时转写）可设 `x-fal-billable-units-webhook: 1`，并在请求结束后 **45 分钟内**向后端接口 `POST https://rest.fal.ai/requests/billable-units/$REQUEST_ID`（带属主账号 `$FAL_KEY`）补报最终单元数；**漏报超时平台不向调用者收费（作者也拿不到钱）**，重复补报返回 409；返回 5xx 的请求即使补报也不计费；若单价模式未设 header 默认按 1 单元计。
+- **地址**：
+  - 官方上架文档 Publishing to the Marketplace：https://fal.ai/docs/documentation/serverless/publishing-to-marketplace
+  - 官方开发文档首页：https://docs.fal.ai/
+  - fal Marketplace 模型列表（需求与竞品价格参考）：https://fal.ai/models ；价格总表：https://fal.ai/pricing
+  - 第三方非官方核查参考（分成/Stripe 说法来源，未经官方条款证实）：https://gigs.sh/p/fal
+- **有没有成功案例**：
+  - 证据等级 **C**（官方计费与上架机制明确存在，但分成比例、打款通道与最低起付均无官方公开数值，且未找到可独立核验的个人模型作者分成到账记录）：
+  - 平台层面体量（非作者个人收入）：官网自报开发者 2,500,000+，第三方 Latka 转引 fal 2025 年 ARR 约 $100M——这些是**平台 GMV/ARR 规模，不是模型作者分成的钱**。第三方 gigs.sh 汇总称收入分成向 Freepik 等知名模型实验室/合作方倾斜，但未给出可核实的个人分成付款凭证。
+  - 官方文档中的计费示例（每张图 1 单元、每百万像素、每秒视频等）只是计费代码写法，**不是单价表**——单价在 fal 团队配置前根本不存在自定公开价。
+- **参与要求 / 门槛**：
+  - **地区与收款**：官方公开上架文档**完全没有写 payout 方式、分成百分比、账期与最低起付金额**；第三方 gigs.sh 称走 `STRIPE / USD`、出款时 KYC——但 **Stripe Connect 不支持中国大陆个人/主体直接开户**，若最终确走 Stripe 体系，大陆个人无法直接收款（香港公司/银行账户可开 Stripe，澳门亦不在 Stripe 直连常规支持列表内），须在上架谈判前向 fal 团队书面确认合同主体国与电汇/Payoneer 替代方案。切勿像普通部署那样稀里糊涂上线后才发现收款走不通。
+  - **启动成本（极易被忽视的资金坑）**：默认部署的私有或普通公开端点（非 `shared` 或未上架）**算力费由 App 所有者（你自己）承担**！`shared` 模式才由调用者付费（"the app owner is not charged for caller compute"），但在官方未给你配好单价或上架前，若配置不当或流量来自测试/自有调用，机器时长费会从你的 fal 账户余额扣（GPU 如 H100 按时计费并不便宜）。需先充值 fal 余额并设置预算告警，切勿把「别人调用」当成「平台补贴」。
+  - **技能与人工投入**：需 Python 后端/模型推理工程能力（FastAPI 端点、WebSocket 计费、GPU 并发 `min_concurrency`/`max_concurrency` 调优、45 分钟计费补报后端可靠性），不是上传个 `.safetensors` 权重文件就能自动上架分钱；上架节奏完全取决于 fal 团队商务审核。
+
+### 87-6 Lindy Creator Program（AI 员工工具推广联盟 + 发帖 Bounty，托管于 Dub Partners）与 Dub 出款协议硬规则 `待评估`
+- **状态**：`待评估`（新收录。本文件此前 `Lindy` 0 次提及。Lindy 官方联盟已迁移托管到 Dub Partners，页面宣传的「全球 1-click 出款」与正文「仅限美英加澳」并存；Dub 底层 Partner ToS 存在对中国大陆卖家极关键的风险转移与收款门槛条款）。
+- **什么项目**：内容创作者/联盟客通过专属链接或折扣码向观众推荐 Lindy（AI 工作助手/自动化平台）赚订阅佣金，或在 TikTok / LinkedIn / Instagram / YouTube / X 发布展示 Lindy 真实干活过程的帖子参加官方 Bounty 按表现拿奖励；付钱方是 Lindy，经 Dub Partners 平台代收代付给创作者。
+- **怎么做**：
+  - AI 可执行环节：辅助生成 Lindy 使用场景选题、脚本大纲、社媒多平台文案改写、数据复盘；可用 Lindy 平台本身演示自动化任务并录屏。
+  - 必须真人环节：在 Dub Partners 门户提交申请并等 Lindy 团队审批 → 本人真人实名（Dub 绑定 Stripe Express / Stripe Recipient 或合规备用渠道）→ **创作并发布原创展示内容（页面强调 "There's no script and no staging, you're sharing the work Lindy did for you this week"，真人体验背书属性强）** → 发布后**挂满 7 天**（"Let it run for seven days"）→ **在 Dub 后台手动提交帖子链接审核（Submit it in Dub）** → 通过审核后等待打款与提交 W-8/W-9 税务表。页面 FAQ 还写明 **"Four posts that consistently perform."**（官方期待的是有持续稳定内容表现的创作者，而非随手发一条薅新手奖）以及「Yes — each post is a separate submission with its own payout」。
+- **地址**：
+  - 官方联盟入口（跳转 Dub Partners 落地页）：https://www.lindy.ai/affiliates （实测最终落 `https://partners.dub.co/lindy/affiliate`）
+  - Dub 公开项目详情页（含实时 JSON 奖励配置，canonical 为 Dub marketplace）：https://partners.dub.co/lindy ；https://dub.co/marketplace/lindy
+  - Dub Partners 官方 Partner Terms of Service（出款、税表、风险转移与追回条款）：https://dub.co/legal/partners
+  - Dub 官方 Partner 门户与税务/隐私链接：https://dub.co/partners
+- **有没有成功案例**：
+  - 证据等级 **C**（官方佣金比例、分成时长与 bounty 框架明确，公开页无个人实际到账金额与出款凭证；$200–$15,000+ 只是 bounty 档位宣传区间）：
+  - **Lindy 实时 JSON 配置实测（2026-12-30 抓取 `partners.dub.co/lindy` RSC 数据）**：
+    - **销售佣金**：`event: "sale"`，`amountInPercentage: 20`，`maxDuration: 12`（即订阅销售 **20% × 12 个月**，配置更新时间 `2026-12-07`）；`discount: null`（当前默认不带折扣券配置）。
+    - **二级推荐奖励**：`event: "referral"`，`amountInPercentage: 20`，`maxDuration: 12`，`trigger: "commissionEarned"`（即推荐其他推广者加入 Lindy 联盟，可拿对方实得佣金的 **20% 持续 12 个月**）。
+    - **Bounties 实际已配 5 个（比页面卡片多 2 个）**：页面卡片只露出 TikTok、LinkedIn、Instagram 三个，但实时 JSON `bounties` 数组已包含 **5 个 submission 类 bounty**（`bnty_1KY0...` 起），另外还多出了 **YouTube**（`bnty_1M4C8R2P7KMEFFKZQQAS5HNSY`）和 **X (Twitter)**（`bnty_1M5B8G415WH2D4E5NN`）——做 YouTube 长测评或 X 线程的作者不应只看页面三张卡片就漏掉这两个通道。
+  - 页面宣传 bounty「Payouts begin at **$200** and scale to **$15,000+** as it reaches a wider audience」，但 FAQ 同时补充 **"Once you clear the platform minimum, you're at $200, and it grows from there"**——即 `$200` 不是发一条就给的无门槛保底，而是**先跨过未公开的具体平台表现门槛（如播放量/互动量下限）之后**的起步档；单笔 bounty 精确档位与播放量要求须入选后在后台查看。
+- **参与要求 / 门槛**：
+  - **地区限制冲突（核心风险）**：Lindy 页面下半部明写 **`Available in the US, UK, Canada, and Australia.`**（仅在美国、英国、加拿大、澳大利亚提供），紧接着底部模板文案又写 Dub 的「1-click global payouts... no matter where you are in the world」。从页面结构看「Available in...」紧邻 bounties 说明区（也可能是限定 bounty 或限定整个项目），**对身处中国大陆、中国香港、中国澳门的人不能默认「全球可参加」**；即便 Dub 底层支持跨境打款，Lindy 客户方也可能按地区拒绝你的 bounty/联盟申请。注册前必须在 Dub 申请表单的国家下拉框实测有无 China/Hong Kong，并以邮件向 Lindy/Dub 确认区域口径。
+  - **Dub Partner ToS 出款硬规则（适用于所有走 Dub 的联盟项目，含 Lindy）**：
+    - **收款账户**：原则上必须创建 **Stripe Express 或 Stripe Recipient** 账户并完成实名/身份核验；**只有当这两个在你所在国家都不可用时，才可以用 PayPal 账户收佣金**（条款另提到稳定币钱包打款，但同样受国家限制与法律约束，且明确写「Dub 没有义务提供替代打款方式或因此补偿你」）。中国大陆个人无法开 Stripe Express，理论上落入 PayPal 备选，但须确认 Dub 当前对中国大陆 PayPal 的实际出款支持及大陆 PayPal 提现已知门槛/风控；香港可开 Stripe。
+    - **风险转移极严苛（"Payment to Dub is payment to you"）**：客户（Lindy）把钱付给 Dub 的那一刻，**客户欠你的佣金债务即全部清偿消灭**——之后若 Dub 或支付处理商出问题导致你没收到钱，你**不得再向客户索要**，唯一追索对象只剩 Dub！如果因你没设好有效收款账户/账户被拒导致款项长期无人认领（Unclaimed Commissions），条款写明将按适用**无人认领财产法（escheat）处理，可能上缴政府**。
+    - **时间链与税表**：Pending（须达项目最低起付额）→ Processing（客户付款在途，最长 **5 个工作日**）→ Processed（Dub 收款后发起转款）→ Sent（发往银行途中 **1–14 个工作日**，视银行所在地而定）→ Completed；全链路正常可预期也要约 2–4 周。打款前 Dub 可要求提供 **IRS Form W-9 / W-8** 或其他税务文件，不交可一直暂扣（hold remittance）。银行打款要求**同名、当地货币、checking（活期支票/结算）账户**。欺诈或误付多发佣金，Dub 有权直接从未来佣金抵扣，不足部分要求 **30 天内偿还差额**。禁止绕开 Dub 私下向客户直接收佣金（违者违约）。
+
+### 87-7 Gumloop Creator（AI 工作流平台联盟：现行仅新客户首单佣金 20%×最长 12 个月，申请制，出款规则公开不透明） `待评估`
+- **状态**：`待评估`（新收录。本文件此前 `Gumloop` 0 次提及。官方确有付费联盟机制与现行申请入口，但公开页面在申请资格、结算渠道和起付额上披露不足，博客示意收益数字易被误当真实案例）。
+- **什么项目**：AI/自动化领域创作者、课程讲师、社群主或联盟客向自己的受众推荐 Gumloop（无代码 AI Agent / 工作流平台），新客户订阅付费后推荐人拿佣金；付钱方是 Gumloop，买的是新客户获客（CPS 联盟）。此外 Gumloop 站内还有「Hire an Expert」专家市场目录（`https://www.gumloop.com/experts`），懂 Gumloop 搭建的顾问可接企业定制工作流外包（这属于真人技术服务交付，不是平台自动派单保底）。
+- **怎么做**：
+  - AI 可执行环节：制作 Gumloop 工作流搭建教程脚本、用 AI 辅助批量生成不同垂直行业（CRM 线索路由、客服分流、会议纪要、财务分析）的模板演示文案与 SEO 文章大纲、对比竞品功能表初稿。
+  - 必须真人环节：填写官方申请表并等 Gumloop 团队人工审核（审核是否「符合品牌匹配度」）→ 审核通过后获得专属推荐链接与专属折扣码及数据后台 → 本人发布教学/测评内容、用折扣码引导转化 → 自行承担内容合规与真实宣传责任（不得拿「保证月入 $1,782」这类官方博客假设算式误导下线观众，也须遵守 FTC 等平台联盟披露规则）。「Hire an Expert」路线还须本人与企业客户谈需求、报价、验收与售后。
+- **地址**：
+  - 现行官方 Creator 招募页：https://www.gumloop.com/partners/apply-to-be-a-creator
+  - 现行页「Apply Now」按钮实际指向的 Airtable 申请表：https://airtable.com/app6qESMAH3D9CHLH/pagmpSXRNAh8PpmqF/form
+  - 旧版官方博客说明（仍在线但申请入口为旧 Typeform）：https://gumloop.com/blog/advocates/ （同内容规范 URL `https://www.gumloop.com/blog/creators`）
+  - 旧博客引用的 Notion 详细规则页（2026-12-30 实测公开访问只返回 Notion 空壳无正文，疑似关闭公开分享或已迁移）：https://gumloop.notion.site/Gumloop-Advocate-Program-Rules-db1567101bb34ba4b5204dc3de179323
+  - 专家服务目录：https://www.gumloop.com/experts
+- **有没有成功案例**：
+  - 证据等级 **C**（官方佣金比例与分成期限明确，无公开可核验的个人联盟佣金到账流水；出款平台、起付门槛未公开）：
+  - **现行页 vs 旧博客口径差异（重要）**：现行招募页写的是 **"earn 20% commission on a new customer's first subscription for up to 12 months" / "20% commission on first year revenue for any new customer"**——强调**仅限新客户（new customer）**，且措辞为「first subscription」与「first year revenue / up to 12 months」（续订第二年起不再有，老客加购/升级是否计佣需书面确认）。而旧博客写的是「20% of the affiliated subscription revenue every month, for 1 year」并附送用户首月 **8 折（20% off their first month）**——现行页正文未再提「首月 8 折」权益（只说会给 discount code）。
+  - **D 级示意算式（绝不作成功案例）**：旧博客写「If you onboarded 30 Pro users to Gumloop you'd be making **$1,782 USD per month**... ~21k USD per year」，并紧跟括号 **"(assuming they all stay subscribed)"**——这是「假设拉到 30 个 Pro 档付费用户（按 Pro $297/月档算：30 × $297 × 20% = $1,782/月），并且这 30 人全部连续 12 个月不退订」的静态乘法宣传（$1,782 × 12 = $21,384 ≈ 博客约写的 ~$21k），**纯属销售页 hypotheticals，不是任何人已赚到的收入**。本文件将其标 **D** 排除在成功案例之外，仅用于记录口径。
+- **参与要求 / 门槛**：
+  - **地区与收款 / KYC**：现行官方公开页**没有披露打款平台**（未见写 Stripe Connect / Dub / Rewardful / PayPal，因申请后看板域名未公开，无法确认底层是否走 Rewardful/PartnerStack/Dub 等第三方联盟结算系统），也未披露最低起付额、Cookie 归因窗口、退款扣回规则或国家限制。因此中国大陆、中国香港、中国澳门能否参与完全取决于申请审核与后台可选 payout 方式——**在填表沟通阶段就应先问清 payout provider 是否支持中国大陆 PayPal/电汇或香港银行，别先做半年内容才发现提不出款**。不要默认它能像 Gumloop 自己收订阅费那样用 Stripe 给客户付款（客户付款给 Gumloop 用 Stripe，不等于 Gumloop 给联盟客付款走 Stripe Connect）。
+  - **门槛与成本**：免费申请，但审核制（官方称 short application process 确保创作者遵守服务条款）；目标对象明确限定为 AI 与自动化内容创作者、教育者/社群主、有既有受众的联盟伙伴——零受众新号过审率低。时间成本主要在真人持续产出教学内容与建立信任，非「搭一个 Agent 自动发垃圾推广」——大规模 AI 垃圾外链/无人审核自动发帖极易被判定违反服务条款而封号并没收未发佣金（旧博客明确提示审核目的即为确保创作者遵守 ToS）。
+
+### 87-8 补充更新（补「补录 #05」与 `projects.md` 即梦条目）：即梦 AI 创作者成长计划纯平台激励 5.66 万元自报案例、积分与现金混淆核查及 12-31 期次到期排雷 `待评估`
+- **状态**：`待评估`（本条为**补充更新**，不重复立项：更新对象是已有「补录 #05 AI 萌宠 / 剧情 IP 短视频 + 商单与平台激励」中关于即梦平台激励的部分及 `projects.md` 对应段落。此前结论写「即梦活动单条最高激励报道达 23 万元（极少数头部活动奖池）」、平台激励只按 **C 级活动口径**记录、收入案例只引 Nicole 月均 10 万但注明商单为主；本轮新证据补充了**媒体采访当事人自报的纯平台激励 5.66 万元案例（B 级自报）**、官方活动页积分/现金结构差异、以及活动页当前 SSR 无数据与一期活动 12-31 到期的时效证据）。
+- **什么项目**：创作者报名入选即梦 AI（字节跳动旗下，网址 `jimeng.jianying.com`）官方「创作者成长计划」，按要求用即梦制作 ≥1 分钟原创叙事短片并发在抖音/小红书等平台，通过站内积分扶持、周榜现金奖、宣推/播放量定级现金激励以及后续星图商单赚钱；付钱方是字节跳动/即梦官方（平台激励）或品牌广告主（星图商单）。这里聚焦的是**平台直接付的激励金**，与主要靠品牌商单的泛萌宠号生意分开看。
+- **怎么做**：
+  - AI 可执行环节：LLM 辅助拆叙事大纲、分镜脚本与固定角色提示词 → 即梦文生图/图生视频生成镜头 → 剪映辅助粗剪、自动字幕与配音。角色一致性与故事弧线依赖固定参考图和人工筛选。
+  - 必须真人环节（官方流程硬约束）：
+    - ① 准备一条 **1 分钟以上、原创、公开可访问** 的代表作短片（发在抖音/小红书/B站）→ 填报名问卷（昵称、UID、微信号、城市、方向、主页链接）提交审核，等入选（分新锐/优质/超级创作者，超级为定邀制）；
+    - ② 发布硬要求：发在**抖音**（播放量定级现金以抖音数据计，别和可灵多平台叠加口径混淆）、**≥1 分钟**原创叙事短片、**前 3 秒露出「即梦AI生成」标识或带话题 #即梦AI创作者成长计划**（同时站内投稿拿积分）；
+    - ③ **发布后 7 天内手动提报（T+7 统计）**，过期不算、一件作品只提报一次按最高档结算（第三方梳理官方细则口径）；
+    - ④ 现金每月初固定时间发到**抖音钱包**（积分只进即梦账户用于生成算力，**不能提现**）；本人承担实名、个税扣缴与素材版权/肖像授权审核（禁明星脸、他人 IP、搬运二剪）。
+- **地址**：
+  - 官方「创作者成长计划 · 新影像」活动页（搜索引擎快照有正文，2026-12-30 直接访问 SSR 无活动数据，见下）：https://jimeng.jianying.com/ai-tool/activity-detail/2026-004-dreamina-weekly-challenge
+  - 官方「创作者成长计划 · 新视觉」活动页（已标注「已颁奖」，活动期 2026-01-28～06-30）：https://jimeng.jianying.com/ai-tool/activity-detail/2026-005-dreamina-weekly-challenge
+  - 新京报贝壳财经原报道（含「阿豆阿豆」5.66 万采访与 10 月激励明细供图说明）：https://m.bjnews.com.cn/detail/1796396114129354.html
+  - 第三方梳理（引即梦官方 11-09 更新公告、旧阶梯表与「造梦新章」起止日，非官方一手页，注明参考性质）：https://www.toutiao.com/a7721941289809248802 ；盐财经转载（另一条素人月流量补贴两三千元口径）：https://view.inews.qq.com/k/20261213A09JR400
+- **有没有成功案例**：
+  - **B 级（媒体采访当事人自报 + 受访者提供官方后台明细截图，非支付渠道独立核验）**：新京报贝壳财经《AI猫狗“淘金”账：狂奔的流量与分化的账单》采访「阿豆阿豆」博主阿豆自述：做 AI 猫咪视频一个多月、**没接任何商单**，仅 10 月在即梦官方平台的播放量激励就有 **5.66 万元人民币**（报道注明「即梦AI创作者成长计划10月激励明细。受访者供图」，属于**月度税前/名义激励口径，未说明个税后实到银行卡金额**）。同篇另一博主 Nicole（橘猫胖墩墩，抖音 16.4 万粉/小红书 11 万粉）自述「不到两年月赚六位数」，但收入主体是**税前 2 万元/条的商单报价**，另据盐财经报道另一位月入超 10 万创作者自述**平台流量收益与激励补贴每月仅约两三千元**——证明「纯平台激励 5.66 万/月」属于爆款头部极少数案例，不是普通账号中位数。
+  - **官方活动页现金与积分结构（核对缓存快照，非实时 SSR）**：`2026-004`（新影像）页面列出的入选奖励（1,888 积分+1 个月基础会员）、优质短片奖励（1,888 / 6,888 积分/条）、精选奖励（28,888 积分/条）、同步小红书/抖音奖励（588 积分/条）、超创月度奖励（10,000 积分/月+VIP+SVIP）**全部是积分**（官方口径累计已发超 1 亿积分，积分仅抵生成算力）；现金项写的是① 小红书/抖音内容**自然周互动/点赞 TOP5 得 ¥2,000/人**（周榜排名彩票性质），② 宣推奖励单条视频最高 ¥10 万元。媒体引 11-09 更新公告则称改为「全员按播放量定级、300 万播放量即可拿大额激励现金、无需画布开源，单条最高 ¥13 万现金 + 爆款最高追加 ¥10 万（合计最高 23 万）」；11-09 之前的旧阶梯为 10–50 万播放 ¥600、50–100 万 ¥3,000、100–300 万 ¥1.5 万（显示连「10 万播放」旧档都只有 600 元）。新版中间档位具体金额未在公开公告全列，须入选后看官方群/后台细则——**C/B 之间的档位数字以现金档宣传上限与旧档并存，不能把 13 万当均价**。
+- **参与要求 / 门槛**：
+  - **时效与活动状态风险（本轮 2026-12-30 18:00 实测）**：第三方引官方期次「造梦新章」活动期为 **2026-07-23 至 2026-12-31**——**明天午夜即到期**；而本轮直接请求官方活动页 `2026-004-dreamina-weekly-challenge`，服务器返回的 `window._SSR_DATA` 中 `"data":{}` 为空、页面 HTML 不含任何活动关键词、标题退回通用「即梦AI - 一站式AI创作平台」（搜索引擎索引里的活动正文可能是登录态接口渲染或上一期已下线缓存）；`2026-005` 已明确显示「已颁奖」。因此**现在不能按搜索引擎快照默认活动正在照常发钱**，必须本人登录即梦 App / 官网活动中心确认 2027 年是否有新一期接续、报名是否还开放以及当前现金档位表，未确认前只按旧期参考。
+  - **地区与身份限制**：核心现金（抖音播放量激励、抖音钱包提现、巨量星图商单）需要**中国大陆实名抖音账号 + 绑定大陆本人银行卡 + 抖音实名钱包**；中国香港、中国澳门及海外身份通常无法直接完成大陆抖音实名与钱包提现闭环，不是注册个即梦国际版/Dreamina 海外账号就能拿这套国内现金（海外版激励体系独立，未核实前勿混同）。未成年人、无大陆身份证银行卡者不可走通。
+  - **成本与人工投入**：平台起步免费额度可测第一条，但媒体披露一条 90 秒成片往往要拆十几个镜头抽卡，制作周期约 **3 天/条、直接生成成本约 400–500 元/条**（不算废片重抽时更高），创作者自述日常工作日每天投入 3–4 小时、周末 5–6 小时。必须按《人工智能生成合成内容标识办法》和平台规则加 AI 标识，禁止明星肖像、未授权 IP 二创；MCN 矩阵批量铺号正在加剧同质化限流，纯「一键生成铺量」无竞争力。
+
+### 本轮给下一轮的新增建议（不改动下方原有 `## 下一轮研究方向` 列表）
+1. 链上实证：在 Solscan 按 Crunch Lab / Bitstamp 归集地址或 Hub 用户钱包导出公开 Payouts 记录，核验 CrunchDAO Solana USDC 周奖实际链上打款哈希与单人单笔分布（把 87-1 从 B 冲 A）；核查数据竞赛类 USDC 收入经香港持牌交易所/海外合规交易所的兑换路径。
+2. fal.ai 与 OpenRouter 商务确认：邮件询问 fal 团队 Marketplace 模型作者的合同分成比例、账期与 Stripe 以外收款通道（或能否走香港公司主体）；跟踪 OpenRouter 并入 Stripe 交割完成后的供应商收款主体变化。
+3. Dub / Gumloop 联盟出款实测：用中国大陆身份试填 Lindy（Dub 门户）与 Gumloop Airtable 申请表的国家字段，确认中国大陆 PayPal 是否在 Dub 实际可选列表、Gumloop 后台看板底层是哪家联盟结算平台（Rewardful/Dub/PartnerStack）；Lindy bounty 规则页入选后确认「Available in US/UK/CA/AU」是否也限制佣金联盟。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
