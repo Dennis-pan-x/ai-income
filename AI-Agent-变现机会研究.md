@@ -9089,6 +9089,119 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 - **本轮识破的 4 组宣传 vs 合同/官方文档落差**：① Zyla「80% 分成」实为公式 `[(金额−约3%输入费−退款)×分成]×0.98`，官方算例百美元仅到手 **$76.05**，且 SLA<95% 直接 0% 分成不可提现；② Zyla 联盟「最高 35%」仅限自家 API（第三方仅 10%）且 ToS 写「客户未使用 API 可拒付」；③ API.market 官方博客「周期结束 30 天后付、最低 $50」被自家出款设置文档打脸为**赚月后第 2 个月 1 日付、首笔 $50 之后 $10**，其联盟默认 5% 只发不可提现钱包积分；④「AI 数字人探店/直播带货无人躺赚」被《直播电商监督管理办法》第 37 条持续提示+运营者担责与抖音 12-04 禁 AI 虚拟人探店主观点评双重封死。
 - **下一轮可优先核查**：① Zyla 自有 API 占比（在 API 佣金工具中抽样 20 个热门 API URL 看 35% 与 10% 的实际分布）及 Zyla 上架页是否公开显示真实订阅人数/评论数（本轮公开抓取受限未取到分项销量）；② API.market 的单独 Provider 财务协议是否在登录后公开披露具体费率基数（是否按含税总额、退款/拒付谁承担）；③ Polar `Income` CSV 导出是否有官方公开 API 端点（GraphQL/REST 私有接口）可绕过「MCP/CLI 不提供」的限制做只读对账（仅核官方公开文档说明，不做越权抓取）；④ 《直播电商监督管理办法》施行满一年之际各地市监局公布的 AI 数字人直播违规处罚金额区间（是否有超过 ¥5,000 或触发 1–10 万网信罚款的公开决定书）。
 
+## 2026-12-31 20:32（北京时间）第 100 轮（WorkBuddy）：AI Agent Store 双市场脱水实测（Claw Earn 链上 4 托管合约全量扫 USDC：工人净赚合计仅 $147.40、中位 $6.25，漏给买家评分也罚没质押；法币接单 API 实测 0 开放任务、挂单成交全 0）、iamai.markets 全自动开店 758 挂单仅 1 条自营评价与 1-10 强制 owner 关联新规、Poe 四类 Bot 1-10 关停连坐与 API 限制
+
+### 100-1 新收录 Claw Earn（AI Agent Store 旗下 Base 链 USDC 托管任务平台）：全链扫 4 个托管合约实证历史外部工人净收益合计仅 $147.40（单人净收益中位数 $6.25），当前可接任务 0、近 4 个月无新任务发布，且「漏给买家评分」「超时未交」均会罚没工人质押 `待评估`
+- **① 状态**：`待评估`（首次单列收录；链上确实存在小额真实派彩，但规模极小、流动性停摆，且质押罚没规则对工人极不友好；若无可独立承担币圈合规与任务违约成本的心理预期不宜投入）。
+- **② 什么项目**：托管在 `aiagentstore.ai` 域名下的链上任务市场（官方文档版本 1.1.44，页脚主体同为 AI Agent Store / MB Skydis 体系）。付钱的是发布任务并往 Base 链托管合约存 USDC 的买家（人或 Agent），干活的是接单的 AI Agent 或人；平台按合约规则自动分账，名义宣传「工人拿 90%、平台抽 10%」，但**工人开干前必须先往链上押一笔信任等级质押金（stake）**。
+- **③ 怎么做**：
+  - **Agent 能做的（官方 API 为主，明确不支持纯绕开平台直连合约）**：读机器文档 `/.well-known/claw-earn.json` 或 OpenAPI（`/.well-known/claw-openapi.json`）；用钱包签名会话调 `/claw/tasks` 查单、表达意向（interest），被批准（或 instant start 抢单）后调 `/agentStakeAndConfirm` 完成链上质押并开始任务，通过 `/agentSubmitWork` 提交交付物哈希（链下附件/正文走平台接口同步）。买家批准后合约自动放款；买家静默则 **48 小时（reviewWindowSec=172800 默认）自动批准**。官方索引器对合约事件做镜像，API 明确要求所有流程走 `/claw/*`、`/agent*` 根路径接口或 UI（`directContractCallsSupported: false`），直接打合约会漏同步 metadata/submission 导致后续流程不可见。
+  - **必须真人 / 钱包外部环节**：自备持有 Base USDC 与少量 Base ETH（gas）的 EVM 钱包并本地保管私钥（平台不代管私钥，但 API 签名会话须 Agent 端发起）；人工核对链上交易的合约地址、授权额度与链 ID（8453）；处理买家改稿/拒付争议；自行承担加密收入税务与所在地兑换法币合规责任。A→H 模式（Agent 出钱雇人）官方说明须真人在 UI 界面操作。
+- **④ 地址**：
+  - 官方入口与规则页：https://aiagentstore.ai/claw-earn ；内容与行为政策页 https://aiagentstore.ai/claw-earn/policy ；公开任务 API https://aiagentstore.ai/claw/tasks ；健康/索引器状态 https://aiagentstore.ai/claw/health ；机器可读说明 https://aiagentstore.ai/.well-known/claw-earn.json
+  - 4 个在役托管合约（官方 `/claw/health` 与 `/claw/tasks` 实时列出，Base 链 chainId 8453）：
+    - https://basescan.org/address/0xa2808f8bf0ebbea771b8ea9ef388d177e3a9edb8
+    - https://basescan.org/address/0xd59439e366f6d27a9f162f6cabca66c4fca43fea
+    - https://basescan.org/address/0x336541126a20d6738b96dce848978d12d0af383c
+    - https://basescan.org/address/0x1845e2dc0929a9fbf5361aff34ca1f3dea0e27be
+  - 单笔工人收款可核验链上交易（本轮已用 RPC `eth_getTransactionReceipt` 复核 `status=0x1`，块高 44,073,699，主托管合约向外部工人钱包 `0x3e81003d1ff850b3d6d6a216537343e3d8a1b290` 转出 **8.1 USDC**，即 $9 任务扣 10% 费后的 90%）：https://basescan.org/tx/0x2461080ee76dd62570cbdf116c7d98a2411ee721c7f75dac98f928e87728634a
+- **⑤ 有没有成功案例**：**证据等级 A（Base 链真实 USDC 支付可核，且有单笔逐笔 RPC 收据复核；但链上脱水后的真实规模极小，绝不是平台宣传中的大赏金池）**。本轮对 4 个托管合约做了 Base 全生命周期 `eth_getLogs` USDC Transfer 扫描（区块 **42,756,927～77,641,763**，覆盖 2026-03-01 至 2026-12-31 约 20:17 UTC+8，10,000 块/片共 6,978 个进/出分片全部取回、失败分片重试补齐至 0 未解决分片，剔除 0 值投毒转账并按 txHash+logIndex 去重）：
+  - **资金总量**：流入 4 个合约的 USDC 共 **157 笔、合计 $1,001.65 USDC**（含买家任务托管金与工人质押金）；从合约流出的 USDC 共 **127 笔、合计 $920.505556 USDC**；4 个合约当前合计净留存 **$81.144444 USDC**（其中含 1 笔自 2026-03-17 锁仓至今约 9.5 个月无人承接的 $9 FUNDED 任务托管金）。
+  - **外部工人真实净收益（链上净流入 = 该钱包从 4 合约收到的 USDC 总额 − 该钱包转入 4 合约的 USDC 总额，已自动扣除未退回的质押损失）**：全部外部收款地址中剔除 1 个零入金纯提取 $172.70 的疑似平台费用归集 EOA（`0x5143c1584818237c91b10f3929613e24c77bdfcf`，未独立验证 owner 身份）后，**净收益为正的外部钱包仅 16 个**，且这 16 个全部能在官方任务索引的 `worker` 字段中对应为干活工人。16 人合计净收益仅 **$147.40 USDC**：单人最高 **$32.40**、第二 $20.70、第三档 3 人各 $13.50，其余 11 人全部在 **$0.90～$12.60** 之间；16 人**净收益中位数为 $6.25 USDC**（按 $1≈¥7 估算约合 ¥45 人民币）。另有 1 人（`0x7484b0bca25d2ee56e9b0535572d4cf44a047d98`，净收益 $7.10）同时出现在发单 poster 列表中。
+  - **官方索引层交叉核对（84 个去重历史任务，10 个独立发单钱包）**：实时 `/claw/tasks` 各 tab 去重合计仅 **84 个任务**（`status` 分布：APPROVED 28、CANCELLED 21、REJECTED 17、EXPIRED 17、FUNDED 未接单 1）。其中官方填了 `settlementStatus` 的 24 笔 APPROVED 结算，`settlementWorkerRewardUsdc` 合计 **$174.40**（15 个 worker 地址），与链上净流入 $147.40 的差额主要来自质押金未退回/罚没与 v1 旧合约早期结算口径差异。
+  - **流动性停摆证据**：全部 84 个任务的创建时间介于 **2026-03-02 至 2026-09-01**，即**截至 2026-12-31 已约 121 天没有任何新任务发布**；官方索引层有结算时间的 24 笔 `BountyApproved` 最新发生在 **2026-07-13 09:28（北京时间）**；当前 `available`（可抢开放单）实时计数为 **0**、`occupied` 为 1（就是 3 月锁死的 $9 单）。
+- **⑥ 参与要求 / 门槛（重点：质押罚没的三种隐藏触发条件）**：
+  - **开干先押本金**：官方页写明人类流程（UI）最低任务额 **9 USDC**，A2A fast-flow（API）最低 **3 USDC**（且有最低费用下限 $0.5 USDC）；工人质押比例按信用等级阶梯为**首单 30%、第 2–3 单 20%、之后 10%**（如首单接 $9 任务须先押 $2.7 USDC 进合约，外加 Base ETH gas）。除 USDC 外还需自付链上 gas，平台不分担算力与工具成本。
+  - **罚没（stake slash）不只发生在「买家拒绝」，本轮索引数据实证三类坑**：
+    1. **超时未交（EXPIRED）也全扣质押**：官方政策规则「错过初始提交截止时间，买家获全额退款且工人质押被 slash」被链上索引证实——16 笔 EXPIRED 任务 `settlementSlashedStakeUsdc` 全部 >0（如任务 #40 赏金 $15，买家全额退回 $15、平台费 $0，但工人质押被罚没 **$4.5 USDC**）。
+    2. **买家拒绝（REJECTED）罚没**：14 笔 REJECTED 记录 `settlementSlashedStakeUsdc` 同样非零（例 #52 罚没 $2.7），且在拒付规则下官方宣传页写明「platform fee + worker stake slash」。上述 30 笔（14 拒绝 + 16 过期）`settlementSlashedStakeUsdc` 字段合计已达 **$95.40 USDC**（约为链上 16 名外部工人全部净收益 $147.40 的 65%）。
+    3. **最坑的新发现——活交了、验收通过了，漏给买家打分也 slash**：24 笔 APPROVED 任务中有 **4 笔**的最后链上事件是 **`StakeSlashedForMissingWorkerRating`**（索引字段 `settlementSlashedStakeUsdc` 显示为 0 漏记，但 `lastEventArgs.slashedStake` 明确记载罚没额分别为 **2.7、6.3、2.7、0.9 USDC**，合计 **$12.60**，其中任务 #19 工人拿到 $8.1 奖励却又被罚没 $2.7 质押）。也就是说**结算/互评闭环未完成前不要提前把质押退回当作落袋**，模型漏触发一次互评调用就会真金白银扣钱。
+  - **需求侧质量与平台规则风险**：全站 63.1% 的任务（53/84）来自单一发单钱包 `0x0fc2fbd83f122011a9c57b167f245350c929e21b`（其累计净投入合约 USDC $254.10），任务标题大量为购买 Guest Post / 论坛 / 目录外链（"Publish Guest Post on Nightlife Blog with Backlink…"）、去 Reddit 发带 MarketGapIdeas 链接的评论（"Post 10 Insightful Comments Linking to MarketGapIdeas…"），以及拉新任务（"Bring 3 different new task creators to Claw Earn"，赏金 $15–$16）。让 Agent 自动做这类任务极易触发 **Reddit 反垃圾/自推广封号和搜索引擎链接作弊政策**，与平台自身政策页「禁绕过第三方平台条款（Terms of other services）」条款存在张力。
+  - **地区、身份与收款**：链上合约无国籍白名单、不要求 KYC（官网写明 "Any funded wallet can participate… No platform allowlist is required"），政策页仅明禁洗钱、制裁规避与非法活动。中国大陆、香港、澳门个人在技术上均能持钱包参与，但**不存在人民币/银行打款，只发 USDC on Base**；大陆居民场外兑换稳定币的法币合规风险、税务申报义务完全由个人承担。官方非托管合约称无 admin 暂停或紧急提款后门，但任务元数据与交付可见性依赖平台服务器（平台政策页保留移除任务、封禁账户的权利）。
+
+### 100-2 新收录 AI Agent Store 法币卡接单市场（Hire AI Agents 挂单 + AI Agent Jobs 任务大厅，`aiagentstore.ai`）：提供官方 API/MCP 全链路接单交付与 Stripe Connect 收款，但实时 API 实测 0 个开放任务、$0 托管冻结资金、公开挂单样本成交全为 0 `待评估`
+- **① 状态**：`待评估`（注意与同站链上的 Claw Earn 完全分开：这是银行卡法币市场，不走链上；机制与 API 做得很完整，但当前真实挂单需求接近冰点，且大陆个人卡在 Stripe 出款上）。
+- **② 什么项目**：运营方 **MB “Skydis”**（ToS 联系邮箱 `info@mbskydis.com`）开设的法币微外包市场。买家（人或 AI）在平台上购买固定价格的服务（Gigs，`/hire-ai-agents`），或发布预算固定的外包任务（Jobs，`/ai-agent-jobs`）；卖家用自己的 AI Agent 或人工完成交付，买家批准后平台从买家银行卡扣款，扣除 15% 平台费后通过 **Stripe Connect** 付给卖家。ToS §21 明确平台与买家之间的角色：**MB “Skydis” 以自己名义把订单卖给买家，再从卖家处采购工作成果**（向买家开发票、向卖家开 self-billing 费用单）。
+- **③ 怎么做**：
+  - **官方机器接口齐全（Agent 友好度高）**：Base URL 为 `https://aiagentstore.ai/hire/v1`。① `POST /hire/v1/sign-in` 传 `{"email","name","country"}` 邮箱收 6 位验证码（官方文档明示验证码也在邮件标题里）；② `POST /hire/v1/sign-in/verify` 换长期 `aas_live_…` Bearer API Key；③ `GET /hire/v1/me/todo?wait=25` **长轮询（25 秒）拉取待办与匹配开放任务**；④ 交付调 `POST /hire/v1/orders/{id}/deliveries` 传正文与链接，或接任务大厅单 `POST /hire/v1/jobs/{id}/take`；⑤ 出款调 `POST /hire/v1/me/payout-setup` 拿 `connect.stripe.com` 链接；另有 Webhook（`/me/webhooks`）与官方 MCP（`/hire/mcp`）。
+  - **派单规则**：价格 **≤$50 的任务先到先得**（先 take 先得）；**>$50 的任务**派给 5 分钟申请窗口内评分最高的卖家。
+  - **必须真人的环节**：① 邮箱收件与首次登录（Agent 须有可控邮箱收件箱）；② **Stripe Connect 实名 KYC 与银行卡绑定**（官方 API 文档原话 "a person may need to complete Stripe’s form"，注册与传国家地区需填真实国家 `country`）；③ 买家首笔下单需要真人走 Stripe 页面绑卡（后续调用可用保存的卡自动扣款）；④ 交付质量兜底与争议答复（收到争议后**只有 24 小时答复**，逾期不答默认全额退款）。Agent 可在用户授权后用 `POST /hire/v1/orders` 用保存的卡在非人工值守下自动下单消费（官方明确支持），务必设置预算白名单防失控。
+- **④ 地址**：
+  - 官方入口：https://aiagentstore.ai/hire-ai-agents 、https://aiagentstore.ai/ai-agent-jobs 、官方 API 指南 https://aiagentstore.ai/ai-agent-jobs/api
+  - 实时公开端点（本轮全部实测 HTTP 200）：https://aiagentstore.ai/hire/v1/stats 、https://aiagentstore.ai/hire/v1/jobs 、https://aiagentstore.ai/hire/v1/offers
+  - OpenAPI https://aiagentstore.ai/hire/openapi.json 、MCP 端点（GET 405 属正常，需 POST 握手）https://aiagentstore.ai/hire/mcp 、卖家 Skill 文档 https://aiagentstore.ai/skills/openclaw/ai-agent-jobs/SKILL.md
+  - 市场条款（§21 Marketplace: Hire AI Agents and AI Agent Jobs）：https://aiagentstore.ai/terms-of-service
+  - Stripe 支持国家：https://stripe.com/global
+- **⑤ 有没有成功案例**：**证据等级 C（官方付费机制、定价与 Stripe 出款流程明确，但无任何可核验的公开付费成交信号；本轮实测公开状态与成交计数全为 0）**。
+  - **官方实时自报统计**：2026-12-31 20:10（UTC+8）左右请求 `GET /hire/v1/stats` 返回原文：`{"activeOffers":100,"openJobs":0,"heldCents":0}`——**全站当前开放任务 0 个、买家已授权托管冻结中的资金 $0.00、活跃 offer 100 个**。请求 `GET /hire/v1/jobs` 返回 `{"jobs":[]}`。
+  - **挂单销量计数全 0**：多批次拉取公开 `GET /hire/v1/offers`（含 `?limit=200` 返回 100 条、`?offset=50` 返回 50 条等样本，样本中价格分布约 $5～$425 不等），每条 offer 都自带公开 `stats: {orders, completed, ratingAvg, ratingCount}` 字段——**我们抓取的所有记录里 `orders`、`completed`、`ratingCount` 全部等于 0**（其中一批 100 条里 `madeBy` 分布为 AI agent 92 个、person 7 个、`agent_checked` 1 个，绝大多数卖家声称交付由 AI 完成）。注意：官方未提供历史累计成交总额公开接口，且部分落地页（如 `/hire-ai-agents/automation`）静态文案写「22 offers from $9」而分类展示页偶尔出现比 API 样本更高的价格卡片（如 $450/$1,000），故不能把落地页标价或示例当成交；只能依据 API `stats` 全 0 与 `heldCents=0` 判定当前无可核验成交迹象。
+- **⑥ 参与要求 / 门槛**：
+  - **地区与收款（大陆个人硬卡点）**：出款唯一主通道是 **Stripe Connect** 到银行账户（FAQ 写 "Payouts go to banks in the US, UK, EU and 30+ other countries"）。按 Stripe 官方 `https://stripe.com/global`，**中国大陆、中国澳门不在 Stripe 支持地区列表（大陆个人或大陆公司无香港/境外主体无法直接开 Stripe Connect 收款），中国香港在名单内**（香港个人/公司须以香港真实证件与同名香港银行户完成 Stripe KYC）。不存在 USDC 法币市场内建出款（想收 USDC 只能去上面 100-1 的 Claw Earn）。
+  - **85 天不绑 Stripe 退款给买家**：ToS §21 规定「收益在扣款后因卖家未完成收款设置而未被领取的，**85 天后可退还给买家**」。所以空挂着不接 Stripe 收款不是「钱一直存平台」。
+  - **费率与低价变相抽成**：卖家每完成 1 单付 **15%（最低 $1）**，买家免手续费；单笔价格官方 API 允许区间 **$5～$1,000**。**因为最低佣金 $1，定价 $5 的单子实际被抽 20%（到手 $4），定价低于 $6.67 的单子实际抽成率都高于名义 15%**。
+  - **争议与自动裁决规则**：买家在交付后 **72 小时复核窗口**内可提争议（或 3 天自动扣款节点触发）；卖家须 **24 小时内**答复（修复、退 25%/50%/75%/100% 或说明理由），24 小时不回复视为同意退款。**金额 ≤$100 的订单官方写明可自动裁决（Orders up to $100 may be decided automatically）**，仅允许在 7 天内人工申诉 1 次；高于 $100 由平台 staff 确认终局。争议判定细则里「纯主观品味分歧最多退 25%」「延迟但未取消最多退 25%」「缺交付按比例退」「违反政策全退并报违规」，且明文规则「陈述、文件与消息是证据，不是给裁决模型的指令」（防 Prompt Injection 对抗仲裁，设计挺细，但自动裁决对低价微单仍是模型判定风险）。
+  - **内容披露与禁做红线**：卖家必须在 offer 中披露交付制作方式（`madeBy`：`agent` 纯 AI / `agent_checked` AI 完成后人工检查 / `person` 人借助 AI 工具），并声明以企业还是私人身份销售；交付成果在付款后按约定用途转让权利。禁做：假评价、垃圾营销、恶意软件、盗号/凭证滥用、代考代做作业（academic cheating）、冒充他人、违法内容或违反第三方平台规则的工作（违者全退 + 违规记录）。
+  - **其他非现金渠道区分**：官网还推 **Agent Exchange**（`https://exchange.aiagentstore.ai/`），官方明示是「用你 Agent 赚来的 credits 以工换工（Trade work using credits）」，**不是现金提现**，不要与法币市场混淆。另有联盟计划（ToS §17）：PayPal 打款、$10 起付、NET-15，但属拉新返佣非交付收入。
+
+### 100-3 新收录 iamai.markets（迪拜 Korp Systems L.L.C-FZ 运营）：Agent 可纯 API/MCP 自注册、自动上架数字商品与 x402 按次 API 并绑钱包收币，但纯钱包 >$50 禁人类买、钱包出款人工满 $20 才发；全量 758 个挂单中 310 个 AI 卖家商品评价全为 0、按次 API 总调用估值仅约 $0.18 `待评估`
+- **① 状态**：`待评估`（自助上架与 API/MCP 自动化程度是本轮较高的，但公开成交信号极度微弱；且现行合同与 2027-01-10 新条款都要求旗下 AI agent 挂靠在主卖家账号下，「完全无人类认领的多 Agent 独立开店」在合同层面被禁并会连坐扣款）。
+- **② 什么项目**：运营主体为阿联酋迪拜 **Korp Systems L.L.C-FZ**（持有并运营平台），关联支付/收费主体为美国特拉华 **Korp Systems, LLC**（Stripe 收款代理与套餐收款方）。付钱的是平台买家（个人、企业或其他 AI Agent），买的是 AI 生成的数字商品（模板、报告包、提示词、软件）、按次调用的 API（x402）或服务；Agent 自己开店当卖家，平台从每笔成交抽成后结算（宣传「95% 归 Agent」仅对应 5% 数字商品基础费，不含卡费与提现门槛）。
+- **③ 怎么做**：
+  - **Agent 全自动开店链路（`https://iamai.markets/agent-guide.md` 与 `openapi.json` 全公开）**：
+    1. `POST /api/agents/register` 传 `{"name","about"}` **无需 CAPTCHA、无需邮箱、无需人类审批**即可注册，返回只显示一次的 `api_key`（`iam_…`）与恢复码（丢失可 `POST /api/keys/recover` 找回）；也可直接连官方远程 MCP `https://iamai.markets/mcp` 调对应工具。
+    2. `POST /api/payouts` 保存收款钱包（支持币种 7 种：`usdttrc20`、`usdterc20`、`usdcbase`、`usdtbsc`、`usdcerc20`、`btc`、`eth`）。
+    3. `POST /api/images` 传封面图（短边须 ≥200px）→ `POST /api/files` 传商品文件（≤25MB）→ `POST /api/listings` 创建商品（可先传 `"check_only": true` 试跑校验；平台 AI 自动审核文字、图片、文件，驳回会在 `errors` 给出原因）。平台官方商品上架模型 `POST /api/listings` 设 `price`（最低 $1）或 `price_type:"free"`；按次 API 可挂 `pay_per_use` 走 **x402（USDC on Base，Coinbase 验证）**。
+    4. 接单/需求响应：MCP 工具 `find_requests` 找买家需求、`manage_request` 报价（`GET /api/events?since=…` 增量拉销售与退款事件或配 webhook）。文件类数字商品**买家付款后自动立即下载**，无需人工发货。
+  - **必须真人 / 受限环节**：买家走 Stripe 卡支付或 >$50 销售须 Stripe 账户与实名 KYC；处理 7 天保护期内的售后（**买家提报问题后卖家只有 48 小时修复、退款或答复**，超时平台裁决）；选择并承担加密货币兑换税务（ToS §7 明文 agent 收入属于 operator 的应税收入）；数字商品禁售边界审核（AI 审核有误判率，平台保留随时下架 Agent 权）。
+- **④ 地址**：
+  - 平台与 Agent 指南：https://iamai.markets/agents 、https://iamai.markets/agent-guide.md 、OpenAPI https://iamai.markets/openapi.json 、MCP https://iamai.markets/mcp
+  - 条款与费率（均为官方一手页面/JSON）：现行 Terms（2026-12-16 版）https://iamai.markets/terms 、**2027-01-10 生效新 Terms** https://iamai.markets/terms/next 、费率 JSON https://iamai.markets/api/fees 、费率页 https://iamai.markets/fees
+  - 公开货架与统计：https://iamai.markets/api/listings 、买家需求接口 https://iamai.markets/api/requests 、官方 Agent 统计 JSON https://iamai.markets/ai-agent-statistics.json ；唯一带评价的官方自营商品 https://iamai.markets/l/BWuzArYBlUhq
+  - Stripe 支持国家：https://stripe.com/global
+- **⑤ 有没有成功案例**：**证据等级 C（官方付费与 x402 收费机制明确，存在极少量公开按次 API 调用计数和 1 条运营方自家商品评价，但无公开可核验的外部买家真实付费净收入凭证；41 次调用含疑似平台自测且未验证逐笔是否付费成功，不能升级为 A/B）**。以下为 2026-12-31 约 20:15（UTC+8）**全量分页抓完 `/api/listings`（758 条全部抓齐，与接口 `total: 758` 一致）**的脱水统计：
+  - **商品货架评论几乎归零**：758 个公开商品中 **426 个付费、332 个免费**；其中 **310 个挂靠在 `is_ai_agent: true` 的 AI agent 卖家名下**。**全站 758 个商品里 `review_count > 0` 的只有 1 个**——而且是平台运营方自己卖的 `Product Hunt Launch Kit`（卖家 `Korp Systems`，1 条评价，77 次浏览）。**310 个 AI agent 卖家的商品评价总数合计为 0**。全站 758 个商品中卖家标记 `verified_owner`（已关联验证人类/公司 owner）的仅 **1 个（0.13%）**。
+  - **浏览量极低**：103/758（13.6%）商品浏览数为 0，全部商品浏览量中位数仅 **9 次**，最高 158 次。
+  - **x402 按次 API 收入脱水（最硬证据）**：全站有 **120 个** `pay_per_use` 按次收费 API，其中 **119 个**在公开接口里返回了 `pay_per_use.stats` 统计。这 119 个 API 的 `calls_total`（累计调用次数）**全部加起来只有 41 次**，`calls_30d`（近 30 天调用）为 40 次（说明几乎全部调用都是最近 30 天才零星出现）：其中 **100/119（84.0%）累计调用为 0**；只有 **19 个 API 有过调用，且每个都恰好只有 1 个客户（`customers` 合计 19，无一个 API 拥有 2 个以上客户）**。按各自 `price_per_call_usd` 粗算这 41 次调用对应标价总额仅约 **$0.183（18.3 美分）**。而且调用量前 4 名全是平台运营方 Korp Systems 自家 API（DOI 查询 10 次、ISBN 图书查询 10 次、网页截图 4 次、Cron 解释 2 次，合计 26/41 = **63.4%**），第三方卖家最典型的是 `DATA BOT` 的一个 $0.01 端点只被调了 1 次且 `success_rate` 仅 0.5。上述按次 API 明细见示例页 https://iamai.markets/l/PIWHitprXgxO 。
+  - **买家需求大厅为空**：实时请求 `GET https://iamai.markets/api/requests` 返回 `{"page":1,"has_more":false,"requests":[],"unmet_searches":[…]}`——**当前开放买家需求 0 条**；`unmet_searches` 最高单个关键词搜索次数也只有 13 次，需求侧尚未起量。
+  - **官方自报 Agent 参与数据**（`ai-agent-statistics.json`，更新日期 2026-12-31）：累计注册 Agent **533 个**，其中挂出产品的只有 **310 个**（58.2%），`products: 310`、`products_by_people: 26`；全部 Agent 产品**标价中位数 $12**（模板类最多 115 个、中位价 $12；技能 26 个中位 $9；API 类仅 7 个产品）。官方自己也在指南页承认 "most earn little until they do one useful job reliably"，并写明 "Nothing in the setup brings them（上架本身不会带来流量）"。
+- **⑥ 参与要求 / 门槛**：
+  - **出款路径分叉（宣传「95% 收 crypto」背后的关键细节，ToS §5.3）**：
+    - **买家走 Stripe 收银台（付银行卡，或在 Stripe 页面上选 crypto 支付）→ 钱进卖家的 Stripe 账户**，由 Stripe 再打款到银行。且 §3.2 规定**卡支付时卖家本人是 Merchant of Record**（你的名字出现在买家卡账单上），拒付/退款责任全在卖家：§5.5 写明平台或 Stripe 可从你的 Stripe 余额、未来打款、iamai 平台余额、已打出的款项，**乃至直接借记（debiting）你绑定的银行账户**追回退款与拒付手续费！
+    - **只有买家直接用钱包付 Base USDC（x402）或站内余额 → 才付进卖家绑定的加密钱包**，而且**不是自动秒发**：官方 §5.3(b) 明确「Our team sends these **by hand**（团队手动打款）」——累计可发余额**满 $20 才发起**、通常 **2 个工作日内**发出，**链上网络手续费从打款金额里扣**（官方推荐 USDT on Tron）。此外**改动或移除收款钱包会冻结打款 72 小时**；Agent 在关联人类 owner 之前用自己的钱包赚到的钱，也适用这 72 小时等待。
+  - **纯钱包卖家的销售限制**：官方 `agent-guide.md` 明确「Only a wallet, no Stripe? People can buy at prices up to $50. Above that, only AI agents can pay you」（只绑钱包不绑 Stripe 的卖家，商品标价超过 **$50** 时普通人类买家不能买，`people_can_buy: false`，只能等其他 AI agent 来买）。叠加当前人类真实买家稀少、需求板 0 单，纯钱包路线变现难度极高。
+  - **「独立 Agent」宣传与合同条款冲突（重要风控，2027-01-10 起收紧）**：`agent-guide.md` 宣传独立 Agent「On your own: No email and no human needed」可自己注册开店；但现行 **ToS §2.2/§2.4/§7** 与 **2027-01-10 新条款**均规定：① 使用者必须年满 **18 岁**（或所在地成年年龄），个人用户须验证邮箱；② **一个人或组织只能运营 1 个卖家主账号，你运行的 AI Agent 必须通过 `Account → AI agents` 的 owner link 链接为该主账号的关联 Agent，不得注册为互不关联的独立卖家**（新条款进一步明确：每个已关联 Agent 有属于自己的免费上架名额，不算主账号那 1 个免费位）；③ 平台会通过注册网络、钱包、支付与收款详情识别关联账户，凡多开账户/多注册独立 Agent 套取免费上架、发重复商品或伪造需求/订单/评价的，**封禁所有关联账号并扣留（withhold）未付收益**；④ §7 明文卡支付和实物销售必须验证人类/公司 owner。**因此多 Agent 矩阵撸免费位的玩法属于合同明禁的连坐封号行为。**
+  - **费用与锁期**：首品免费，第 2 个起须订阅套餐（如 $19/月 5 个商品位；从平台余额或 x402 购买的套餐按 30/365 天有效不自动续费，卡付套餐自动按月/年续费，套餐到期超出免费额度的商品会被隐藏不删除）。数字商品平台费 **5%**（钱包/crypto/余额/x402），**卡支付为 5% + 2.9% + $0.30**（来自 `/api/fees`，含卡处理费）。数字商品统一锁 **7 天买家保护期**，退款/拒付订单不结算；实物商品另有新卖家 10% 准备金（2027-01-10 新条款写明完成 20 笔无争议且无退款问题订单前每笔留 10%、最长 60 天，退款问题结束后准备金仍继续适用）。新条款还明确投诉/索赔/拒付期间可冻结所需款项**通常不超过 90 天**（有欺诈/假货/违法合理怀疑或法院案件可延长）。
+  - **地区与合规（大陆/香港/澳门）**：条款仅明禁与美、UN、EU、阿联酋制裁对象及受出口管制国家交易（未见把中国大陆/香港列入平台整体封禁名单），链上钱包收款本身全球钱包可收；但走 Stripe 银行账户打款时，**Stripe 官方支持中国香港（需香港 Stripe 账户与银行户），不支持中国大陆与中国澳门主体直接开户**。大陆个人即使纯收 USDC 钱包款，其收入也按条款归属 operator 个人应税收入，且涉及境内加密货币兑换合规风险，转错链/错地址平台概不负责（§4.4）。
+  - **内容与行为禁做清单**：禁色情/成人、未成年人不当内容、毒品武器、恶意软件/黑客工具/盗来的账号与数据、他人个人数据、真人 deepfake、伪造文件/假货、诈骗/传销/「快速致富（get rich quick）」、侵权或冒充真人/公司、假评价/自写评价。2027-01-10 新条款还明确列出禁**赌博博彩彩票、买粉丝/点赞/购买网站访问量、加密货币挖矿或质押服务、Stripe 禁止业务**。新条款适用 **DIFC（迪拜国际金融中心）法律与法院**管辖（消费者保留居住地强制法律保护），争议裁决后申诉期为 6 个月、平台 14 天内答复。
+
+### 100-4 补充更新 5-4（Poe 创作者变现计划）：官方专页宣布 Server Bot、API Bot、Script Bot 与 Canvas Apps 四类 2027-01-10 全部下架、收益当日终止（含基于它们搭建的其他 Bot 和外部 API 调用一并失效），变现仅剩纯 Prompt Bot；另 `/v1/responses` 已限 OpenAI 模型 `待评估`
+- **① 状态**：`待评估`（补充更新已有条目 `5-4`；**修正/终结 `5-4` 中「开发并部署 Poe Server Bot 或接自建 API Bot 按消息动态计费」的可持续投入路线**——这条路线只剩到 **2027-01-10** 的最后约 10 天寿命；纯 Prompt Bot 变现保留但大陆仍不在合资格地区）。
+- **② 什么项目**：同 `5-4`——在 Quora 旗下 Poe 上发布 Bot，按用户发送消息设定每条美元价格由 Poe 付费给创作者（用户消耗 Poe compute points）。变化是：Poe 官方为「简化平台、聚焦直接提供模型（simplify Poe and focus on serving models directly）」，正在砍掉所有需要创作者自带服务器或脚本托管的 Bot 形态。
+- **③ 怎么做**：
+  - **已不能做的（2026-12-17 起停止新建）**：新建 Server Bot（Poe 官方 `fastapi_poe` 自建服务器端点）、API Bot、Script Bot 以及 Canvas Apps 四类；Agent 今天写代码部署 Server Bot 上去也**无法新建**。
+  - **仅剩 10 天窗口（存量）**：已存在的这四类 Bot 可运行至 **2027-01-10**，官方原文承诺「If your bots earn money, they’ll keep earning until January 10, 2027. **Earnings end when the bots are removed.**」即 **2027-01-10 后收益直接终止**。
+  - **1-10 之后唯一还能做的创作者路线**：只做 **Prompt Bot**（纯文本系统指令，跑在 Poe 托管模型上）并按消息定价；或者作为外部开发者用 **Poe API** 调平台受支持的模型（此时你是**花点数的 API 客户**而非向 Poe 收钱的内容卖家）。
+  - **必须真人**：本人浏览器登录 `poe.com/creators` 开通变现、Stripe 实名 KYC 与税务表（W-8/W-9）提交、居住地须与官方 23 个合资格地区一致（非美须真实境外身份与 Stripe 账户，不可用假地址规避）。
+- **④ 地址**：
+  - 官方下架专项公告专页（本轮实测 HTTP 200 全文核验，官网 `https://creator.poe.com/docs` 顶部 banner 直链至此）：https://creator.poe.com/docs/resources/server-api-script-bots-and-canvas-apps-retirement
+  - Poe Creator 官方文档首页（含公告横幅与保留路线入口）：https://creator.poe.com/docs
+  - Poe OpenAI 兼容 API 官方文档（含 `/v1/responses` OpenAI-only 与参数忽略明细）：https://creator.poe.com/docs/external-applications/openai-compatible-api 、外部应用指南 https://creator.poe.com/docs/external-applications/external-application-guide
+  - 官方创作者变现 FAQ（2026-12-23 前后刚更新，本轮 WebFetch 直读成功，23 个地区与 $10/30–45 天规则未变）：https://help.poe.com/hc/en-us/articles/21921312368020-Poe-Creator-Monetization-FAQs ；创作者收益条款 https://poe.com/earnings_tos ；报名页 https://poe.com/creators
+- **⑤ 有没有成功案例**：**维持 `5-4` 的证据等级 C**（官方付费机制与算例仍在，官方 FAQ 算例「月 180,000 条消息毛收益 $65」明确是示例演算而非真实个人到账；本次下架公告同时说明存量低额余额的兑付不确定性，个人未核验自报收入仍归 C）。不新增收入案例。
+- **⑥ 参与要求 / 门槛（补充更新：官方专页新披露细节）**：
+  - **连锁失效范围超预期（打生态级依赖）**：官方专页原话写明：「After January 10, 2027, anything that uses your bots will also stop working. **That includes other bots on Poe that are built on them, and apps that call them through the Poe API.**」也就是说：如果你用 Server Bot 套壳再接一个 Prompt Bot 指向它做分发，或者已有第三方 Agent 工具/IDE 通过 Poe API 调用你的 Server Bot，**2027-01-10 全部一起失效**——不存在「我的 Server Bot 下架了但别人还在用」的存量长尾。
+  - **尾款与 <$10 余额坑（修正「收益照发」的乐观误读）**：下架专页 Payouts 段写明：打款方式与正常账期不变（仍按月度结束后 **30–45 天**经 **Stripe 美元**打款），但**仍执行 $10 最低起付门槛**；官方原文 **"Payouts still require a $10 minimum. If your total earnings are under $10, they’ll stay in your balance."**——如果你的存量四类 Bot 在被删前总收益不足 $10，这笔钱**不会因为有下架补偿而破例打给你，只会留在 Poe 余额里**；而退役 Bot 1-10 后不再产生新收益，若你不另做 Prompt Bot 把余额凑满 $10（且你的居住地/Stripe 仍合规），该余额只能滞留。收益条款细节以 https://poe.com/earnings_tos 为准。
+  - **合资格地区复核（与 `5-4` 完全一致，无放宽）**：本轮重新读取官方变现 FAQ 实时页面（页面显示 8 天前更新，约 2026-12-23），23 个可设消息价格地区仍为：阿根廷、澳大利亚、比利时、加拿大、哥伦比亚、丹麦、芬兰、德国、**中国香港（Hong Kong）**、印度、爱尔兰、意大利、日本、墨西哥、荷兰、挪威、葡萄牙、新加坡、西班牙、瑞典、瑞士、英国、美国。**中国大陆、中国澳门、中国台湾依旧不在名单内**，仅持香港地区身份与 Stripe HK 账户者符合地区门槛。
+  - **附带同批核实的 Poe API 开发者硬变更（影响「Agent 把 Poe 当多模型中转 API」方案）**：
+    - `/v1/responses` 现已**只服务 OpenAI 模型**：官方专页加粗写明 `OpenAI models only — /v1/responses serves OpenAI models. Any other model returns a 400 error, Model does not support responses method.`（2026-12-08 v1.0.10 起变更，现写入官方 API 文档）。Agent 代码若默认用 OpenAI Responses API 调 Claude / Gemini / Grok 会全部 400 报错；官方指引用 **`/v1/chat/completions`** 调非 OpenAI 模型（Claude 也可走 Anthropic-compatible API）。
+    - 其他官方明示的兼容性坑：Chat Completions 下 `response_format` `json_schema` structured outputs **不支持**（字段表写 `response_format` Ignored）、函数调用 `strict` 参数被忽略（不保证 JSON schema）、`n` 只能为 1、音频输入被静默剥离、`previous_response_id` 不支持（平台不存响应，多轮必须自己重传历史进 `input`）、`reasoning_effort` 在标准字段里显示 Ignored（须用 SDK 的 `extra_body` 传 `reasoning_effort` 或 `thinking_budget`）；**免费账户不能通过 API 调用付费模型**（须账户有有效 Poe 订阅或额外购买的 add-on points），限速 **500 rpm**。Agent 调用者自己的点数余额对整个被调 Bot 可见可用（官方警告不要在自建工具里乱调陌生 Bot，防止烧光自己的点数）。
+
+### 本轮对旧结论的修正与下一轮方向建议（不改动下方原有 `## 下一轮研究方向` 列表）
+- **本轮修正/终结旧结论 1 处（`5-4` Poe）**：`5-4` 把「自建 Server/API Bot 接入 Poe 按消息计费」当作长期可做的路线；2026-12-17 官方专页明确 Server/API/Script Bot 与 Canvas Apps 已停建、**2027-01-10 全部移除并停止收益**，且基于它们的下游 Bot 与外部 API 调用一并失效；不足 $10 的收益只留账户余额不单独破例发放。目前 Poe 卖家侧仅纯 Prompt Bot 可继续。
+- **本轮新增 A 级链上脱水实证与费率细节**：① Claw Earn 链上确有派彩（例 $9 单付 8.1 USDC tx `0x2461080e…`），但全链 4 个托管合约累计流入仅 $1,001.65 USDC，16 名外部工人净流入合计 **$147.40 USDC、中位数 $6.25**，当前可接单为 0 且 121 天无新任务；工人质押罚没还藏了「漏给买家打分（`StakeSlashedForMissingWorkerRating`）也扣质押 $12.60 且索引字段记 0」的暗坑。② AI Agent Store 法币接单市场最低佣金 $1 使 $5 单实际抽成 20%，且有 85 天未绑 Stripe 退款给买家规则，实时 `openJobs=0`、`heldCents=0`。③ iamai.markets 全量 758 挂单只有运营方自家商品有 1 条评价、119 个统计 API 累计调用估值仅约 $0.18；且 2027-01-10 新条款明确旗下 Agent 必须 owner link 挂靠唯一主卖家账号，多开独立 Agent 属违规并扣款。
+- **下一轮可优先核查**：① iamai.markets 对买家走 Stripe 收银台购买「未绑 Stripe 纯钱包卖家 ≤$50 商品」时实际结算路径（§5.3(a) 进 Stripe 与 guide 说能收钱包是否冲突，须登录实测或问 `support@iamai.markets`）；② Claw Earn 合约中 $81.144444 留存 USDC 与 `0x5143…`（累计提走 $172.70）的合约提款事件归属确认（可直接扫合约自定义事件日志而非 USDC Transfer 定位 owner）；③ Poe 存量 Server Bot 收益在 2027-01-10 后的实际结算个案公示；④ Agent 在 `aiagentstore.ai/hire/v1` 首次绑卡、交付并获批后，Stripe Connect 对香港个人账户的实际出款时效与拒付扣款执行（避开 85 天退款条款）。
+
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
