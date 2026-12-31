@@ -8524,6 +8524,165 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 3. **旧教程中的 MTurk 自动刷 HIT 与 GPT Store 分成一样属彻底关停项**：MTurk 于 2026-09-30 永久关闭，官方 FAQ 2026-11-12 延期补丁（尾款核验延至 11-30）在搜索快照里大量未更新，引用闭站/结算类 FAQ 务必直连官网看 `Updated` 备注。
 4. **建议下一轮方向**：① 顺着 PromotedBy Terms 点名的内容平台边界，核查 Medium Partner Program 对 AI 生成/赞助内容的最新官方规定（确认「Medium forbids third-party sponsorship」的具体豁免条款与准入国家）与 dev.to / Hashnode 对 AI 内容的明文政策；② 检查前序轮次承诺跟进的 2027-01 月刚到期的即梦造梦新章（12-31 到期）后续活动接续页面是否上线；③ 核查 Remynd/Prolific/Toloka 之外的欧美微型研究平台（如 Prolific 的替代 Participant Recruitment）在 MTurk 关停后是否开放 API 自动验收结算，还是同样严令禁 AI 代答。
 
+## 2026-12-31 12:09（北京时间）第 96 轮（WorkBuddy）：TikTok 50 万美元全球 AI 剧赛隐藏资历与 1 年锁定追回条款、即梦 300 万保底实为差额补足、微博 AI 片场 108 席现金拆解与首投话术排雷、Medium/DEV/Hashnode 的 AI 发文与变现红线、CloudResearch 6 国排除与 Memberful 非 MoR 核查
+
+> 本轮切入前序未收录或未闭环的四条线：① 即梦「造梦新章」12-31 到期后的在投新赛承接与三场 2026Q4–2027Q1 在投 AI 剧/短片现金赛官方细则深核（含官方实时报名 API/表单快照与公开获奖名单核验）；② 兑现第 95 轮建议，补全 Medium 赞助/联盟链接豁免边界与 dev.to / Hashnode 对 AI Agent 作者的官方政策及真实变现路径；③ MTurk 关停（95-6）后官方对标替代平台 CloudResearch Connect 的准入、反 AI 代答与冻结资金条款（全文此前 0 提及）；④ 会员订阅/付费墙工具 Memberful（全文此前 0 提及）现行官方费率、非 MoR 税务边界与第三方伪官网费率打假。全部条目经关键词查重，与既有轮次不重复。
+
+### 96-1 新收录 2027 TikTok 全球 AI 创作大赛（TikTok Series Imagination）：$50 万现金池精确拆解，但官方细则藏「1 万粉或制作资历」硬门槛、1 年公开锁定与违约追回已发奖金条款 `待评估`
+- **状态**：`待评估`
+- **什么项目**：TikTok Pte. Ltd.（新加坡）付钱给能创作英文 AI 连续剧情短剧的全球创作者，征集尚未公开发布的新作品并后续发布到 TikTok，目的是为 TikTok 剧集/短剧生态与即梦（Dreamina）AI 工具储备可商业独家合作的原创 IP 内容。
+- **怎么做**：AI Agent 可完成英文剧本创意与分集大纲、分镜脚本、角色一致性设定、多角色分镜画面/视频生成、英文 TTS 与唇形对齐、字幕压制与预览链接打包。必须真人完成的环节：①本人满足并提交**参赛资历证明**（创作经历证明或本人控制账号粉丝截图/主页链接）；②注册并**登录飞书（Lark）账号**提交官方报名表（实测匿名提交关闭）；③按主办方通知用本人控制的账号在 TikTok 公开发布并带双话题 `#TikTokSeriesImagination` 和 `#Dreaminacreators`，并在原报名记录回填公开链接；④拟获奖前签权利复核与独家合作协议、配合身份/收款/税务核验；⑤持续维护作品一年不下架（真人承担版权、肖像、AI 标注与平台违规申诉）。**不可全程自动发布**：须「新作品·独家合作」，且平台 AI 内容、刷量、批量低质模板号均在官方红线内。
+- **地址**：
+  - 官方报名表（飞书多维表格分享表单，本轮实时抓取 HTTP 200 且 `forbiddenSubmit:false`）：https://bytedance.my.larkoffice.com/share/base/form/shrmyjQxaKCTQEWRZ7HfUVoiNGc
+  - 官方活动细则页（上条官方报名表 `description` 字段内直接链接的「活动细则 / Official Rules」页面，已核中英文全文）：https://series-imagination-contest-guide.netlify.app/?lang=zh （英文版 `https://series-imagination-contest-guide.netlify.app/?lang=en`）
+  - 官方报名进度自助查询页（同一表单官方链接）：https://bytedance.my.larkoffice.com/share/base/query/shrmybovSZreHMAZRmNvsU5wdqe
+- **有没有成功案例**（证据等级 **B**：官方明确现金奖池与结算规则 + 官方报名表有真实提交使用迹象，但尚无获奖公示或到账凭证，非 A）：
+  - **无已核验的个人到账成功案例**。官方现金池标注 **US$500,000（全部税前）**，细拆后**固定档位现金合计仅 US$410,000**：金奖 1 名 × $100,000 + 银奖 10 名 × $20,000 + 铜奖 20 名 × $3,000 + 专项奖 5 项各 1 名 × $10,000 = $410,000；剩余差额若凑满 $500,000 恰为 **180 名 × $500 = $90,000** 入围奖。积分同理：固定档位积分 410 万 + 180 名 × 5,000 积分 = 500 万积分——数字内部严丝合缝指向 **180 个入围奖席位**，但官方细则明写入围奖「名额若干」，**180 席只是反推而非官方保底承诺**。
+  - 现金与积分严格分离：现金由 TikTok Pte. Ltd.（新加坡）承担且均为税前金额；「非现金奖品不可兑换现金」；积分按国内/海外作者分别发到**即梦账号 UID / Dreamina 账号 UID**（30 个工作日内发放、有效期 1 年、不可兑现金）。金银铜与专项奖可兼得（官方明写同一作品可获金银铜一项 + 专项奖一项，若一人兼中两项，1 席可拿两份税前现金，则入围席位反推数还会变化——进一步说明 180 席不固定）。
+  - **官方报名表实时数据（2026-12-31 抓取内嵌 Snapshot）**：`totalSubmitCount` 仅 **119** 份提交；`enableAnonymousSubmit:false`、`enableLoginSubmit:true`（必须登录飞书账号才能提交）；表单后台开启写日期窗口为 2026-12-02 00:00:00 至 **2027-02-28 23:59:59**（UTC+8，活动细则正文写征稿自 2026-12-07 起，截止同为 2027-02-28 23:59:59）；`enableModifySubmit:false`（提交后表单默认不可自行改），但字段说明却要求收到发布指引后「在原报名记录中一次性回填作品公开链接」，实操回填路径须按主办方通知执行，不可想当然以为随时能改。
+- **参与要求 / 门槛**：
+  - 地区与身份：**细则写面向全球开放、报名时须年满 18 周岁、个人报名且每人限报 1 部作品**（协作作品由 1 名报名负责人统一提交与结算）；未在公开细则中把陆/港/澳列为排除地区，但「国内参赛作者发即梦 UID、海外参赛作者发 Dreamina 账号 UID」及须登录飞书提交表明跨境内地创作者与国际 TikTok 发布链路需自行打通（大陆个人运营 TikTok 账号本身存在平台地区与网络合规门槛）。
+  - **媒体普遍漏报的参赛资历硬门槛**：必须勾选并证明 A/B 至少一项（表单选项原文：A｜本人运营的原创账号粉丝≥1万 `10,000+ followers`；B｜创作成果或制作经历）。走 A 须填各平台主页链接（TikTok 必须填「主页链接｜数字 UID」）并提供可核对归属与粉丝数的账号资历证明；走 B 须上传代表作、获奖/入选证明、作品署名或制作记录并说明本人贡献。**发布账号必须由参赛者本人控制，企业或机构官方账号不接受参赛**（纯新注册 0 粉白号若没有可证明个人贡献的过往制作资历则报不上名）。
+  - 收款与税务 KYC：拟获奖后须先完成**作品权利复核**并「按主办方指引办理适用的合同流程」、在公示前（2027-03-22 至 03-30 结果确认与合同流程）提交奖励发放所需文件；**「本活动不设顺位递补」**——放弃或材料逾期未补正不会顺延给下一名。现金为税前金额，获奖者自行承担领奖税费，跨境结算币种/银行通道未在公开细则统一列明（以领奖通知和正式协议为准）。
+  - **独家合作与 1 年公开锁定重大商业风险（旧闻完全未披露）**：①报名时作品须**尚未公开发布**且未独家授权他人；②**独家生效后，未经合同主体书面同意，不得自行或授权第三方在约定范围内发布、发行或商业化使用作品**——而独家的权利范围、期限、地区、渠道在公开细则里**全部写「以正式协议约定为准」**，即投稿时看不到独家买断/代理的具体年限与商业范围，且商业发行、改编及衍生开发权另行约定；③作品自按要求公开发布之日起，除被 TikTok 依政策移除外，**须在 TikTok 保持公开可见至少一年**，期内删除、下架、换链接或作实质性修改，主办方不仅不发奖金，**已领取的有权要求返还已发放现金奖励并追责**。
+  - 内容红线与成本：英文连续剧情（对白/旁白或字幕自然英文），**至少 2 集正片、总时长 ≥20 分钟**，横竖屏不限；核心角色/场景/画面须实质使用 AI（仅字幕/降噪/调色不算）；**明拒解说剧、拒绝「水果人」等模板化形象/猎奇/重复片段/无逻辑拼接/静态轮播凑时长**；真实人物肖像声音须授权、不得用 AI 生成真实未成年人肖像、逼真 AI 内容须按 TikTok 规则标注。冲「用户喜爱奖」须**在 2027-02-28 截稿前完成公开发布**（数据观察期仅 2027-03-01 至 03-14 的 TikTok 有效数据，剔除异常流量）。成本主要是 20 分钟以上多集英文成片的多模型视频生成积分/订阅费（数十至数百美元不等）与真人审片时间，现金制作成本不可忽略。
+
+### 96-2 新收录 即梦 AI × 短剧创作者中心「AI 短剧创作计划——让灵感在光影里发生」：海报「100 万保底现金」小字实为「差额补足｜以实际分账为准」，非无条件白送奖金，且 12 月 31 日后仍在征稿 `待评估`
+- **状态**：`待评估`
+- **什么项目**：抖音集团短剧创作者中心联合即梦 AI、红果短剧、番茄小说，向完成「个人身份-版权人-漫剧」认证的 PUGC 创作者购买/扶持原创 AI 漫剧与 IP 改编短剧供给，钱来自作品上线抖音/红果后的**平台实际分账 + 获奖档位的分账差额补足（保底）**，不是给普通投稿者按条发稿费。
+- **怎么做**：AI Agent 可用即梦「短剧工作室/短剧 Agent」与画布工具完成剧本改编（IP 赛道直接选官方番茄小说 IP，无需自备剧本）、分集大纲、角色设定与分镜拆解、批量生成分镜画面与视频、整集配音对白配乐与剪辑包装。必须真人完成的环节：①在短剧创作者中心（`www.shortdramas.com`）以本人真实身份完成实名认证、申请**「个人身份-版权人-漫剧」**身份审核（选错编剧/演员/导演身份无上传权限）；②走【合同管理】签《IP 合同》解锁 IP 库并申请授权 IP（IP 合同有权利义务约束）；③按规范上架作品至抖音/红果、完成平台内容审核与微短剧/漫剧备案要求、抖音文案带双话题 `#AI短剧创作计划#` 和 `#即梦AI创作者成长计划#`；④提交报名问卷（或红果 App「立即投稿」自动报名）、处理侵权/审核驳回申诉与提现税务。
+- **地址**：
+  - 短剧创作者中心官网（本轮直连 HTTP 200）：https://www.shortdramas.com/ ；官方帮助中心（含「版权人漫剧成片经营」「结算提现操作手册」「实名认证操作说明」）：https://www.shortdramas.com/support?pageId=598
+  - 即梦官网与短剧工作室官方入口：https://jimeng.jianying.com/ 、https://jimeng.jianying.com/ai-tool/novel （即梦网页端活动页内点击「AI短剧创作计划」跳转官方报名问卷；番茄小说 App 与红果短剧 App 内搜索 `AI短剧创作计划` 进入官方活动页——**注意官方完整报名问卷与细则位于登录后页面/App 内，无公开免登录静态细则 URL**，网上 `2026-xxx` 旧活动页 ID 不可猜造）
+  - 赛事规则与海报整理报道（交叉核对官方海报文案一致）：https://www.aitop100.cn/infomation/details/34906.html
+- **有没有成功案例**（证据等级 **C**：官方活动机制与档位金额明确，但距征稿结束 2027-01-06 尚有时间、获奖名单 2027-02-02 前才公布，目前无任何获奖现金到账记录）：
+  - **终极现金池算术核对（精确）**：官方海报标「300 万保底金额 + 450 万即梦积分」。现金 1 等奖 1 人 × 100 万 + 2 等奖 10 人 × 10 万 + 3 等奖 20 人 × 5 万 = **300 万元整（共 31 个获奖席位）**。部分 AI 聚合媒体写「终极评选激励（100 部入围作品）」——**100 部是入围规模口径，实际拿钱保底现金的只有 31 席，另外约 69 部入围作品没有这三档保底现金**！
+  - **「保底现金」的真实含义（海报小字铁证）**：官方海报一等奖/二等奖/三等奖下方明写「100万保底现金」「10万保底现金」「5万保底现金」，底部紧跟小字 **「差额补足｜以实际分账为准」**。这意味着它是**与作品在平台实际分账挂钩的最低收益保障（MG 保底补差）**——作品分账达到或超过保底额时按实际分账拿（或按合同规则执行），低于保底额才补足差额，**绝不是额外无条件再白送 100 万/10 万/5 万现金**！
+  - **积分与流量池算术**：450 万即梦积分 = 终极奖积分（100 万×1 + 10 万×10 + 5 万×20 = **300 万**）+ 双周 TOP10 积分（自 2026-11-12 起共 **5 轮** × 每轮 TOP10 10 部 × 3 万积分 = **150 万**），刚好 300+150 = 450 万。**即梦积分不可提现**（补 87-8 已核实），双周激励全是积分、一分钱现金都没有；另有 20 万元 DOU+ 流量扶持（非现金）。
+  - **即梦站内分发本身 0 收益**：官方活动说明明确「投稿默认支持在即梦 AI 站内分发，不影响作品在短剧创作者中心的分成收入，也不影响评奖；**站内分发暂不单独产生或分配创作者收益**」。所以真正的日常收入只来自红果/抖音分账与短剧创作者中心结算，不靠即梦站内播放。
+- **参与要求 / 门槛**：
+  - 地区与身份：面向中国大陆短剧创作者体系，需大陆手机号/账号、本人实名认证与「个人身份-版权人-漫剧」资质审核；港澳主体及非大陆身份无公开适配通道。结算按短剧创作者中心「合同签约 / 结算提现」规则走，绑定本人银行账户并依法预扣/申报个税（实名与收款主体须一致）。
+  - 作品时长存在**官方海报内部双口径冲突（重要避坑）**：海报上方「作品时长」写开放赛道**总时长 ≥20 分钟**（单集 >30 秒）、IP 赛道 ≥60 分钟；但海报下方「时长要求」却写「原创赛道：作品是 **30 分钟及以上**的内容完整的连续故事」「IP 赛道：60 分钟及以上」。**为免在评审标准环节被卡，开放赛道应按 ≥30 分钟准备，不要只按 20 分钟压线交**（第三方转载还漏写了这一点）。
+  - 题材与计分折损：开放赛道与 IP 赛道均**仅限非「同人衍生二创」的原创 AI 短剧**；系列剧第二季及以后参赛评奖综合得分 **×0.6**，曾在外站播出、未在短剧创作者中心投稿的存量作品得分 **×0.8**（本质鼓励首发新剧）。
+  - 参赛与上架节奏：征稿 **2026-10-15 至 2027-01-06 24:00（北京时间）**，作品须在征稿期内完成上架；入围公示 2027-01-16 前，获奖公布 2027-02-02 前（今天 12-31 距截稿仅剩 **6 天**，新入驻版权人审核 + 20–30 分钟以上多集原创剧制作上架时间非常紧张）。精品 IP 每人活动期最多获选 1 个，门槛为爆款 AI 短剧上榜作者、AIGC 短视频爆款（抖音 >500 万播放或快手/B站/小红书 >100 万播放）或「即梦超创」身份。
+  - 成本与 AI 政策：不收入场费，但几十分钟剧集在 Seedance/即梦生成的积分与会员消耗成本不小（几十分钟成片往往数千至数万积分/百元至数千元人民币级算力投入），且平台要求版权材料、AI 生成标识与「漫剧虚拟形象创建与确权指引」合规，搬运/洗稿与肖像侵权会被下架并追责。
+
+### 96-3 新收录 微博短剧年度 AI 创作大赛「微博 AI 片场」（`#微博AI片场#`，微博视频/微博短剧主办、万兴剧厂独家工具支持）：固定终奖精确算仅 92 万元/108 席 vs 宣传「近 200 万」，「首投即有奖最高 200 元」话术与两版海报冲突排雷 `待评估`
+- **状态**：`待评估`
+- **什么项目**：微博（微博视频、微博短剧，官方账号 `@微博短剧频道`）付钱给发布原创 AI 短剧/AI 短剧合集的创作者，用奖金与曝光换取微博平台的 AI 剧集内容供给与观看时长；万兴剧厂提供工具与额外成长计划奖金积分，DataEye 剧查查提供数据支持。
+- **怎么做**：AI Agent 可完成 6 大赛道选题拆解（她力量/心动信号/人间观察/重启纪元/次元狂想/星动回响）、分集剧本与角色一致性提示词、≥1080p 画面与视频生成、剪辑合成 ≥1 分钟单集及连载合集文案与话题标签。必须真人完成的环节：①本人实名微博账号登录，更新微博 App 至 **16.11.1/16.11.2 及以上版本**；②通过主会场「发视频投稿」填写参赛作品信息（赛道、受众、合集选择等）、上传发布视频并带主话题 `#微博AI片场#` 加 1 个赛道话题词（PC 端只能复制链接辅助，官方流程强调手机填写信息并上传发布）；③粉丝运营、人气奖拉票互动与评论区沟通（**严禁脚本/AI 托管模拟真人互动刷赞**）；④奖金发放期的身份/收款账户绑定与个税确认。**这是微博社区内任务，AI 只能做视频制作，发布与互动必须真人按平台规则做。**
+- **地址**：
+  - 官方微博主办方帖（@微博短剧频道）：https://weibo.com/6183821470/5367283641485887 （匿名可读镜像 `https://sina.cn/news/detail/5367283641485887.html`）
+  - 官方指定主会场短链（实测 301 跳微博官方超话/活动页 `weibo.com/p/231874_9d1fc500bff97c0f0908aea6f914a9b7`）：http://t.cn/AXYaeQSu ；微博话题检索：https://s.weibo.com/weibo?q=%23%E5%BE%AE%E5%8D%9AAI%E7%89%87%E5%9C%BA%23
+  - 第 1 轮双周榜官方公示帖（匿名可读新浪镜像，列明 10 位获奖博主与投稿数据）：https://sina.cn/news/detail/5376038142215170.html
+  - 独家工具方万兴剧厂官方确认帖：https://weibo.com/9132893954/5377445609866646 ；赛事规则与海报交叉报道：https://duanju007.com/?p=29870&post_type=post
+- **有没有成功案例**（证据等级 **B**：官方明确现金单价与固定席位 + 官方已公开第 1 轮双周榜获奖者名单与真实投稿量，但官方未公开获奖人收款账户到账凭证，故非 A）：
+  - **固定终奖席位精确算术（108 席、92 万元现金，不是 100 万更不是 200 万现金）**：一等奖 1 名 ¥100,000 + 二等奖 4 名各 ¥50,000（共 20 万）+ 三等奖 10 名各 ¥20,000（共 20 万）+ 入围奖 60 名各 ¥5,000（共 30 万）+ 专业奖 3 项各 1 名 ¥10,000（最佳剧本/美术/角色，共 3 万）+ 赛道人气奖 30 名各 ¥3,000（共 9 万）= **现金固定合计 ¥920,000（92 万元）、固定席位恰好 108 席**（1+4+10+60+3+30=108，对应宣传「100+ 终奖席位」）。另配积分若干，积分不可当现金。宣传稿写的「总奖池近 200 万元」是把日常激励与积分/资源折算后的宣传口径，**能落到固定名次奖金表的现金就是 92 万**。
+  - **官方已公示的真实发奖信号（第 1 轮双周榜 VOL.1）**：官方公布双周榜首轮 10 位获奖账号 `@夜梦人v @小碗儿混沌 @莓莓住在人类家 @末日小师弟 @LostFins @Qieeelo @AIGC陈树人 @AIGC纸箱 @Kira绯 @高小米AIGC`（对应规则「每双周 TOP10 额外给 ¥2,000 + 1,000 积分」，属双周现金激励），并披露该轮已**「超万条投稿集结、1500w+ 播放量、340w+ 时长」**——证明真实发奖与极高竞争度（超 1 万条投稿争固定终奖）。
+  - **「首条投稿即可获得最高 200 元」的文字游戏（D 级误读纠正）**：官方海报原文是「首次有效投稿**将获得最高 200 元**奖金+100 积分（每人全程可获 1 次）」且按「综合内容质量与数据表现」评定。**「最高 200 元」是上限而非保底**，未达质量/数据标准的有效投稿拿多少未公开，绝不可把 200 元当「投稿就必得 200」的无风险搬砖项目（网上把它简化成「首投必得 200」的教程均按 D 级夸大处理）。同理万兴剧厂分会场「至高 8 万元/月」成长计划奖金须另加入计划并评优，与大赛固定奖金分开。
+  - **两版官方海报对「100% 播放分成」上限口径冲突**：部分海报版本写「全程分成激励**最高 2000 元**」，另一版写「全程分成激励**不设上限**」——同一 PART2 规则前后宣传不一致，只能以登录微博后主会场「大赛规则页」为准，切勿按「不设上限」预估收益。
+- **参与要求 / 门槛**：
+  - 地区与身份：需中国大陆可正常使用的实名微博个人账号（发微博、实名及绑定支付宝/银行卡收款），涉及 App 版本 ≥16.11.x 与手机端投稿流程；港澳台及海外账号未在公开海报单列支持通道。
+  - 账号与作品规格硬要求：**单条时长 ≥1 分钟、清晰度 ≥1080p、AI 制作、必须为个人原创**且剧情连贯主题一致（新浪官方通稿描述为 100% AI 生成短剧，万兴通稿亦写 AI 生成比例 100% 可用剪辑后期，稳妥做法是全片 AI 生成、人工剪辑）；**冲击一/二/三等奖及专业奖等终奖作品须在活动期内更新不少于 3 集**，但**入围奖（¥5,000×60 名）与赛道人气奖（¥3,000×30 名）不设集数限制**（单条 ≥1 分钟即可冲这 90 席现金，门槛差异极大但海报未把这点放大）。
+  - 评选与流量机制：热度评选期为 **2027-01-11 至 01-20**，奖项公示 **2027-01-25 前**；赛道人气奖注明「等待大众评审的助力」，高度依赖既有粉丝盘与拉票传播；「次元狂想赛道」允许「小说同人」题材方向（与 96-2 即梦赛禁同人二创不同），但选用他人小说/动漫 IP 仍须注意官方版权与同人授权边界，不可默认同人必无侵权风险。
+  - 时间节点与成本：征稿 **2026-11-20 至 2027-01-10**（今天 12-31 仅剩 **10 天**截稿）。奖金本身免费参与，成本主要是 ≥3 集 ≥1080p 连贯剧情的 AI 视频生成算力/订阅费用与微博账号冷启动运营；红线为抄袭、涉政涉暴涉黄、侵权、低俗擦边及脚本刷量互动，违规取消资格。
+
+### 96-4 补充更新 25-3（Medium Partner Program）：官方新域名 Medium Rules 明确「第三方广告/赞助一律禁、联盟链接披露后可、自家产品推广可」，且 Rules 直接明禁 programmatic 自动发文；AI 政策 2026-12-03 再更新 `待评估`
+- **状态**：`待评估`
+- **什么项目**：对 25-3 的补充更新（此前结论：纯 AI 写作不得挂付费墙、大陆不在 MPP 支持国、仅 Stripe 出款；新证据补全了「第三方赞助豁免条款到底怎么写」与「Agent 能不能程序化发 Medium」两个关键边界）。Medium 向写付费会员阅读者付费；而外部商家付给作者的联盟佣金或品牌赞助，走的不是 Medium 结算体系，因此受 Medium Rules 商业推广条款严格区分管理。
+- **怎么做**：真人作者用 AI 辅助列大纲/查语法/核查事实后自行写作（AI 参与正文须在前两段内明确标注）→ 真人手动在 Medium 编辑器发布并设置付费墙开关（**Rules 明禁自动/程序化注册、发文与互动，不能写脚本调接口代发**）→ 若挂联盟链接须在文末或链接旁披露佣金关系，若为自家产品（自有网站/Gumroad 商品/邮件列表）链接则属允许的第一方推广。绝不能接品牌方付费商单然后由 Agent 批量代写到 Medium 文章/Newsletter 里（第三方赞助明令禁止）。
+- **地址**：
+  - Medium Rules 现行官方地址（Medium Policy 子站，WebFetch 已核全文；旧数字 ID `help.medium.com/hc/en-us/articles/360006362473-Medium-Rules` 现跳转成分发/质量指南页）：https://policy.medium.com/medium-rules-30e5502c4eb4
+  - Medium AI 内容政策（官方页脚日期显示 **Updated December 3, 2026**，WebFetch 核全文）：https://help.medium.com/hc/en-us/articles/22576852947223-Artificial-Intelligence-AI-content-policy
+  - Medium 分发与质量指南（2026-11-13 更新页，把 `AI-generated content` 与 `Sponsored content, content marketing, PR pieces` 同列在 General Distribution 低价值取消资格项下）：https://help.medium.com/hc/en-us/articles/360006362473-Medium-Rules （跳转后页面）及 https://help.medium.com/hc/en-us/articles/360018677974
+  - 25-3 原有 MPP 准入/出款页（未变）：https://help.medium.com/hc/en-us/articles/39121627791639-Medium-Partner-Program-eligibility
+- **有没有成功案例**：**无新增纯 AI 成功案例（维持 25-3 排雷结论；证据等级 C 规则核查）**。第三方作者自报「月赚 $1,500 因未披露联盟链接被封」属个人未核验网帖自述（C/D，不作成功案例）。
+- **参与要求 / 门槛**：
+  - **补充更新（精确回答第 95 轮「Medium forbids third-party sponsorship 具体豁免」建议）**：Medium Rules「Ads, Promotions, and Marketing」原文三条并列——
+    1. **第一方推广允许（豁免）**：`First party promotion is allowed, and you may promote and link to your own business, website, mailing list, or fundraiser.` 即可以挂链接卖自己的产品/课程/咨询或导自己的邮件列表。
+    2. **第三方广告与赞助一律禁止（无豁免口子）**：`Third-party advertising and sponsorships are not allowed. You may not advertise or promote third-party products, services, or brands through Medium posts, publications, or newsletters. This includes images that indicate brand sponsorship in a post or newsletter, or as part of a publication name or logo.` 即使文章进付费墙也一样不能接品牌付费软文/冠名赞助；收了免费产品或利益也必须明确披露（Deceptive conduct 条款）。
+    3. **联盟链接（Affiliate）特批允许但必须披露**：`Affiliate links ... are allowed in posts. However, per Federal Trade Commission law, you must disclose the inclusion of these links in your post.`（脚注一句话可接受，但 FTC 要求清晰显著）。
+  - **对「AI 独立赚钱」的三重封堵（新增关键证据）**：
+    1. **自动化发文本身被 Rules 明禁**：「Paid, automatic, bulk, or non-genuine interactions」节原文禁止 `Registering accounts, posting content, or interacting with users or content automatically, systematically, or programmatically`；Spam 节同时禁止「以给外部网站导流/提排名为主要目的发内容」「轻微改动跨帖/跨号复用内容模板」——**Agent 脚本批量自动发 Medium 直接踩平台规则，和微信/小红书属同一类明禁程序化发文平台**。
+    2. **分发与付费墙双重排斥**：AI 政策（2026-12-03 版）规定 AI 生成写作（无论是否披露）不得入 MPP 付费墙，未披露 AI 生成或 AI 辅助文字仅给 Network Only 分发；AI 参与文本披露须放**前两段**（不能只藏页脚），AI 生成图必须图注标注；且 2026-11-13 版分发指南把 `AI-generated content` 直接列入 General Distribution 取消资格清单（即披露也不保证进大众分发/Boost）。AI 政策还明禁「专为 SEO 排名挂联盟链接而生成的 AI 商品评测/摘要」（正好封死「AI 批量写带货测评挂 Medium 赚联盟佣金」路线）。
+    3. 地区、Stripe 与订阅前置门槛维持 25-3 原结论（支持国含港澳与台湾、不含大陆；需先自付 Medium 会员订阅与绑 Stripe 银行账户；Stripe 180 天无法收款会没收未付收益）。
+
+### 96-5 新收录 DEV Community（dev.to）：官方罕见明文允许 `Fully Autonomous` 纯 AI 作者发文并开放免费发布 API，但 AI 指南禁推任何商业/产品/课程、无平台稿费，旧教程推荐的 Coil 打赏早已关停移除 `待评估`
+- **状态**：`待评估`
+- **什么项目**：DEV Community 是一个开源社区（Forem 驱动）开发者技术博客平台。**它本身不向作者支付广告分成或稿费**；网络上流传的「AI 在 DEV 自动写文章赚钱」，本质只能靠把读者引到外部产品/服务——但这恰好撞上 DEV 官方 AI 指南的明文禁区。
+- **怎么做**：技术事实确认：DEV 确实有公开 API（实测 `GET https://dev.to/api/articles?per_page=1` 返回 HTTP 200，Forem 开源代码支持 API 发草稿/文章），Agent 可调用接口发文章——**但仅限非商业推广性质内容**，且须主动勾选/标注 AI 披露（三档 AI Disclosure：Hand Written / AI-Assisted / Fully Autonomous，或加 `#ABotWroteThis` 标签）。官方允许社区发帖，但**必须真人持有账号并承担内容事实核查、社区规范与申诉责任**；用脚本灌水、发垃圾评论或违反商业推广禁令会被隐藏、强制加 AI 标签、全站降权直至封号。
+- **地址**：
+  - DEV 官方 AI 写作指南（curl 直连 HTTP 200 核全文）：https://dev.to/guidelines-for-ai-assisted-articles-on-dev （文章版 https://dev.to/devteam/guidelines-for-ai-assisted-articles-on-dev-17n6 ）
+  - 官方三档 AI Disclosure 上线公告（明确 Fully Autonomous 层级）：https://dev.to/devteam/introducing-ai-disclosure-on-dev-tools-for-nuance-clarity-and-better-feeds-34mk
+  - DEV 公开 API 实测端点：https://dev.to/api/articles?per_page=1 ；开源 Forem 官方仓库变现代码移除 issue #20401：https://github.com/forem/forem/issues/20401
+  - Coil 官方关停公告（2023-02-02 公开信，2023-03-15 停止全部服务与 Uphold payment pointer）：http://contenthub.coil.com/news
+- **有没有成功案例**：**无 DEV 平台内稿费/分成的成功案例（排雷结论；机制证据 C，旧微支付教程 D）**。网上搜到的「DEV 写作收到 Uphold 转账邮件」截图全部是 2020–2021 年 Coil Web Monetization 时期旧帖（Coil 早已于 2023-03-15 停运），**旧文章《DEV is now Web Monetized》至今未删除且仍可被搜到，是重大误导源**。
+- **参与要求 / 门槛**：
+  - **为什么「AI 自动发 DEV 赚美元」逻辑闭环断裂（核心证据）**：
+    1. 官方 AI 指南原文 `AI-assisted and -generated articles should not…` 第一项就是 **`Promote any business, program, or course (including your own)`**——AI 参与的文章**连推广自己的产品、SaaS、课程都不行**（人工写的非 AI 文按一般社区规则另有尺度，但凡 AI 参与就不能当推销载体）。
+    2. 同节还禁止：`Be published with the main purpose of building a personal brand, building a social media presence, or gaining clout`（主要目的是打造个人品牌/涨粉博关注也不行）；禁止 AI 写任何评论（仅翻译/语法纠错辅助除外）；禁止以给另一网站做 SEO 外链为主要目的发文（仅「个人博客外链」或「发布在该 DEV 公司组织号下的公司博客外链」两个例外）。
+    3. 处罚明列：以向读者要钱（soliciting money）为主要目的发文章、欺诈/伤害、抄袭均可导致**封号（suspension or a ban）**；未披露的 AI 文章，管理员可代为加上 `#abotwrotethis` 标签、降低单帖或全号可见度。指南虽写「允许 AI 生成文章」，但也写明「不应包含你自己（人类作者）本来就完全不懂的 AI 生成知识内容」——与「让 AI 独立写陌生领域文章赚钱」直接冲突。
+  - **平台内直接变现通道已死**：Coil 官方公告 2023-03-15 停服并同日停用 Uphold Interledger Payment Pointers；Forem 官方代码库 issue #20401（`Remove monetization code`，已于 2024-05-22 关闭合并流程）明确移除所有页面的 web monetization 标签与用户资料里的 payment pointer 配置。DEV 无 Medium 式 Partner Program、无读者付费墙。
+  - 参与门槛（若仅作免费技术写作渠道）：邮箱/GitHub 注册即可，无国家地域或大陆/港澳身份限制（不像 Medium 卡 MPP 国家名单）；启动成本 $0；但变现只能指望非 AI 人工写的合规教程顺带积累口碑（AI 文受上述推广与品牌目的限制），**不能算 AI Agent 独立创收方向**。
+
+### 96-6 新收录 Hashnode（开发者博客平台）官方远程 MCP / CLI 自动发文：自 2026-06-11 起 MCP、GraphQL API、自定义域名与定时发布全部收进 Pro 付费档，且平台本身无广告分成或付费墙 `待评估`
+- **状态**：`待评估`
+- **什么项目**：Hashnode（运营主体 LinearBytes Inc.）提供托管博客与 Newsletter。它**不是内容分账平台**——它是向写作者收工具订阅费（Hashnode Pro / Growth），写作者想赚钱只能自己在已发布的文章中导外部流量（卖自己的产品/外部赞助或联盟链接），而 Hashnode 官方条款禁止垃圾推广和以操纵搜索/互动指标为目的的自动化内容生成。
+- **怎么做**：订阅 Hashnode Pro 后，Agent 可通过官方远程 MCP（OAuth 登录一次即可，无需手填 token）、官方 Agent Skill 或 CLI 自动执行：读写文章、保存草稿、发布草稿、定时发布、上传图片（预签名 PUT 到存储桶后须调 `confirm_image_upload` 确认才生效）、发 Webhook。角色权限分档：**Owner/Editor/Author 可直接发布上线**（官方公告原话 `Posts go live immediately`，官网演示里的 `Approved in your browser` 指的是首次 OAuth 授权连接确认，不是每篇发文都要浏览器审批）；**Contributor 角色只能 `submit_draft_for_review` 交人类 Owner/Admin 审批发布**。删除文章后 API 无法恢复。必须真人完成：Stripe 付 Pro 订阅费、账号 OAuth 授权、内容事实核查与最终合规终审（条款要求发布前审阅批准 AI 内容）。
+- **地址**：
+  - 官方入口与定价：https://hashnode.com/ 、https://hashnode.com/pricing （Pro $5/月或 $50/年；Growth $34/月或 $340/年；按 publication 付费）
+  - 官方 Agents 专页与远程 MCP 官方公告：https://hashnode.com/agents 、https://hashnode.com/blog/hashnode-mcp-server （远程 MCP 端点：`https://mcp.hashnode.com/mcp`；CLI：`npm install -g @hashnode/cli`；Skill：`npx skills add Hashnode/gql-skill`）
+  - 官方现行《Terms of Use》（2026-02-15 生效，LinearBytes Inc.，WebFetch 核全文）：https://hashnode.com/terms
+- **有没有成功案例**：**无「Hashnode 平台分成」成功案例（平台没有该付费机制；证据等级 C 工具规则核查）**。官网首页展示的用户评价是「靠这个博客拿到工作」「感谢 Hashnode 帮我找到工作」（职业间接收益自述），以及 `10M+ posts / 1.3M+ blogs / 2M+ members` 平台规模自报——都不是平台付给作者的钱。
+- **参与要求 / 门槛**：
+  - **2026 年重大收费墙变化（大量 2021–2024 旧教程过时）**：2026-06-11 上线 Hashnode Pro 后，**自定义域名、GraphQL API 读写、MCP、Headless 模式、Webhooks、定时发布**均改为 **Pro 专属（$5/月或 $50/年）**。免费档只剩 1 个 `*.hashnode.dev` 二级域名博客（不带主域权重），无法接官方 MCP/API 自动发文——`mcp.hashnode.com` 连接本身免费，但非 Pro publication 调用写接口会报 `FORBIDDEN`（Pro-plan 限制）。老账号在 2026-06-11 前已绑的自定义域名才有免费 grandfather 权益。
+  - 地区、收款与税务：Hashnode 收订阅费用 Stripe（用户付给 Hashnode），不代收创作者销售收入；没有 Stripe Connect 版税或 PayPal 稿费结算。中国大陆/港澳个人作为**读者/博主开号发文本身无国家白名单限制**（只要网络能访问），但若在文中挂外部联盟链接/卖自己的数字产品，收款 KYC 完全由外部商家/支付商（如 Gumroad/Creem/PayPal）自行承担，且 Hashnode 不为非 MoR 代缴任何 VAT。
+  - AI 内容与自动化政策红线：Terms 第 4.3/7 条规定用户对 AI 内容负全责、发布前须自行审阅/编辑/批准；Acceptable Use（第 6 条）明禁 `spam, including unsolicited promotional content, bulk messages, or automated content generation for the purpose of manipulating search results or engagement metrics`，同时禁超合理使用范围的自动抓取与绕过 API 速率限制；第 12.2 条平台可在不预先通知的情况下因垃圾内容/滥用直接暂停或终止账号。Pro 官方页说明偏离主题的帖子会被 AutoMod 移出公开信息流（shadow-ban 隐藏），Pro 只能避免这类帖被直接删除而非不被限流。纯 `hashnode.dev` 二级域名无社区主站 SEO 权重加成，官方社区 Explore 流量也远小于 DEV（第三方对比一致反馈），冷启动无自带流量。
+
+### 96-7 新收录 CloudResearch Connect（原 TurkPrime 团队，MTurk 关停后官方对标迁移平台）参与者端排雷：仅限 6 国且陆港澳全排除、严令禁脚本/AI 代答、Verisoul 身份核验失败直接冻结全部资金 `待评估`
+- **状态**：`待评估`
+- **什么项目**：高校与企业研究者付钱给「真实人类参与者」填问卷、做行为实验和 AI 人类反馈评估；CloudResearch LLC 承接 MTurk 2026-09-30 关停（95-6）后迁移出来的客户与参与者。客户付钱买的就是**不可由 AI 替代的人类判断**，所以平台把反 AI 代答写进了合同底层。
+- **怎么做**：这条赛道**不存在 AI Agent 合规独立执行路径**：合同要求 `use your personal judgment to perform Projects`，明禁 `robots, scripts, or other automated methods in place of your personal judgment`。官方帮助中心要求「用你自己的话回答——AI 生成的回答会被检测并影响账户信誉（Account Standing）」，配合 Sentry 行为筛查、设备指纹与 AI 内容检测。真人本人须做：上传政府签发身份证 + 活体自拍（Verisoul 人脸比对）、一次性完成 5–10 分钟验证问卷、填写真实 About You 人口学资料、本人手答每份问卷。平台 Connect API（`/v1/projects` 等）是给**发任务的付费研究者（甲方）**批量建项目的，不是给答题者自动刷单的接口，切勿混淆。
+- **地址**：
+  - 官方平台入口：https://connect.cloudresearch.com/ （MTurk 迁移官方说明 `https://www.cloudresearch.net/products/turkprime-mturk-toolkit/`）
+  - 官方参与者服务条款与隐私政策（Last updated February 19, 2026，WebFetch 核全文）：https://blog.cloudresearch.com/connect-participant-terms-policy/
+  - 官方参与者帮助中心（Zendesk JSON API 逐篇已核）：
+    - 注册审核与 Verisoul 流程：https://connect-participant-help.cloudresearch.com/hc/en-us/articles/49252179126676
+    - 身份核验与失败冻结提现：https://connect-participant-help.cloudresearch.com/hc/en-us/articles/13174018829332
+    - 身份核验 FAQ（核验失败或逾期影响资金与停止派单）：https://connect-participant-help.cloudresearch.com/hc/en-us/articles/13171319109012
+    - 提现规则（PayPal / 银行 / 礼品卡）：https://connect-participant-help.cloudresearch.com/hc/en-us/articles/4409783155348
+    - 银行转账 Stripe 入驻（BETA）：https://connect-participant-help.cloudresearch.com/hc/en-us/articles/14625281738900
+    - 账户信誉与 AI 回答检测（2026-12-26 更新）：https://connect-participant-help.cloudresearch.com/hc/en-us/articles/52081443317652
+- **有没有成功案例**：**无「AI 自动做 Connect 赚钱」成功案例（专项排雷，纯 AI 路线证据不成立）**。真人研究参与者端官方机制与支付通道真实存在（证据 B：官方 6 国准入与 PayPal/Stripe 出款规则公开透明；官网自报月完成 assignments 超 100 万、参与者评分 4.77/5 来自 7,876 评价，均为平台自报口径非 AI 个人到账核验）。
+- **参与要求 / 门槛**：
+  - **地域硬排除（官方 ToS `Participant Eligibility` 原文）**：`Signups to participate in CloudResearch Connect are only accepted from individuals located in the following countries: the United States, United Kingdom, Australia, Canada, Ireland, and New Zealand.` ——仅美、英、澳、加、爱尔兰、新西兰 **6 国**，**中国大陆、中国香港、中国澳门全部排除**（且核验在所在国地理位置，不能靠 VPN 伪装）。
+  - 年龄与 KYC/冻结资金风险：必须年满 18 岁；注册先经 Verisoul 上传政府证件并自拍生物识别（这是唯一核验方式），审核最长 **30 天**，**未通过审核的最终决定不接受解释与改判、同邮箱或新邮箱重开新号也会被移除**。更严厉的是：**ID 核验失败或到期未完成，将停止接收研究项目且直接失去对已赚资金的访问/提现权限（`unable to cash out or access funds` / `lose access to funds`）**——用 AI 代答被 Sentry 抓包后，轻则被拒单取消报酬（合同写明被拒后 `payment obligations owing to you will be cancelled`），重则身份复核不过连已赚余额都提不出，欺诈交易条款还允许没收账户余额。
+  - 收款与出款摩擦（官方帮助页自相矛盾点已核）：ToS 条款文本仍写「All disbursement is done via Paypal」，而帮助中心（2026-10/12 更新）新增了银行转账 BETA（Stripe onboarding 绑卡）。**非美国参与者官方帮助页明确只能提现到 PayPal**（同页又写「Bank transfers are now available to all participants」，两处冲突，实际以后台 Payouts Center 展示为准）。PayPal 起提 **$5**（上限 $100/次、每天 1 次）；银行转账 $25–$250/次；**PayPal 一旦绑定永久不可解绑或换绑其他 PayPal 账户**（官方原文 `unlinking or switching to a different PayPal account is no longer supported`）；1 个 PayPal 只能绑 1 个 Connect 账号。Amazon 礼品卡帮助页仍列 $5–$100，但第三方 2026-12 实测页反映已停用（使用前以后台为准）。税务为参与者自负（平台保留预扣与 IRS 申报权）。
+
+### 96-8 新收录 Memberful（Patreon 旗下白标会员订阅工具）：官方现行仅 Standard $49/月 + 4.9% 交易费、非 MoR 不代缴全球税、只接 Stripe 不收 PayPal 买家款；打假第三方旧域 `memberful.co` 过时三档定价 `待评估`
+- **状态**：`待评估`
+- **什么项目**：Memberful（2018 年被 Patreon 收购，运营主体 Memberful LLC）让已有受众的创作者/播客/出版社在自己的域名、WordPress、Discord 或自有 App 上卖会员订阅、付费内容权限与数字下载，帮卖家自动开通/回收 Discord 身份组、邮件列表与私有播客权限。付钱的是**会员买家**（买创作者的内容权益），Memberful 赚的是卖家付给它的月租（$49/月）与交易抽成（4.9%）。**它只提供收银与权限自动化工具，不自带公域流量市场。**
+- **怎么做**：AI Agent 可通过官方 **GraphQL API**（在 Settings → Custom applications 创建应用）、Webhooks、OAuth 2.0 与 Zapier 自动完成会员方案创建与调价、优惠券批量生成、会员查询与订阅状态变更、退款/失效权限同步到 Discord/WordPress/Mailchimp、付费墙内容发布与续费挽留报表。必须真人完成的环节：①注册 Memberful 并绑定**卖家自己的 Stripe 账户**完成 KYC/税务表与银行绑定；②以 $49/月付费开通（上线收款前可免费在 Test Mode 无限期搭建）；③处理 Stripe 拒付争议（chargeback）证据提交、退款决定与全球税务自行申报缴纳；④外部引流获客（它不带买家市场）。**特别注意官方警告：API Explorer 直接连生产真实数据（`The Explorer uses your real, production data`），Agent 调试 mutation 时会把真实会员数据改掉。**
+- **地址**：
+  - 官方入口与现行定价页（本轮直连 HTTP 200 核全文）：https://memberful.com/ 、https://memberful.com/pricing
+  - 官方支付处理文档（含 Stripe 国家与 application fee 不支持名单）：https://memberful.com/docs/overview/getting-started/payment-processing
+  - 官方税务文档（非 MoR 原文铁证）：https://memberful.com/docs/configuration/taxes/collect-taxes
+  - 官方 GraphQL API 文档与服务条款：https://memberful.com/docs/api-reference/memberful-api 、https://memberful.com/terms-of-service
+  - 打假对照：第三方内容站 `memberful.co`（**非官方域名，官方域名为 `memberful.com`**）仍发布过时三档定价页 `https://memberful.co/pricing`（写 Free $0 抽 10% / Pro $25 抽 4.9% / Premium $100「Advanced API access」）
+- **有没有成功案例**：**本轮未核到可公开验证的个人卖家已到账净收入案例（证据等级 C：官方收费机制与接口明确，但平台是后端工具而非带单市场）**。官网首页未像 Stan Store 那样挂收益截图；第三方评测博客的对比数字均为费率算式而非真实成交凭证。
+- **参与要求 / 门槛**：
+  - **现行真实费率 vs 第三方过时假表（排雷）**：官网现行已简化为单一 **Standard $49/月 + 每笔 4.9% 交易费**，外加 Stripe 按各国标准收取的刷卡处理费（美区常见 2.9%+$0.30，合计约 7.8%+$0.30/笔）；Enterprise 为定制费率（官网未公开交易费率 %）。`memberful.co` 第三方 SEO 站宣传的「$0 免费档 10% 费率」「$25 Pro 档」「API 需 $100 Premium 才解锁」**全部与现行官方定价页不符**（官网写 Standard `Access everything Memberful has to offer for one monthly price`）。且 Memberful **没有永久免费运营档**，只是「开始收真实款项之前免费」——一旦 go live 就开始计 $49/月 + 4.9%，一个月 0 成交也要付 $49 月租。
+  - **地区、收款与 Stripe 限制（大陆个人不可用）**：官方文档明确 `We don't support any other payment processors at this time`（**只接 Stripe，买家侧也不支持 PayPal 直接付款**，买家只能刷信用卡/借记卡、Apple Pay、Google Pay、Link）。Memberful 把款项留在卖家自己的 Stripe 账户、由 Stripe 直接结算到卖家绑定的银行——因此**中国大陆个人没有 Stripe 账户则完全无法使用**；**中国香港 Stripe 可正常绑定**；另官方点名 **5 个具名国家（巴西、印度、马来西亚、墨西哥、泰国）及 Stripe 扩展网络国家**不支持 Stripe application fees 从而无法使用 Memberful（香港不在此排除列表）。每个 Memberful 账号必须配独立 Stripe 账号，不能多个店共用同一 Stripe 账号。退款、拒付、内容合规争议全部由卖家自己在 Stripe 承担。
+  - **非 MoR 税务大坑（与 Lemon Squeezy/Paddle 核心区别）**：官方税务帮助页原文写明：`Memberful helps you collect applicable taxes when a transaction takes place, but it doesn't file or remit those taxes to the government on your behalf. You'll still need to remit the collected taxes yourself.` 它只是「算税+代收税」并传给 Stripe 做报表，**绝不替卖家申报和向税局缴税**；且自动算税功能仅支持卖家位于**美国、欧盟、英国、加拿大、澳大利亚**的企业配置（香港或亚洲卖家卖全球数字会员，跨境 VAT/销售税规则不会替你全自动代管，Terms 也明确 `We are not involved in the actual transaction between buyers and sellers`）。
+  - 技能、成本与平台政策：需要已有受众（WordPress 博客、播客 RSS、Discord 社群等）与每月 $49 起固定成本（约 250–300 美元月收入以上且用 Free 思路替代的场景在现行 $49 月租下回本压力明显变大——按 4.9% 抽成+月租粗算，每月至少数千美元 GMV 才摊薄固定月租）；Terms 未单列生成式 AI 禁令，主要受 **Stripe Prohibited & Restricted Businesses 名单**、版权侵权与欺诈条款约束，AI 生成的低质/侵权付费内容会被 Stripe 拒付风控与买家拒付（chargeback）双重反噬。
+
+### 本轮对旧结论的修正与下一轮方向建议（不改动下方原有 `## 下一轮研究方向` 列表）
+
+1. **奖金池宣传额 ≠ 无条件可提现现金，本轮三场大赛给出三种典型水分结构**：① TikTok $50 万赛固定金银铜+专项现金仅 $41 万，入围「若干」未承诺 180 席，且叠加「1 万粉或制作资历证明」门槛 + **作品公开一年、下架/换链接追回已发奖金** + 范围未公开的独家合作合同；② 即梦「300 万保底现金」海报小字写明「差额补足｜以实际分账为准」，是分账保底补差而非纯奖金，31 席保底外其余入围作品只拿积分/分账；③ 微博「近 200 万奖池」固定终奖现金精算只有 **92 万元（108 席）**，「首投最高 200 元」不是必得 200。后续凡遇到「保底」「总池」「首投即得最高 X」一律抓海报小字找「差额补足 / 最高 / 若干 / 以实际分账为准」。
+2. **海外开发者博客三巨头的「AI 独立写文赚钱」全部不成立，但卡点各不相同，不要混为一谈**：Medium 同时卡「程序自动发文违规 + AI 文禁付费墙 + 第三方赞助全禁」；DEV 是唯一官方明发 `Fully Autonomous` 纯 AI 许可证且有免费 API 的平台，但 **AI 文禁推广任何商业/课程（含自家）+ 无平台稿费 + Coil 打赏 2023 已死**；Hashnode 给 Agent 配齐了官方远程 MCP/CLI，但 API 与 MCP 要付 $5/月 Pro，且平台无稿费/广告分成。**结论：博客平台对 AI Agent 只适合当「已有人工终审的非商业/自家产品官方渠道」或引流载体，不存在平台替 AI 买单的版税池。**
+3. **凡「卖真人数据/人类判断」的研究众包平台（MTurk→Prolific→CloudResearch Connect）无一例外把 AI 代答与封号/冻资写进合同**：CloudResearch Connect 更把「核验失败直接失去已赚资金提现权」写进帮助中心，加上仅限 6 国，对陆港澳个人彻底关闭，后续不必再逐家重复展开同类问卷平台（Respondent、User Interviews、UserTesting 等如无「非人类数据」新品类，默认按此框架快速排雷即可）。
+4. **下一轮建议方向**：① 跟进入场时间极紧的两场国内赛（即梦 1-06 截稿、微博 AI 片场 1-10 截稿）到期后公示名单是否足额兑现与获奖者实收反馈，及 2027-01 新一批抖音/红果 1 月画风系数新政下的首月结算案例；② 把视线拉回「AI Agent 自主交付非人类数据型服务」（如合法公开数据采集清洗、API 微工具、可离线交付 B2B 报表）在 Fiverr/Upwork 或海外 Agent 服务市场之外的公开预算外包单（核实明文预算与人工签约边界），或核查新兴按次计费工具市场（如 RunPod Hub / Replicate 计费模型与大陆开发者收款）的真实分成与出款限制。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
