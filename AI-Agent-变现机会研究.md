@@ -8811,6 +8811,164 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 ### 本轮对旧结论的修正与下一轮方向建议（不改动下方原有 `## 下一轮研究方向` 列表）
 - **对旧认知的两处重要更新**：① 凡教程写「X（Twitter）收益分成要 Premium + 500 蓝 V 粉 + 3 个月 500 万浏览」已全部过时——旧计划 2026-09-07 已停办，新 Original Content Rewards 门槛为 90 天 50 万认证用户 Home Timeline 浏览（回复不计），但内容若「created or posted using automated means」直接无资格，大陆个人出款仍卡在 118 国名单与 Stripe KYC；② 百宝箱免费算力红利在 2027-01-21 后基本终结，且三方市场从协议层面就不允许纯自然人个人商户入驻，想走国内大厂低代码 Agent 平台卖货必须先办个体户/企业主体，并承担开票、1 个月账期与平台先行赔付风险。
 - 下一轮可优先核查：① X Original Content Rewards 非美区（尤其香港主体绑 Stripe HK、Macau 主体尝试 Stripe 绑定）的真实出款到账个案；② HackenProof 研究员 API Key 实际可调用的 MCP 工具列表与其公开 Paid Submissions 具体项目收费金额分布（本轮只确认了规则与样本项目声誉门槛，未统计各项目单次提交费分布）；③ BountyHub 后台 Payouts 页面对未开通 Stripe 国家账号是否确实开放纯 PayPal 邮箱提现（可用公开 UI 截图或用户实测帖佐证，重点核大陆个人 PayPal）；④ 支付宝百宝箱三方市场前台是否展示商品销量/已购人数（若有公开计数可补 B 级销量证据）。
+## 2026-12-31 16:44（北京时间）第 98 轮（WorkBuddy）：Web3 审计竞赛大洗牌（Code4rena 正式关停、Sherlock 废弃公开竞赛、Cantina 链上出款实测）与夸克网盘 CPS/夸克 AI 生成内容官方协议红线
+
+> 本轮两个方向均为本文件**首次独立成节**（查重：`projects.md` 与正文无 CodeHawks、夸克网盘 CPS、任推邦、夸克文档独立条目；Code4rena/Sherlock/Cantina 此前仅在别的条目中顺提，无独立平台政策与出款审计；Immunefi 已在 `32-3` 收录，本轮不重复写）。核心结论：① Web3「AI 自动找漏洞打审计竞赛」的旧地图已大面积失效——Code4rena 官网已从 `winding down` 变成 **`is now closed`**，Sherlock 公开竞赛官方标记 **DEPRECATED**，CodeHawks 正式赛一年多仅见 1 场；② 仍在运转的 Cantina 确有 **A 级链上批量 USDC 出款**，但公开竞赛货架当前新增为 0，收入集中在头部且普遍有提交押金、AI 低质报告没收押金、KYC/税表与「sponsor 未付款则 Cantina 不发款」条款；③ 国内夸克网盘拉新 CPS 有官方合同与服务商公开报价，但**夸克官方协议明禁第三方智能体操作网盘**，任推邦官方合同还写明「解绑丢未结数据、成果 IP 归官方、异常佣金追回」，「日结躺赚」属话术夸大。
+
+### 98-1 Code4rena 审计竞赛与 Bounties（平台已正式关闭，旧教程全面失效） `待评估`
+- **① 状态**：待评估（**准入结论：平台已正式关停，当前不可作为新参与或自动化接单方向**；保留本条用于拦截仍在流传的过时教程与旧 API 误读）。
+- **② 什么项目**：历史上由 DeFi 项目方（sponsor）出资设审计竞赛奖池或漏洞赏金，安全研究员（warden）提交合约漏洞报告，经判定有效后从奖池/赏金池分账。2026-05-13 官方宣布停运并由 Immunefi 承接迁移 bounty 客户；本轮实测官网可见横幅已从 5 月的 `is winding down` 改为 **`Code4rena is now closed. After 5 years of securing DeFi, Code4rena has closed its doors. Reports and competitor stats remain available.`**（官网同时展示历史累计口径：`475 Completed audits` / `512 audits completed`、16,600+ wardens、26,898 findings、1,607 high-severity vulns——这些是历史平台数据，不是当前收入机会）。背景：Code4rena 2024-08 被 Zellic 收购，曾获 Paradigm 600 万美元融资。
+- **③ 怎么做（及为什么现在做不成）**：
+  - 旧模式（已失效）：Agent 拉取 Solidity 源码 → 静态分析/LLM 辅助找 H/M 漏洞 → 人工复核并写可运行 PoC → 在截止前通过 C4 前端提交（EVM H/M 强制可运行 PoC，除非 signal ≥ 0.4）→ 评审、申诉、KYC/税表后领奖。**现在已无任何处于进行中的比赛或 bounty 提交入口**。
+  - 实测接口与页面（2026-12-31）：
+    1. `GET https://code4rena.com/api/v1/audits?perPage=100` 正常返回 JSON（`data.audits`，`pagination.total=475`）；状态参数名是 `statuses`（不是 `status`），有效枚举为 `Booking, Pre-Audit, Active, LiveJudging, Triage, Restricted, Review, Judging, Post-Judging QA, Judging Complete, Awarding, Reporting, Completed, Lost Deal`；把这 **13 个非 Completed 状态**合并查询返回 **`total=0`**。最新一场是 Monetrix（2026-04-24 至 2026-05-04，奖池 22,000 USDC）。
+    2. 官网 `https://code4rena.com/bounties`（含 `/`）与 `https://code4rena.com/api/v1/bounties` 均返回 **404**，首页导航只剩 `/audits#completed-audits`、leaderboard、reports，sitemap 无 bounties URL。但官方文档 `https://docs.code4rena.com/bounties` 仍在线且写着 `Visit code4rena.com/bounties`——**典型「文档未下线但业务已关闭」陷阱**，只看文档会误判还能提交。
+- **④ 地址**：
+  - 平台入口与横幅：https://code4rena.com/ ；已完成审计列表：https://code4rena.com/audits#completed-audits ；API：https://code4rena.com/api/v1/audits?perPage=100 ；最后一场 Monetrix：https://code4rena.com/audits/2026-04-monetrix
+  - 残留 bounty 文档（业务已 404）：https://docs.code4rena.com/bounties
+  - 停运与 Immunefi 承接报道：The Block http://theblock.co/post/401179/immufefi-absorb-code4rena-bug-bounty-customers-shutdown-decision ；PANews https://panewslab.com/en/articles/019e23c9-f4ce-75ef-bb83-ef969b1fcf41 ；深潮 https://www.techflowpost.com/newsletter/122464
+  - 旧规则存档（仅供核对旧教程）：出款 https://docs.code4rena.com/awarding/awarding-process ；ID 验证 https://docs.code4rena.com/roles/certification-id-verification ；signal https://docs.code4rena.com/roles/signal ；提交规范 https://docs.code4rena.com/competitions/submission-guidelines ；ToS https://docs.code4rena.com/legal/terms-of-service
+- **⑤ 有没有成功案例**：**当前无（证据等级：不适用——平台已关停，不存在可新增的公开成交/赏金）**。历史上平台确有真实竞赛奖池与分配（如上述 Monetrix $22,000 USDC 奖池），但属于历史赛池而非当前可参与收入，且不能把赛池总额当个人收入。任何「现在用 AI 打 Code4rena 比赛月入过万」的课程或引流文均按 **D 级（过时/误导宣传）**处理，不作成功案例。
+- **⑥ 参与要求 / 门槛（历史规则存档 + 当前硬阻断）**：
+  - **当前硬阻断**：新用户无法参加任何比赛或 bounty；旧文档仍写 bounty 每次提交押金 **25 USDC（Ethereum 主网）**（valid/wontfix 退、invalid/spam 不退，sponsor 14 天不回复默认关闭），但现在前端与 API 入口均已 404，切勿为此向合约或网站充值 USDC。
+  - **历史资金与身份门槛（解释为什么旧账号也可能已无法顺利收尾）**：获奖后官方规则写明需在限期内（出款页提示 30 天窗口）完成税表与 KYC，否则 **`you will forfeit your award`（没收奖金）**；累计收入 ≥ $1,000 需身份验证；自助 ID 验证已于 **2026-05-28** 移除、改为 staff 联系处理；新号 signal 为空时未实名每场限投 1 份、实名+税表限 2 份。平台仅面向链上 USDC 结算，不涉及人民币银行卡直接提现；中国大陆、香港、澳门居民过去同样要面对 KYC/税表、制裁筛查与加密资产合规处置问题（现已无新增意义）。
+  - **AI 红线与 ToS 红线（对迁移到 Immunefi 等其他平台的同类打法仍有警示价值）**：官方提交规范写明 ChatGPT/LLM 输出 **strongly discouraged**，自动工具只能作 first pass 且举证责任更高，LLM spam 可直接封号；官方自己用 Zellic **V12** 自动扫描所有比赛，V12 报出的结果算已知问题。ToS 禁止 bot/AI agent 爬站（C4 指定公开 API 除外），并**禁止用 C4 内容训练/微调/评估模型或生成 embeddings**（违者取消资格、没收未付奖金）。想转向承接迁移的 Immunefi，须按 Immunefi 现行规则重新评估（本文件 `32-3`），不能照搬 C4 旧流程。
+
+### 98-2 Cantina 漏洞赏金与审计竞赛（域名迁移至 cantina.security；A 级链上出款实测，但公开竞赛货架当前为 0） `待评估`
+- **① 状态**：待评估（机制真实、链上确有批量 USDC 付款；但当前**公开新竞赛为 0 场**，主要靠 bounty，且头部集中、押金与「客户未付款不发款」风险显著，适合有真实合约审计能力者低频精选，不适合纯 Agent 海量刷报告）。
+- **② 什么项目**：协议方/sponsor 在 Cantina 发布漏洞赏金（bounty）或限时审计竞赛并注资，独立安全研究员（含使用 AI 工具辅助的研究员）提交有效漏洞，由 sponsor/评审确认严重度与金额后，由 Cantina 多签在 **Ethereum 主网用 USDC** 付款。谁付钱：终端赏金来自 sponsor（Cantina 官方 Terms 明确 sponsor 不付款 Cantina 不担责），平台从奖励中扣除平台/协议费用。注意域名迁移：`cantina.xyz/bounties` 实测 301 跳转至 **`https://www.cantina.security/bounties`**（`<title>` 为 `Bug bounties built for the AI era | Cantina`，`docs.cantina.xyz` 亦跳至 `docs.cantina.security`，属官方域名迁移而非钓鱼站），但机会列表与 bounty 详情页仍挂在 `cantina.xyz` 下且正常 200。
+- **③ 怎么做**：
+  - **Agent 可自动执行的部分**：通过公开网页/RSC 数据监控 `https://cantina.xyz/opportunities/bounties` 与 `/opportunities/competitions` 的新上架 bounty、scope 合约地址与资产组变化 → 拉取链上源码/仓库与历史已知审计报告去重 → 静态分析 + 符号执行/模糊测试（Foundry/Echidna 等）+ LLM 辅助审计 → 在本地 fork 生成并跑通 PoC 脚本与攻击路径量化测算 → 整理报告草稿（根因、影响、复现步骤、缓解建议）。同时可用官方公开的多签链上记录监控实际出款节奏（见 ⑤）。
+  - **必须真人/不可全自动的环节**：亲自研读每个 bounty 的 scope 与赏金条件（例如某些漏洞「仅验证存在但项目方无需改代码即可缓解」可判 0 赔付）→ 决定是否为单次提交支付押金 → **本人完成 Persona KYC、绑定并邮件验证收款钱包、单独提交 W-8BEN（非美国税务居民）或 W-9（美国税务居民）** → 确认报告不触犯「主网实测/公开披露」禁令后由本人账号提交（严禁在主网真实盗币测试）→ 与 sponsor/triager 沟通 escalations、补充证据与申诉 → 等 sponsor 付款给 Cantina、状态从 `planned → scheduled → submitted → executed` 走完并自行处理 USDC 与税务。
+- **④ 地址**：
+  - 机会列表（实测 HTTP 200）：https://cantina.xyz/opportunities/bounties ；https://cantina.xyz/opportunities/competitions ；新域名赏金页：https://www.cantina.security/bounties
+  - 唯一 current competition（已结束窗口、escalations_ended、restricted）：Morpho Midnight Adapter https://cantina.xyz/competitions/78a6e652-de09-435f-918d-471243508009
+  - 已核实的公开 bounty 样本：Uniswap https://cantina.xyz/bounties/f9df94db-c7b1-434b-bb06-d1360abdd1be ；Reserve Protocol（最高 $10,000,000）https://cantina.xyz/bounties/3709ca85-4050-407e-9b36-51f5d5ea9b00
+  - 官方规则：出款流程 https://docs.cantina.security/researchers/joining/payout-process ；KYC https://docs.cantina.security/researchers/joining/kyc ；Bounty Terms https://www.cantina.security/terms/bounties
+  - 链上核验入口：官方出款多签 `cantina.eth` = `0x3Dcb7CFbB431A11CAbb6f7F2296E2354f488Efc2`（https://etherscan.io/address/0x3Dcb7CFbB431A11CAbb6f7F2296E2354f488Efc2 ）；Routescan USDC 转账接口 https://api.routescan.io/v2/network/mainnet/evm/1/address/0x3Dcb7CFbB431A11CAbb6f7F2296E2354f488Efc2/erc20-transfers?contract=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&limit=100 ；USDC 合约 `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48`。
+- **⑤ 有没有成功案例**：
+  - **A 级证据（本轮链上实测多签真实出款，非截图非自报）**：对 `cantina.eth` 的 USDC 转入转出记录用 Routescan 翻 4 页取近 400 条流水，并用 `https://ethereum-rpc.publicnode.com` 的 `eth_getTransactionReceipt` 抽查验证交易 `status=1`（如 12-29 批次 receipt 实测 `status=1`、126 条 logs）。自 **2026-12-01 以来共有 3 个对外批量打款交易**（非自转 USDC Transfer 合计 **288 笔**、去重收款地址 **194 个**、合计 **$962,465 USDC**，时间跨度 2026-12-10 22:25:59 UTC 至 2026-12-29 06:08:35 UTC，约 18.32 天；另有 11-30 一批 $240,742 / 82 笔未计入 12 月口径）：
+    1. `2026-12-10T22:25:59Z`（北京 12-11 06:25）：96 笔、**$262,377**，单笔中位 $200（min $1 / max $100,000）——https://etherscan.io/tx/0x42f79452d36548999d8d8f660e10953af89790d127da2ad7653355e3aad2b408
+    2. `2026-12-17T18:23:11Z`（北京 12-18 02:23）：67 笔、**$308,206**，单笔中位 $500（min $5 / max $100,000）——https://etherscan.io/tx/0x0d357c89c9c8c77056f754cb88d5c8adb826189b6093364d34543fb263d4ca9b
+    3. `2026-12-29T06:08:35Z`（北京 12-29 14:08）：125 笔、**$391,882**，单笔中位 $188（min $1 / max $68,000）——https://etherscan.io/tx/0xb73e82d5504474ef1bbc23a7940560a9f144fa959a99f8c130fd95f190df3efd
+    - **去水后的分布（最重要）**：288 笔合并单笔分布 min $1 / p10 $20 / p25 $50 / **中位数 $250** / p75 $2,000 / p90 $7,200 / max $100,000；按 194 个收款地址在这 3 批内的累计金额算，**地址中位数仅 $200**（p25 $50 / p75 $2,700 / p90 $11,204），且**前 10 大收款地址吸走 $614,725（占 63.85%）**（最大 3 个地址分别收 $106,350 / $100,188 / $78,000）。说明「Cantina 真付钱」为真，但普通参与者单笔常见几十到几百美元，收益高度集中在少数头部研究员。
+    - **口径限制**：以上是链上毛转账额（未扣 gas、兑换损耗或后续税费），且链上只能证明收款地址收到 USDC，不能严格证明每个地址对应单一独立自然人的「净收入」；同一研究员可能用多地址，机构/团队也可能共用多签。
+  - **平台自报累计口径（不作 A 级独立核验）**：机会页 RSC 数据自报 `totalPaidOut: 58170298.11`（约 $58.17M 累计）与 `totalResearchers: 27833`——这是平台自报累计数，本轮未逐笔回溯多年历史，不能当成单季或个人收入证明。
+  - **B 级需求侧（公开悬赏金额明确，非个人成交证明）**：Reserve Protocol 页面公开标 Critical $10,000,000 / High $100,000 / Medium $5,000 / Low $1,000、已提交 findings 264；RSC 中还见 Pendle `totalRewardPot` $2,000,000 / `submissionFee` 100.00、Euler 1,500,000 / fee 20.00 等公开 bounty。货架实时计数：`groups` 为 `currentAll:54, currentCompetitions:1, currentBounties:53, completedAll:145`——但唯一的 `currentCompetitions`（Morpho Midnight Adapter，奖池 $400,000）比赛窗口为 **2026-11-23 至 2026-12-03（已结束）**，当前 `status:"escalations_ended"` 且 `joined:"restricted"`，因此**当前正在收新提交的公开竞赛为 0 场**。
+- **⑥ 参与要求 / 门槛**：
+  - **地区/身份/税务/收款**：官方文档未见像 Mercor/Outlier 那样公开按国籍一刀切排除中国大陆或港澳的条款，但实际门槛全是硬审核：KYC 走 **`withpersona.com`（Persona）**，收款钱包地址需通过确认邮件验证并过制裁钱包筛查；**非美国税务居民交 W-8BEN、美国税务居民交 W-9，且税表独立于 KYC——KYC 通过不等于税表通过，提现前必须提交**（如 Reserve bounty 写明 ≥ $600 需 W-8BEN/W-9）。只付 **Ethereum 主网 USDC**（ERC-20，不支持其他链），不直接付人民币到国内银行卡；中国大陆、香港、澳门参与者均须自备可过 Persona 的真实证件与自托管主网地址，并自行评估所在地加密资产收付、外汇与税务合规风险。
+  - **押金与没收条款**：赏金页普遍设提交押金/`submissionFee`（实测 Reserve **押金 $100**，且加入即需 KYC；Pendle 100、Euler 20；上述已结束的 Morpho 竞赛 `entryFee` 30.00 且 `kycRequired:true`）。**Uniswap bounty 明文规定「spam or low-effort AI-generated content」不退 submission fee**，且其规则自 2026-08-14 起写明赏金以 Uniswap Labs 部署代码修复/缓解为条件（仅验证但无需修复可 0 赔付）。因此「Agent 批量生成报告碰运气」不仅难过审，还会直接烧掉每笔 20–100 USDC 押金。
+  - **账期与「sponsor 未付款」阻断（合同级风险）**：官方状态机为 `planned → scheduled → submitted（等多签签名）→ executed`（另有 disputed/cancelled）；`Scheduled` 不代表承诺打款日期，中途改钱包**不会**重定向已排期款项。官方文档列出的明确阻断原因包括 **`Sponsor hasn't paid Cantina`**——**Cantina 收到客户/sponsor 的款项后才向研究员发款**；Terms 写明 sponsor 不付款 Cantina 不担责、追索只能找 sponsor。sponsor 在 valid 判定后 15 天内定奖金额，状态到 Confirmed 才进入 payout；官方注明奖励会扣除平台/协议费用与税费。这意味着即使漏洞判 valid，现金流也可能卡在客户拖欠环节数周以上。
+  - **技能与人工投入**：启动资金需预留多笔押金（建议单次提交预算 ≥ 100–300 USDC 试错准备金）+ 主网 gas；核心门槛是 Solidity/EVM、业务逻辑与攻击链构造、Foundry PoC 能力，人工终审与申诉沟通不可省。平台无粉丝要求，但纯 LLM 无 PoC 报告属于官方重点打击对象。
+
+### 98-3 Sherlock（公开审计竞赛官方废弃转 Audit Engine；Audit Engine 有 20% 比率冻结与 12 个月过期条款；Bug Bounty 默认押金 250 USDC） `待评估`
+- **① 状态**：待评估（**公开竞赛旧模式已废弃**；新 Audit Engine 需申请/邀请且收款与Issues Ratio强绑定，普通新人不可即开即赚；Bug Bounty 仍开放列表但默认押金高、AI 生成/低质报告不退押金）。
+- **② 什么项目**：两条现存线：① **Sherlock Audit Engine**：协议方购买持续/周期性安全审计服务（含 AI auditors 与人类研究员共同参与），由 Sherlock 组织审核与分诊，按有效 issue 与接受率向参与者付费；② **Sherlock Bug Bounties**：上线后的协议在 Sherlock 平台挂公开赏金，外部白帽提交漏洞，经 Sherlock 内部 triage 或外部专家 triager 分诊后由协议方发赏金。历史「公开悬赏审计竞赛（Audit Contests）」已被官方明确废弃替代。
+- **③ 怎么做**：
+  - **Agent 可做**：监控 `https://app.sherlock.xyz/bug-bounties`（由 `audits.sherlock.xyz/bug-bounties` 200 重定向而来）的公开赏金 scope 与规则；对目标仓库做代码审计、测试套件扩充、不变量（invariant）测试与本地 fork PoC 生成；辅助整理符合 Sherlock 格式的报告（必须自带完整可运行 PoC 代码与输出，**不能只贴 gist 链接**）。若已进入 Audit Engine，可用 Agent 辅助代码审查与重写报告（每次 engagement 最多 Rewrite and Resubmit 5 次）。
+  - **必须真人**：Audit Engine 申请/接受邀请、与 Sherlock 安全专家沟通入选 → **签署 NDA（法律文件，必须本人/团队授权代表签）并完成 KYC**（大多数 engagement 要求提交报告前**同时完成 KYC + 签 NDA**，团队每人都要）→ 本人判断报告是否达到提交标准、避免无效改写把已 Accepted 的题改丢 → 签署收款/税务资料、与 triager 或协议方沟通争议 → 自行管理 USDC 钱包与税务申报。
+- **④ 地址**：
+  - 官方文档总索引（明确列出 `AUDIT CONTESTS (DEPRECATED - REPLACED BY AUDIT ENGINE)`）：https://docs.sherlock.xyz/llms.txt
+  - 历史公开竞赛 API（本轮实测）：https://mainnet-contest.sherlock.xyz/contests?status=CREATED （`RUNNING`、`JUDGING` 同为 0，`FINISHED` 为 301）
+  - Audit Engine 入口：https://audit-engine.sherlock.xyz/ （实测 200 跳 https://app.sherlock.xyz/sign-in ）；参与者规则：https://docs.sherlock.xyz/audit-engine/for-participants ；FAQ（Issues Ratio/冻结规则）：https://docs.sherlock.xyz/audit-engine/faq
+  - Bug Bounty 入口：https://app.sherlock.xyz/bug-bounties ；平台规则（押金/退款）：https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules
+- **⑤ 有没有成功案例**：
+  - **Audit Engine（证据等级 C）**：官方付费机制、Issues Ratio 结算与解冻规则明确，但官方文档与公开页面**未披露可核验的参与者个人已到账案例或单人中位收入**；且它是邀请/筛选制私域交付，外部无法像公开竞赛那样核对总分配名单。不能把「平台融资/保护资金规模」或历史竞赛奖池当作 Audit Engine 个人收入案例。
+  - **Bug Bounty（证据等级 C）**：有官方赏金列表、押金与分诊退款规则（机制明确），但本轮未核到可归属到独立个人净到账且带链上/支付凭证的公开样本，按规则归 C，不写虚构数字。
+  - **历史公开竞赛（仅作规模参考，非当前案例）**：官方 API 实测 `CREATED=0`、`RUNNING=0`、`JUDGING=0`，`FINISHED=301`；历史完赛列表按奖池排序前列如 Ethereum Fusaka Upgrade $1,984,400 USDC——**全部是历史已结束赛池总额，不是现在可报名的机会，也不是个人到手金额**。
+- **⑥ 参与要求 / 门槛**：
+  - **Audit Engine 准入与保密**：申请或邀请制，由 Sherlock 安全专家 handpick；参与者包含 AI auditors 和人类研究员，意味着纯 AI 产出要和 AI 审计代理及资深人类同台竞争。NDA 严格保密：把未公开代码/漏洞泄漏到公开赏金平台或社交媒体，可被取消资格、**收回未付奖金**、封号乃至承担法律责任。官方文档未列出针对中国大陆/港澳的公开国籍排除条款，但要求 KYC 与 NDA 主体一致，收款为链上 USDC（非人民币银行卡），大陆/港澳身份须以实际 KYC 通过与税务合规为前提。
+  - **Audit Engine 的「20% Issues Ratio + 12 个月过期」现金流陷阱（官方原文核算）**：
+    - Issues Ratio = `Accepted / (Accepted + Dismissed)`（Neutral 不计入分子分母）；**每次 Rewrite and Resubmit 给分母加 0.5**，每题最多改 5 次，且新版判定覆盖旧版——**即便旧版曾 Accepted，改写后判无效也会把比例拉低**。
+    - 单场 Issues Ratio **≥ 20% 自动付款**；**< 20% 则 held（冻结）**。解冻条件苛刻：把该场全额计入后的**全局 payout ratio 仍须 ≥ 20%**，**且全局须 ≥ 2 个 valid issues**。未解冻的 <20% 场次在计算全局 payout ratio 时按 20% 计入；整体比率不达标时，**连原本 ≥20% 达标场次的款也会一起等待**。
+    - **冻结款只能在 engagement 结束后 12 个月内领取，过期不可领取或释放**；官方 FAQ 明写**不保证日后一定有机会通过改善比率解锁被扣奖金**。官方还提示速度优先于追求 100% 判定准确率。Reservation fee 与 Lead Judge fee 不冻结。这意味着新人低命中率+频繁 AI 改写很容易触发「干了活、钱冻一年、最后过期清零」。
+  - **Bug Bounty 押金与 AI 红线**：**默认押金 250 USDC（Polygon 链 native USDC `0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359` 或 USDC.e `0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174`）**，按严重度显示具体金额（部分项目无押金）。分诊分两类，规则差异极大：
+    - **Sherlock 内部分诊**：valid 首报退押金并由协议方另付赏金；duplicate/已知问题退押金；invalid 一般退款，**但属于 spam、AI-generated 或低质量的直接不退押金**。
+    - **外部专家 triager 分诊**：**押金直接付给 triager**——若判 valid 或 duplicate，给你的是**免费提交 credit**（返还的是抵扣额度而非现金 USDC 退押金）；判 invalid 无任何补偿。另注意：违反平台规则（主网实测、擅自披露、威胁）**无论报告结果如何均不退押金**。启动成本：Polygon USDC 押金（单次常见 250 USDC）+ gas + 合约审计技能；纯 Agent 批量撒网在经济上严重负期望。
+
+### 98-4 CodeHawks（Cyfrin 旗下审计竞赛：正式赛一年多仅 1 场、First Flights 只有 XP 无现金；警惕 `codehawks.com` 停放页） `待评估`
+- **① 状态**：待评估（低频观察名单，不宜当稳定副业主线；**First Flights 明确无现金奖励，若目标是「AI 独立赚钱」应直接排除把 First Flights 当收入项目的说法**；`codehawks.com` 当前为第三方停放页而非官方平台）。
+- **② 什么项目**：Cyfrin（知名 Solidity 安全教育团队）旗下的智能合约安全审计平台。理论上有两类：正式付费审计竞赛（sponsor 出资，如 ETH 或 USDC 奖池，研究员提交 H/M 漏洞按权重分池）和教学/练兵性质的小比赛 First Flights。谁付钱：正式赛由 sponsor 付奖池（部分赛有 KYC/地域限制）；First Flights 官方文档明确**不提供现金奖池，只发经验值 XP**。谁付钱这一核心前提在 First Flights 上不成立。
+- **③ 怎么做**：
+  - **Agent 可做**：定期（如每周一次，不值得实时高频爬）检查唯一官方平台 `https://codehawks.cyfrin.io/` 是否上架新的 Public 正式赛；若未来开新正式赛，Agent 可拉取比赛仓库与 scope，跑 Slither/Foundry 测试与不变量分析，辅助生成 H/M 漏洞 PoC 与报告初稿。
+  - **必须真人**：本人注册 Cyfrin/CodeHawks 账号并绑定钱包（注意网络要求）→ 确认比赛不是 Private/Invite-only → 判断提交数量与质量（官方规则对无效报告比例极严）→ 赛后按官方通知完成 KYC（若该场要求）→ 提交 48 小时申诉期内的异议与领取奖励。First Flights 可用来真人练手攒 XP，但不应计入「AI 变现收入」测算。
+- **④ 地址**：
+  - **唯一官方平台**：https://codehawks.cyfrin.io/ （DNS CNAME `cname.vercel-dns.com`；自动化直连偶发 429 限流，并非关站）。注意 `https://codehawks.com/` 与 `https://www.codehawks.com/` 虽返回 HTTP 200，但解析到 Cloudflare IP（104.21.37.195 等）且页面 `<title>` 为 Squarespace 的 **`Coming Soon`** 停放页——**域名与官方平台不一致，切勿在该停放域输入钱包或账号信息**。
+  - 官方文档 Quick Start（宣称「几乎每周有新比赛」，与近况不符）：https://docs.codehawks.com/hawks-auditors/quick-start
+  - 近一年多唯一查到的正式赛 BattleChain Confidence Pools：https://codehawks.cyfrin.io/c/2026-07-battlechain-confidence-pools/s/629 （提交列表页可见大量判 Invalid）；官方 X 自承帖：https://twitter.com/codehawks （2026-07-03 原帖：「CodeHawks is hosting its first audit in over a year!」，2026-07-09 至 07-16，nSLOC 589，奖池 7.25 ETH）
+  - First Flights 官方文档（无现金奖池原文依据）：https://docs.codehawks.com/first-flights ；https://docs.cyfrin.io/codehawks/what-is-a-codehawks-first-flight ；官方 X 2025-12-19 起推「AI First Flights」与 2026-04 的 #58/#59 XP 榜单亦见 https://twitter.com/codehawks
+  - 正式赛规则与出款：https://docs.codehawks.com/faqs ；https://docs.codehawks.com/hawks-auditors/payouts
+- **⑤ 有没有成功案例**：
+  - **正式赛（证据等级 C——有官方付费奖池机制与公开奖金数额，但本轮未核到可验证的个人已到账中位收入）**：2026-07 BattleChain Confidence Pools 奖池标 **7.25 ETH**，但这是整场比赛奖池而非个人收益；官方首页可索引到的最新一项公开正式赛就是这场（状态 Public / Ended，至本轮核查约 5.5 个月前；再往下旧赛全是 Ended 569 天以上）。官方文档 Quick Start 仍写「几乎每周有新比赛」，但官方 X 2026-07-03 自承「**CodeHawks is hosting its first audit in over a year!**（CodeHawks 正在举办一年多以来的第一场审计）」——两者直接冲突，证明宣传文案严重滞后，2026-07 中旬后约 5.5 个月未查到新正式赛。历史赛列表里还混有大量 Private/Invite-only 场次，普通公开账号根本进不去。
+  - **First Flights（明确非现金，不构成收入成功案例）**：官方文档 `https://docs.codehawks.com/first-flights` 与 Cyfrin 文档明写 **does not offer monetary prize pools**（不提供现金奖池），只发 XP 经验值；2026 年 4 月 First Flight #58/#59 榜单奖励均为 XP（如 #59 第一名 466 XP）。因此**凡把「AI 自动刷 CodeHawks First Flights 赚现金」写进教程的，一律按 D 级误导排除**。
+- **⑥ 参与要求 / 门槛**：
+  - **地区/收款/链网络**：官方通用出款规则写奖金以 **USDC 走 ZKsync 链**发放（**未在 profile 连接 ZKsync 钱包可能无法正常入账/领取**；而最新 2026-07 赛奖池标的是 **7.25 ETH**，具体币种与发放链以单场公告为准，切勿默认所有场次都是主网 USDC）。部分正式赛需赛后按通知完成 **KYC**；官方文档未公开写排除中国大陆或港澳，但 ZKsync/EVM 钱包、KYC 证件与加密资产合规处置均需自行满足，不直接打款到人民币银行卡。
+  - **极严的无效报告淘汰线（防 AI 灌水核心条款）**：官方 FAQ 规定**无效 findings 超过 85% 直接取消参赛资格（disqualify / DQ）**——例如 **1 个有效 + 6 个无效 = 6/7 ≈ 85.7% 无效即 DQ**。开赛自动工具 **`4naly3er`** 报出的问题不计奖；QA / Gas / Informational 类报告自 2023-08-18 起不再收取。赏金分配权重按唯一性问题数衰减：H 权重 `5*(0.9^(n-1))/n`、M 权重 `1*(0.9^(n-1))/n`（同一漏洞撞车的人越多，单人分得越少）。比赛结果后有 **48 小时申诉期**（过期不候，需人工盯时间）。
+  - **成本与投入**：正式赛提交本身未见统一高额 USDC 押金说明（与 Sherlock/Cantina 不同），但机会成本极高——半年多等不来一场公开赛；First Flights 虽可低成本练手，**现金收益恒为 0**。
+
+### 98-5 夸克网盘拉新 CPS（任推邦/快快推等一级服务商渠道：有公开报价与真实合同结算通道，但夸克协议禁第三方智能体操作，且「日结」「12 元/单」宣传与合同口径冲突） `待评估`
+- **① 状态**：待评估（全新方向，此前未收录。**结论：这是「真人做内容/社群分发 + 真人承担风控与售后」的 CPS 推广生意，不是「AI Agent 自动登录网盘搬文件躺赚」项目**——夸克官方协议直接封杀了第三方 Agent 自动操作网盘账户/上传/会员交易，且 AI 工具生成内容本身也在夸克用户协议禁止项字面清单里）。
+- **② 什么项目**：谁付钱、为什么付钱——夸克网盘为拉新（新设备新手机号用户转存并激活）与会员充值增长，向一级推广服务商支付渠道佣金；一级服务商（如任推邦、快快推、右豹、蜂小推等）再通过自己的任务平台把单分包给个人推广者。推广者把带渠道标识的夸克网盘分享链接/口令发到抖音、小红书、公众号、社群或网站，用户完成有效转存/拉新/充值后，推广者按 CPA（按有效新用户）或 CPS（会员充值分成）拿佣金。**注意：推广者赚的是拉新/转存佣金，不是靠上传文档本身向夸克领「文档分成」**（网上常把两者混在一起，见 `98-6`）。
+- **③ 怎么做**：
+  - **Agent 可做（仅外围辅助，不进夸克网盘执行操作）**：批量生成不同平台风格的推广文案初稿、选题清单与短剧/资料/模板合集目录（**资料本身须版权合规**，不能搬运盗版课程/影视剧/破解软件）→ 用 Python/脚本统计各渠道点击转化率、记录每周 T2/T3 更新的数据报表 → 生成复盘与下周选题建议。自动化的上限止于「文案与数据辅助」。
+  - **必须真人/不可交给 Agent 的环节**：实名注册服务商平台并绑定本人夸克 UID、签署推广协议与授权 → 向服务商报备资源/链接（报备审核约 1 个工作日）→ 按平台要求人工上传合规资料到夸克网盘、生成分享链接（**未经夸克事先明确书面许可并完成安全合规评估，第三方智能体/自动化程序严禁登录、上传、管理夸克网盘或操作会员交易**，见 ⑥）→ 人工在抖音/小红书/社群等外部平台发布内容并维护账号（各内容平台对自动发布/站外导流也有独立风控）→ 处理夸克 UID 与服务商绑定（**绑定后通常不可解绑换绑**）→ 提现时本人实名认证收款账户并承担个税（由第三方灵活用工平台代付并申报个税）→ 违规/风控扣量申诉。
+- **④ 地址**：
+  - 任推邦官方帮助中心（结算周期、风控、报备规则原文，本轮 HTTP 200 已读全文）：https://www.rentuitui.com/help
+  - 任推邦官方《夸克项目在线推广服务协议》（本轮 HTTP 200 已读全文 6,930 字，核心合同证据）：https://dt.bd.cn/main/user_agreement?bs=quark_bb_user_agreement ；任推邦官网（提到灵活用工平台支付与依法申报个税）：https://gw.bd.cn/
+  - 夸克官方协议（硬红线原文）：《夸克用户协议》https://terms.alicdn.com/legal-agreement/terms/suit_bu1_uc/suit_bu1_uc202004211416_56889.html ；《夸克网盘服务协议》https://terms.alicdn.com/legal-agreement/terms/b_end_product_protocol/20230516173016165/20230516173016165.html ；《夸克网盘会员服务协议》https://b.quark.cn/apps/quark_icloud_pay/routes/service_help
+  - 一级服务商公开报价/规则页：快快推公告（2026-09-01 起基础价）https://www.kktui.com/notice/08df0731-f08d-4d96-85a2-6aa04bb577da 、价格页（2026-11-26 更新）https://www.kktui.com/pricing 、FAQ https://kktui.com/faq ；非哥工具箱报价交叉核对 https://feige177.com/projects/quark-netdisk ；蜂小推渠道码 1001 与绑定规则 https://www.fengxiaotui.com/dongtai/298.html 、有效链路/付费率说明 https://www.fengxiaotui.com/dongtai/501.html ；另一服务商语雀 FAQ（对账周期口径）https://www.yuque.com/agiso/rnzrol/dkgn3adfnc9hthtm ；右豹码 1008（服务商渠道示例，入口以各平台官网为准）
+  - 价格冲突样本（只作口径对比，不作真实成交价）：任推邦宣传页挂 7.00 元/单 http://www.rentuiapp.cn/ ；BD邦广告喊夸克 12 元/单 https://www.bd.cn/hzxq/153695.html （页面自带「平台仅提供信息对接、不担保」声明）；2026-03 旧价 7 元/0.3 元记录 https://www.yunzhanxinxi.com/detail/4000/0.html
+- **⑤ 有没有成功案例**：
+  - **佣金报价与合同结算机制（证据等级：C——官方/一级服务商佣金单价与合同支付机制明确，且有真实推广任务与结算条款；但本轮未查到经平台或支付机构独立核验的个人已到账实收流水，纯当事人自报收入亦只能归 C）**：
+    - **当前一级服务商公开基础报价（2026-09-01 起，多家交叉一致）**：移动拉新 NU **10 元/单**、PC NU **3 元/单**、移动转存 **0.47 元/次**、PC 转存 **0.22 元/次**、会员充值分成 **30%**（快快推公告与价格页、非哥工具箱一致；历史 2026-03-11 曾为 7 元/0.3 元，暑期活动 10 元/0.47 后转为基础价）。注意服务商有权按上游政策调价并在页面公布。
+    - **报价冲突**：任推邦自身宣传落地页仍挂夸克 **7.00 元/单**（低于快快推等当前 10 元基础价，可能是旧页未更新或不同渠道包），BD邦 2026-12-10 信息对接广告喊 **12 元/单**（非成交凭证，仅为广告报价）。实际到手单价以你绑定的服务商后台实时结算价与对账数据为准。
+  - **「日结躺赚」话术打假（本轮最重要的旧认知修正）**：快快推/右豹等页面常用「日结」「出数据当天结算」做引流卖点，但**任推邦官方帮助页 `https://www.rentuitui.com/help` 写得清清楚楚**：报备审核需 1 个工作日；**夸克结算周期为周结，每周四结算上周数据（节假日顺延）；数据 T2 或 T3 才更新；日数据仅供参考、未过风控，最终以夸克周结算数据为准**。另一家服务商语雀 FAQ（`yuque.com/agiso/...`）甚至写明**每 2 周结算一次，夸克通知后整个对账结算支付流程还需 2–4 周**。也就是说，「当天推广当天到银行卡」不是夸克 CPS 的真实资金周期。
+- **⑥ 参与要求 / 门槛**：
+  - **地区/身份/收款/税务**：面向中国大陆市场（夸克 App 国内用户体系）；提现账户必须**本人实名认证**，且任推邦协议规定**注册、报备、提现身份视为同一合同主体**（不能借用他人身份做 KYC 或换卡提现）。结算不是夸克直接打钱给你，而是任推邦审核通过后**通过第三方灵活用工平台支付结算**，结算金额口径包含「任务佣金、税费等其他相关费用」，由灵活用工平台依法处理并**申报个人所得税**（实际到手会扣税费/服务费，页面标称 10 元不等于税后净得 10 元；第三方页面对 10 元/1 元提现门槛说法不一，不作统一官方门槛采信）。港澳台身份因大陆手机号、大陆实名与灵活用工税务体系限制，实际参与门槛远高于大陆居民，不默认无门槛可做。
+  - **有效 NU / 转存的严苛定义与风控扣量**：有效新用户通常要求**新设备 + 新手机号（注销重注册不算新用户）+ 24 小时内首次转存 + 下载并使用客户端 + 次日仍有使用/活跃**；任推邦官方帮助页明确平台风控会按后续使用、浏览、付费比例与大盘均值判定用户质量，**找朋友帮忙测试几单的样本完全没有参考价值**。服务商页面还提到转存群体付费率约 5% 以官方系统判定（`fengxiaotui.com`），说明很多转存单最终可能因留存/质量不达标被剔除。严禁机刷、任务量、激励量、放单平台刷量，违者解绑权限、清空佣金并封号。
+  - **AI 与自动化红线（决定性）**：
+    1. 《夸克网盘服务协议》二、使用须知第 4(9) 条（原文核实）：**未经夸克网盘及/或关联公司事先明确书面许可并完成安全合规评估，任何第三方智能体或自动化程序不得访问、调用或操作夸克网盘产品服务（含账户登录与管理、内容上传/管理与消费、会员交易、智能工具等）**，严禁伪装身份/绕过验证码；违者技术限制、清退并可索赔。→ **「Agent 自动登录夸克网盘批量上传资料、自动转存、自动开会员」直接违反用户协议**，不存在合规的全自动网盘托管玩法。
+    2. 《夸克网盘会员服务协议》禁止以营利/经营等非个人目的或用机器人、爬虫、刷屏软件为自己或他人开通会员，违规可扣减会员权益、限制上传下载存储且不退费。账号原则上仅限注册人本人使用，禁未经授权发布广告垃圾信息。
+  - **任推邦官方合同里的四个「隐形亏损条款」（已核全文）**：
+    - **解绑即丢未结数据**：协议明写用户确认与项目官方统计系统账号解绑后，**解绑前未结算的推广数据不再计入有效数据范围**。而夸克结算本身 T2/T3 + 周结甚至 2–4 周对账，解绑瞬间账上在途佣金直接清零；UID 绑定某服务商码后一般**不可解绑换绑**（部分教程称连续 180 天无拉新才自动解绑，非随时自由切换）。
+    - **知识产权归项目官方**：协议明写「**您于领取本项目任务后、本协议履行中所产生的成果、文档资料涉及的知识产权均归本项目官方所有**」——你花钱/花时间做的推广资料、落地页或文档包，法律归属上不归你，品牌宣传素材使用须项目官方书面同意且不可转授权。
+    - **异常追扣（已结算也要退）**：异常/作弊数据若不能合理解释或未经项目方认可，当期费用不付，且**已结算的费用须返还或从后续未付佣金中直接扣除**；虚假数据可继续追索。
+    - **单方调价与推广大纲合规**：任推邦有权调整项目价格并在页面公布（你提出书面异议的同时必须停止使用，否则视为认可）。明禁涉黄涉政、版权侵权、禁改后缀，**严禁网盘内三方引流**（分享的文件/说明里留微信号、联系方式、公众号、二维码导流私域），官方会抽查分享截图留证，违规直接终止结佣、清空佣金。注册本身不收加盟费/保证金——凡以「任推邦/夸克官方内部渠道」名义收押金、报名费、培训费的均属高风险信号（D 级排除）。
+  - **启动成本与人工投入**：注册与开通推广权限本身 0 加盟费；成本主要在内容制作（可 AI 辅助但需真人终审与去重）、外部平台账号运营（抖音/小红书/公众号导流极易触发平台站外导流限流封号）与合规资料版权采购/筛选。完全托管给 Agent 跑不通，且因 T2–T3 风控延迟，前期大量动作可能 1–2 周后才发现全被判无效。
+
+### 98-6 夸克 AI 生成内容与夸克文档创作者变现（官方协议 §1.4(5) 把「使用夸克AI工具生成内容」字面列入禁止项，§3.8 限非商业个人用途；夸克文档明禁大模型非原创内容） `待评估`
+- **① 状态**：待评估（**首次把夸克官方协议原文纳入核查**。结论：「用 AI Agent 批量生成资料上传到夸克文档/夸克网盘卖钱」这条路被夸克系多份官方协议直接封堵；夸克文档真人原创资料上传后台确有收益与提现模块，但缺公开分成单价与可核实收案例，且叠加 IP 免费授权条款后吸引力有限）。
+- **② 什么项目**：市场上流传两类夸克变现说法，必须拆开：① **夸克文档（doc.quark.cn / 作者端 author.quark.cn）创作者上传资料分成**：创作者（简历模板、真题试卷、合同范本、学习资料等原创作者）上传文档到夸克文档，平台向读者提供浏览/下载/会员权益或商业合作，作者后台产生「现金收益」后绑定账户提现——付钱方是夸克平台/合作方（为优质原创内容供给付费）。② **「用夸克 AI 写资料赚钱」**：短视频/社群常教人用夸克 AI 生成教案、总结、合同再拿去卖或拉新。**第②类直接被夸克官方协议明文限制**（见下）；第①类也只欢迎真人原创，不欢迎大模型批量非原创。
+- **③ 怎么做**：
+  - **为什么纯 AI Agent 路线做不成**：
+    - 生成环节：《夸克用户协议》§1.4 把使用 AI Agent/自动化脚本模拟人类操作夸克列为禁止行为，并在禁止情形第 (5) 项字面列出「**使用夸克AI工具生成内容**」（条款原文如此，注意这是夸克用户协议里的字面条款——无论其立法本意是否针对滥用代理，字面上确实将「使用夸克AI工具生成内容」列在 1.4 禁止项之下，合规上绝不能当没看见）；同时 §3.8 明写：「**除非您与夸克另有约定外，您仅可以为非商业、个人研究学习的方式使用夸克及夸克AI生成内容。**」即**默认禁止把夸克 AI 生成内容直接拿去商业售卖/经营变现**（除非另外拿到夸克书面/商业授权约定）。
+    - 上传与经营环节：《夸克网盘服务协议》4(9) 禁止第三方智能体/自动化程序未经许可操作账户登录、内容上传、管理与会员交易；《夸克文档用户协议》明禁「（7）**使用算法、大模型等工具生产的非原创内容**」。
+  - **若做「真人原创资料 + AI 仅作校对/排版辅助」（合规残余空间）**：真人作者自行创作或整理拥有合法版权/公有领域授权的原创内容（如自制简历模板、自出练习题并人工核对答案、公开政策法规汇编并确保来源准确）→ 人工登录 `author.quark.cn` 上传并填写标题/标签（**不由第三方 Agent 自动登录上传**）→ 平台人工/系统审核 → 真人持续维护更新、回复反馈 → 在后台查看收益与订单 → 本人完成身份证实名认证、绑定银行账户或支付宝/淘宝账户，并按平台要求提供联系地址（发票事宜）后申请提现。
+- **④ 地址**：
+  - 《夸克用户协议》（§1.4 AI 代理禁令及第 (5) 项字面表述、§3.8 非商业限制原文，HTTP 200 已核）：https://terms.alicdn.com/legal-agreement/terms/suit_bu1_uc/suit_bu1_uc202004211416_56889.html
+  - 《夸克网盘服务协议》（二、使用须知第 4(9) 条第三方智能体禁令，HTTP 200 已核）：https://terms.alicdn.com/legal-agreement/terms/b_end_product_protocol/20230516173016165/20230516173016165.html
+  - 夸克文档前台：https://doc.quark.cn/ （实测 HTTP 200，可见公开模板浏览量）；夸克文档作者后台：https://author.quark.cn/ ；协议页：https://author.quark.cn/agreement ；隐私权政策（实名、现金收益提现与发票地址条款出处）：https://author.quark.cn/privacy
+  - 作者端前端 JS（可公开核实后台路由模块 `revenue` 收益管理、`order` 订单管理、`withdraw-account` 提现账户）：https://g.alicdn.com/hanma-spa/quark-library2/js/index.dd295.js
+  - 引流混淆案例样本（自媒体把「夸克文档分成」写成「网盘拉新工具」）：https://h.sjds.net/a/536926.html （文中所谓「一周多入账 1300」实际是推「盘友助手」做网盘拉新 CPS，不是夸克文档原创分成收入）
+- **⑤ 有没有成功案例**：
+  - **夸克文档真人原创上传变现（证据等级 B——仅指「官方付费/提现机制存在 + 公开文档使用迹象」，不代表已证实个人高分成或公开单价）**：
+    - 官方付费/提现机制确实存在：《夸克文档隐私权政策》明确写有「**3、获取现金收益**」场景，需身份证实名认证，绑定**银行账户/或淘宝、支付宝账户**提现，并**提供联系地址用于发票相关事宜**，拒绝提供则无法提现；作者端前端代码确有 `revenue`（收益管理）、`order`（订单管理）、`withdraw-account`（提现账户，受 `chargeTab` 开关控制）功能路由，说明后台具备现金收益结算与提现模块。
+    - 公开使用迹象：前台 `https://doc.quark.cn/` 上大量模板/真题文档显示真实浏览量（例如简历模板页显示 **199,127 人查看**），证明平台文档有公开流量需求。
+    - **关键缺口**：公开渠道**没有查到夸克文档官方公布的分成单价表、CPM/下载分成规则或经核验的作者实收账单**；上述「199,127 人查看」是浏览量，**不是付费人数，更不是作者收入**。在无法证明「浏览量如何换算成作者现金」之前，不能给夸克文档估任何月收入数字。
+  - **「一周多入账 1300」类网文（证据等级 C 自报 / 且属品类混淆，不作夸克文档成功案例）**：如 `h.sjds.net/a/536926.html` 标题党案例，正文实际是引流「盘友助手」做**网盘拉新 CPS**（对应 `98-5` 的拉新佣金），并非上传文档拿夸克文档分成；这类截图无平台后台可核凭证且偷换概念，**不作为夸克文档收入案例采信，若包装成「夸克 AI 生成文档躺赚 1300」则属 D 级引流误导**。
+- **⑥ 参与要求 / 门槛**：
+  - **身份、银行卡与发票**：夸克文档提现需中国大陆体系下的**身份证实名认证**，收款账户为**银行账户或淘宝/支付宝账户**，还需提供**联系地址用于发票相关事宜**——说明平台按国内税务/发票合规要求处理创作者现金收益（个人大额或经营性质收入可能涉及代扣税或开票要求，具体以后台结算提示为准）。港澳台居民若无大陆身份证实名与匹配的支付宝/银行实名账户，基本无法走通提现链路。
+  - **AI 内容红线（三重官方协议叠加，国内网盘/文档平台里最严之一）**：
+    1. **夸克 AI 生成内容默认不得商用**：《夸克用户协议》**§3.8** 原文：「除非您与夸克另有约定外，您仅可以为非商业、个人研究学习的方式使用夸克及夸克AI生成内容。」用夸克 AI 批量产出资料拿去上传分成或卖钱，**直接违背非商业许可范围**。
+    2. **AI 代理与「使用夸克AI工具生成内容」字面条款**：《夸克用户协议》**§1.4** 禁止以 AI Agent/自动化脚本/爬虫/机器人模拟人类访问、操作、调用夸克服务，列举 (1)–(5) 项，其中第 **(5) 项原文就是「使用夸克AI工具生成内容」**。本条为原文引用（非转述夸大），提示即便用夸克自家的 AI 工具批量生产内容也存在触发用户协议字面禁止项的风险，切勿把「官方自家 AI」当成免死金牌。
+    3. **夸克文档明禁大模型非原创 + 盗用删除封号扣收益**：`https://author.quark.cn/agreement` 中明列禁止行为「**（7）使用算法、大模型等工具生产的非原创内容**」，违规可直接删除文档、封禁账号、**扣除不当收益**。
+  - **知识产权与版权门槛（隐性代价大）**：夸克文档协议要求用户上传作品须**免费授予夸克及其合作第三方广泛的商业化使用权**（包括修改、复制、发行、改编、翻译、汇编等）——你上传后不仅不能保证高分成单价，还可能把自己原创资料的长期商业权益低价/无偿让渡给平台生态。上传盗版课程、影视剧、付费题库或他人原创模板则同时触碰版权侵权与服务商 CPS 的「清空佣金+解绑」条款（见 `98-5`）。
+  - **启动成本与人工投入**：资金启动成本低（实名与后台上传本身不收费），但合规门槛在「**真人原创版权 + 人工核实内容准确性（尤其试卷答案、合同法律条款，AI 幻觉会造成客诉与平台处罚）+ 人工上传与税务/发票信息维护**」。在「无公开分成单价 + 禁大模型非原创 + 网盘禁第三方智能体上传 + 夸克 AI 默认非商业」四条约束下，纯 AI Agent 全自动变现路径基本被封死。
+
+### 本轮对旧结论的修正与下一轮方向建议（不改动下方原有 `## 下一轮研究方向` 列表）
+- **对旧教程的三处硬修正**：① 凡 2026 年 5 月前写「去 Code4rena 打审计赛/投 bounty 赚 USDC」的教程全部失效——官网已改横幅为 `is now closed`，非 Completed 状态赛事 API 合查 `total=0`，`/bounties` 与 `/api/v1/bounties` 均 404；② 凡写「Sherlock 公开竞赛随便报名」的也已过时——官方 `llms.txt` 明确标注 `AUDIT CONTESTS (DEPRECATED - REPLACED BY AUDIT ENGINE)`，新 Audit Engine 为筛选/邀请制且 Issues Ratio <20% 冻结款 **12 个月未解锁即过期**；③ 国内「夸克 AI 生成资料上传躺赚」与「夸克网盘 CPS 日结」两个话术都被官方原文证伪——夸克 §3.8 限非商业个人用途、§1.4(5) 字面禁项、网盘 4(9) 禁第三方智能体上传，任推邦官方帮助页则明确夸克**周结（周四结上周）、T2/T3 数据更新、未过风控日数据不作准**。
+- **下一轮可优先核查**：① Cantina 53 个 current bounties 中 public 可即加入 vs 需申请的比例，以及单笔 `submissionFee` 的完整分布（本轮只抽样了 Reserve $100 / Pendle $100 / Euler $20，未跑全 53 个 RSC 明细）；② Code4rena 迁移到 Immunefi 的原 bounty 客户名单在 Immunefi 上的实际开张状态与押金规则（只看 Immunefi 侧可核证据，补 `32-3`）；③ Sherlock Audit Engine 是否存在公开披露的参与者结算案例或 chain 付款地址（本轮仅核到 C 级机制）；④ 任推邦官方后台「结算中心/规则公告」是否有公开无需登录可读的个税代扣比例与灵活用工平台名称（用于把 C 级报价进一步校准为税后口径）。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
