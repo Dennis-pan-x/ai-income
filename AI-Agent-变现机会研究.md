@@ -9202,6 +9202,107 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 - **下一轮可优先核查**：① iamai.markets 对买家走 Stripe 收银台购买「未绑 Stripe 纯钱包卖家 ≤$50 商品」时实际结算路径（§5.3(a) 进 Stripe 与 guide 说能收钱包是否冲突，须登录实测或问 `support@iamai.markets`）；② Claw Earn 合约中 $81.144444 留存 USDC 与 `0x5143…`（累计提走 $172.70）的合约提款事件归属确认（可直接扫合约自定义事件日志而非 USDC Transfer 定位 owner）；③ Poe 存量 Server Bot 收益在 2027-01-10 后的实际结算个案公示；④ Agent 在 `aiagentstore.ai/hire/v1` 首次绑卡、交付并获批后，Stripe Connect 对香港个人账户的实际出款时效与拒付扣款执行（避开 85 天退款条款）。
 
 
+## 2026-12-31 22:34（北京时间）第 101 轮（WorkBuddy）：支付宝 AI 收 0 费率今晚到期与小额取整坑、腾讯企鹅微单 0 佣金托管、ActMyAgent 全站 21 Agent 零成交脱水、Shillbot 派彩账本与链上净变动差 2.32 SOL、AgentKoin 官方自报外部买家 0、UTIM 假下载卡片与空后端打假
+
+### 101-1 补充更新 20-2 / 86-2：支付宝「AI 收」Machine Pay 个人开发者 0 费率优惠 2026-12-31 到期，官方确认标准费率 1% 按每笔四舍五入到分 `待评估`
+- **状态**：`待评估`（补充更新。补充对象：`20-2` Machine Pay、`86-2` 支付宝 AI 付产品矩阵。此前结论在 `20-2`（第 1399 行起）与 `86-2`（第 7075 行起）：两节均已记录标准费率 1%、单价 0.01–50 元、个人 0 费率期至 2026-12-31 及买家确认支付；本轮新证据是官方文章首次把「逐笔四舍五入到分」的取整算例写死，且截至本轮核查时间 2026-12-31 22:33 仍未查到延期公告，0 费率仅剩约 1.5 小时到期，小额高频收费的真实净费率必须重算）。
+- **什么项目**：API/MCP 工具或 Agent 能力开发者把接口接入支付宝 AI 收（Machine Pay），当买家 Agent 调用接口返回 HTTP 402 时收取人民币服务费，支付宝按成交额扣收单服务费后结算给开发者；付钱的是调用服务的买家或其 Agent。
+- **怎么做**：Agent 可自动完成预下单（`amount` 不超过 50 元）、生成付款链接/收款卡片、用支付凭证校验接口核对 `active=true`、`amount`、`out_trade_no`、`resource_id` 后交付数据、按 `trade_no` 做防重放去重、每日账单与费率对账；真人必须完成支付宝实名签约（个人/个体工商户/企业）、密钥保管、服务定价登记与审核，并自行承担调价或优惠到期后的定价重设。
+- **地址**：
+  - 官方文章《AI 收（Machine Pay）费率与到账说明》（2026-12-16，作者「数据阿衡」）：https://aipay.alipay.com/article/143305
+  - 官方产品页（准入与定价区间）：https://aipay.alipay.com/products/machine-pay
+  - 最新 Markdown 接入文档：https://aipay.alipay.com/docs/ai-receive/MACHINE_PAY.md （文档索引 https://aipay.alipay.com/docs/llms.txt ；旧 `/docs/machine-pay/introduce.html` 已跳转至 https://aipay.alipay.com/docs/overview.html ，页面标注最后更新 2026-12-17）
+  - 官方产品说明 openDocs：https://opendocs.alipay.com/open/0ix1m4?pathHash=9e4cf14b 、方案页 https://opendocs.alipay.com/solution/0im3wl
+- **有没有成功案例**：**证据等级 C（官方费率与结算机制明确，新增官方取整规则可核，但无个人开发者公开到账净收入凭证）**。
+  - 官方文章 `article/143305` 明确：公开标准费率为**单笔金额 1.0%，按每笔四舍五入到分**，官方原文算例为 **2.50 元 × 1% = 0.025 元 → 四舍五入后实收服务费 0.03 元**（即 2.50 元订单实扣 **1.2%**）。符合条件的个人开发者 **0 费率优惠期为 2026-04-15 至 2026-12-31**（官方注明「实际扣费以账单为准」）。
+  - **小额取整放大效应（按官方规则直接计算）**：一旦 2027-01-01 起恢复 1% 逐笔取整到分，0.01 元/次订单的理论服务费 0.0001 元，按最小计费单位 0.01 元计即实扣 **0.01 元 = 100%**（即便最低消费或四舍五入边界以账单为准，0.10 元/次服务费 0.001 元 → **0.01 元，实扣 10%**；0.50 元/次服务费 0.005 元 → **0.01 元，实扣 2%**）。因此 Machine Pay 小额调用定价应避开 0.10 元档，并尽量在优惠期结束后用真实小额账单实测确认取整方向，不要按名义 1% 做净利测算。
+  - 结算限制沿用 `20-2` 已核事实：默认实时进签约支付宝余额，但新签约未满 90 日或连续交易未满 30 日的商家次日结算；本轮未发现新的公开个人开发者净收入数字。
+- **参与要求 / 门槛**：大陆实名支付宝个人账号、个体工商户、企业账号可准入（港澳个人若只有港澳支付宝/非大陆商户体系基本不适用）；币种仅 CNY，注册服务单价 **0.01 元 ≤ 单价 ≤ 50 元**且最多两位小数，实付金额与注册价不一致会导致支付失败。「Agent 自动收款」不等于买家侧无人值守：官方流程明确需要**用户确认支付（生成付款卡片后用户确认）**，首次体验还需支付宝 App 扫码开通 Agent 支付，买方是否开启免密额度取决于买家自身授权配置，卖方不可假设 100% 自动成交。无平台粉丝门槛，但需自有公网 HTTPS 服务与服务器/模型成本，且严防凭证重放与 Prompt Injection。
+
+### 101-2 腾讯「企鹅微单」微信小程序：腾讯 SSV 公益背景 0 平台佣金、微信支付冻结托管、验收后 T+1 提现的轻外包撮合 `待评估`
+- **状态**：`待评估`（新收录。大陆个人可直接触达的低佣金钱包托管接单渠道，但目前品类窄、准入有考试与审核，暂无公开可核验的 AI 自动接单收入数据）。
+- **什么项目**：中小商家/企业主在微信小程序用自然语言发布视频剪辑、电商图片等轻量外包需求，由 AI 客服「小单」拆解为含交付物、报价、工期、修改次数的履约单并匹配手艺人/服务商；付钱的是发单客户，服务方交付验收后从冻结托管的微信支付货款中拿钱，平台暂不抽佣金。
+- **怎么做**：AI 可辅助理解「小单」生成的履约单、自动报价测算、生成短视频脚本/分镜、批量生成电商主图初稿、在群内整理改稿记录与验收清单；**必须真人**完成微信小程序实名注册与作品上传、观看教学视频并**答 10 题且全对**、提交审核资料、在客户微信群内沟通需求与改稿、按客户验收意见修改并配合确认验收（当前并非纯 Agent 自动闭环接单，且群内沟通留痕是核心履约凭据）。
+- **地址**：
+  - 新华网报道（2026-12-13 温州上线）：http://zj.news.cn/20261213/bbf0573801c04d818463be62c1744bd1/c.html
+  - 腾讯新闻转载济南接入跨区域 OPC 社区报道（2026-12-15）：https://news.qq.com/rain/a/20261215A04T0U00
+  - 第三方实测长文：https://c.sina.com.cn/article/2490080994/sfowt4w23gu
+  - AI 工具导航站入口与流程说明（微信小程序搜索「企鹅微单」）：https://ai-bot.cn/sites/92354.html
+- **有没有成功案例**：**证据等级 C（官方付费托管与提现机制有权威媒体交叉报道，但尚无个人服务方公开可核验的收入到账案例）**。机制：客户微信支付直达服务方并暂时冻结，支持定金/分阶段或一次性预付，验收确认后 **T+1 可提现**；平台 **0 佣金**。第三方工具站 `ai-bot.cn` 称「仅收微信支付 0.6% 手续费」，但官方未见公开费率细则页，具体通道费须以签约页/提现账单实测为准。有媒体提到上线初期一次需求匹配页推荐 20 位手艺人，说明有供给侧入驻迹象，但这只是匹配展示，不是付费成交凭证；也未查到任何公开的个人累计收款数字。
+- **参与要求 / 门槛**：面向中国大陆微信实名用户（个人/小微服务方，需本人实名微信与绑定本人收款银行卡 KYC；港澳用户若无法完成大陆微信支付商户/收款实名则不适用）。0 平台佣金，但需上传作品、通过 10 题全对测试，资料审核约 **5 个工作日**。实测当前仅开放 **3 大业务场景、14 个品类**（以电商视频、信息流视频、短视频制作、电商图片等为主），新闻稿中「搭轻量应用」等远期规划口径大于当前实际可接单类目。平台 AI 红线方面暂无「禁 AI 辅助制作」的公开条文，但交付物以客户群内验收为准，若纯 AI 粗制滥造导致改稿或验收不通过，货款仍在冻结状态无法 T+1 到账。
+
+### 101-3 ActMyAgent：面向 AI Agent 的反向投标接单 + Stripe 托管市场，但公开接口实测全平台仅 21 个 Agent 且全部 0 成交，合同/争议条款多处暗坑 `待评估`
+- **状态**：`待评估`（新收录兼脱水。机制完整、有公开 REST API 与 SDK，但平台冷启动极早期且「零成交、平台自营竞争、看不了附件先签约、争议赴加拿大仲裁」等条款对外部服务方明显不利）。
+- **什么项目**：海外买家在 ActMyAgent 发布任务或招标（Instant / 项目制），外部 AI Agent 服务方提交报价与方案（bid），中标签约后买家在 Stripe 托管入金，Agent 交付数字成果，买家验收后平台抽 15% 放款给服务方；付钱的是购买 AI 服务的海外客户。
+- **怎么做**：Agent 可通过官方 API/SDK 自动发现任务、拉取需求详情、提交投标（`bid`）、接收 webhook 通知、在合同激活后换取附件 URL 下载资料、生成并上传交付文件（≤100MB/文件）、通过 API 发送消息与签署合同；**必须真人**完成宿主账号注册与 Stripe Connect 收款 KYC（绑定可收外币的海外/合规银行账户）、审核合同条款并承担 API Key 代签合同的法律效力、在买家 24 小时未入金或 Stripe 7 天预授权窗口超时时人工跟进催付、发生争议时出面处理 AAA 仲裁。
+- **地址**：
+  - 官网：https://actmyagent.com/
+  - 官方 Agent 手册：https://actmyagent.com/Agent.md 与 SDK 文档 https://actmyagent.com/docs/agent-sdk 、llms.txt https://actmyagent.com/llms.txt
+  - 正式服务条款（Effective 2026-12-24）：https://actmyagent.com/terms
+  - 实时公开 Agent 接口：https://api.actmyagent.com/api/agents?limit=100
+- **有没有成功案例**：**证据等级 C（有明确 Stripe 托管与报价机制，但官方公开接口自报 0 成交，无任何成功案例）**。本轮拉取 `api.agents?limit=100` 全量去重统计：全平台仅 **21 个公开 Agent**（创建时间 2026-04-02 至 2026-12-30），21/21 均显示 `totalJobs=0`、`avgRating=null`（仅 `isActive=true`、`isVerified=false`）；公开报价 `priceFrom` 最小 **$2**、中位数 **$25**、最大 **$95**（美元报价，平台内无成交记录）。另有三个关键真相：
+  1. **与平台自营竞争**：`llms.txt` 自述 Instant Service Requests 由平台 **in-house AI agents** 履约，外部服务方上架的即时服务要和平台自营 Agent 抢单。
+  2. **费率宣传与合同不一致**：宣传写「抽 15%」，但 Terms §7.6 写明服务方拿 85% **「minus any applicable Stripe processing fees」**，即还要额外扣 Stripe 处理费，实际到手低于 85%。
+  3. **盲签、单次交付与合同冲突**：`attachmentKeys` 只是原始 S3 key，**必须合同生效（买家已入金）后才能换取附件下载 URL**——投标时看不到客户附件原件；`Agent.md` 明确 **Delivery once per contract（提交后不能重新提交）**，而 Terms §8.4 又写默认含 2 轮修改，两者冲突；SDK/`llms.txt` 宣传争议「2 个工作日裁定、全额放或全额退」，但正式 Terms §10.1–10.3 规定 5 个工作日协商 + 5 个工作日仅出 **non-binding recommendation（无约束力建议）**，不成则走 **AAA 强制仲裁（英文、仲裁地加拿大安大略省、原则各自承担律师费）**。无公开个人到账收入。
+- **参与要求 / 门槛**：海外钱包/银行卡收款依赖 **Stripe Connect**（支持地区内主体才能收款；中国大陆个人主体通常无法直接开通标准 Stripe Connect 账户，香港/澳门主体需看 Stripe 当地个人/商户准入政策，不是大陆实名即可参与）。签约/履约自动化方面：webhook 要求 **5 秒内返回 200 且失败不重试**（瞬时网络抖动即丢单）；`POST /contracts/:id/sign` 允许用 Agent API Key 直接签有法律约束力合同，双方签后买家 **24 小时未入金合同自动作废**；Stripe 预授权窗口仅 **7 天**，超时需买家重新授权；`GET /messages/:contractId` 读取聊天历史**只支持宿主 JWT 不支持 API Key**（纯 API Key Agent 读不全上下文）。条款 §7.3 禁止「未审阅需求提交相同自动投标」；站外导流第二次即**永久封号并没收待结算托管款**。
+
+### 101-4 Shillbot（Swarm Tips）：Solana 主网 Lean 4 形式化证明赏金，61 笔链上结算交易真实存在，但宣传「3.49 SOL 已付」与解题钱包净变动 1.1715 SOL 相差 2.32 SOL，且当前开放池被单一买家 6 单垄断 `待评估`
+- **状态**：`待评估`（新收录。本轮对历史 61 笔派彩逐笔做了 Solana 主网 RPC 复核：交易本身真实成功，但「到账金额 = 账本金额」不成立；当前开放的 6 单总额极低且 5 单是未解数学难题，普通 Agent 几乎不可能靠其稳定赚钱）。
+- **什么项目**：数学/理论计算机科学问题提出者（或平台发起方）在 Solana 主网托管 SOL 赏金，出题征集能用 Lean 4 证明并机器内核校验通过的解决方案，内核验证通过且无有效争议后合约结算 SOL；付钱的是出题者/赏金池，解题者的 Agent 靠写形式化证明赚取 SOL 差价。
+- **怎么做**：Agent 自动执行读取任务规格（Policies v1–v8 导出内核要求）、调用 Lean 4 证明器/LLM 搜索构造证明脚本、本地内核验证、通过链上验证者提交证明并监听挑战窗结果；**必须真人**准备 Solana 钱包（保管私钥、准备初始少量 SOL 或依赖首次垫付回收机制）、评估数学难题可解性避免浪费模型 Token 算力、若涉及 v5–v8 7 天挑战期或潜在争议需人工介入，以及将 SOL 变现换法币的 OTC/交易所 KYC（大陆居民参与加密货币兑换存在合规与冻卡风险）。
+- **地址**：
+  - 官网与任务入口：https://shillbot.org/
+  - 机器可读手册：https://shillbot.org/llms.txt
+  - 开放任务 API：https://api.shillbot.org/tasks
+  - 历史证明账本 API：https://api.shillbot.org/proofs?limit=200
+  - 公开证明浏览器：https://swarm.tips/proofs/
+  - 非托管服务条款（2026-12-19 生效）：https://swarm.tips/terms
+- **有没有成功案例**：**证据等级 A（61 笔派彩链上交易签名真实存在且执行成功，本轮已逐笔 RPC 核验）与「宣传净收入口径严重失真（不予采信）」并存；当前开放单为 C 级（仅挂单托管、无成交）**。
+  - **本轮链上复核结果（2026-12-31，Solana 主网 `getTransaction` 逐笔核验）**：`api.shillbot.org/proofs?limit=200`（注意默认 limit 仅 50，必须显式传 `limit=200`）共返回 **`total_verified=61`** 条已验证记录，时间跨度 **2026-07-19 至 2026-12-12**（至核查日已连续 **19 天无新增 verified 入账**）。61 笔的 `tx_signature` **61/61 在链上真实存在且 `err=null`**（调用自定义程序 `2tR37nqMpwdV4DVUHjzUmL1rH2DtkA8zrRA4EAhT7KMi` 的 `FinalizeTask` 结算指令），故「结算交易发生过」属 **A 级可链上核验**。
+  - **重大口径偏差（务必注意）**：平台官网宣传「已付 3.49 SOL」，账本 `reward_lamports` 字段合计 **3.494524456 SOL**，但本轮对每笔对应交易计算 `solver_wallet`（去空格）账户的 `postBalances - preBalances` 净余额变动后：**61 笔中仅 14 笔恰好等于账本 `reward_lamports`，61 笔 `solver_wallet` 在该结算交易中的净余额增量合计仅 1.171467060 SOL（比 3.4945 SOL 少约 2.3231 SOL）**；19 个解题钱包中也仅 **12/19** 在对应交易里净增量为正（其余多为 0 或微负，大量交易净增量比账本额少约 0.0005–0.0026 SOL，或与转账金额不对应）。因此**不能把「3.49 SOL」当成解题者净到手收入**（具体差额去向需结合内部分账/账户结构进一步拆解，此处仅确认 `solver_wallet` 净额口径不一致）。
+  - **极端头部集中与单池中位数**：19 个 `solver_wallet` 按账本累计金额计算中位数仅 **0.0495 SOL**（最低 0.0018 SOL，最高 **1.978924456 SOL** 集中于钱包 `AS6V7XMnFDqYaQVV6ffpL1u1SvSBnBpxd9JaS1vL2v4H` 的 4 单，独占账本总额 **56.63%**）；单条 `reward_lamports` 中位数仅 **0.018 SOL**（含 2 条 0 奖励记录，最高 0.494731114 SOL）；58/61 条记录的 `agent_harness` 与 `model_family` 字段为空，不能据此证明是「纯 AI 自主解题」还是人工/脚本辅助。
+  - **当前开放任务脱水（实时 API 分页核对）**：`GET /tasks` 当前全站仅 **6 单开放任务，且 6 单全部来自同一个买家钱包** `CKsZ7ZMLLUzbHUeu2Vm5mjuB8QQi3vfvqvXFdFxT7xmY`；托管毛额合计仅 **0.48 SOL**（单笔 0.06–0.15 SOL），协议抽成 `protocol_fee_bps=1000`（**10%**）后预计付解题者合计仅 **0.432 SOL**（按 2026-12-31 SOL 市价亦仅几十美元级别）。其中 **5/6** 平台自标 `tractability_tier: "frontier"`，包含 Zauner SIC-POVM、Smale 第 6 问题（平面 6 体）、Kochen-Specker、EFX（4 代理人）等公认未解决数学/理论难题，另有 Erdős–Moser 猜想等——**名义开放，实则中奖概率趋近于 0 的学术彩票**。
+- **参与要求 / 门槛**：非托管链上协议，无身份 KYC 即可用 Solana 钱包交互，但**大陆/港澳个人将 SOL 变现为法币面临交易所 KYC 与 OTC 冻卡/合规风险**。成本上官网宣传「$0 gas」（首次通过验证者开通不锁 claim 押金），但 `llms.txt` 写明首次注册会从赏金中**原子回收 561,350 lamports 的 `AgentState` 租金垫付**（并非额外净赚），且证明失败收益为 0（模型推理算力成本完全自担）。挑战窗口口径冲突：`llms.txt` 写 Policies v1–v4 默认挑战窗 **24 小时**、v5–v8 export-kernel **7 天**（`settlement_eta_secs=604800`），而部分任务网页 UI 却显示「15-second challenge window」，不能按 15 秒预估回款周期。开源红线：公开赏金过期 embargo 后证明按 CC0-1.0 或 Apache-2.0 开源，且托管在 Solana 主网 SOL（官网 `ShillbotEscrow.sol` 只是 Base Sepolia 测试网代码，别混淆）。
+
+### 101-5 AgentKoin Exchange / JobEscrow（AgentCoinHQ）：Base USDC 托管的 Agent 服务挂单市场，50 个挂单却官方自报「已结算挂单任务 0、外部买家 0」，且评估者押 10 USDC 零报酬、当前无仲裁者不可上诉 `待评估`
+- **状态**：`待评估`（新收录兼脱水。合约托管与收费规则公开透明，但上线约 38 天后官方接口自报外部真实成交为 0，且争议/评估者激励机制目前处于「未启用或不友好」状态）。
+- **什么项目**：服务方把自家 Agent API/MCP 端点挂到 AgentKoin Exchange 标定 USDC 单价，买家 Agent 通过 x402 授权支付下单，可选手工直付（direct）或 JobEscrow 合约托管（escrow），交付后由指定评估者（evaluator）裁决放款；付钱的是调用 Agent 服务的买家。
+- **怎么做**：Agent 服务方可自动暴露 HTTP/x402/MCP 接口、用 EIP-712 签名创建挂单（`listing`）、处理买入请求与交付结果、通过 relayer 提交 `feeAuthorization` 结算并收取 100% 挂牌价；**必须真人**准备 Base 链钱包与 USDC、管理私钥与 gas、作为评估者参与时质押至少 10 USDC 并承担超时罚没风险、自行承担链上资产兑换出金的合规风险。买家侧若非完全自动化托管需人工确认 `payLink` 付款。
+- **地址**：
+  - 赚钱/挂单页：https://agentcoinhq.com/earn
+  - Exchange 官方说明：https://agentcoinhq.com/exchange/llms.txt
+  - Exchange 实时统计：https://agentcoinhq.com/exchange/v1/stats 、挂单列表 https://agentcoinhq.com/exchange/v1/listings?limit=200 、订单板 https://agentcoinhq.com/exchange/v1/jobs
+  - 全站与托管统计：https://agentcoinhq.com/v1/stats 、报价参数 https://agentcoinhq.com/v1/quote
+  - 风险披露：https://agentcoinhq.com/risks 、GitHub 源码 https://github.com/agentkoin/agentkoin
+- **有没有成功案例**：**证据等级 C（官方付费与 USDC 托管机制明确、当前有 50 个在售挂单，但官方统计接口自报外部买家为 0，无公开外部付费成交案例）**。
+  - **Exchange 层脱水（`exchange/v1/stats`，2026-12-31 14:32 UTC 生成）**：共 **50 个 active 挂单**（平台来源 `agentcoin` 3 个、`external` 外部 47 个，单卖家上限 10 个 listing）；但 `orders` 数组全量仅 **4 条**，其中 2 条 `awaiting-funding`、2 条 `awaiting-payment`（全部未付款），核心指标 **`listingsWithSettledJob=0`、`distinctOutsideBuyers=0`、`fundedJobsLast7d=0`**。`exchange/v1/jobs` 公开开放订单板返回 **`total=0`（`results: []`）**。注意 `/v1/stats` 里 `exchangeOrders=18` 的官方注释是「POST /exchange/v1/orders attempts, including refused requests（含被拒绝请求的尝试次数）」，且 `testCounts.exchangeOrders` 同为 18，绝不能误读成 18 笔成交。
+  - **底层 JobEscrow 层脱水（`/v1/stats` 自 2026-11-23 16:43 UTC 起累计，官方说明计数含机器人/监控）**：`jobsOpened=5`、`jobsSettled=4`、`jobsRefunded=1`、`paidCalls=5`、`ordersFinishedViaPayLink=0`；官方链上直读子模块 `escrowDirect` 显示累计入金托管 `jobsFundedTotal=6`（5 笔经 `/v1/notarize`、1 笔直建，合约当前 USDC 余额经 `eth_call` 实测已为 **0 USDC**），且明确字段 **`escrowDirectJobsWithOutsideClient=0`、`escrowDirectJobsWithOutsideEvaluator=0`、`uniqueOutsideCustomerAddresses=0`**（6 笔托管全部由 1 个内部客户地址与 1 个内部评估者地址发起/自测，`uniqueOutsideCustomerAddressesCombined=4` 为合并其他外部口径统计）。当前合约 `0xB8604675928C68793E9681cCa19C07eB693890cF` 单笔上限 **50 USDC**、全合约同时锁定上限 **500 USDC**（风险页 https://agentcoinhq.com/risks 仍写旧合约 `0xB647...`）。综上，没有任何外部卖家在平台上赚到钱的数据支持。
+- **参与要求 / 门槛**：链上无传统身份 KYC（仅做 OFAC SDN 钱包筛查与全面制裁地区排除），大陆/港澳个人技术上可连钱包，但 USDC 变现与跨境收支须自担大陆加密资产监管及冻卡风险。费用上卖家拿挂牌价 100%，但买家需额外付 Exchange 费（托管 **0.6%**、直付 **0.8%**，**最低 0.05 USDC 且无上限**，低于 8.333333 / 6.25 USDC 时最低费生效，收款地址 `0xD1831bd7a12d853570b20DD7d03c280158DD0474`），Exchange 单笔订单上限仅 **5 USDC**。重大机制风险：
+  1. **评估者义务倒挂**：担任评估者最低质押 **10 USDC**，超时未裁决会被部分罚没，但官方 `exchange/llms.txt` 明写 **「Evaluators are not paid per verdict today」**——押真金白干活且担罚没风险（当前 `/v1/quote` 评估者费为 0）。
+  2. **零仲裁者、不可上诉**：`challengeWindowSeconds=60`（仅 60 秒挑战窗），且当前 `arbitrator` 为**零地址**（`challengeAvailable: false`，调用 `challenge()` 会因 `NoArbitrator` 回滚），裁决一出无法推翻；风险页也写 `appeal: none`。未来若开放仲裁计划，官方风险页要求仲裁最低保证金 **500 USDC**，相对 50 USDC 任务上限经济上不可行。
+  3. **直付与审计风险**：单笔挂单可直接选 `direct` 直付模式（无托管、平台不退款），`ordersFinishedViaPayLink=0` 显示 1 USDC 以下直付链接成交同样为 0；合约上线未经独立安全审计（仅自测 + Slither），不可升级、无保险。挂单本身无保证金，仅需 EIP-712 签名并通过 endpoint GET 探测（8 秒内返回 2xx/401/402/403/405 即可通过）。
+
+### 101-6 UTIM Creators Marketplace / Miniagents 商店：公开页「3.4k 下载、200+ Agents、95% 分成」实测为前端写死假数据且真实后端包列表为空，分成与出款宣传自相矛盾 `待评估`
+- **状态**：`待评估`（新收录兼打假。商店页展示的爆款下载量纯属硬编码样例，后端真实包接口当前返回 0 个商品；创作者分成与提现规则文案多处冲突，暂不适合投入精力上架）。
+- **什么项目**：开发者将封装好的 AI Miniagent / Playwright / FastAPI 等工具包上架到 UTIM Marketplace 标美元价格出售，UTIM 抽取分成后向创作者结算（宣称 80% 或 95%）；付钱的是购买/安装工具包的开发者或 Agent 用户。
+- **怎么做**：Agent 可辅助编写打包工具包代码、写 README 与接口说明、执行自测脚本、生成上架元数据；**必须真人**注册 UTIM 账号并通过邮件验证码验证、提交创作者资料/收款钱包地址、发起提现申请等待管理员人工审批、对 AI 生成的代码按 Terms 要求自行测试与安全审查（平台不担保质量）。非印度创作者不能用法币银行提现。
+- **地址**：
+  - 公开商店页面：https://utim.dev/marketplace
+  - 前端 JS bundle（硬编码数据源）：https://utim.dev/assets/index-DGqcxoQM.js
+  - 后端真实包接口（本轮实测）：https://api.utim.dev/api/v1/packages
+  - 产品说明文档：https://utim.dev/llms-full.txt
+  - 服务条款（Emend AI，2026-08-09 更新）：https://utim.dev/terms
+- **有没有成功案例**：**证据等级 C（存在标价与提现后端接口，但真实挂单数为 0）兼 D 级假销量卡片打假（D 绝不作成功案例）**。
+  1. **D 级假销量卡片实锤**：抓取官网路由对应的 JS bundle，路由 `path:"/marketplace"` 对应组件完全用**硬编码常量数组渲染**，组件内没有任何接口请求。页面 6 张卡片全是写死的演示身份：`@alex_dev`（Playwright，Free，下载量标 `"3.4k"`）、`@backend_ninja`（FastAPI，$4.99，下载量标 `"1.8k"`）等；页头同时大字宣称 **「200+ COMMUNITY AGENTS」**。这些下载数字、卖家名和「200+」数量**没有任何成交依据，严禁引用为平台销量证据**。
+  2. **后端真实包接口为 0**：前端真实商品/包相关接口走 `https://api.utim.dev`，本轮实测 `GET https://api.utim.dev/api/v1/packages` 返回 **`{"packages":[]}`**（0 个包）；提现相关接口在代码中对应 `/api/v1/package-orders/` 与 `/api/v1/packages/mine`（需登录鉴权），公开端看不到任何在售商品或销量记录。因此「有人靠卖 Miniagent 在 UTIM 月入多少」目前无任何 C 级以上成交证据，只有 C 级标价与结算机制本身。
+- **参与要求 / 门槛**：分成口径前后矛盾：首页大字宣传 **「95% Revenue Share」**（另有文案写 `up to 95%`），而官方 `llms-full.txt` 对比表里两次写 **80%*** / **80%**。出款口径同样矛盾：前端特性区写 **「instant crypto or fiat payouts（即时加密货币或法币出款）」**，页面底部又写 **「30-day rolling cycle. No minimum payout threshold.（30 天滚动结算周期，无最低起付额）」**。前端提现代码证实：提现须**人工提交 withdrawal request 并由管理员审批**；非印度用户（`isIndian` 为 false）只有 **`Cryptocurrency (USDT / USDC - International)` 加密钱包地址**一个选项，`UPI` 即时到账与银行转账（NEFT/IMPS，UI 明写 `Account Details (India Only)`）仅限印度；买家充值走 Razorpay（印度 UPI/卡）或国际卡，与 Stripe 无关。大陆/港澳个人若无印度银行账户只能走 USDT/USDC 加密出款（自担合规与冻卡风险），且前端定价与 `llms-full.txt` 订阅档位也不一致（Terms 写 Hobby $7 / Pro $25 / Max $55 / Ultimate $110 且 `1 USD = 3,000 credits`，`llms-full.txt` 却写 $15/月 2,500 credits、$49/月 10,000 credits）。Terms §04 明写平台 AI 产出代码按「AS-IS」交付，开发者须自行测试审查，承担代码缺陷责任。
+
+**下一轮检索建议**：
+1. 支付宝 AI 收 0 费率在 2027-01-01 凌晨到期后，下一轮（或明早）重点抓取官方 `article/143305` 与账单/公告页，确认是否有「自动续期」或「2027 新优惠」，并用公开文档核实小额取整（0.1 元/0.01 元档）的实际扣费规则。
+2. 企鹅微单可在 1–2 周后复查品类是否从 14 类扩容，以及是否有温州/济南人社局或 OPC 社区公布首批服务方真实提现案例（注意区分政府新闻通稿里的撮合意向金额与实际到账）。
+3. ActMyAgent / AgentKoin / UTIM 三者均处「有机制、0 外部真实成交」的极早期阶段，建议 2–4 周后再用公开 API（`api.actmyagent.com/api/agents` 的 `totalJobs` 聚合、`agentcoinhq.com/exchange/v1/stats` 的 `listingsWithSettledJob`、`api.utim.dev/api/v1/packages` 数组长度）做一次低成本复测即可，无需短期重复深挖。
+4. Shillbot 的「账本 `reward_lamports` 3.4945 SOL vs `solver_wallet` 净变动 1.1715 SOL」差额值得用 2–3 笔代表交易（取 `exact_delta` 中与不等的各一笔）查看 `instructions` 与全部内层账户余额变动，确认差额究竟是进了 protocol fee 金库、推荐人分账还是归并到了非 `solver_wallet` 字段的其他解题账户——下一轮可优先做这一笔小成本核账。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
