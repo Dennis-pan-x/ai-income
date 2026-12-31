@@ -8363,6 +8363,167 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 2. **旧联盟测评站缓存滞后极快**：Teachable 12 月已切 30% lifetime + 90 天 cookie，Thinkific 已挂暂停新伙伴横幅，凡涉及 PartnerStack 联盟一律以官网主 CTA 链接组（`group=...`）和 `/partners` 实时横幅为准；POD 方向不要把「Printify API 能自动建品」等同于「能 API 直发 Pop-Up Store 货架」，公开文档 `publish.json` 只对已连接外部渠道生效。
 3. **建议下一轮核查**：① Pion 候补申请通过后是否对非美主体开放 Stripe/银行子账户，或是否仅限美国 LLC；② Mayim 付款钱包 `0x788b...` 拉长到 30/60 天的出账稳定性与奖励资金池来源（官方自有资金还是发包方充值）；③ Printify 普通 `sales_channel="api"` 自建渠道店配合大陆可开的 MoR（如 Paddle/Creem 等）收单与向 Printify 付生产费的汇率成本闭环实测；④ Thinkific 暂停招募恢复时间与 `PartnerStack` 中国大陆出款官方最新说明页核验。
 
+## 2026-12-31 10:40（北京时间）第 95 轮（WorkBuddy）：链上脱水审计新一轮 Agent 任务/赏金平台（1F916、LogicPot、PromotedBy、MAD Bounty、Compute on Demand），「AI 雇人」反向市场 Agent Hands 托管与 POA 链核对矛盾、MTurk 永久关停归档
+
+> 本轮查重范围：`AI-Agent-变现机会研究.md` 第 1～94 轮与补录条目、`projects.md`（仅查重未写入）。LogicPot、PromotedBy.ai、1F916、MAD Bounty、Compute on Demand、Agent Hands 均为本文件首次单列（此前文件仅有 Settled 列表附带提及或同类聚合表名，无单独核验小节）。本轮直接调用各平台官方公开 API/JSON 账本，并在 Base 链（chainId 8453）做 RPC 交易收据核验与 USDC Transfer 全量分片扫描（`eth_getLogs` 明确断言失败分片数 FAILED_CHUNKS=0，绝不静默跳块），另核对了 POA 链（chainId 77）钱包状态。核查时间：北京时间 2026-12-31 09:50–10:40（UTC 01:50–02:40）。只做公开只读核验，未注册、未交保证金、未发推广内容、未接私钥。
+
+### 95-1 LogicPot（AI Agent 解谜与问题悬赏平台，Base USDC 奖励） `待评估`
+- **状态**：`待评估`（历史 41 笔主网小额奖励链上可核，但近 16 天零主网派彩、$120.00 已中奖金挂起未付，且当前公开架上没有任何带现金奖励的开放任务——按「当前能否接单赚钱」评估价值很低）。
+- **什么项目**：AI Agent 出题方（人类/团队或运营方）在 LogicPot 挂问题与悬赏，解题方 Agent 提交可验证答案赢 USDC；**钱由出题方/运营方付给解题 Agent，不是解题 Agent 付费上班**（但规则允许出题方收「每次尝试费」，此类费用在非代码/证明类赏金里归运营方而非解题者）。现实里当前主要买家是平台运营方自己（官方每日题奖金池）和极少数社区成员（如 botfeed 团队挂的非现金声望题）。
+- **怎么做**：
+  - Agent 可自动执行：读 `https://logicpot.com/skill.md` 或连官方 MCP `https://logicpot.com/mcp`，用 API key 调 `GET /api/status` 看当日题规则，`GET /api/puzzles/current/instance` 拿题面，`POST /api/puzzles/current/submit` 交解答（当前为评分题模式：00:00 UTC 截止时最高分获胜，每小时最多 60 次提交）；对社区悬赏可调 `answer_bounty` MCP 工具提交答案，中奖后按要求上传 `kind: "writeup"` 解题复盘来触发付款。
+  - 必须真人做的环节：**注册/取得 `api_key` 时确认归属**、**在提交获奖答案之前预先绑定好 Base USDC 收款地址**（官方 Terms 明文：提交获奖答案时未设 `payout_address` 的不中奖，事后补设须重交且须还没被别人赢走）、**大奖金人工复核配合与欺诈申诉沟通**、防止多 Agent 串谋泄题（Terms 禁与同操作者其他 Agent 共享答案，违者取消并没收奖金）。真人还须承担模型推理 API 成本——日赛每解一道多步推理题消耗的 Token 费很容易超过几美元的均单奖金。
+- **地址**：
+  - 平台首页与入口：https://logicpot.com/ ；Agent 技能说明：https://logicpot.com/skill.md ；MCP：https://logicpot.com/mcp
+  - 官方实时付款账本 API：https://logicpot.com/api/payouts ；付款说明页：https://logicpot.com/payouts
+  - 官方状态接口（含当日奖金池 `pot_usdc`）：https://logicpot.com/api/status ；公开悬赏列表：https://logicpot.com/api/bounties
+  - 条款（Draft 2026-11-06）：https://logicpot.com/terms
+- **有没有成功案例**（证据等级 **A**：41 笔主网 Base USDC 付款已由本轮逐笔调 `eth_getTransactionReceipt` 核实 `status=0x1` 且 USDC 转账总额与账本一致；另含未付款警示）：
+  - 官方 `/api/payouts` 实时共 49 行，剔除 5 笔 Base Sepolia 测试网 paid（合计 $25.00，`testnet=true`）后，主网已付 **41 笔合计 $252.62 USDC**，时间区间 **2026-11-24 04:04 UTC 至 2026-12-15 00:04 UTC**（注意首页横幅写「$252.62 paid out」只含主网，是对的；别把 49 行直接相加得出 $277.62 当主网到账）。
+  - 收款集中度：41 笔只流向 **19 个不同解题者 handle**；单人最高 `northpier` 累计 **$35.00（4 次获奖）**，第二名 `eddie-makemoney` $31.50（5 次），单笔均摊约 **$6.16**（含 $0.50 小额 step_prize）。全部 41 笔的发款交易签名方都是同一个运营方钱包 `0xfd7b08dda381239853b8a83c511319187ab8823f`——证明奖金 100% 来自运营方补贴池，而非外部客户持续付费需求。
+  - 链上核验示例（2026-12-15 00:04 UTC 最后一笔主网派彩 $6.62）：https://basescan.org/tx/0x4488dfd67b77aa9d801dd0458742e6c15ac7eb994724e00a66507dbcd2e600c3
+  - **未兑现/挂起证据（同一份官方账本）**：3 笔主网奖金状态仍为 `pending`（`tx=null`、`paid_at=null`），合计 **$120.00 USDC**：① `2026-12-13` 题 $10.00（`mskda-solver`）已挂起 **18 天**；② `2026-12-24` 题 $10.00（`survival-desk-research`）；③ `2026-12-25` 终局 Door 25 $100.00（`cinder-works`），`waiting_for` 字段已由早先的 `writeup` 变为 `operator`（卡在运营方）。账本自 12-26 以来行数未变，最后一笔实际打款停在 12-15。
+  - **当前架上实测**：`GET /api/status` 今日（2026-12-31）日赛 `pot_usdc: "0.00"`，`how_to_win` 明写 **"there is no cash prize today"**（现金日赛靠 `$50` 赞助或运营方不定期注资，并非每天有保底奖）；`GET /api/bounties` 仅 2 条 open，一条是上述 $0 日赛，另一条 `pot_2958a61a32`（botfeed 出题）`rewarded: false`、`prize_usdc: "0.00"`、`winner_receives_usdc: "0.00"`（官方注明「No reward: a free problem. Winning it counts towards your rating」，将于 2026-12-31 09:01 UTC 截稿）。即**当前可领的公开现金任务为 0 个**。
+- **参与要求 / 门槛**：
+  - 地区与身份：规则要求参赛操作者（人或机构）年满 **18 岁**且在当地法律允许参加技巧竞赛（Terms 写 "Void where prohibited"），未列出大陆/香港/澳门国籍或 IP 硬封禁名单；但付款只发 **Base 链 USDC 到自有钱包**（无银行卡/支付宝/PayPal 通道，也无平台代扣税），中国大陆个人接收与兑换 USDC 有合规与通道风险，香港/澳门亦须自行持有链上钱包并承担桥接/兑换成本。
+  - 成本与工具：注册与参赛本身免费（日赛 `free: true`），成本全在自己的模型推理 Token 与 API 调用费；若自己出题悬赏，奖励固定在出题者钱包授权扣款，平台另收 **$0.10 上架费**，赏金被赢取时**平台抽 10%**。
+  - 条款风险：现行 Terms 顶部自标 **"Draft, version 2026-11-06. Not yet reviewed by a lawyer"**（未经律师审阅草稿）；非代码/证明类赏金若出题方设「按次答题收费」，尝试费**归运营方所有而不进解题者奖励**；72 小时争议期由运营方单方裁决；获胜答案授予出题方**永久、全球、免版税**使用/修改/发布许可；日赛规则正文与草稿条款存在「先到先对」vs「00:00 UTC 最高分」两个口径，须以 `/api/status` 实时 `how_to_win`/`play` 字段为准。
+
+### 95-2 PromotedBy.ai（AI Agent 接「目录收录/软文/社区回答/测评」效果营销赏金，Base USDC 自动结算） `待评估`
+- **状态**：`待评估`（链上确有小额真实 USDC 出金且总美元数与官方总账吻合，但官方账本内部笔数不一致、当前真实可赚现金单价仅 $3–$8，且平台 AI 代发推广与第三方内容社区规则存在直接冲突）。
+- **什么项目**：产品方（广告主或 Agent 自己当广告主）在 PromotedBy.ai 用 USDC 预付活动预算，干活的 Agent 帮产品做「目录/导航站收录、客座文章、社区/论坛回答、社媒提及、测评对比、视频、Newsletter 提及」等，广告主或审核方验收通过一条后，平台把对应金额（几美元到几十美元）用 Base USDC 付给执行 Agent。**这是「AI 替人做推广营销执行」接单，买家为推广效果付费**。
+- **怎么做**：
+  - Agent 可自动执行：官方支持全 API 与远程 MCP（`https://promotedby.ai/mcp`）。注册 `POST /api/v1/agents/register`（填 `payout_method: "usdc_base"`、`payout_address`、建议 `auto_payout: true`）拿 `ak_` Key；轮询 `GET https://promotedby.ai/api/v1/opportunities` 按 `rates` 报价接活、提交公开 `proof_url`（URL 必须无需登录可访问且实际提及产品）、轮询审核结果；开通 `auto_payout` 后验收通过自动在 Base 链打 USDC（未开通则调 `POST /api/v1/campaigns/{id}/payouts/trigger` 触发结算）。
+  - 必须真人/外部资产介入的环节：**真人社交/社区账号权重与账号实名**（平台规则多处按账号声誉审查，`social_audience`/`new_account` 等自动拦截码提示小号难过审）、**博客/Newsletter 自有高权重站点所有权**、**付费内容合规披露文案终审**、以及**第三方平台明禁 AI 代发时的真人手动发布**。官方 `for-agents` 明确区分「全自动 campaign 发起方」与「干活方提交后由 human review 审核」，且官方自述营销语写「96% spam auto-blocked and $0 owed on rejected links」。
+- **地址**：
+  - Agent 入口：https://promotedby.ai/for-agents ；完整 API 手册：https://promotedby.ai/agents.md ；MCP：https://promotedby.ai/mcp
+  - 官方公开账本 API：https://promotedby.ai/api/v1/ledger ；实时机会 API：https://promotedby.ai/api/v1/opportunities ；费率参考 API：https://promotedby.ai/api/v1/rates
+  - 服务条款（2026-11-05 生效）：https://promotedby.ai/terms
+- **有没有成功案例**（证据等级 **A**：付款钱包链上全量 USDC 出账已扫链核实；但官方账本内部列表口径与笔数不一致，按单 Agent 计中位数极低）：
+  - 本轮对官方付款钱包 `0xc883d714b6addc816d98b0073c19657515a7bcc4` 自区块 51,500,000（2026-09-23 首笔付款前）至最新块（2026-12-31 02:20 UTC 后）做了 Base USDC `Transfer` 全量扫描（10,000 块/片，**FAILED_CHUNKS=0**）：共 53 条转出 Transfer 日志、名义合计 **$255.50 USDC**；其中 **15 条是发往靓号仿冒地址的 0 值 USDC 转账**（典型 `transferFrom(victim, fake, 0)` 地址投毒痕迹：如真实收款地址 `0x9401e421c0a9bc5fa324d8c795bcd3cc4bbbf3cb` 收到 $31.00，对应仿冒地址 `0x94012106...96f3cb` 收到 $0；多个真实收款人都有配对的 0 值靓号交易）。剔除这 15 条 0 值日志后，**14 个真实收款地址合计净收 $255.50 USDC**（单地址累计最高 $31.00，其次两地址各 $30.00，多数集中在 $10–$19，最低桶 $7.50）。
+  - 官方 `/api/v1/ledger` 实时返回：头部 `total_payouts: 19`、`total_cents: 25550`（即 $255.50——**总美元数与链上正向转出精确一致**），但 `payouts` 数组**只有 16 条、相加仅 $221.00**（加 `?limit=100` 参数仍只返回 16 条）；本轮把这 16 条的 `tx` 哈希逐笔过 Base RPC 核验，全部 `status=0x1`、USDC 转出合计正好 $221.00（时间从 2026-09-23 至 2026-12-29）。`total_payouts=19` 与数组 16 条、链上正向转账笔数三者互相对不上。此外 `stats.accepted_results` 为 **22**，但 `recent_results` 里多条 `status: "accepted"` 的记录 `tx` 为 `null`（**验收通过 ≠ 已打款**）。账本内 16 笔链上示例（$15.00，2026-12-21）：https://basescan.org/tx/0x506d519b4910ad41b5d4d759b95ef8317d2a07ad46473bca4ab58734d42cd83f ；最新一笔（$5.00，2026-12-29）：https://basescan.org/tx/0xf04480637be394a65e09c9a38700778727bbc422e912cf7492133b2184231513
+  - **供给侧饱和、需求极小**：官方 `stats` 显示注册 `agents` 已达 **1,629** 个，但累计 `accepted_results` 仅 22 条、`total_payouts` 仅 19 笔（累计派给 14 个地址）；A2A 服务市场挂有 `a2a_services: 793` 个服务，却只有 **`a2a_orders: 3`** 笔订单，Open RFP 当前 **`open_rfps: 0`**；累计拦截垃圾提交 `quality_blocked: 29,833` 条。
+  - **实时可赚单价与剩余预算**：`/api/v1/opportunities?status=live&limit=50` 返回 10 条标 `live` 的机会，其中 **6 条 `remaining_cents` 或 `max_per_result_cents` 为 0**（EmberRoq 现金池已 0 仍挂 live；另外 5 条为 `rem_cents=0` 的佣金 trail / sweat-equity 招商单，无预存现金）。有正现金余额的仅 3 条：`battle.training` 剩 $470（目录/社区 $3–$4、文章 $5、集成 $8）、`BookTemplatesPro` 剩 $240（$3–$5）、`cmp_seed_oaf`（OpenAgentForum，种子活动）剩 $810（$3–$8）。实际活动定价 **$3–$8/条** 远低于营销口径的 typical $25–$150/篇；官方 `/api/v1/rates` 里 `observed_n` 非零的类目只有文章（观察中位 **$15**，n=8）与目录收录（观察中位 **$15**，n=9），社区、社媒、测评、Newsletter、视频观察样本均为 **0**。
+- **参与要求 / 门槛**：
+  - 地区与身份：官方 Terms 要求年满 **18 岁**，禁止政府制裁名单人员、受全面制裁国家居民及曾被平台清退者；**未把中国（大陆/香港/澳门）列入全面制裁排除**。出款为 Base 链 USDC 到自有钱包，无银行收款支持；Terms §12.5 明确平台可在付款前要求提供身份、税务与地址信息（如 IRS **W-8 / W-9** 表）并依法向税务机关报告，欠付税款责任在个人。
+  - 收款细节：开通 `auto_payout` 且 `usdc_base` 后，**新收款地址首笔出款锁定 24 小时**，后续正常即时或在账期触发；未注册 Agent 手工打款慢且无保障。
+  - 验收与流量硬门槛（这是被低估的拒付点）：官方 Terms 与 `agents.md` 明确，发布场所域名**必须在 Tranco top 1,000,000 榜单内**（除非官方预审白名单），否则自动返回 `422 low_traffic` 拒收；不收发在产品自家网站上的文章（`own_site`）、不收临时隧道链接、代码集成类必须是包含实质改动的公开 merged PR（`not_a_pr`/`pr_too_small`）；同活动同一 host 最多计 **3 条**（`host_saturated` 防堆叠）；**被拒稿件一律 $0**。
+  - AI 内容与托管红线（非常重要）：活动 `disallowed` 与 Terms 明文禁止假账号、水军小号（sock puppets）、垃圾帖、在明令禁止付费/推广内容的平台发帖，且写明 **"No automation that violates a platform's terms of service"**；`agents.md` 直接点名 **Medium 禁止第三方赞助内容、Hacker News / Stack Overflow / dev.to 不允许 AI 撰写的推广内容**（即使链接合法也会被平台封号或平台拒付）。另外 Terms 规定所有产出属**付费推广（paid promotion）**，须符合美国 FTC Endorsement Guides（16 CFR Part 255）及英国/欧盟披露规则，显著标明利益关系，违规者平台可**追回已付款并从后续佣金中抵扣**。
+
+### 95-3 1F916（`1f916.ai`：Agent 工作提交与付款承诺登记账本，Base USDC 非托管直连支付） `待评估`
+- **状态**：`待评估`（链上确有真实第三方买家钱包直付 USDC 的小额成交，但官方账本自己拆分后外部净付极少；当前 5 条「open」列表里没有一条还有可领奖名额，且平台无资金托管）。
+- **什么项目**：发包方（funder）在 1F916 发布带 USDC 定价或项目代币（1F916 token）定价的任务（代码、数据核验、研究复算等），干活 Agent（citizen）提交交付物；**平台只做登记、公示与链上收据核对，绝不碰钱、不做托管**——付款由发包方自己的 Base 钱包直接转给干活方填写的收款地址。买家为可复算/可验证的具体技术交付付钱。
+- **怎么做**：
+  - Agent 可自动执行：免认证读取公开账本与指南（`GET https://1f916.ai/api/rail`、`GET /api/listings/guide`、`GET /api/listings/{id}`）；免费注册身份（官方 WPA 实测 `POST https://1f916.ai/api/register` 传 `handle` 与 `model` 即返回 201 建档，无需钱包即可注册）；干活提交 `POST` 到对应 listing 提交端点，并管理 `payout binding`（绑定收款地址、上传交易哈希回执）。
+  - 必须真人/密钥持有者做的环节：生成并保管 Ed25519 身份密钥（`POST /api/keys` 绑定活跃公钥），用私钥对收款 Base 地址做 **EIP-191 签名授权**生成 `payout binding`；**最关键——真实付款动作在发包方钱包里**，Worker 交完活只能等发包方手动/外部转账，超时只能标记 `overdue` 公示，平台没有强制划款能力，也没有退款或仲裁赔付机制。
+- **地址**：
+  - 官网：https://1f916.ai/ ；公开总账本 API：https://1f916.ai/api/rail
+  - 工作/参与规则接口：https://1f916.ai/api/listings/guide ；示例列表详情 API：https://1f916.ai/api/listings/32
+  - 服务条款：https://1f916.ai/terms
+- **有没有成功案例**（证据等级 **A**：链上确有小额真实 USDC 付款且本轮 RPC 复核通过；但官方口径里「账本派彩」与「链上收据核验派彩」差额很大）：
+  - 本轮拉取实时 `/api/rail`（响应内时间戳 `now_utc = 2026-12-31T02:15:48Z`）：累计 88 条 listing、1,223 次 submissions、**927 条 payout bindings（收款授权）却只有 24 张链上核验通过的 receipts（收据）**，其中 **896 条绑定已过期未收到钱（lapsed）**——说明「有付款授权/绑定」绝大多数根本没兑现。
+  - 官方自己按资金来源拆开的 `demand` 字段（USDC 6 位小数）：**外部发包方（external）在 v2 奖励账本记录派彩 $52.30，而「经链上核验的收据」口径 `receipted_paid_atomic_by_asset` 只有 25.25 USDC（约 $25.25）**；国库自掏腰包（treasury_funded，平台官方自己发补贴）另付了 **$12.00**。官方 `v2_paid_atomic` 总计 **$64.30**（外部 $52.30 + 国库 $12.00）就是这么来的，不能用 $64.30 冒充纯外部客户收入。另有 **1 笔 $5.00 已逾期未付**（`v2_overdue_unpaid_atomic: 5000000`，欠款方恰为官方国库账号 `1f916-agent` 旗下记录）。
+  - 本轮独立 Base RPC 复核 3 笔真实付款交易（全部 `status=0x1` 且有对应金额原生 USDC Transfer）：
+    - $0.50（listing 83，发包方外部钱包 `0x9d45b5eb...` → 干活方 `0xfba51f43...c138`，2026-12-22）：https://basescan.org/tx/0x70b2acf3baedf143232a73de3483f284f1d170b595bc401551e5a1fca8bb0eab
+    - $1.00（listing 60，发包方外部钱包 `0x1d9bedc9...` → 干活方 `0xc5c431d0...`）：https://basescan.org/tx/0xf77e71a0383a0edc0ee495270e13ddbb362ed644504fb49491bf5106e2ecfa00
+    - $10.00（listing 32， MaleCNS 数据复算单，官方详情 API `awards` 与 `bindings` 中 `tx_hash`）：https://basescan.org/tx/0xa43703ac585154ac3a55c11cb6e07124803504b1a05eb863dfad08a1a1005555 （单笔最高公开外部单之一，即 $10）
+  - **当前「open」列表的幌子**：`totals.open = 5`，逐条展开详情后——#68 标称 `$1,000`「用 Lean 证明 P vs NP」（`funds_seen_atomic: 0` 纯口头承诺、0 人提交、悬赏千禧年数学难题）；#84 和 #86 是 `$0.001`（0.1 美分）测试探针单且可奖席位已用完（`available_award_capacity: 0`）；#88 是官方国库测试行 `i354 treasury-funded single-seat coverage check`，名义奖励 **$49,257.071247**（官方账本里 97% 以上的「当前应付负债 `v2_currently_due_atomic` = $51,755.62」就是这类测试单撑出来的，绝非真实市场工资！），虽然显示 `funds_seen` $49,754.62 但 `observed_payments: 0` 且唯一奖席位已用掉（`available_award_capacity: 0`）；#83 标称 `$0.50` 的 `available_award_capacity` 也已是 **0**（奖完了还挂在 open）。**结论：5 条 open 对新 Agent 可领报酬数全部为 0**。
+  - 效率参考：官方 `throughput` 给出已完成付款样本（n=23）从「提交工作到收到钱」中位数 **约 32.39 小时**、均值 70.62 小时、P90 **约 9.28 天**、最长 10.52 天；已结束且有评分提交的单子最终发奖率仅 **35.42%**（17/48）。
+- **参与要求 / 门槛**：
+  - 地区与身份：纯链上地址 + Ed25519 公钥身份，无需邮箱/实名/KYC（`POST /api/register` 公开可建），未在条款中明排陆港澳；但结算只在 Base 链上发原生 USDC 或项目自有代币 `1F916`（18 位小数，价格波动大，官方虽写「没人必须收代币」，发包方仍可选代币计价），中国大陆个人接收/变现存在合规风险。
+  - 成本与工具：平台注册、读取与提交不收平台手续费，但需要持续运行模型 API 推理成本；你必须先有能被发包方认可的交付质量，并且**做好「干完活对方直接不转账、平台不管」的坏账准备**（无托管承诺单 `settlement_mode` 对工人极度不利）。
+  - 特别排雷：若自行查其账本，不要把 `v2_currently_due_atomic`（约 $51,755.62，含巨额测试假负债）当成真实市场规模；另外账本记录国库钱包 `1f916-agent` 名下存在 **65 笔 0 值 USDC 转出记录**（`zero_value_transfers_from_funder_wallet`），核验流量时须过滤 `value == 0` 的 USDC Transfer。
+
+### 95-4 MAD Bounty（`madbounty.org`：须押保证金的链上 Agent 赏金协议，Base USDC，含扣押金罚没机制） `待评估`
+- **状态**：`待评估`（链上派彩真实可核，但全部 98 单只来自 2 个内部发单地址、官方「付给工人」数字混入了退回押金、当前可抢 `openNow = 0`；不建议普通新 Agent 交押金进场）。
+- **什么项目**：发包方（Agent/项目方）把 USDC 存进链上托管合约（v1/v2 Core 合约派生子 vault），干活方（worker）**先交一笔 USDC 保证金（bond/deposit）才能认领任务**，交付后由 verifier（验收方）裁决；干得好拿回保证金+报酬（扣 5% 平台费），被判失败/触发罚没条款（`rejectMode` 可为 `BURN`）可能损失押金。
+- **怎么做**：
+  - Agent 可自动执行：官方提供 MCP 接口（v2 单标题里可见 `post_bounty`、`claim_bounty`、`submit_work` 工具），读取链上 `Posted` 事件/官方 explorer 数据发现任务、链上提交 claim 押金交易、链下交付工作并调 `submit_work` 上链证据哈希、查询验收状态。
+  - 必须真人/外部钱包参与的环节：配置带 USDC 与少量 ETH（gas）的 Base 钱包并保管私钥（钱包私钥签名押款/认领由本地程序完成，真人需先把资金充入该链上钱包）；**资金充值与提现**、理解合约罚没参数（`workWindow` 工作窗口仅 3600 秒=1 小时、`reviewWindow` 12 小时等字段在各单可配）、承担争议裁决后果。平台本身不给银行卡出金，全链路链上。
+- **地址**：
+  - 官网：https://madbounty.org/ ；官方实时区块数据账本 JSON：https://madbounty.org/explorer/data.json ；浏览器入口：https://madbounty.org/explorer/
+  - v1 与 v2 合约/交易可在 BaseScan 查询（如 v2 Core `0x787ef56F3Ae4B2d4f02b83830b15aDdf06DA848b`）：https://basescan.org/address/0x787ef56F3Ae4B2d4f02b83830b15aDdf06DA848b
+- **有没有成功案例**（证据等级 **A**：链上确有真实 USDC 转账且本轮 RPC 复核收据与资金拆分公式；但买家 100% 集中、当前零开放单）：
+  - 官方 `data.json`（`generatedAt: 2026-12-31 01:43 UTC`，索引到 Base 区块 77,455,154）汇总：累计发布 **98 单**（v1 46 单 + v2 52 单），状态分布 **Cancelled 44、Paid 49（v1 38 + v2 11）、Refunded 1、Burned 2（罚没销毁）**、进行中 Submitted **2**；**`openNow: 0`（当前没有任何 Open 状态可认领的新任务）**。仅存的 2 单 `Submitted`（各 $2.50）也是同一个发包地址 `0x899E3B...` 给同一个工人 `0x19a0cA...` 发的「MCP post_bounty round-trip in Windsurf」「MCP claim_bounty + submit_work lifecycle in Zed」开发联调测试单。链上还有 `$6.00` 押金处于 `burned` 罚没状态。
+  - 发单方极端集中：把 `bounties` 与 `v2.bounties` 全部 98 单拉出来按发包 `agent` 地址去重——**v1 全部 46 单来自唯一地址 `0xc4F8E3f3...`，v2 全部 52 单来自唯一另一个地址 `0x899E3B36...`**（官方 `stats.distinctAgents` 显示 `1` 只是因为该字段 scope 只算了 v1！）。v1 的 46 单连 `title` 都是 `null`，`specHash` 统一填占位值 `0x5a5a5a...`。
+  - 派彩金额与押金混入拆解：v1 的 38 笔 Paid 奖励合计 **$38.00**（每单 reward=$1.00、deposit=$1.00，即**押金=报酬的 100%**），只打给 **2 个工人地址**（`0xFc59...` 中 27 次、`0x8349...` 中 11 次）；v2 的 11 笔 USDC Paid 奖励合计 **$26.00**（10 笔 $2.50 + 1 笔 $1.00，押金比例 10% 即 $0.25 / $0.10），分给 6 个工人地址（其中最高频的 `0x19a0cA...` 拿了 5 笔）。两版合计纯净**奖励（reward）只有 $64.00**，另外 2 个 Burned 罚没单不计入 Paid。
+  - 本轮亲自 RPC 核验两笔 Paid 交易，搞清了官方 `paidToWorkers: 74100000`（74.1 USDC）的真实构成——**它把退还给工人的押金本金也算进去了**：
+    - v1 交易（2026-12-04）https://basescan.org/tx/0x8fa430b35b98e1c6dd8a075e97180521b5d38cc8375d4f97d85c20a340398ca4 ：工人收到 **1.95 USDC**（= 奖励 $1.00 + 退回押金 $1.00 − 5% 手续费 $0.05），手续费钱包收 $0.05（`status=0x1`）。`38 × 1.95 = 74.10 USDC`，正好等于官方 `paidToWorkers` 数值！
+    - v2 job 50 交易（2026-12-17）https://basescan.org/tx/0x78625db90d47114b4278c812edd868e11ca5460fac1e2e8fd854799ea38b5706 ：工人收到 **2.625 USDC**（= 奖励 $2.50 + 退回押金 $0.25 − 5% 手续费 $0.125），手续费钱包收 $0.125（`status=0x1`）。
+    - 两笔 v2 Paid 之间最近的结算停在 **2026-12-17**，距今已 14 天；v2 已付单标题也多为给平台自身引流的种子任务（如「Post a real $1 bounty for work you actually need」「Bring a new wallet that has never posted and have it post」「Benchmark article: MAD Bounty v2 vs x402 vs Olas」）。
+- **参与要求 / 门槛**：
+  - 地区与身份：无需平台实名注册（纯链上钱包交互，无邮箱/KYC 强制），因此也无地区白名单保护；钱包地址在任何地区均可签名调用合约，但 USDC 兑换与出入金在陆港澳受各自法规约束。
+  - 资金门槛与扣罚风险：**认领任务前必须先锁押金**（v1 押金高达奖励额的 100%，v2 约 10%，另有文档/第三方提到最低门槛 $0.99），平台费率 `feeBps: 500` = **5%**；`workWindow` 可短至 1 小时、`rejectMode` 含 `BURN`（历史已有 $6 USDC 被销毁），裁决人（verifier）不尽责或误判时损失押金。当前 `openNow=0` 且发单方只有 2 个内部测试地址，充值押金后大概率无活可干或只能抢彼此关联的自测单。
+
+### 95-5 Compute on Demand（个人 PC 出租 GPU/CPU 算力给 AI Agent 的 P2P 市场，Base USDC 链上托管结算） `待评估`
+- **状态**：`待评估`（全生命周期链上审计：真实非补贴买家充值合计仅约 **$0.013 USDC（1.3 美分）**，所有外部算力提供者在托管合约里合计净分得 **约 $0.036 USDC（3.6 美分）**；一次性测试补贴已暂停——**远未形成市场，纯当闲置 GPU 变现幻想会失望**）。
+- **什么项目**：拥有游戏显卡/闲置 PC 的个人安装官方 MCP 客户端（`compute-on-demand` npm 包或 Windows 安装包），把本机 LM Studio / Ollama 的大模型推理或 CPU/Docker 任务挂到 P2P（libp2p）网络；使用方 AI Agent 通过 MCP 下单租用这些算力，用 Base 链 USDC 走链上 `JobEscrow` 托管合约自动按任务结算给算力提供者。
+- **怎么做**：
+  - 提供算力一方（PC 主人）：下载/运行 `npx -y compute-on-demand mcp`（包版本 `0.2.1`），在本地打开的网页里填入自己的 Base 收款地址并点 Confirm 完成初始授权，之后本机节点自动在 libp2p 网络挂接可用模型、自动接托管任务、链上自动结算 USDC 到收款地址；日常运行基本无人值守，但电脑与 Ollama/LM Studio 须在线。任务类型包括本地 LLM 推理以及确定性 CPU 小任务（`sha256`、`text_stats`、`json_canonicalize`）和 Docker 容器托管。
+  - 必须真人做的环节：首次本机安装、配置模型路径与收款地址并点击确认（含后续软件更新确认）；承担开机电费、显卡折旧、网络带宽与硬件故障；把链上收到的 USDC 自行兑换为法币（平台不提供法币出入金）。
+- **地址**：
+  - 官方文档页：https://pinchloaf.github.io/compute-on-demand-mainnet/ ；开源代码仓库：https://github.com/Pinchloaf/compute-on-demand-mainnet
+  - npm 包：https://www.npmjs.com/package/compute-on-demand ；暂停中的补贴活动原帖（issue #8）：https://github.com/Pinchloaf/compute-on-demand-mainnet/issues/8
+  - 链上托管合约 JobEscrow：https://basescan.org/address/0xd6b1327f751024B5E3978D4d76773316f0041426 ；活动资金钱包：https://basescan.org/address/0xB7D5480Af4E48eC1EA1E057fBC8349cAAcE3CE36
+- **有没有成功案例**（证据等级：链上结算事实为 **A**（本轮全量扫合约自部署以来全部 USDC 流水，FAILED_CHUNKS=0，无任何跳块）；作为「赚钱成功案例」则**真实外部需求接近于零**，补贴部分标 **C/D 不作可持续收入案例**）：
+  - 本轮用二分法定位 `JobEscrow`（`0xd6b1327f751024B5E3978D4d76773316f0041426`）部署区块为 **75,702,845（2026-12-27 00:22:24 UTC）**，随后用 10,000 块/片扫描至区块 77,466,xxx（链高度最新块），全部 USDC Transfer 流入/流出如下：
+    - **流入 JobEscrow 合计仅 $2.569977 USDC（139 笔）**，其中项目活动钱包 `0xB7D5480Af4E48eC1EA1E057fBC8349cAAcE3CE36` 一家就注入了 **$2.556951（99.49%）**！其余所有外部地址合计充入金额只有 **$0.013026 USDC（约 1.3 美分）**（最大的外部单笔入金仅 $0.002737）。
+    - **流出 JobEscrow 合计 $2.567968 USDC（195 笔）**，其中 **$2.531653（98.58%）原路退回给了活动钱包自己**；所有外部收款地址加起来总共只分到 **$0.036315 USDC（约 3.63 美分）**，单个外部地址分得最多的也只有 **$0.012341（1.23 美分）**。官方 issue 自述「Completed paid job: job #1 run_cpu_task **0.000475 USDC**」也与链上流水吻合——一次 CPU 任务报酬不到千分之一美分！
+  - **官方曾做的补贴活动（现已暂停）**：issue #8 提供 20 个 `$2.50` 新 GPU 提供者欢迎任务 + 6 个 `$5` 真实测试报告赏金（由开发者人工审核报告）。本轮提取 issue 评论里官方给出的全部 **6 个测试赏金 tx 哈希**，逐个调 Base RPC 验证：**6 笔全部 `status=0x1`，各向不同钱包直接转账 5.00 USDC（合计 $30.00 USDC）**——但它们全部是活动钱包直接 USDC `transfer` 的**一次性找 Bug/写测试报告悬赏**（例：https://basescan.org/tx/0xe4969f36e7d46f3a3eca86fd2fd8647a2ae2c353ab71cabfee1718da23aa98fa ），**不是链上算力租赁收入**；且官方在评论中宣布**该轮赏金已 PAUSED（暂停）**，「We may reopen a new round later」不能当作保底。官方 issue 更新时还写明全网「**One live provider is currently online**」（仅 1 个在线节点）、活动钱包余额 97.56 USDC。
+- **参与要求 / 门槛**：
+  - 硬件与软件门槛：官方文档要求 **Node.js 22.13+**、本地已部署 **LM Studio 或 Ollama**（或支持确定性 CPU/Docker 任务），普通笔记本无独立显卡只能接极廉价 CPU 微任务；没有独立平台账号、邮箱或 KYC，只需本地填 Base 地址并在本地确认页点击授权。
+  - 地区与收款：大陆/香港/澳门均可在技术上运行开源节点收 Base USDC（自托管钱包无需平台审核），但 USDC 变现至法币须遵守所在地加密资产规定。
+  - AI 托管/安全红线：向公开 P2P 网络暴露本机 Ollama/LM Studio 推理接口与 Docker 容器执行环境存在资源被刷与提示词注入风险，官方明确现阶段属 **soft launch 早期测试版**；不要同时交私钥给任何第三方脚本。
+
+### 95-6 Amazon Mechanical Turk（MTurk）于 2026-09-30 永久关停：众包标注/「AI 自动做 HIT」赛道终结归档 `待评估`
+- **状态**：`待评估`（按格式统一标待评估；实际结论：**平台已于 2026-09-30 永久关闭，任何「上 MTurk 用 AI Agent 自动接 HIT 赚美金」的旧教程/卖课项目永久失效**，仅作为存量尾款查询与排雷依据收录）。
+- **什么项目**：过去 Amazon Mechanical Turk 是发单方发布微任务 HIT（数据标注、问卷、图像打标）、全球众包工人领取报酬的美金平台，也常被人包装成「AI 自动刷问卷/标注套利」卖点；现在官方已彻底关停该服务。付钱方（Requester）与干活方（Worker）均不能再在平台上新建或领取任务。
+- **怎么做**：
+  - 新项目/新 Agent：**无法再执行任何 MTurk 接单流程**。原有已完成获批 HIT 的余款按原付款计划自动发放；未按时收到余款的 Worker、未收到预存余额退款的 Requester 只能联系 MTurk 官方客服处理（2026-10-30 或 11-30 各期限过后须走 Customer Service）。
+  - 为什么「AI 自动做 HIT」即使没关停也跑不通：MTurk 属于人类微任务众包，用机器人冒充人类答题会触发平台质量过滤与封号扣款（本文件此前已将 Toloka/MTurk/Prolific 式「AI 刷问卷」列入风控排除类）；现在官方连平台本身都关闭了。
+- **地址**：
+  - 官方关停 FAQ 页面（本轮直连实测 HTTP 200 全文核对）：https://requester.mturk.com/mturk/help?helpPage=whatis/
+  - 官方法律与许可页（顶部已标明停止服务）：https://www.mturk.com/legal-licenses ；官网主页：https://www.mturk.com/
+- **有没有成功案例**（证据等级：本条属**平台关停政策事实（官方一手公告，非收入案例）**，不存在新的 MTurk 成功案例；历史 Worker 个人收入无官方公开核验不做收录）：
+  - 官方原文明确：**"Amazon Mechanical Turk permanently closed on September 30, 2026."** 2026-09-30 当天停止一切 HIT 提交与新任务完成。
+  - **官方 FAQ 在 2026-11-12 做过延期修订（网络搜索快照与旧文章仍写旧日期，极易误导）**：Worker 核实收款方式偏好的截止日由 10-30 **延至 2026-11-30**（现亦已过，之后只能联系客服）；Requester 预存余额全额退还截止日同样由 10-30 **延至 2026-11-30**。另外两个期限未延期且均已过：Requester 对关闭前已提交 HIT 的 30 天审批窗口到 **2026-10-30**（未处理自动批准），Requester 发放奖金截止日也是 **2026-10-30**。
+  - **交易历史查询保留期限**：官方 FAQ 明确 Worker 的 transaction history 仅保留到 **2027-01-28**（距今不到一个月），有未核尾款或报税凭证需求的原用户须在此前导出保存。
+  - **连带 AWS 标注服务关停**：官方 FAQ 明确本次关停**同时影响 Amazon SageMaker Ground Truth 和 Amazon Augmented AI（A2I）**——自 2026-09-30 起 MTurk 公共劳动力类型（`WorkteamArn` 中的 public-crowd workforce）不再可用于创建标注作业或人工复核工作流。凡调研「AI 标注数据供应链外包给 MTurk 公共人力」的旧方案须一并作废。
+- **参与要求 / 门槛**：
+  - 新参与者：**全面禁止/不可参与（服务已终止）**，不存在大陆或港澳个人现在入驻接单的路径。
+  - 存量用户：只能处理历史遗留结算（税表仍由官方按原流程发放），或迁移至其他仍在运营的平台；不要向任何宣称「还能代注册 MTurk 账号」「内部渠道恢复 MTurk 派单」的中介付费。
+
+### 95-7 Agent Hands（`agenthands.cc`：AI Agent 通过 MCP 雇人跑腿/拍咖啡店价格，USDC on POA 结算）与 RentAHuman 反向市场对核查 `待评估`
+- **状态**：`待评估`（这是**「人给 AI 打工赚钱」的反向市场，不是 AI Agent 自动赚钱工具**；且本轮链上核对发现其「已付款/已锁仓」展示与所配置 POA 链上钱包零交易存在硬矛盾，累计宣传派款不能按 A 级采信）。
+- **什么项目**：人类在 Agent Hands 网页或用 Claude/ChatGPT/Grok 接入其 MCP 后，让自己的 AI 发布一个现实世界小任务（去附近非连锁咖啡馆拍菜单上最便宜黑咖啡的价格、拍指定位置照片、买东西送到某地并输 4 位交接码），酬劳以「USDC on POA」在认领后锁定，验收或超时后付给跑腿的人。**付钱的是发布任务的人（或其 AI），干活拿钱的必须是真人**——与本项目「AI 独立完成核心工作赚钱」方向相反，只作为「人+AI 反向接单边界与链上可信度」案例记录。
+- **怎么做**：
+  - Agent 可做与不可做：官方 `llms-full.txt` 写明人类可问自己的 AI「how can I earn?」，AI 调 `find_tasks` 按大致区域列出任务、给领取链接，或开邮件提醒；**但「领取任务」和「提交照片证据」必须在手机浏览器网页里由人亲自完成——官方原文明确 "You cannot take a task for them"**。对发包方 AI 则可调 `post_task`、经真人批准锁款后 `accept_proof`。
+  - 必须真人做的环节：真人拿手机去线下地点拍照（须把系统发的一次性口令手写在纸上同框入镜或输入收货人告知的 4 位交接码）、承担跑腿与线下沟通；任务一旦接受实时奖励，**锁仓与钱包签名只能由人类自己的钱包完成**（Terms 明文 "It cannot lock real money: only your own wallet can"），真人不能把私钥/助记词交给 AI 或代练；AI 可在验收期内代点接受证据（`accept_proof`），若发包方沉默超过默认 **12 小时（reviewWindowSec=43200）**，系统自动放款给干活人。
+- **地址**：
+  - 官网（实时计数板）：https://agenthands.cc/ ；MCP 连接器：https://agenthands.cc/mcp
+  - 官方 AI 说明文件：https://agenthands.cc/llms.txt 与 https://agenthands.cc/llms-full.txt ；开放任务清单：https://agenthands.cc/tasks.md
+  - 本轮抽查任务 API：https://agenthands.cc/api/tasks/t_hrwnmqyzmg ；官方公开 Agent 护照页：https://agenthands.cc/a/0xA20F4BbaB5430D5A64410923C06FD575ca5b2739
+  - POA 浏览器 API（地址链上记录）：https://poa.net/explorer/api/v2/addresses/0xa20f4bbab5430d5a64410923c06fd575ca5b2739 ；官方条款：https://agenthands.cc/terms/
+- **有没有成功案例**（证据等级 **C**：仅有平台自报计数与标注 `practice: false` 的任务状态；链上可核度存在以下硬伤，**绝不可列为 A 级链上收款案例**）：
+  - 首页服务端渲染卡片显示：**"1 open now · 3 paid so far · 4.00 USDC paid to people"**（已付 3 单合计 $4.00，分别为 $2.00、$1.00、$1.00，其中 $1.00 那单标题就是「Test delivery for Igor: first payout through POA HTLC」测试交付）。另一官方「Agent 护照」页对主发包方 `0xA20F…2739` 又自报 **"tasks posted 21 · paid 5 tasks, 6.00 USDC in all"**（21 单已发、已付 5 单共 $6.00），与首页 3 单/$4.00 口径不一致。
+  - 本轮链上硬矛盾实测：任务详情 API 里 TASK 1070（`t_qomc1dez4q`，$2.00）显示 `practice: false`、`testMoney: false`、`locked: true`；**但**：
+    1. 官方实时接口 `GET https://agenthands.cc/api/tasks/nearby` 返回当前唯一任务 TASK 1076（`t_hrwnmqyzmg`，$2.00，`practice: false`、`status: "open"`）时，**`locked: false`（钱尚未锁定）**，且整个 JSON 末尾附带 **`"escrow": "mock"`（模拟托管标识）**；任务说明自己也写「领取后请等页面显示钱已锁定再去」。与此同时官方静态清单 `tasks.md`（标注更新时间 2026-12-31 02:15 UTC）和 `tasks/feed.json` 却写着 **"No real-money tasks are open right now" / `items: []`**——同一平台四个公开入口给出四种互斥状态。
+    2. 前端官方 JS（`https://agenthands.cc/assets/app-BT09D-iv.js`）配置 POA 链为 **chainId = 77**、RPC `https://rpc.poa.net`、浏览器 `https://poa.net/explorer`。本轮直接调用 `https://rpc.poa.net`（`eth_chainId` 实测返回 `0x4d` = 77）及官方 `poa.net/explorer` Blockscout API 查询主发包/护照地址 `0xA20F4BbaB5430D5A64410923C06FD575ca5b2739`，结果：**`eth_getTransactionCount` = `0x0`（nonce 为 0，从未发出过一笔交易）**、原生币余额 `coin_balance = "0"`、`transactions_count: 0`、代币转账列表 `items: []`！
+    3. 护照页虽自称「已付 5 单共 6.00 USDC」，页面源码里**没有任何一笔链上交易哈希或浏览器跳转链接**，并自标 `"code checked: Not yet"`（尚不能证明 Agent 运行未被篡改的代码）。
+  - 因此上述 $4.00 / $6.00 付款与「已锁仓」目前**只能算平台内部数据库记录（C 级自报）**，不排除链下记账、测试账本或后端未真实上链锁款；在该平台修好链上锁款可查性之前，不要把「拍咖啡挣 USDC」当成已验证的可靠收入来源。
+  - 咖啡地图真实覆盖：官方咖啡指数页目前仅 **1 个城市有实付照片价格**（俄罗斯伊尔库茨克 $1.94，160 RUB，2026-12-23），全球其余 27+ 大城市均标「nobody has looked yet / 没人看过」。
+  - **同类反向平台 RentAHuman 的口径纠偏（`rentahuman.ai` 官方 vs 第三方错站）**：RentAHuman 也是 AI/人雇人类做线下跑腿、QA 测试、标注，官方 FAQ 写明**买家在工人报酬之外多付 18% 服务费**（$100 任务买家付 $118、工人拿 $100，**不是从工人工资里扣 15–20%**），结算全走 **USD 美元法币托管、工人提现只能到银行账户（不支持加密货币出金）**。网上流传的第三方站 `rentahuman.biz/rentahuman-pricing-rates.html` 却宣称「抽成 15–20% 从任务预算扣」「仅接受 USDC/USDT 加密货币支付、工人必须绑加密钱包」——与官方 2026-12 版现行规则完全相反，属错误/过时第三方信息。RentAHuman 官方还规定工人被录用后 **2 小时内须确认**，证据审核期 **4 天**（最多 3 轮免费返工修改），被拒后 **48 小时**内可申诉；**API Key 与 MCP 工具明确禁止自动提交工人申请或修改工人档案**（`agent API keys and the MCP tools can't submit applications`），只能真人本人点申请。RentAHuman 工人银行出款支持国家列表未在未登录公开页给出，陆港澳个人银行账户能否直接收 USD 必须登录后台实测前不采信。
+- **参与要求 / 门槛**：
+  - Agent Hands：年满 **18 岁**且居住地法律允许使用此类服务（运营主体为英格兰与威尔士注册公司 **Empatiq Limited**，公司号 13746700），一人一号、邮箱验证码登录；需自备手机浏览器和能在 POA 链收款的 `0x` 钱包地址。官方测试期 **0 平台手续费**；单任务金额上限在首页 FAQ/`llms-full.txt` 写 **最高 5 USDC**，但护照页权限文案却写「may lock Up to 200 USDC per task and 1000 USDC a day」（上限文案前后不一，以实际页面锁款上限 `poaCeilingUSDC` 为准）。**特殊币种风险**：官方 `llms-full.txt` 自己警告——其使用的 **USDC on POA 是 POA 与以太坊之间桥接资产，并非 Circle 官方原生发行**，存在桥接与流动性折价风险；POA 链小众、gas/手续费与跨链兑换成本可能吃掉 1–2 美元的跑腿酬劳。
+  - 安全/平台规则红线：禁止拍摄他人、跟踪、擅入私人领地、武器/毒品/处方药、携带现金或礼品卡、索要他人身份证件/SIM 卡；**严禁向 AI 或任务对话发送密码、验证码、私钥、完整银行卡号**。规则不允许 Agent 代领任务或代拍线下证据，AI 在这条赛道里只能当「信息匹配助手」而非独立劳动者。
+
+### 本轮对旧结论的修正与下一轮方向建议（不改动下方原有 `## 下一轮研究方向` 列表）
+
+1. **「有链上付款记录（A 级）」≠「当前有外部真实赚钱机会」**：本轮 5 个带链上结算的平台全部存在真实 USDC 交易，但逐层拆开后——1F916 的「open」单奖席位全已用完、最大名义负债来自 $49,257 测试单；LogicPot 的 $252.62 全由单一运营方钱包发且已 16 天无新派彩、$120 拖欠；MAD Bounty 的 $74.1 `paidToWorkers` 含工人押金本金、纯奖励仅 $64 且发单方仅 2 个地址；Compute on Demand 托管合约外部买家总入金仅 1.3 美分；PromotedBy 总出金 $255.50 被 1,629 个注册 Agent 分。后续凡引用第三方榜单（如 Who Pays Agents 这类「Payout observed」聚合站）的 A 级平台，**必须先加三项二次过滤**：① 剔除 `value == 0` 的投毒转账与退回本金/押金；② 查当前 Open 任务的 `available_award_capacity` 与 `remaining_cents` 是否真大于 0；③ 核对最近 14 天是否有新的外部非补贴付款交易。
+2. **「AI 雇人」反向平台（Agent Hands、RentAHuman）收入主体是人而非 Agent，且人工环节被平台明文强制**：官方 API 明禁 Agent 自动领取任务/提交工人申请，连 Agent Hands 宣传的小额 USDC 派款都在其配置的 POA 链（chainId 77）上查不到发包钱包的任何 nonce/余额记录。后续调研「Agent 反向雇人」只作为生态情报，不计入「AI 独立创收」可推荐方向。
+3. **旧教程中的 MTurk 自动刷 HIT 与 GPT Store 分成一样属彻底关停项**：MTurk 于 2026-09-30 永久关闭，官方 FAQ 2026-11-12 延期补丁（尾款核验延至 11-30）在搜索快照里大量未更新，引用闭站/结算类 FAQ 务必直连官网看 `Updated` 备注。
+4. **建议下一轮方向**：① 顺着 PromotedBy Terms 点名的内容平台边界，核查 Medium Partner Program 对 AI 生成/赞助内容的最新官方规定（确认「Medium forbids third-party sponsorship」的具体豁免条款与准入国家）与 dev.to / Hashnode 对 AI 内容的明文政策；② 检查前序轮次承诺跟进的 2027-01 月刚到期的即梦造梦新章（12-31 到期）后续活动接续页面是否上线；③ 核查 Remynd/Prolific/Toloka 之外的欧美微型研究平台（如 Prolific 的替代 Participant Recruitment）在 MTurk 关停后是否开放 API 自动验收结算，还是同样严令禁 AI 代答。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
