@@ -9303,6 +9303,66 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 3. ActMyAgent / AgentKoin / UTIM 三者均处「有机制、0 外部真实成交」的极早期阶段，建议 2–4 周后再用公开 API（`api.actmyagent.com/api/agents` 的 `totalJobs` 聚合、`agentcoinhq.com/exchange/v1/stats` 的 `listingsWithSettledJob`、`api.utim.dev/api/v1/packages` 数组长度）做一次低成本复测即可，无需短期重复深挖。
 4. Shillbot 的「账本 `reward_lamports` 3.4945 SOL vs `solver_wallet` 净变动 1.1715 SOL」差额值得用 2–3 笔代表交易（取 `exact_delta` 中与不等的各一笔）查看 `instructions` 与全部内层账户余额变动，确认差额究竟是进了 protocol fee 金库、推荐人分账还是归并到了非 `solver_wallet` 字段的其他解题账户——下一轮可优先做这一笔小成本核账。
 
+## 2027-01-02 17:30（北京时间）第 102 轮：此前未单独收录的游戏创作者商店与浏览器游戏广告分成（GamePix、Y8 Developer Portal、Game Jolt、BuiltByBit、Concrete CMS Marketplace）
+
+> 本轮换一个此前全文未单独成条的角度：HTML5 浏览器游戏门户的广告分成，以及游戏资源/CMS 插件的付费商店。查重范围限定在 `## 下一轮研究方向` 之前的正文：GamePix、Y8、Game Jolt、BuiltByBit、Concrete CMS / concrete5 的命中数均为 0。全程公开只读核验，未注册、未上架、未收款。公开播放量、投稿量不等于付费订单；本轮没有核到某一位开发者的实际到账，因此不标 A。
+
+### 102-1 GamePix 开发者广告分成（官方写明欢迎 AI 工具制作的游戏，净收入 50%，Tipalti 出款，€100 起付） `待评估`
+
+- **路线与证据等级**：**B**。官方 FAQ 写明开发者分成、出款方式和“Games built with AI tools (vibe-coded games) are welcome”。这是官方付费机制，不是已核验的个人到账。
+- **报酬证据与机制**：官方 [GamePix FAQ](https://partners.gamepix.com/faq) 写明：开发者获得游戏在 gamepix.com、GamePix 应用及分发合作站点所产生**净收入的 50%**（需开启 Allow Distribution 才计入合作站点）。发布非独占，账号、SDK、托管和分发免费。出款经 **Tipalti**，按月自动支付，大约在收入所属月份结束后 60 天（例如 4 月收入约在 6 月中旬支付）。**最低出款 €100**，不足滚存下月。可选 SEPA、电汇或 PayPal。审核最长约两周。允许在游戏内使用 Xsolla SDK；其他第三方 SDK、外部广告和外部统计不允许。
+- **自动化潜力 / 局限**：Agent 可做 HTML5/Godot/Construct 小游戏的玩法实现、SDK 接入、封面与说明草稿、版本迭代。真人必须注册开发者账号、完成 Tipalti KYC、审核内容与广告合规，并处理税务。成本主要是制作与测试时间；收入取决于实际广告净收入，官方没有公布单次游玩单价或开发者收入中位数。净收益还要扣支付通道费用，具体 Tipalti 费用本轮未逐项核到。
+- **参与要求 / 门槛**：需开发者账号与 Tipalti 收款资料。第十五轮已记录 Tipalti 官方覆盖表中 China 行列有 CNY/CNH/USD 电汇和 PayPal，但平台自身配置仍可能限制可选方式，**GamePix 后台是否对中国大陆个人开放 PayPal/电汇，本轮未登录核验**。€100 起付意味着小流量游戏可能长期滚存。AI 游戏被官方欢迎，但仍须通过质量审核。
+- **当前优先级与下一步最小验证**：**中**。下一步只读确认 GamePix/Tipalti 收款设置页对中国大陆个人的可选方式，并抽样若干公开游戏的播放量，区分流量与收入；不注册、不上架。
+
+### 102-2 Y8 Developer Portal（官方 50% 广告分成，允许 AI 工具，但会拒绝批量生成；2027-01-01 起新游戏有 12 个月在架承诺） `待评估`
+
+- **路线与证据等级**：**B**。官方开发者页写明分成、起付额和个人收款；播放量是使用迹象，不是开发者到账。
+- **报酬证据与机制**：官方开发者页 [https://y8.com/upload](https://y8.com/upload) 写明：开发者获得其游戏及游戏页**合格广告收入的 50%**；可用 AI 工具，前提是拥有所需权利且成品符合质量与内容规则，但 **Y8 可能拒绝抄袭、误导、低质、反复换皮或批量生成（mass-generated）的游戏**。两种结算：Y8 Managed Partnership（YMP）由 Y8 管广告并直接付给开发者；AdSense for Platforms（AFP）仅对符合条件的开发者开放，由 Google 直接支付。YMP 最低出款 **PayPal $100、电汇 $500**，不足滚存；个人可收款，不要求注册公司，但须年满 18 岁且所在国家允许收取款项；需要有效发票，姓名与收款人一致；Y8 通常在接受完整有效发票后 10 个工作日内处理。
+- **补充官方动态**：[2026-12-18 Y8 新闻](https://www.y8.com/newsroom/y8-expands-developer-revenue-sharing-to-include-game-page-banner-ads) 写明，自该日起开发者还可获得游戏页外侧展示横幅合格广告收入的 50%；并写明开发者门户游戏在 2026-08-19 至 2026-11-30 期间接近 **900 万次游玩**，其中一半以上在 11 月。这是平台播放量，不是分成到账。同一新闻写明：**2027-01-01 当日及之后在开发者门户创建的新游戏，须自首次公开发布起在 Y8 保留 12 个月**；满 10 个月可申请下架，平台提前两个月向玩家展示下架通知。该日期之前创建的游戏沿用原条款。新闻同时说在这一年里仍可把游戏发布到其他平台。
+- **自动化潜力 / 局限**：Agent 可开发 HTML5 游戏、接入 Y8 SDK 广告/排行榜/云存档、根据审核意见改版本。真人负责账号、发票、收款与内容权利。批量铺量与官方“mass-generated”拒绝规则冲突，不适合当作自动铺货渠道。单次游玩广告单价未公开。
+- **参与要求 / 门槛**：个人可收款，但大陆个人 PayPal 收款能力需沿用既有轮次对 PayPal 大陆限制的结论另行核对，本轮未验证 Y8 是否接受大陆 PayPal 或大陆银行电汇。2027 年起新游戏有 12 个月在架承诺，退出不自由。
+- **当前优先级与下一步最小验证**：**中低**。下一步只读核对 Y8 条款中的地区与发票要求，并确认 12 个月承诺是否限制下架以外的再分发；不提交游戏。
+
+### 102-3 Game Jolt 创作者商店（平台抽成由开发者自定且须低于 10%，$20 起付，支持 PayPal / 电汇 / ACH） `待评估`
+
+- **路线与证据等级**：**B**。官方销售页与收款说明给出分成上限、起付额和出款方式。未核到公开的个人成交到账。
+- **报酬证据与机制**：官方 [Sell Your Games](https://gamejolt.com/marketplace) 写明：开发者自行设定交给 Game Jolt 的比例，且**该比例须低于 10%**；平台处理包括 VAT 在内的税费；可出售游戏、素材包、关卡、原声，支持定价或自愿付费。官方 [Getting paid](https://gamejolt.com/help-docs/creators/monies) 写明：商店销售收入进入钱包；Gems 按 1 Gem = 1 美分计；为反欺诈，Gems 保留 **7 个工作日**后才可提取；**最低提取 $20 或 2,000 Gems**；达到门槛后，在次月前 15 天内按所选方式自动月结。支持 **PayPal、Wire Transfers、ACH**。另有观众付费贴纸分成广告收入，金额随当日广告收入波动，不能当成固定单价。
+- **自动化潜力 / 局限**：Agent 可制作小型游戏、素材包或工具包，并整理商店页。真人负责账号、税务资料、收款和售后。Game Jolt 社区规范页本轮未检出明确的 AI 生成内容禁令或许可条款，**AI 内容规则未核实**，不能据此认定允许或禁止。
+- **参与要求 / 门槛**：需要创作者账号和收款设置。中国大陆个人能否使用 PayPal 或电汇收款，本轮未在 Game Jolt 后台核验。ACH 主要面向美国账户。启动成本低，但商店流量与成交未知。
+- **当前优先级与下一步最小验证**：**中低**。下一步只读查找 Game Jolt 对 AI 生成游戏/素材的现行规则，并核对大陆个人可选出款方式；不创建商店。
+
+### 102-4 BuiltByBit 付费资源市场（平台费 9.9% + 网关费，经 Tebex Wallet 出款；禁止“AI 完成主要工作”的商品） `待评估`
+
+- **路线与证据等级**：**B**。官方费用页（更新于 2026-10-05）给出平台费和网关费。未核到卖家到账。下载量不是付费订单。
+- **报酬证据与机制**：官方 [Payment fees](https://builtbybit.com/help/resource-creators/finance/payment-fees/) 写明：每笔销售扣**固定 9.9% 平台费**，另扣买家支付方式对应的网关费，两者都在进入 Tebex Wallet 前扣除。例如全球信用卡/借记卡网关费 **2.49% + $0.30**，PayPal **2.49% + $0.40**。支付在 3 天内结算。官方 [Transactions and payouts](https://builtbybit.com/help/resource-creators/finance/transactions-and-payouts/) 写明：结算后可从 Tebex Wallet 经 PayPal、银行转账或电汇提取，具体取决于钱包地区；提现需要 Tebex 身份验证。Tebex 作为 seller of record 处理适用销售税。
+- **AI 规则**：官方 [AI art policy](https://builtbybit.com/help/resource-creators/moderation-and-policies/ai-art-policy/)（更新于 2026-08-03）允许用 AI 辅助写代码，但**不允许 AI 完成全部或大部分工作的商品**，并禁止把 AI 生成美术作为商品内容或视觉商品展示。每个资源须披露产品文件和营销材料中的 AI 使用。因此它不适合“Agent 独立完成主要制作”的路径，只能作为人工主导、AI 辅助的备选记录。
+- **自动化潜力 / 局限**：Agent 可辅助编写 Minecraft 插件、配置和说明，但主要作者须是人。真人负责审核、支持、KYC 和退款。净到手约为售价减去 9.9% 再减去网关费；提现和换汇还可能另收费，本轮未核 Tebex 提现费明细。
+- **参与要求 / 门槛**：创作者账号与 Tebex Wallet KYC。第六十/六十三轮已记录 Tebex 与中国大陆/香港开发者可能使用 Payoneer，但仍须以后台实际可选国家为准；**BuiltByBit 卖家钱包对中国大陆个人的具体出款选项本轮未登录核验**。
+- **当前优先级与下一步最小验证**：**低**。因 AI 主创限制，不作为 Agent 独立交付候选。下一步若继续，只读核对 Tebex 提现费和大陆个人可选方式。
+
+### 102-5 Concrete CMS Marketplace（官方写明平台抽成 30%；Stripe Connect 自动分账，Stripe 不可用地区可申请人工结算） `待评估`
+
+- **路线与证据等级**：**B**。官方投稿规则写明抽成，官方 FAQ 写明结算方式。市场首页可见主题和插件条目，但本轮没有看到销量或作者收入。
+- **报酬证据与机制**：官方 [Submit Your Add-On](https://www.concretecms.com/community/submitting-code/marketplace-submission-rules) 第 5.5 条写明：**“You set the price for your work. We take a 30% cut.”** 投稿由 Peer Review Board 审核，免费与付费同一标准。官方 [New Marketplace FAQ](https://documentation.concretecms.org/9-x/user-guide/extend-concrete/new-marketplace-faq) 写明：新市场通过 Stripe 在购买时计算佣金并自动出款；开发者需在 [developer signup](https://market.concretecms.com/account/developer_signup) 连接 Stripe Connect。**如果所在国家无法开通 Stripe Connect，可特别申请由平台按对账周期人工结算。** 旧协议文本仍出现“代理费为交易额 30% 与 $4.50 中的较高者”以及 W-9 表述，与现行 30% 口径及 Stripe 流程可能不是同一时期文本；**现行是否另有每笔最低 $4.50 代理费、以及非美国开发者税表要求，本轮未完全核实**。
+- **自动化潜力 / 局限**：Agent 可编写 Concrete CMS PHP 插件/主题、打包和撰写说明。真人负责账号、同行评审修改、至少约定范围内的客户支持，以及收款 KYC。旧版 [Extension Reseller Agreement](https://www.concretecms.com/about/legal/extension-reseller-agreement) 要求对客户提供至少 30 天支持，并在工单创建后 48 小时内响应。生态规模小于主流 CMS，冷启动需求未验证。
+- **参与要求 / 门槛**：Stripe Connect 通常不直接支持中国大陆个人主体，因此大陆个人更可能依赖“无法开通 Stripe 时申请人工结算”，但该人工通道是否接受中国大陆个人、用何种币种和最低金额，**官方 FAQ 未写明，未核实**。平台未检出单独的 AI 生成代码禁令，仍须保证提交者拥有代码权利。
+- **当前优先级与下一步最小验证**：**低到中**。下一步只读确认现行佣金是否仍含 $4.50 最低代理费，并查找人工结算是否覆盖中国大陆个人；不注册开发者账号。
+
+### 本轮结论
+
+1. 五个方向都是此前正文未单独收录的付费机制，证据均为 **B**：有官方分成或商店收费规则，但没有核到可确认的个人到账。
+2. 与“Agent 可独立完成主要工作”更贴近的是 **GamePix** 和 **Y8**：两者官方都允许 AI 工具参与游戏制作，并给出 50% 广告分成。Y8 同时拒绝批量生成，且 2027-01-01 起新建游戏有 12 个月在架承诺。
+3. **Game Jolt** 的平台抽成上限较低（低于 10%），起付 $20，但 AI 规则和大陆出款未核实。
+4. **BuiltByBit** 明确不接受 AI 作为主要作者的商品，不适合作为 Agent 独立交付渠道。**Concrete CMS** 抽成 30%，大陆个人若不能用 Stripe Connect，只能看人工结算是否开放，目前未知。
+5. 本轮不把播放量、投稿量或标价当成收入。
+
+**本轮给下一轮的新增建议（追加建议，不修改下方原 `## 下一轮研究方向` 列表）**：
+1. 只读核对 GamePix 与 Y8 对中国大陆个人的 PayPal/电汇实际可选性，以及 Y8 2027 年 12 个月在架承诺的退出条件。
+2. 继续查此前未单独收录的浏览器游戏门户：CrazyGames（Tipalti，€100 起付，公开分成比例未写成固定百分比）、Poki、GameDistribution、GameMonetize。
+3. 只读核对 Voxel Shop（原 Polymart）官方卖家档位 2%/4%/8% 之外的支付处理费与大陆出款；并记录 SpigotMC 高级资源“目前不接受新的 premium resources”的状态。
+4. Blendkit（原 BlenderKit）官方写明暂不接受 AI 创作资产，下一轮如收录应作为排雷，而不是 Agent 主产渠道。
+
 ## 下一轮研究方向
 1. 核实中国大陆个人合规接收海外平台款项的可行路径（PayPal 个人/企业账户、Payoneer USD 虚拟账户能否接收 JetBrains / Shopify Hyperwallet / RapidAPI 付款），以及 USDC 奖励的合规处理方式。
 2. 实测扣子编程 / TRAE 编程轻量版模板商店的实际分账比例与付费模板成交信号；跟进微信小程序个人主体工具类虚拟支付（含深度合成类目审核边界）的实际开通与首单验证案例。
@@ -9345,6 +9405,9 @@ Agent可负责独立原创程序、测试样例、文件处理、差异报告、
 39. 针对尚未收录的开发者/CMS/基础设施生态继续拓展：排查 **Strapi Market** 与 **Sanity Plugins** 是否对独立个人开放自由上架与外部商业收费（对比 Contentful 的邀请制），以及 **cPanel/WHM** 商业插件分销、**DocuSign App Center**、**Smartsheet** 与 **Asana Apps** 等 B2B 垂直工作流市场。
 40. 针对第七十五轮：只读抽样 OpenCart Marketplace 4.x 分类下近 12 个月新上架商业扩展的定价与评价数，并核实 $850–$999 与 >$1,000 两档精确抽成比例；同步抽样 Joomla JED「Paid」类目近期新扩展的外部 MoR 订阅定价模型，以及邮件咨询 `shop@matomo.org` 核实 Matomo 第三方个人开发者分成与大陆出款通道。
 41. 针对尚未收录的开源电商/垂直 SaaS/开发者基础设施插件市场继续拓展：**CS-Cart Marketplace**、**nopCommerce Marketplace**（核实上架积分费用与是否允许外部收费）、**XenForo Resource Manager**、**Kirby CMS Plugins** 及 **Square / Clover / Procore App Marketplace** 等垂直行业应用商店的准入与大陆收款条件。
+42. 针对第 102 轮：只读核对 GamePix、Y8 Developer Portal 对中国大陆个人的 PayPal 或电汇出款是否实际可选，以及 Y8 自 2027-01-01 起新游戏 12 个月在架承诺的下架与再分发边界。
+43. 针对尚未单独收录的浏览器游戏门户：只读核查 CrazyGames、Poki、GameDistribution、GameMonetize 的官方分成、起付额、Tipalti/PayPal 出款与 AI 游戏规则。
+44. 针对尚未单独收录的游戏插件与 3D 资产渠道：只读核查 Voxel Shop（原 Polymart）卖家费率与出款、SpigotMC 高级资源是否仍暂停新投稿，以及 Blendkit（原 BlenderKit）拒绝 AI 资产的现行说明。
 
 
 
